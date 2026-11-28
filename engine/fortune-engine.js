@@ -79,7 +79,8 @@ export function buildFortuneData(
 
   // 4カテゴリーのアドバイスデータを作成
   const adviceData = buildAdviceData(
-    interpretations
+  interpretations,
+  houses
   );
 
   // 表示用の文章を生成
