@@ -225,6 +225,36 @@ checks.push({
       }
     }
 
+            // 12. 各時間帯に12星座分のアドバイス文章がある
+        const adviceSignCheck = schedule.blocks.every(block =>
+          block.fortuneData &&
+          block.fortuneData.signAdvice &&
+          Object.keys(block.fortuneData.signAdvice).length === 12
+        );
+
+        checks.push({
+          name: "各時間帯に12星座分のアドバイス文章がある",
+          passed: adviceSignCheck
+        });
+
+        // 13. 各星座に4カテゴリーの文章がある
+        const adviceCategoryCheck = schedule.blocks.every(block =>
+          Object.values(block.fortuneData.signAdvice || {}).every(sign =>
+            sign &&
+            sign.advice &&
+            ["overall", "love", "money", "work"].every(category =>
+              sign.advice[category] &&
+              typeof sign.advice[category].mainAdvice === "string" &&
+              sign.advice[category].mainAdvice.length > 0
+            )
+          )
+        );
+
+        checks.push({
+          name: "各星座に4カテゴリーの文章がある",
+          passed: adviceCategoryCheck
+        });
+
     runTests();
   </script>
 </body>
