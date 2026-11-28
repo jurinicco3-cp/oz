@@ -36,6 +36,79 @@ const CATEGORY_HOUSE_INTRODUCTIONS = {
   work: "仕事や社会的な活動では、"
 };
 
+// カテゴリーごとの天体の重要度
+const CATEGORY_PLANET_WEIGHTS = {
+  overall: {
+    sun: 1.0,
+    moon: 1.2,
+    mercury: 1.0,
+    venus: 0.9,
+    mars: 0.9,
+    jupiter: 0.8,
+    saturn: 0.8,
+    uranus: 0.7,
+    neptune: 0.7,
+    pluto: 0.7
+  },
+  love: {
+    moon: 1.2,
+    venus: 1.3,
+    mars: 0.9,
+    mercury: 0.9,
+    jupiter: 0.8,
+    saturn: 0.7
+  },
+  money: {
+    venus: 1.2,
+    jupiter: 1.2,
+    saturn: 1.0,
+    mercury: 1.0,
+    mars: 0.8,
+    pluto: 0.9,
+    uranus: 0.8
+  },
+  work: {
+    sun: 1.2,
+    mercury: 1.2,
+    mars: 1.0,
+    saturn: 1.1,
+    jupiter: 0.9,
+    moon: 0.8
+  }
+};
+
+// カテゴリーごとのハウスの重要度
+const CATEGORY_HOUSE_WEIGHTS = {
+  overall: {
+    1: 1.0, 2: 1.0, 3: 0.8, 4: 0.7,
+    5: 1.0, 6: 0.9, 7: 1.0, 8: 0.9,
+    9: 0.7, 10: 1.0, 11: 0.8, 12: 0.7
+  },
+  love: {
+    1: 0.7, 2: 0.7, 4: 0.8, 5: 1.3,
+    7: 1.2, 8: 1.1, 11: 0.8
+  },
+  money: {
+    2: 1.3, 6: 0.8, 8: 1.2, 10: 1.0,
+    11: 0.9
+  },
+  work: {
+    2: 0.8, 3: 0.8, 6: 1.3, 9: 0.7,
+    10: 1.3, 11: 0.9
+  }
+};
+
+const CATEGORY_CAUTIONS = {
+  overall:
+    "流れがよいときも、必要なことを一つずつ確かめ、自分のペースを保ちましょう。",
+  love:
+    "相手の気持ちを決めつけず、自分の思いも丁寧に伝えることを意識しましょう。",
+  money:
+    "期待や安心感だけで判断せず、金額や条件を落ち着いて確認しましょう。",
+  work:
+    "勢いや慣れだけに頼らず、優先順位や必要な確認事項を整理しましょう。"
+};
+
 const ADVICE_TEMPLATES = [
   "{theme}というテーマが意識されやすい時間帯です。{opportunity}",
   "{theme}に目を向けるきっかけになりそうです。{opportunity}",
@@ -114,17 +187,41 @@ function buildThemeText(theme, category, index) {
     .replace("{opportunity}", opportunity);
 }
 
-function buildCautionText(theme) {
-  if (theme && typeof theme.caution === "string") {
-    return theme.caution;
+function buildCautionText(theme, category) {
+  const categoryCaution = CATEGORY_CAUTIONS[category];
+
+  if (!theme || typeof theme.caution !== "string") {
+    return categoryCaution;
   }
 
-  return "一つの考えにこだわりすぎず、状況を確かめながら進めましょう。";
+  // 共通的な注意文はカテゴリー別の文章に置き換える
+  if (theme.caution.includes("順調さに任せきり")) {
+    return categoryCaution;
+  }
+
+  // 個別の注意文がある場合は、カテゴリー別の注意も添える
+  if (theme.caution === categoryCaution) {
+    return categoryCaution;
+  }
+
+  return categoryCaution + " " + theme.caution;
+}
+
+function getContextRelevance(context, category) {
+  const planetWeights = CATEGORY_PLANET_WEIGHTS[category];
+  const houseWeights = CATEGORY_HOUSE_WEIGHTS[category];
+
+  const planetWeight =
+    planetWeights[context.planet] || 0;
+
+  const houseWeight =
+    houseWeights[context.house] || 0.25;
+
+  return planetWeight + houseWeight;
 }
 
 function buildHouseFocus(themes, category) {
-  const contexts = [];
-  const seen = new Set();
+  const contextMap = new Map();
 
   for (const theme of themes) {
     if (!Array.isArray(theme.houseContexts)) {
@@ -140,17 +237,30 @@ function buildHouseFocus(themes, category) {
       }
 
       const key = context.house + ":" + context.theme;
+      const relevance = getContextRelevance(
+        context,
+        category
+      );
 
-      if (!seen.has(key)) {
-        seen.add(key);
-        contexts.push(context);
+      const existing = contextMap.get(key);
+
+      if (!existing || relevance > existing.relevance) {
+        contextMap.set(key, {
+          ...context,
+          relevance
+        });
       }
     }
   }
 
+  const contexts = Array.from(contextMap.values());
+
   if (contexts.length === 0) {
     return "";
   }
+
+  // カテゴリーとの関係が強い分野を先に表示する
+  contexts.sort((a, b) => b.relevance - a.relevance);
 
   const focus = contexts
     .slice(0, 3)
@@ -180,7 +290,7 @@ export function generateCategoryAdvice(category, categoryData) {
       introduction: CATEGORY_INTRODUCTIONS[category],
       mainAdvice: "今日は自分の状況を確認しながら、無理のないペースで過ごしてみましょう。",
       personalFocus: "",
-      caution: "焦らず、必要に応じて立ち止まって考えてみましょう。",
+      caution: CATEGORY_CAUTIONS[category],
       action: CATEGORY_ACTIONS[category][0],
       themes: []
     };
@@ -197,7 +307,10 @@ export function generateCategoryAdvice(category, categoryData) {
     category
   );
 
-  const caution = buildCautionText(selectedThemes[0]);
+  const caution = buildCautionText(
+    selectedThemes[0],
+    category
+  );
 
   const actionIndex = selectedThemes.length > 1 ? 1 : 0;
 
