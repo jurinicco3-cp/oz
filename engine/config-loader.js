@@ -5,11 +5,13 @@ const CONFIG_PATHS = {
   aspects: "../config/aspects.json",
   houses: "../config/houses.json",
   fortuneCategories: "../config/fortune-categories.json",
-  scoringRules: "../config/scoring-rules.json"
+  scoringRules: "../config/scoring-rules.json",
+  interpretationRules: "../config/interpretation-rules.json",
+  planetCombinations: "../config/planet-combinations.json"
 };
 
 /**
- * 6つの設定ファイルを読み込む
+ * 8つの設定ファイルを読み込む
  */
 export async function loadConfigs() {
   const entries = await Promise.all(
@@ -47,7 +49,9 @@ export function validateConfigs(configs) {
     "aspects",
     "houses",
     "fortuneCategories",
-    "scoringRules"
+    "scoringRules",
+    "interpretationRules",
+    "planetCombinations"
   ];
 
   for (const key of requiredKeys) {
@@ -86,6 +90,19 @@ export function validateConfigs(configs) {
     throw new Error("スコアリング設定の構造が不正です");
   }
 
+  if (
+    !configs.interpretationRules.aspect_meanings ||
+    typeof configs.interpretationRules.aspect_meanings !== "object"
+  ) {
+    throw new Error("アスペクト解釈設定の構造が不正です");
+  }
+
+  if (
+    !configs.planetCombinations.combination_rules ||
+    typeof configs.planetCombinations.combination_rules !== "object"
+  ) {
+    throw new Error("天体組み合わせ設定の構造が不正です");
+  }
+
   return true;
 }
-
