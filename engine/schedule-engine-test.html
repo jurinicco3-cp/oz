@@ -154,42 +154,67 @@ const endTime = "2026-11-30T00:00:00+09:00";
             schedule.positionCalculationCount > 0
         });
 
-        // 11. イベントが正しい時間帯に振り分けられる
         
-// 11. イベントが正しい時間帯に振り分けられる
-const eventIntegrationCheck =
-  schedule.blocks.every(block => {
-    const blockEvents = block.events;
-    const fortuneEvents = block.fortuneData.events;
+        // 11. イベントが正しい時間帯に振り分けられる
+        const eventIntegrationCheck =
+          schedule.blocks.every(block => {
+            const blockEvents = block.events;
+            const fortuneEvents = block.fortuneData.events;
 
-    return (
-      blockEvents.length === fortuneEvents.length &&
-      blockEvents.length === block.fortuneData.summary.eventCount &&
-      blockEvents.every((event, index) => {
-        const fortuneEvent = fortuneEvents[index];
+            return (
+              blockEvents.length === fortuneEvents.length &&
+              blockEvents.length === block.fortuneData.summary.eventCount &&
+              blockEvents.every((event, index) => {
+                const fortuneEvent = fortuneEvents[index];
 
-        return (
-          event.planetA === fortuneEvent.planetA &&
-          event.planetB === fortuneEvent.planetB &&
-          event.aspectType === fortuneEvent.aspectType &&
-          event.exactTime === fortuneEvent.exactTime
+                return (
+                  event.planetA === fortuneEvent.planetA &&
+                  event.planetB === fortuneEvent.planetB &&
+                  event.aspectType === fortuneEvent.aspectType &&
+                  event.exactTime === fortuneEvent.exactTime
+                );
+              })
+            );
+          }) &&
+          schedule.blocks.reduce(
+            (total, block) => total + block.events.length,
+            0
+          ) === schedule.eventCount;
+
+        checks.push({
+          name: "イベントが正しい時間帯に振り分けられる",
+          passed: eventIntegrationCheck
+        });
+
+        // 12. 各時間帯に12星座分のアドバイス文章がある
+        const adviceSignCheck = schedule.blocks.every(block =>
+          block.fortuneData &&
+          block.fortuneData.signAdvice &&
+          Object.keys(block.fortuneData.signAdvice).length === 12
         );
-      })
-    );
-  }) &&
-  schedule.blocks.reduce(
-    (total, block) => total + block.events.length,
-    0
-  ) === schedule.eventCount;
 
-checks.push({
-  name: "イベントが正しい時間帯に振り分けられる",
-  passed: eventIntegrationCheck,
-  actual: schedule.blocks.map(block => ({
-    block: block.id,
-    eventCount: block.events.length
-  }))
-});
+        checks.push({
+          name: "各時間帯に12星座分のアドバイス文章がある",
+          passed: adviceSignCheck
+        });
+
+        // 13. 各星座に4カテゴリーの文章がある
+        const adviceCategoryCheck = schedule.blocks.every(block =>
+          Object.values(block.fortuneData.signAdvice || {}).every(sign =>
+            sign &&
+            sign.advice &&
+            ["overall", "love", "money", "work"].every(category =>
+              sign.advice[category] &&
+              typeof sign.advice[category].mainAdvice === "string" &&
+              sign.advice[category].mainAdvice.length > 0
+            )
+          )
+        );
+
+        checks.push({
+          name: "各星座に4カテゴリーの文章がある",
+          passed: adviceCategoryCheck
+        });
 
         const passedCount = checks.filter(check => check.passed).length;
 
@@ -225,37 +250,8 @@ checks.push({
       }
     }
 
-            // 12. 各時間帯に12星座分のアドバイス文章がある
-        const adviceSignCheck = schedule.blocks.every(block =>
-          block.fortuneData &&
-          block.fortuneData.signAdvice &&
-          Object.keys(block.fortuneData.signAdvice).length === 12
-        );
-
-        checks.push({
-          name: "各時間帯に12星座分のアドバイス文章がある",
-          passed: adviceSignCheck
-        });
-
-        // 13. 各星座に4カテゴリーの文章がある
-        const adviceCategoryCheck = schedule.blocks.every(block =>
-          Object.values(block.fortuneData.signAdvice || {}).every(sign =>
-            sign &&
-            sign.advice &&
-            ["overall", "love", "money", "work"].every(category =>
-              sign.advice[category] &&
-              typeof sign.advice[category].mainAdvice === "string" &&
-              sign.advice[category].mainAdvice.length > 0
-            )
-          )
-        );
-
-        checks.push({
-          name: "各星座に4カテゴリーの文章がある",
-          passed: adviceCategoryCheck
-        });
-
     runTests();
+
   </script>
 </body>
 </html>
