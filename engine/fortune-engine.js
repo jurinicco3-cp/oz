@@ -108,6 +108,7 @@ for (let signIndex = 0; signIndex < 12; signIndex++) {
     interpretations,
     adviceData,
     advice,
+    signAdvice,
     summary: {
       stateCount: states.length,
       eventCount: events.length,
