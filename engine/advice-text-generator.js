@@ -26,68 +26,115 @@ const CATEGORY_ACTIONS = {
   work: "優先順位を整理して、できることから取り組んでみましょう。"
 };
 
-function selectTemplate(templates, index) {
-  return templates[index % templates.length];
-}
-
-function replacePlaceholders(template, values) {
-  return template.replace(/\{(\w+)\}/g, (match, key) => {
-    return values[key] ?? "";
-  });
-}
-
-function buildThemeText(theme, index) {
-  const template = selectTemplate(
-    ADVICE_TEMPLATES.opportunity,
-    index
-  );
-
-  return replacePlaceholders(template, theme);
-}
-
-function buildCautionText(theme, index) {
-  const template = selectTemplate(
-    ADVICE_TEMPLATES.caution,
-    index
-  );
-
-  return replacePlaceholders(template, theme);
-}
+const PLANET_LABELS = {
+  sun: "太陽",
+  moon: "月",
+  mercury: "水星",
+  venus: "金星",
+  mars: "火星",
+  jupiter: "木星",
+  saturn: "土星",
+  uranus: "天王星",
+  neptune: "海王星",
+  pluto: "冥王星"
+};
 
 function validateCategoryData(categoryData) {
   if (!categoryData || typeof categoryData !== "object") {
-    throw new TypeError("categoryData is required");
+    throw new TypeError("Invalid category data");
   }
 
-  const requiredCategories = ["overall", "love", "money", "work"];
-
-  for (const category of requiredCategories) {
+  for (const category of Object.keys(CATEGORY_INTRODUCTIONS)) {
     const data = categoryData[category];
 
     if (!data || !Array.isArray(data.themes)) {
-      throw new TypeError(`Invalid category data: ${category}`);
+      throw new TypeError("Invalid category data: " + category);
     }
   }
 }
 
+function buildThemeText(theme, index) {
+  const template =
+    ADVICE_TEMPLATES.opportunity[
+      index % ADVICE_TEMPLATES.opportunity.length
+    ];
+
+  return template
+    .replace("{theme}", theme.theme)
+    .replace("{opportunity}", theme.opportunity);
+}
+
+function buildCautionText(theme, index) {
+  const template =
+    ADVICE_TEMPLATES.caution[
+      index % ADVICE_TEMPLATES.caution.length
+    ];
+
+  return template.replace("{caution}", theme.caution);
+}
+
+function buildHouseFocus(themes) {
+  const contexts = [];
+
+  for (const theme of themes) {
+    if (!Array.isArray(theme.houseContexts)) {
+      continue;
+    }
+
+    for (const context of theme.houseContexts) {
+      if (
+        !context ||
+        typeof context.house !== "number" ||
+        typeof context.theme !== "string"
+      ) {
+        continue;
+      }
+
+      const key = context.house + ":" + context.theme;
+
+      if (!contexts.some(item => item.key === key)) {
+        contexts.push({
+          key,
+          house: context.house,
+          theme: context.theme
+        });
+      }
+    }
+  }
+
+  if (contexts.length === 0) {
+    return "";
+  }
+
+  const focus = contexts
+    .slice(0, 3)
+    .map(item => item.theme);
+
+  return "この星座では、" +
+    focus.join("、") +
+    "に関することも意識されやすいでしょう。";
+}
+
 export function generateCategoryAdvice(category, categoryData) {
   if (!CATEGORY_INTRODUCTIONS[category]) {
-    throw new Error(`Unknown category: ${category}`);
+    throw new Error("Unknown category: " + category);
   }
+
+  validateCategoryData(categoryData);
 
   const data = categoryData[category];
-
-  if (!data || !Array.isArray(data.themes)) {
-    throw new TypeError(`Invalid category data: ${category}`);
-  }
+  const introduction = CATEGORY_INTRODUCTIONS[category];
 
   if (data.themes.length === 0) {
     return {
       category,
       label: data.label,
-      introduction: CATEGORY_INTRODUCTIONS[category],
-      mainAdvice: "この時間帯は、特定のテーマに強く偏らず、普段のペースを大切に過ごしてみましょう。",
-      caution: "焦って結論を出さず、状況を落ち着いて見てみましょう。",
+      introduction,
+      mainAdvice:
+        "この時間帯は、特定のテーマに強く偏らず、普段のペースを大切に過ごしてみましょう。",
+      personalFocus: "",
+      caution:
+        "焦って結論を出さず、状況を落ち着いて見てみましょう。",
       action: CATEGORY_ACTIONS[category],
       themes: []
     };
@@ -95,31 +142,30 @@ export function generateCategoryAdvice(category, categoryData) {
 
   const selectedThemes = data.themes.slice(0, 2);
 
-  const mainAdvice = selectedThemes.map((theme, index) => {
-    return buildThemeText({
-      theme: theme.theme,
-      opportunity: theme.opportunity
-    }, index);
-  }).join(" ");
+  const mainAdvice = selectedThemes
+    .map((theme, index) => buildThemeText(theme, index))
+    .join(" ");
+
+  const personalFocus = buildHouseFocus(selectedThemes);
 
   const caution = buildCautionText(
-    {
-      caution: selectedThemes[0].caution
-    },
+    selectedThemes[0],
     0
   );
 
   return {
     category,
     label: data.label,
-    introduction: CATEGORY_INTRODUCTIONS[category],
+    introduction,
     mainAdvice,
+    personalFocus,
     caution,
     action: CATEGORY_ACTIONS[category],
     themes: selectedThemes.map(theme => ({
       theme: theme.theme,
       planets: theme.planets,
-      aspectType: theme.aspectType
+      aspectType: theme.aspectType,
+      houseContexts: theme.houseContexts || []
     }))
   };
 }
@@ -129,7 +175,7 @@ export function generateAllAdvice(categoryData) {
 
   const advice = {};
 
-  for (const category of ["overall", "love", "money", "work"]) {
+  for (const category of Object.keys(CATEGORY_INTRODUCTIONS)) {
     advice[category] = generateCategoryAdvice(
       category,
       categoryData
