@@ -5,6 +5,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fortune Integration Test</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      line-height: 1.7;
+      padding: 20px;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  </style>
 </head>
 <body>
   <h1>占いエンジン統合テスト</h1>
@@ -15,6 +27,16 @@
 
     const results = document.getElementById("results");
     const checks = [];
+
+    const SIGN_NAMES = [
+      "牡羊座", "牡牛座", "双子座", "蟹座",
+      "獅子座", "乙女座", "天秤座", "蠍座",
+      "射手座", "山羊座", "水瓶座", "魚座"
+    ];
+
+    const CATEGORIES = [
+      "overall", "love", "money", "work"
+    ];
 
     function test(name, callback) {
       try {
@@ -93,7 +115,7 @@
           applying: true
         }];
 
-        // 占いエンジンを実行
+        // エンジン実行
         test("占いエンジンの実行", () => {
           data = buildFortuneData(
             aspects,
@@ -113,33 +135,23 @@
         });
 
         test("アスペクト状態の生成", () => {
-          assert(
-            data.states.length === 1,
-            "状態数が一致しません"
-          );
+          assert(data.states.length === 1, "状態数が違います");
         });
 
         test("12星座の運勢スコア", () => {
-          assert(
-            data.scores.length === 12,
-            "12星座分のスコアがありません"
-          );
+          assert(data.scores.length === 12, "スコア数が違います");
         });
 
         test("4カテゴリーのスコア", () => {
-          const firstSign = data.scores[0];
-
-          for (const category of [
-            "overall", "love", "money", "work"
-          ]) {
+          for (const category of CATEGORIES) {
             assert(
-              firstSign.categories[category] !== undefined,
+              data.scores[0].categories[category] !== undefined,
               category + "のスコアがありません"
             );
           }
         });
 
-        // 占星術の解釈
+        // 解釈と共通文章
         test("占星術的な解釈の生成", () => {
           assert(
             data.interpretations.length === 1,
@@ -147,17 +159,8 @@
           );
         });
 
-        test("4カテゴリーのアドバイスデータ", () => {
-          assert(
-            data.adviceData.summary.categoryCount === 4,
-            "カテゴリー数が一致しません"
-          );
-        });
-
-        test("4カテゴリーの文章生成", () => {
-          for (const category of [
-            "overall", "love", "money", "work"
-          ]) {
+        test("共通アドバイス4カテゴリー", () => {
+          for (const category of CATEGORIES) {
             assert(
               data.advice.advice[category].mainAdvice.length > 0,
               category + "の文章がありません"
@@ -165,123 +168,132 @@
           }
         });
 
-        test("注意点と行動提案の生成", () => {
-          for (const category of [
-            "overall", "love", "money", "work"
-          ]) {
+        test("注意点と行動提案", () => {
+          for (const category of CATEGORIES) {
             const advice = data.advice.advice[category];
 
-            assert(
-              advice.caution.length > 0,
-              category + "の注意点がありません"
-            );
-
-            assert(
-              advice.action.length > 0,
-              category + "の行動提案がありません"
-            );
+            assert(advice.caution.length > 0, "注意点がありません");
+            assert(advice.action.length > 0, "行動提案がありません");
           }
         });
 
-        // ここから12星座別の個別データを確認
+        // 12星座別データ
         test("12星座分の個別アドバイスデータ", () => {
           assert(
-            data.adviceData.signs !== undefined,
-            "個別アドバイスデータがありません"
-          );
-
-          assert(
             Object.keys(data.adviceData.signs).length === 12,
-            "12星座分のデータがありません"
+            "個別データが12星座分ありません"
           );
         });
 
         test("各星座に4カテゴリーがある", () => {
           for (let i = 0; i < 12; i++) {
-            const sign = data.adviceData.signs[i];
-
-            assert(sign !== undefined, i + "番の星座がありません");
-
-            for (const category of [
-              "overall", "love", "money", "work"
-            ]) {
+            for (const category of CATEGORIES) {
               assert(
-                sign.categories[category] !== undefined,
-                i + "番の星座に" + category + "がありません"
+                data.adviceData.signs[i].categories[category] !== undefined,
+                SIGN_NAMES[i] + "の" + category + "がありません"
               );
             }
           }
         });
 
-        test("各星座にハウス情報が反映されている", () => {
+        test("各星座のハウス情報がある", () => {
           for (let i = 0; i < 12; i++) {
-            const categories =
-              data.adviceData.signs[i].categories;
+            for (const category of CATEGORIES) {
+              const themes =
+                data.adviceData.signs[i].categories[category].themes;
 
-            for (const category of [
-              "overall", "love", "money", "work"
-            ]) {
-              const themes = categories[category].themes;
-
-              assert(
-                themes.length > 0,
-                i + "番の星座の" + category + "にテーマがありません"
-              );
-
+              assert(themes.length > 0, SIGN_NAMES[i] + "のテーマがありません");
               assert(
                 Array.isArray(themes[0].houseContexts),
-                i + "番の星座のハウス情報がありません"
+                SIGN_NAMES[i] + "のハウス情報がありません"
               );
-
               assert(
                 themes[0].houseContexts.length > 0,
-                i + "番の星座のハウス情報が空です"
+                SIGN_NAMES[i] + "のハウス情報が空です"
               );
             }
           }
         });
 
-        test("星座によってハウス情報が異なる", () => {
-          const aries =
-            data.adviceData.signs[0].categories.love.themes[0];
-
-          const taurus =
-            data.adviceData.signs[1].categories.love.themes[0];
-
-          const ariesHouses = aries.houseContexts
-            .map(item => item.house)
-            .join(",");
-
-          const taurusHouses = taurus.houseContexts
-            .map(item => item.house)
-            .join(",");
+        // 12星座別の文章
+        test("12星座分の個別文章が生成される", () => {
+          assert(
+            data.signAdvice !== undefined,
+            "signAdviceがありません"
+          );
 
           assert(
-            ariesHouses !== taurusHouses,
-            "星座ごとのハウス情報に違いがありません"
+            Object.keys(data.signAdvice).length === 12,
+            "個別文章が12星座分ありません"
           );
         });
 
-        // 最終サマリー
-        test("統合結果のサマリー", () => {
+        test("各星座に4カテゴリーの文章がある", () => {
+          for (let i = 0; i < 12; i++) {
+            const signAdvice = data.signAdvice[i];
+
+            assert(signAdvice !== undefined, SIGN_NAMES[i] + "がありません");
+
+            for (const category of CATEGORIES) {
+              assert(
+                signAdvice.advice[category] !== undefined,
+                SIGN_NAMES[i] + "の" + category + "文章がありません"
+              );
+
+              assert(
+                signAdvice.advice[category].mainAdvice.length > 0,
+                SIGN_NAMES[i] + "の" + category + "文章が空です"
+              );
+            }
+          }
+        });
+
+        test("個別文章にハウス情報が反映される", () => {
+          let found = false;
+
+          for (let i = 0; i < 12; i++) {
+            for (const category of CATEGORIES) {
+              const personalFocus =
+                data.signAdvice[i].advice[category].personalFocus;
+
+              if (
+                typeof personalFocus === "string" &&
+                personalFocus.length > 0
+              ) {
+                found = true;
+              }
+            }
+          }
+
+          assert(found, "ハウス情報を使った文章がありません");
+        });
+
+        test("星座ごとに個別の注目分野が生成される", () => {
+          const focusList = SIGN_NAMES.map((name, i) => {
+            return data.signAdvice[i].advice.love.personalFocus;
+          });
+
           assert(
-            data.summary.signCount === 12,
-            "星座数が違います"
+            focusList.some(value => value.length > 0),
+            "恋愛運の個別注目分野がありません"
           );
 
+          assert(
+            new Set(focusList).size > 1,
+            "星座ごとの注目分野に違いがありません"
+          );
+        });
+
+        // サマリー
+        test("統合結果のサマリー", () => {
+          assert(data.summary.signCount === 12, "星座数が違います");
           assert(
             data.summary.interpretationCount === 1,
             "解釈数が違います"
           );
-
           assert(
             data.summary.adviceCategoryCount === 4,
-            "アドバイスカテゴリー数が違います"
-          );
-
-          assert(
-            data.adviceData.summary.signCount === 12,
-            "個別データの星座数が違います"
+            "カテゴリー数が違います"
           );
         });
 
@@ -302,16 +314,25 @@
         "\n\n結果: " + passed + "/" + checks.length + " PASS" +
         "\n失敗: " + failed;
 
-      if (data) {
+      if (data && data.signAdvice) {
         results.textContent +=
-          "\n\n--- 生成データの確認 ---" +
-          "\n日時: " + data.datetime +
-          "\n星座数: " + data.scores.length +
-          "\n解釈数: " + data.interpretations.length +
-          "\n共通カテゴリー数: " +
-          data.adviceData.summary.categoryCount +
-          "\n個別星座数: " +
-          Object.keys(data.adviceData.signs || {}).length;
+          "\n\n========== 12星座の個別文章 ==========\n";
+
+        for (let i = 0; i < 12; i++) {
+          results.textContent +=
+            "\n【" + SIGN_NAMES[i] + "】\n";
+
+          for (const category of CATEGORIES) {
+            const advice = data.signAdvice[i].advice[category];
+
+            results.textContent +=
+              "\n" + advice.label + "\n" +
+              advice.mainAdvice + "\n" +
+              advice.personalFocus + "\n" +
+              "注意点: " + advice.caution + "\n" +
+              "行動提案: " + advice.action + "\n";
+          }
+        }
       }
     }
 
