@@ -78,15 +78,25 @@ export function buildFortuneData(
   );
 
   // 4カテゴリーのアドバイスデータを作成
-  const adviceData = buildAdviceData(
+  
+const adviceData = buildAdviceData(
   interpretations,
   houses
-  );
+);
 
-  // 表示用の文章を生成
-  const advice = generateAllAdvice(
+// 共通アドバイス
+const advice = generateAllAdvice(
   adviceData.categories
 );
+
+// 12星座それぞれの個別アドバイス文章
+const signAdvice = {};
+
+for (let signIndex = 0; signIndex < 12; signIndex++) {
+  signAdvice[signIndex] = generateAllAdvice(
+    adviceData.signs[signIndex].categories
+  );
+}
 
   return {
     datetime: positions.datetime || null,
