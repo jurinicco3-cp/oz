@@ -74,11 +74,9 @@ function validateInterpretations(interpretations) {
   }
 
   for (const item of interpretations) {
-    if (!item || typeof item !== "object") {
-      throw new TypeError("Invalid interpretation item");
-    }
-
     if (
+      !item ||
+      typeof item !== "object" ||
       !Array.isArray(item.planets) ||
       typeof item.theme !== "string" ||
       typeof item.aspectType !== "string"
@@ -86,6 +84,24 @@ function validateInterpretations(interpretations) {
       throw new TypeError("Invalid interpretation structure");
     }
   }
+}
+
+// 影響度を0～1の範囲で扱う
+function getInfluenceFactor(item) {
+  if (
+    typeof item.influence !== "number" ||
+    !Number.isFinite(item.influence)
+  ) {
+    return 1;
+  }
+
+  const normalized = Math.max(
+    0,
+    Math.min(100, item.influence)
+  ) / 100;
+
+  // 影響度が高いテーマを優先する
+  return 0.5 + normalized;
 }
 
 function getCategoryRelevance(item, category) {
@@ -104,7 +120,7 @@ function getCategoryRelevance(item, category) {
     }
   }
 
-  return score;
+  return score * getInfluenceFactor(item);
 }
 
 function getHouseContexts(item, signHouses) {
@@ -151,7 +167,10 @@ function buildSignCategoryAdvice(
   category
 ) {
   const themes = interpretations.map(item => {
-    const houseContexts = getHouseContexts(item, signHouses);
+    const houseContexts = getHouseContexts(
+      item,
+      signHouses
+    );
 
     const planetRelevance = getCategoryRelevance(
       item,
@@ -167,22 +186,26 @@ function buildSignCategoryAdvice(
       theme: item.theme,
       interpretation: item.combinationInterpretation,
       aspectTheme: item.aspectTheme,
+      aspectInterpretation: item.aspectInterpretation,
       opportunity: item.opportunity,
       caution: item.caution,
       planets: item.planets,
       aspectType: item.aspectType,
       keywords: item.keywords,
+      orb: item.orb,
+      maximumOrb: item.maximumOrb,
+      motion: item.motion,
+      orbStrength: item.orbStrength,
+      motionMultiplier: item.motionMultiplier,
+      influence: item.influence,
       houseContexts,
       planetRelevance,
       houseRelevance,
-      relevance:
-        planetRelevance + houseRelevance
+      relevance: planetRelevance + houseRelevance
     };
   });
 
-  themes.sort((a, b) => {
-    return b.relevance - a.relevance;
-  });
+  themes.sort((a, b) => b.relevance - a.relevance);
 
   return {
     label: CATEGORY_LABELS[category],
