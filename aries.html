@@ -440,11 +440,29 @@
       }
 
       const strongestTheme = themes[0];
-      const themeNames = themes.map(theme => theme.theme);
+
+      // 解釈文を優先して、テーマ名の羅列を避ける
+      const interpretation =
+        typeof strongestTheme.interpretation === "string"
+          ? strongestTheme.interpretation.trim()
+          : "";
+
+      let opening;
+
+      if (interpretation.includes("感情")) {
+        opening =
+          "今日は、自分の気持ちと向き合い、心の変化を受け止めることがポイントになりそうです。";
+      } else if (interpretation) {
+        opening =
+          `今日は、${interpretation.replace(/[。！!？?]+$/, "")}ことを意識してみましょう。`;
+      } else {
+        opening =
+          "今日は、自分の内面や身近な状況を振り返ることがポイントになりそうです。";
+      }
 
       const paragraphs = [
-        `${themeNames.join("や")}が今日のポイントになりそうです。`,
-        strongestTheme.interpretation,
+        opening,
+        interpretation,
         strongestTheme.aspectInterpretation,
         strongestTheme.opportunity,
         strongestAdvice?.action
