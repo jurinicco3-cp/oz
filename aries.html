@@ -1,1 +1,197 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f4f0">
+  <title>おひつじ座の今日の運勢</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 48px;
+      background: #f7f4f0;
+      color: #34313b;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+        "Yu Gothic", sans-serif;
+    }
+
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 28px 12px;
+    }
+
+    .eyebrow {
+      color: #9277a8;
+      font-size: 12px;
+      letter-spacing: 3px;
+    }
+
+    .symbol {
+      margin: 18px 0 8px;
+      color: #9277a8;
+      font-size: 54px;
+    }
+
+    h1 {
+      margin: 8px 0;
+      font-size: 27px;
+      font-weight: 600;
+    }
+
+    .date {
+      margin-top: 16px;
+      color: #77717d;
+      font-size: 14px;
+    }
+
+    .message {
+      margin: 12px 0 28px;
+      color: #77717d;
+      font-size: 14px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .section-title {
+      margin: 28px 0 14px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .fortune-card {
+      margin-bottom: 12px;
+      padding: 18px;
+      border: 1px solid #e6dfeb;
+      border-radius: 14px;
+      background: #ffffff;
+    }
+
+    .fortune-card h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+
+    .fortune-card p {
+      margin: 0;
+      color: #77717d;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .time-block {
+      margin-bottom: 12px;
+      padding: 16px;
+      border-left: 3px solid #b69ac9;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .time {
+      margin-bottom: 8px;
+      color: #9277a8;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .time-block p {
+      margin: 0;
+      color: #77717d;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 32px;
+      color: #9277a8;
+      text-align: center;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    footer {
+      margin-top: 36px;
+      color: #99919e;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">DAILY HOROSCOPE</div>
+      <div class="symbol">♈</div>
+      <h1>おひつじ座</h1>
+      <div class="date" id="today"></div>
+    </header>
+
+    <p class="message">
+      星の動きをヒントに、今日の過ごし方を考えてみましょう。
+    </p>
+
+    <h2 class="section-title">今日の運勢</h2>
+
+    <section class="fortune-card">
+      <h3>✦ 全体運</h3>
+      <p id="overall">今日の全体運を準備しています。</p>
+    </section>
+
+    <section class="fortune-card">
+      <h3>♡ 恋愛運</h3>
+      <p id="love">今日の恋愛運を準備しています。</p>
+    </section>
+
+    <section class="fortune-card">
+      <h3>￥ 金運</h3>
+      <p id="money">今日の金運を準備しています。</p>
+    </section>
+
+    <section class="fortune-card">
+      <h3>✧ 仕事運</h3>
+      <p id="work">今日の仕事運を準備しています。</p>
+    </section>
+
+    <h2 class="section-title">時間帯別の運勢</h2>
+
+    <div id="timeSchedule">
+      <section class="time-block">
+        <div class="time">時間帯別の運勢</div>
+        <p>時間帯ごとのアドバイスをここに表示します。</p>
+      </section>
+    </div>
+
+    <a class="back-link" href="index.html">
+      ← 12星座の一覧に戻る
+    </a>
+
+    <footer>
+      星は行動を命令するものではなく、<br>
+      行動を考えるきっかけ。
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("today").textContent =
+      new Intl.DateTimeFormat("ja-JP", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        weekday: "long"
+      }).format(new Date());
+  </script>
+</body>
+</html>
