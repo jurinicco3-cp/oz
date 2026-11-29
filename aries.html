@@ -89,6 +89,15 @@
       line-height: 1.8;
     }
 
+    .time-category {
+      margin-top: 24px;
+    }
+
+    .time-category h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+
     .time-block {
       margin-bottom: 12px;
       padding: 16px;
@@ -105,10 +114,27 @@
     }
 
     .time-block p {
-      margin: 0;
+      margin: 0 0 8px;
       color: #77717d;
       font-size: 14px;
       line-height: 1.8;
+    }
+
+    .time-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .detail-label {
+      color: #9277a8;
+      font-weight: 600;
+    }
+
+    .status {
+      padding: 16px;
+      color: #77717d;
+      font-size: 14px;
+      line-height: 1.8;
+      text-align: center;
     }
 
     .back-link {
@@ -147,31 +173,28 @@
 
     <section class="fortune-card">
       <h3>✦ 全体運</h3>
-      <p id="overall">今日の全体運を準備しています。</p>
+      <p id="overall">読み込み中です。</p>
     </section>
 
     <section class="fortune-card">
       <h3>♡ 恋愛運</h3>
-      <p id="love">今日の恋愛運を準備しています。</p>
+      <p id="love">読み込み中です。</p>
     </section>
 
     <section class="fortune-card">
       <h3>￥ 金運</h3>
-      <p id="money">今日の金運を準備しています。</p>
+      <p id="money">読み込み中です。</p>
     </section>
 
     <section class="fortune-card">
       <h3>✧ 仕事運</h3>
-      <p id="work">今日の仕事運を準備しています。</p>
+      <p id="work">読み込み中です。</p>
     </section>
 
     <h2 class="section-title">時間帯別の運勢</h2>
 
     <div id="timeSchedule">
-      <section class="time-block">
-        <div class="time">時間帯別の運勢</div>
-        <p>時間帯ごとのアドバイスをここに表示します。</p>
-      </section>
+      <p class="status">時間帯別の運勢を読み込んでいます。</p>
     </div>
 
     <a class="back-link" href="index.html">
@@ -184,14 +207,237 @@
     </footer>
   </main>
 
-  <script>
-    document.getElementById("today").textContent =
-      new Intl.DateTimeFormat("ja-JP", {
+  <script src="./astronomy/astronomy.browser.min.js"></script>
+  <script src="./engine/position-calculator.js"></script>
+  <script src="./engine/aspect-detector.js"></script>
+
+  <script type="module">
+    import { buildScheduleBase } from "./engine/schedule-engine.js";
+    import { loadConfigs } from "./engine/config-loader.js";
+
+    const categories = [
+      { key: "overall", label: "✦ 全体運" },
+      { key: "love", label: "♡ 恋愛運" },
+      { key: "money", label: "￥ 金運" },
+      { key: "work", label: "✧ 仕事運" }
+    ];
+
+    const signIndex = 0;
+
+    function getJapanDateParts() {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Tokyo",
         year: "numeric",
-        month: "long",
-        day: "numeric",
-        weekday: "long"
-      }).format(new Date());
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date());
+
+      const result = {};
+
+      for (const part of parts) {
+        if (part.type !== "literal") {
+          result[part.type] = part.value;
+        }
+      }
+
+      return result;
+    }
+
+    function setToday() {
+      document.getElementById("today").textContent =
+        new Intl.DateTimeFormat("ja-JP", {
+          timeZone: "Asia/Tokyo",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+          weekday: "long"
+        }).format(new Date());
+    }
+
+    function formatTime(isoString) {
+      return new Intl.DateTimeFormat("ja-JP", {
+        timeZone: "Asia/Tokyo",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).format(new Date(isoString));
+    }
+
+    function showText(element, value) {
+      element.textContent =
+        typeof value === "string" && value.trim()
+          ? value
+          : "この時間帯のアドバイスはありません。";
+    }
+
+    function createAdviceBlock(block, category) {
+      const signData = block.fortuneData.signAdvice[signIndex];
+      const advice = signData?.advice?.[category];
+
+      const section = document.createElement("section");
+      section.className = "time-block";
+
+      const time = document.createElement("div");
+      time.className = "time";
+      time.textContent =
+        formatTime(block.startTime) +
+        " ～ " +
+        formatTime(block.endTime);
+
+      section.appendChild(time);
+
+      if (!advice) {
+        const message = document.createElement("p");
+        message.textContent = "アドバイスを取得できませんでした。";
+        section.appendChild(message);
+        return section;
+      }
+
+      const fields = [
+        ["mainAdvice", ""],
+        ["personalFocus", "今日のポイント："],
+        ["caution", "気をつけたいこと："],
+        ["action", "おすすめの行動："]
+      ];
+
+      for (const [key, label] of fields) {
+        const value = advice[key];
+
+        if (!value) continue;
+
+        const paragraph = document.createElement("p");
+
+        if (label) {
+          const labelElement = document.createElement("span");
+          labelElement.className = "detail-label";
+          labelElement.textContent = label;
+          paragraph.appendChild(labelElement);
+          paragraph.appendChild(document.createTextNode(" "));
+        }
+
+        paragraph.appendChild(document.createTextNode(value));
+        section.appendChild(paragraph);
+      }
+
+      return section;
+    }
+
+    function renderSchedule(schedule) {
+      const container = document.getElementById("timeSchedule");
+      container.replaceChildren();
+
+      for (const category of categories) {
+        const section = document.createElement("section");
+        section.className = "time-category";
+
+        const heading = document.createElement("h3");
+        heading.textContent = category.label;
+        section.appendChild(heading);
+
+        for (const block of schedule.blocks) {
+          section.appendChild(
+            createAdviceBlock(block, category.key)
+          );
+        }
+
+        container.appendChild(section);
+      }
+    }
+
+    function renderDailyFortune(schedule) {
+      const dailyAdvice = {};
+
+      for (const category of categories) {
+        dailyAdvice[category.key] = [];
+      }
+
+      for (const block of schedule.blocks) {
+        const signData = block.fortuneData.signAdvice[signIndex];
+
+        for (const category of categories) {
+          const advice = signData?.advice?.[category.key];
+
+          if (advice?.mainAdvice) {
+            dailyAdvice[category.key].push(advice.mainAdvice);
+          }
+        }
+      }
+
+      for (const category of categories) {
+        const element = document.getElementById(category.key);
+        const uniqueAdvice = [...new Set(dailyAdvice[category.key])];
+
+        showText(
+          element,
+          uniqueAdvice.length > 0
+            ? uniqueAdvice.join(" ")
+            : "今日のアドバイスはありません。"
+        );
+      }
+    }
+
+    async function initialize() {
+      setToday();
+
+      try {
+        if (
+          !window.Astronomy ||
+          !window.PositionCalculator ||
+          !window.AspectDetector
+        ) {
+          throw new Error("天体計算ライブラリを読み込めませんでした。");
+        }
+
+        const parts = getJapanDateParts();
+
+        const dateString =
+          `${parts.year}-${parts.month}-${parts.day}`;
+
+        const startTime = new Date(
+          `${dateString}T00:00:00+09:00`
+        );
+
+        const endTime = new Date(
+          `${dateString}T00:00:00+09:00`
+        );
+
+        endTime.setUTCDate(endTime.getUTCDate() + 1);
+
+        const configs = await loadConfigs("./config/");
+
+        const schedule = buildScheduleBase(
+          startTime,
+          endTime,
+          date => window.PositionCalculator.calculatePositions(date),
+          window.AspectDetector,
+          configs
+        );
+
+        if (
+          !schedule.blocks ||
+          schedule.blocks.length === 0 ||
+          !schedule.blocks[0].fortuneData?.signAdvice?.[signIndex]
+        ) {
+          throw new Error("今日の運勢データを作成できませんでした。");
+        }
+
+        renderDailyFortune(schedule);
+        renderSchedule(schedule);
+
+      } catch (error) {
+        console.error(error);
+
+        document.getElementById("timeSchedule").textContent =
+          "運勢の読み込みに失敗しました。ページを再読み込みしてください。";
+
+        for (const category of categories) {
+          document.getElementById(category.key).textContent =
+            "運勢を読み込めませんでした。";
+        }
+      }
+    }
+
+    initialize();
   </script>
 </body>
 </html>
