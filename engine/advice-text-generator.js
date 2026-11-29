@@ -391,9 +391,37 @@ export function generateAllAdvice(categoryData) {
 
   return {
     advice,
+    dailySummary: generateDailySummaries(categoryData),
     summary: {
       categoryCount: Object.keys(advice).length,
       generated: true
     }
   };
+}
+
+function generateDailySummaries(categoryData) {
+  const summaries = {};
+
+  for (const category of Object.keys(CATEGORY_INTRODUCTIONS)) {
+    const themes = categoryData[category].themes.slice(0, 2);
+
+    if (themes.length === 0) {
+      summaries[category] =
+        "今日は自分の状況を確認しながら、無理のないペースで過ごしてみましょう。";
+      continue;
+    }
+
+    const themeNames = themes.map(theme =>
+      getCategoryTheme(theme.theme, category)
+    );
+
+    const action = getCategoryAction(themes[0], category, 0);
+
+    summaries[category] =
+      `${CATEGORY_INTRODUCTIONS[category]}` +
+      `${themeNames.join("や")}がポイントになりそうです。` +
+      action;
+  }
+
+  return summaries;
 }
