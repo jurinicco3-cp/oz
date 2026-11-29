@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -373,107 +374,38 @@
       element.appendChild(paragraph);
     }
 
+    // 1日の運勢の要約
+    function renderDailyFortune(schedule) {
+      const container = document.getElementById("dailyFortune");
+      const themeMap = new Map();
+      let strongestAdvice = null;
 
-function renderDailyFortune(schedule) {
-  const container = document.getElementById("dailyFortune");
-  const themeMap = new Map();
-  let strongestAdvice = null;
+      for (const block of schedule.blocks) {
+        const advice =
+          block.fortuneData.signAdvice[signIndex]
+            ?.advice?.[selectedCategory];
 
-  for (const block of schedule.blocks) {
-    const advice =
-      block.fortuneData.signAdvice[signIndex]
-        ?.advice?.[selectedCategory];
+        if (!advice) continue;
 
-    if (!advice) continue;
+        const blockStrength = Math.max(
+          0,
+          ...(advice.themes || []).map(theme =>
+            typeof theme.influence === "number"
+              ? theme.influence
+              : 0
+          )
+        );
 
-    // 最も影響度の高い時間帯の行動アドバイスを採用
-    const blockStrength = Math.max(
-      0,
-      ...(advice.themes || []).map(theme =>
-        typeof theme.influence === "number"
-          ? theme.influence
-          : 0
-      )
-    );
+        if (
+          !strongestAdvice ||
+          blockStrength > strongestAdvice.strength
+        ) {
+          strongestAdvice = {
+            strength: blockStrength,
+            action: advice.action
+          };
+        }
 
-    if (
-      !strongestAdvice ||
-      blockStrength > strongestAdvice.strength
-    ) {
-      strongestAdvice = {
-        strength: blockStrength,
-        action: advice.action
-      };
-    }
-
-    // 全時間帯からテーマを集め、最も影響度の高い情報を残す
-    for (const theme of advice.themes || []) {
-      if (!theme.theme) continue;
-
-      const influence =
-        typeof theme.influence === "number"
-          ? theme.influence
-          : 0;
-
-      const existing = themeMap.get(theme.theme);
-
-      if (!existing || influence > existing.influence) {
-        themeMap.set(theme.theme, {
-          ...theme,
-          influence
-        });
-      }
-    }
-  }
-
-  container.replaceChildren();
-
-  const themes = Array.from(themeMap.values())
-    .sort((a, b) => b.influence - a.influence)
-    .slice(0, 2);
-
-  if (themes.length === 0) {
-    showStatus(
-      container,
-      "今日は自分の状況を確認しながら、無理のないペースで過ごしてみましょう。"
-    );
-    return;
-  }
-
-  const strongestTheme = themes[0];
-
-  const themeNames = themes.map(theme => theme.theme);
-
-  const paragraphs = [
-    `${themeNames.join("や")}が今日のポイントになりそうです。`,
-    strongestTheme.interpretation,
-    strongestTheme.aspectInterpretation,
-    strongestTheme.opportunity,
-    strongestAdvice?.action
-  ];
-
-  // 空の文章と重複する文章を取り除く
-  const uniqueParagraphs = paragraphs
-    .filter(text =>
-      typeof text === "string" && text.trim().length > 0
-    )
-    .filter((text, index, array) =>
-      array.indexOf(text) === index
-    );
-
-  for (const text of uniqueParagraphs) {
-    const paragraph = document.createElement("p");
-    paragraph.style.margin = "0 0 9px";
-    paragraph.style.color = "#77717d";
-    paragraph.style.fontSize = "14px";
-    paragraph.style.lineHeight = "1.9";
-    paragraph.textContent = text;
-
-    container.appendChild(paragraph);
-  }
-}
-
-        // 全時間帯からテーマを集め、同じテーマは重複させない
         for (const theme of advice.themes || []) {
           if (!theme.theme) continue;
 
@@ -486,7 +418,7 @@ function renderDailyFortune(schedule) {
 
           if (!existing || influence > existing.influence) {
             themeMap.set(theme.theme, {
-              theme: theme.theme,
+              ...theme,
               influence
             });
           }
@@ -507,14 +439,35 @@ function renderDailyFortune(schedule) {
         return;
       }
 
-      const themeNames = themes.map(item => item.theme);
+      const strongestTheme = themes[0];
+      const themeNames = themes.map(theme => theme.theme);
 
-      const paragraph = document.createElement("p");
-      paragraph.textContent =
-        `${themeNames.join("や")}が今日のポイントになりそうです。` +
-        (strongestAdvice?.action || "");
+      const paragraphs = [
+        `${themeNames.join("や")}が今日のポイントになりそうです。`,
+        strongestTheme.interpretation,
+        strongestTheme.aspectInterpretation,
+        strongestTheme.opportunity,
+        strongestAdvice?.action
+      ];
 
-      container.appendChild(paragraph);
+      const uniqueParagraphs = paragraphs
+        .filter(text =>
+          typeof text === "string" && text.trim().length > 0
+        )
+        .filter((text, index, array) =>
+          array.indexOf(text) === index
+        );
+
+      for (const text of uniqueParagraphs) {
+        const paragraph = document.createElement("p");
+        paragraph.style.margin = "0 0 9px";
+        paragraph.style.color = "#77717d";
+        paragraph.style.fontSize = "14px";
+        paragraph.style.lineHeight = "1.9";
+        paragraph.textContent = text;
+
+        container.appendChild(paragraph);
+      }
     }
 
     // 今日を表示しているときだけ、現在時刻に該当する時間帯を表示
@@ -721,7 +674,6 @@ function renderDailyFortune(schedule) {
           throw new Error("運勢データを作成できませんでした。");
         }
 
-        // 計算結果を保存し、カテゴリー切り替え時に再利用する
         currentSchedule = schedule;
 
         renderDailyFortune(schedule);
