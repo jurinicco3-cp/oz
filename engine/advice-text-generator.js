@@ -114,6 +114,22 @@ const CATEGORY_THEME_WORDS = {
   }
 };
 
+const ASPECT_OPENINGS = {
+  conjunction: "複数のテーマが重なり、一つのことに意識が集まりやすい配置です。",
+  sextile: "異なるテーマを組み合わせることで、新しい可能性を見つけやすい配置です。",
+  square: "異なる方向のテーマがぶつかり、調整や工夫が必要になりやすい配置です。",
+  trine: "関連するテーマが自然につながり、物事を進めやすい配置です。",
+  opposition: "二つのテーマの間でバランスを考えることが大切になる配置です。"
+};
+
+const ASPECT_CAUTIONS = {
+  conjunction: "一つのことに集中しすぎず、周囲の状況も確認しましょう。",
+  sextile: "可能性を活かすために、小さなきっかけを見逃さないようにしましょう。",
+  square: "焦って結論を出さず、違う視点から状況を見直してみましょう。",
+  trine: "順調に感じるときほど、必要な確認を忘れないようにしましょう。",
+  opposition: "どちらか一方に偏らず、双方の立場や条件を見比べてみましょう。"
+};
+
 function validateCategoryData(categoryData) {
   if (!categoryData || typeof categoryData !== "object") {
     throw new TypeError("Invalid category data");
@@ -153,19 +169,6 @@ function getInfluenceLevel(theme) {
   return "subtle";
 }
 
-function getMotionText(theme) {
-  if (theme.motion === "applying") {
-    return "これから意識が向きやすくなるテーマです。";
-  }
-
-  if (theme.motion === "separating") {
-    return "少しずつ落ち着き、振り返りや整理に向かいやすいテーマです。";
-  }
-
-  return "";
-}
-
-
 function getInfluenceText(theme) {
   const level = getInfluenceLevel(theme);
 
@@ -184,24 +187,67 @@ function getInfluenceText(theme) {
   return "";
 }
 
-
-function getAspectCaution(theme, category) {
-  const base = CATEGORY_CAUTIONS[category];
-
-  if (
-    theme.aspectType === "square" ||
-    theme.aspectType === "opposition"
-  ) {
-    return base + " 意見の違いがあるときは、すぐに結論を出さず、少し立ち止まってみましょう。";
+function getAspectOpening(theme) {
+  if (typeof theme.aspectInterpretation === "string" &&
+      theme.aspectInterpretation.trim()) {
+    return theme.aspectInterpretation.trim();
   }
 
-  if (theme.aspectType === "conjunction") {
-    return base + " 一つのことに集中しすぎず、周囲の状況も確認しましょう。";
-  }
-
-  return base;
+  return ASPECT_OPENINGS[theme.aspectType] || "";
 }
 
+function getCombinationText(theme) {
+  if (
+    typeof theme.interpretation === "string" &&
+    theme.interpretation.trim()
+  ) {
+    return theme.interpretation.trim();
+  }
+
+  return "";
+}
+
+function getOpportunityText(theme) {
+  if (
+    typeof theme.opportunity === "string" &&
+    theme.opportunity.trim()
+  ) {
+    return theme.opportunity.trim();
+  }
+
+  return "自分にとって大切なことを意識してみましょう。";
+}
+
+function getCautionText(theme, category) {
+  const configuredCaution =
+    typeof theme.caution === "string" &&
+    theme.caution.trim()
+      ? theme.caution.trim()
+      : "";
+
+  const categoryCaution = CATEGORY_CAUTIONS[category];
+  const aspectCaution = ASPECT_CAUTIONS[theme.aspectType] || "";
+
+  return [
+    configuredCaution,
+    aspectCaution,
+    categoryCaution
+  ].filter(Boolean).filter((text, index, array) =>
+    array.indexOf(text) === index
+  ).join(" ");
+}
+
+function getMotionText(theme) {
+  if (theme.motion === "applying") {
+    return "このテーマはこれから意識が向きやすくなりそうです。";
+  }
+
+  if (theme.motion === "separating") {
+    return "これまでの流れを振り返り、整理するのによさそうです。";
+  }
+
+  return "";
+}
 
 function getCategoryAction(theme, category, index) {
   const actions = CATEGORY_ACTIONS[category];
@@ -226,13 +272,11 @@ function getCategoryAction(theme, category, index) {
 
 function buildThemeText(theme, category) {
   const themeName = getCategoryTheme(theme.theme, category);
-
-  const opportunity =
-    typeof theme.opportunity === "string"
-      ? theme.opportunity
-      : "自分にとって大切なことを意識してみましょう。";
-
+  const combinationText = getCombinationText(theme);
+  const aspectText = getAspectOpening(theme);
+  const opportunity = getOpportunityText(theme);
   const influenceLevel = getInfluenceLevel(theme);
+  const motionText = getMotionText(theme);
 
   let opening = `${themeName}が意識されやすい時間帯です。`;
 
@@ -242,17 +286,12 @@ function buildThemeText(theme, category) {
     opening = `${themeName}を穏やかに見つめる時間帯です。`;
   }
 
-  let motionText = "";
-
-  if (theme.motion === "applying") {
-    motionText = "これから少しずつ意識が向きやすくなりそうです。";
-  } else if (theme.motion === "separating") {
-    motionText = "これまでの流れを振り返り、整理するのによさそうです。";
-  }
-
   return [
     opening,
+    combinationText,
+    aspectText,
     opportunity,
+    getInfluenceText(theme),
     motionText
   ].filter(Boolean).join(" ");
 }
@@ -285,7 +324,6 @@ function buildHouseFocus(themes, category) {
 
       const key = context.house + ":" + context.theme;
       const relevance = getContextRelevance(context, category);
-
       const existing = contextMap.get(key);
 
       if (!existing || relevance > existing.relevance) {
@@ -298,7 +336,6 @@ function buildHouseFocus(themes, category) {
   }
 
   const contexts = Array.from(contextMap.values());
-
   contexts.sort((a, b) => b.relevance - a.relevance);
 
   const focus = contexts
@@ -312,6 +349,37 @@ function buildHouseFocus(themes, category) {
   return CATEGORY_HOUSE_INTRODUCTIONS[category] +
     focus.join("、") +
     "に関することも意識されやすいでしょう。";
+}
+
+function generateDailySummaries(categoryData) {
+  const summaries = {};
+
+  for (const category of Object.keys(CATEGORY_INTRODUCTIONS)) {
+    const themes = categoryData[category].themes.slice(0, 2);
+
+    if (themes.length === 0) {
+      summaries[category] =
+        "今日は自分の状況を確認しながら、無理のないペースで過ごしてみましょう。";
+      continue;
+    }
+
+    const themeNames = themes.map(theme =>
+      getCategoryTheme(theme.theme, category)
+    );
+
+    const action = getCategoryAction(themes[0], category, 0);
+
+    const combinationText = getCombinationText(themes[0]);
+    const opportunity = getOpportunityText(themes[0]);
+
+    summaries[category] =
+      `${CATEGORY_INTRODUCTIONS[category]}` +
+      `${themeNames.join("や")}がポイントになりそうです。` +
+      `${combinationText ? combinationText + " " : ""}` +
+      `${opportunity} ${action}`;
+  }
+
+  return summaries;
 }
 
 export function generateCategoryAdvice(category, categoryData) {
@@ -346,7 +414,7 @@ export function generateCategoryAdvice(category, categoryData) {
     category
   );
 
-  const caution = getAspectCaution(
+  const caution = getCautionText(
     selectedThemes[0],
     category
   );
@@ -369,6 +437,11 @@ export function generateCategoryAdvice(category, categoryData) {
       theme: getCategoryTheme(theme.theme, category),
       planets: theme.planets,
       aspectType: theme.aspectType,
+      interpretation: theme.interpretation ?? null,
+      aspectInterpretation: theme.aspectInterpretation ?? null,
+      opportunity: theme.opportunity ?? null,
+      caution: theme.caution ?? null,
+      keywords: theme.keywords || [],
       influence: theme.influence ?? null,
       motion: theme.motion ?? null,
       orb: theme.orb ?? null,
@@ -397,31 +470,4 @@ export function generateAllAdvice(categoryData) {
       generated: true
     }
   };
-}
-
-function generateDailySummaries(categoryData) {
-  const summaries = {};
-
-  for (const category of Object.keys(CATEGORY_INTRODUCTIONS)) {
-    const themes = categoryData[category].themes.slice(0, 2);
-
-    if (themes.length === 0) {
-      summaries[category] =
-        "今日は自分の状況を確認しながら、無理のないペースで過ごしてみましょう。";
-      continue;
-    }
-
-    const themeNames = themes.map(theme =>
-      getCategoryTheme(theme.theme, category)
-    );
-
-    const action = getCategoryAction(themes[0], category, 0);
-
-    summaries[category] =
-      `${CATEGORY_INTRODUCTIONS[category]}` +
-      `${themeNames.join("や")}がポイントになりそうです。` +
-      action;
-  }
-
-  return summaries;
 }
