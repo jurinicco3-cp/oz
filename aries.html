@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -8,9 +7,7 @@
   <title>おひつじ座の今日の運勢</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -21,10 +18,7 @@
         "Yu Gothic", sans-serif;
     }
 
-    main {
-      max-width: 640px;
-      margin: 0 auto;
-    }
+    main { max-width: 640px; margin: 0 auto; }
 
     header {
       text-align: center;
@@ -69,7 +63,7 @@
       padding: 10px 14px;
       border: 1px solid #e6dfeb;
       border-radius: 10px;
-      background: #ffffff;
+      background: #fff;
       color: #9277a8;
       font-size: 14px;
       cursor: pointer;
@@ -99,7 +93,7 @@
       padding: 10px 8px;
       border: 1px solid #e6dfeb;
       border-radius: 10px;
-      background: #ffffff;
+      background: #fff;
       color: #77717d;
       font-size: 14px;
       cursor: pointer;
@@ -108,7 +102,7 @@
     .category-button.active {
       border-color: #9277a8;
       background: #9277a8;
-      color: #ffffff;
+      color: #fff;
     }
 
     .section-title {
@@ -122,7 +116,7 @@
       padding: 20px 18px;
       border: 1px solid #e6dfeb;
       border-radius: 14px;
-      background: #ffffff;
+      background: #fff;
     }
 
     .fortune-card h2 {
@@ -131,14 +125,10 @@
     }
 
     .fortune-card p {
-      margin: 0 0 12px;
+      margin: 0;
       color: #77717d;
       font-size: 14px;
       line-height: 1.9;
-    }
-
-    .fortune-card p:last-child {
-      margin-bottom: 0;
     }
 
     .time-block {
@@ -146,7 +136,7 @@
       padding: 16px;
       border-left: 3px solid #b69ac9;
       border-radius: 8px;
-      background: #ffffff;
+      background: #fff;
     }
 
     .time {
@@ -163,9 +153,7 @@
       line-height: 1.8;
     }
 
-    .time-block p:last-child {
-      margin-bottom: 0;
-    }
+    .time-block p:last-child { margin-bottom: 0; }
 
     .detail-label {
       color: #9277a8;
@@ -240,7 +228,7 @@
     </nav>
 
     <section class="fortune-card">
-      <h2 id="fortuneTitle">✦ 今日の全体運</h2>
+      <h2 id="fortuneTitle">今日の全体運</h2>
       <div id="dailyFortune">
         <p class="status">運勢を読み込んでいます。</p>
       </div>
@@ -275,25 +263,26 @@
     const categories = {
       overall: {
         label: "✦ 全体運",
-        title: "今日の全体運"
+        title: "全体運"
       },
       love: {
         label: "♡ 恋愛・人間関係運",
-        title: "今日の恋愛・人間関係運"
+        title: "恋愛・人間関係運"
       },
       money: {
         label: "￥ 金運",
-        title: "今日の金運"
+        title: "金運"
       },
       work: {
         label: "✧ 仕事運",
-        title: "今日の仕事運"
+        title: "仕事運"
       }
     };
 
     let selectedCategory = "overall";
     let selectedDate = getJapanDateString();
     let configs = null;
+    let currentSchedule = null;
     let requestNumber = 0;
 
     function getJapanDateString() {
@@ -361,34 +350,81 @@
       element.appendChild(paragraph);
     }
 
+    // 1日分のカテゴリー別要約を作成
     function renderDailyFortune(schedule) {
       const container = document.getElementById("dailyFortune");
-      const adviceList = [];
+      const themeMap = new Map();
+      let strongestAdvice = null;
 
       for (const block of schedule.blocks) {
         const advice =
           block.fortuneData.signAdvice[signIndex]
             ?.advice?.[selectedCategory];
 
-        if (advice?.mainAdvice) {
-          adviceList.push(advice.mainAdvice);
+        if (!advice) continue;
+
+        // 最も影響度の高い時間帯の行動アドバイスを採用
+        const blockStrength = Math.max(
+          0,
+          ...(advice.themes || []).map(theme =>
+            typeof theme.influence === "number"
+              ? theme.influence
+              : 0
+          )
+        );
+
+        if (
+          !strongestAdvice ||
+          blockStrength > strongestAdvice.strength
+        ) {
+          strongestAdvice = {
+            strength: blockStrength,
+            action: advice.action
+          };
+        }
+
+        // 全時間帯からテーマを集め、同じテーマは重複させない
+        for (const theme of advice.themes || []) {
+          if (!theme.theme) continue;
+
+          const influence =
+            typeof theme.influence === "number"
+              ? theme.influence
+              : 0;
+
+          const existing = themeMap.get(theme.theme);
+
+          if (!existing || influence > existing.influence) {
+            themeMap.set(theme.theme, {
+              theme: theme.theme,
+              influence
+            });
+          }
         }
       }
 
-      const uniqueAdvice = [...new Set(adviceList)];
-
       container.replaceChildren();
 
-      if (uniqueAdvice.length === 0) {
-        showStatus(container, "この日の運勢はありません。");
+      const themes = Array.from(themeMap.values())
+        .sort((a, b) => b.influence - a.influence)
+        .slice(0, 2);
+
+      if (themes.length === 0) {
+        showStatus(
+          container,
+          "今日は自分の状況を確認しながら、無理のないペースで過ごしてみましょう。"
+        );
         return;
       }
 
-      for (const advice of uniqueAdvice) {
-        const paragraph = document.createElement("p");
-        paragraph.textContent = advice;
-        container.appendChild(paragraph);
-      }
+      const themeNames = themes.map(item => item.theme);
+
+      const paragraph = document.createElement("p");
+      paragraph.textContent =
+        `${themeNames.join("や")}が今日のポイントになりそうです。` +
+        (strongestAdvice?.action || "");
+
+      container.appendChild(paragraph);
     }
 
     function renderTimeSchedule(schedule) {
@@ -463,7 +499,7 @@
       });
 
       document.getElementById("fortuneTitle").textContent =
-        categories[selectedCategory].title;
+        `${formatDate(selectedDate)}の${categories[selectedCategory].title}`;
     }
 
     async function updateSchedule() {
@@ -476,6 +512,8 @@
 
       document.getElementById("prevButton").disabled = true;
       document.getElementById("nextButton").disabled = true;
+
+      currentSchedule = null;
 
       showStatus(
         document.getElementById("dailyFortune"),
@@ -520,6 +558,9 @@
           throw new Error("運勢データを作成できませんでした。");
         }
 
+        // 計算結果を保存し、カテゴリー切り替え時に再利用する
+        currentSchedule = schedule;
+
         renderDailyFortune(schedule);
         renderTimeSchedule(schedule);
 
@@ -561,21 +602,14 @@
         selectedCategory = button.dataset.category;
         updateCategoryButtons();
 
-        if (window.currentSchedule) {
-          renderDailyFortune(window.currentSchedule);
-          renderTimeSchedule(window.currentSchedule);
+        if (currentSchedule) {
+          renderDailyFortune(currentSchedule);
+          renderTimeSchedule(currentSchedule);
         }
       });
     });
 
-    // 表示中の日付の計算結果を保持する
-    const originalUpdateSchedule = updateSchedule;
-
-    async function startPage() {
-      await originalUpdateSchedule();
-    }
-
-    startPage();
+    updateSchedule();
   </script>
 </body>
 </html>
