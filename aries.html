@@ -28,7 +28,7 @@
 
     header {
       text-align: center;
-      padding: 28px 12px;
+      padding: 28px 12px 20px;
     }
 
     .eyebrow {
@@ -49,18 +49,66 @@
       font-weight: 600;
     }
 
-    .date {
-      margin-top: 16px;
-      color: #77717d;
-      font-size: 14px;
-    }
-
     .message {
-      margin: 12px 0 28px;
+      margin: 12px 0 24px;
       color: #77717d;
       font-size: 14px;
       line-height: 1.8;
       text-align: center;
+    }
+
+    .date-navigation {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 8px 0 24px;
+    }
+
+    .date-navigation button {
+      padding: 10px 14px;
+      border: 1px solid #e6dfeb;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #9277a8;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .date-navigation button:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+
+    .date {
+      color: #77717d;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .category-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 28px;
+    }
+
+    .category-button {
+      min-height: 46px;
+      padding: 10px 8px;
+      border: 1px solid #e6dfeb;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #77717d;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .category-button.active {
+      border-color: #9277a8;
+      background: #9277a8;
+      color: #ffffff;
     }
 
     .section-title {
@@ -71,31 +119,26 @@
 
     .fortune-card {
       margin-bottom: 12px;
-      padding: 18px;
+      padding: 20px 18px;
       border: 1px solid #e6dfeb;
       border-radius: 14px;
       background: #ffffff;
     }
 
-    .fortune-card h3 {
-      margin: 0 0 10px;
-      font-size: 16px;
+    .fortune-card h2 {
+      margin: 0 0 14px;
+      font-size: 17px;
     }
 
     .fortune-card p {
-      margin: 0;
+      margin: 0 0 12px;
       color: #77717d;
       font-size: 14px;
-      line-height: 1.8;
+      line-height: 1.9;
     }
 
-    .time-category {
-      margin-top: 24px;
-    }
-
-    .time-category h3 {
-      margin: 0 0 12px;
-      font-size: 16px;
+    .fortune-card p:last-child {
+      margin-bottom: 0;
     }
 
     .time-block {
@@ -107,14 +150,14 @@
     }
 
     .time {
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       color: #9277a8;
       font-size: 13px;
       font-weight: 600;
     }
 
     .time-block p {
-      margin: 0 0 8px;
+      margin: 0 0 9px;
       color: #77717d;
       font-size: 14px;
       line-height: 1.8;
@@ -130,7 +173,7 @@
     }
 
     .status {
-      padding: 16px;
+      padding: 20px;
       color: #77717d;
       font-size: 14px;
       line-height: 1.8;
@@ -162,33 +205,45 @@
       <div class="eyebrow">DAILY HOROSCOPE</div>
       <div class="symbol">♈</div>
       <h1>おひつじ座</h1>
-      <div class="date" id="today"></div>
     </header>
 
     <p class="message">
       星の動きをヒントに、今日の過ごし方を考えてみましょう。
     </p>
 
-    <h2 class="section-title">今日の運勢</h2>
+    <div class="date-navigation">
+      <button id="prevButton" type="button">← Prev</button>
+      <div class="date" id="today"></div>
+      <button id="nextButton" type="button">Next →</button>
+    </div>
+
+    <nav class="category-buttons" aria-label="運勢カテゴリー">
+      <button class="category-button active"
+        data-category="overall" type="button">
+        ✦ 全体運
+      </button>
+
+      <button class="category-button"
+        data-category="love" type="button">
+        ♡ 恋愛・人間関係運
+      </button>
+
+      <button class="category-button"
+        data-category="money" type="button">
+        ￥ 金運
+      </button>
+
+      <button class="category-button"
+        data-category="work" type="button">
+        ✧ 仕事運
+      </button>
+    </nav>
 
     <section class="fortune-card">
-      <h3>✦ 全体運</h3>
-      <p id="overall">読み込み中です。</p>
-    </section>
-
-    <section class="fortune-card">
-      <h3>♡ 恋愛運</h3>
-      <p id="love">読み込み中です。</p>
-    </section>
-
-    <section class="fortune-card">
-      <h3>￥ 金運</h3>
-      <p id="money">読み込み中です。</p>
-    </section>
-
-    <section class="fortune-card">
-      <h3>✧ 仕事運</h3>
-      <p id="work">読み込み中です。</p>
+      <h2 id="fortuneTitle">✦ 今日の全体運</h2>
+      <div id="dailyFortune">
+        <p class="status">運勢を読み込んでいます。</p>
+      </div>
     </section>
 
     <h2 class="section-title">時間帯別の運勢</h2>
@@ -215,43 +270,76 @@
     import { buildScheduleBase } from "./engine/schedule-engine.js";
     import { loadConfigs } from "./engine/config-loader.js";
 
-    const categories = [
-      { key: "overall", label: "✦ 全体運" },
-      { key: "love", label: "♡ 恋愛運" },
-      { key: "money", label: "￥ 金運" },
-      { key: "work", label: "✧ 仕事運" }
-    ];
-
     const signIndex = 0;
 
-    function getJapanDateParts() {
-      const parts = new Intl.DateTimeFormat("en-US", {
+    const categories = {
+      overall: {
+        label: "✦ 全体運",
+        title: "今日の全体運"
+      },
+      love: {
+        label: "♡ 恋愛・人間関係運",
+        title: "今日の恋愛・人間関係運"
+      },
+      money: {
+        label: "￥ 金運",
+        title: "今日の金運"
+      },
+      work: {
+        label: "✧ 仕事運",
+        title: "今日の仕事運"
+      }
+    };
+
+    let selectedCategory = "overall";
+    let selectedDate = getJapanDateString();
+    let configs = null;
+    let requestNumber = 0;
+
+    function getJapanDateString() {
+      const parts = new Intl.DateTimeFormat("en-CA", {
         timeZone: "Asia/Tokyo",
         year: "numeric",
         month: "2-digit",
         day: "2-digit"
       }).formatToParts(new Date());
 
-      const result = {};
+      const values = {};
 
       for (const part of parts) {
         if (part.type !== "literal") {
-          result[part.type] = part.value;
+          values[part.type] = part.value;
         }
       }
 
-      return result;
+      return `${values.year}-${values.month}-${values.day}`;
     }
 
-    function setToday() {
-      document.getElementById("today").textContent =
-        new Intl.DateTimeFormat("ja-JP", {
-          timeZone: "Asia/Tokyo",
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-          weekday: "long"
-        }).format(new Date());
+    function formatDate(dateString) {
+      const date = new Date(dateString + "T00:00:00+09:00");
+
+      return new Intl.DateTimeFormat("ja-JP", {
+        timeZone: "Asia/Tokyo",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        weekday: "short"
+      }).format(date);
+    }
+
+    function changeDate(days) {
+      const [year, month, day] = selectedDate.split("-").map(Number);
+
+      const date = new Date(Date.UTC(year, month - 1, day));
+      date.setUTCDate(date.getUTCDate() + days);
+
+      selectedDate = [
+        date.getUTCFullYear(),
+        String(date.getUTCMonth() + 1).padStart(2, "0"),
+        String(date.getUTCDate()).padStart(2, "0")
+      ].join("-");
+
+      updateSchedule();
     }
 
     function formatTime(isoString) {
@@ -263,147 +351,156 @@
       }).format(new Date(isoString));
     }
 
-    function showText(element, value) {
-      element.textContent =
-        typeof value === "string" && value.trim()
-          ? value
-          : "この時間帯のアドバイスはありません。";
-    }
+    function showStatus(element, message) {
+      element.replaceChildren();
 
-    function createAdviceBlock(block, category) {
-      const signData = block.fortuneData.signAdvice[signIndex];
-      const advice = signData?.advice?.[category];
+      const paragraph = document.createElement("p");
+      paragraph.className = "status";
+      paragraph.textContent = message;
 
-      const section = document.createElement("section");
-      section.className = "time-block";
-
-      const time = document.createElement("div");
-      time.className = "time";
-      time.textContent =
-        formatTime(block.startTime) +
-        " ～ " +
-        formatTime(block.endTime);
-
-      section.appendChild(time);
-
-      if (!advice) {
-        const message = document.createElement("p");
-        message.textContent = "アドバイスを取得できませんでした。";
-        section.appendChild(message);
-        return section;
-      }
-
-      const fields = [
-        ["mainAdvice", ""],
-        ["personalFocus", "今日のポイント："],
-        ["caution", "気をつけたいこと："],
-        ["action", "おすすめの行動："]
-      ];
-
-      for (const [key, label] of fields) {
-        const value = advice[key];
-
-        if (!value) continue;
-
-        const paragraph = document.createElement("p");
-
-        if (label) {
-          const labelElement = document.createElement("span");
-          labelElement.className = "detail-label";
-          labelElement.textContent = label;
-          paragraph.appendChild(labelElement);
-          paragraph.appendChild(document.createTextNode(" "));
-        }
-
-        paragraph.appendChild(document.createTextNode(value));
-        section.appendChild(paragraph);
-      }
-
-      return section;
-    }
-
-    function renderSchedule(schedule) {
-      const container = document.getElementById("timeSchedule");
-      container.replaceChildren();
-
-      for (const category of categories) {
-        const section = document.createElement("section");
-        section.className = "time-category";
-
-        const heading = document.createElement("h3");
-        heading.textContent = category.label;
-        section.appendChild(heading);
-
-        for (const block of schedule.blocks) {
-          section.appendChild(
-            createAdviceBlock(block, category.key)
-          );
-        }
-
-        container.appendChild(section);
-      }
+      element.appendChild(paragraph);
     }
 
     function renderDailyFortune(schedule) {
-      const dailyAdvice = {};
-
-      for (const category of categories) {
-        dailyAdvice[category.key] = [];
-      }
+      const container = document.getElementById("dailyFortune");
+      const adviceList = [];
 
       for (const block of schedule.blocks) {
-        const signData = block.fortuneData.signAdvice[signIndex];
+        const advice =
+          block.fortuneData.signAdvice[signIndex]
+            ?.advice?.[selectedCategory];
 
-        for (const category of categories) {
-          const advice = signData?.advice?.[category.key];
-
-          if (advice?.mainAdvice) {
-            dailyAdvice[category.key].push(advice.mainAdvice);
-          }
+        if (advice?.mainAdvice) {
+          adviceList.push(advice.mainAdvice);
         }
       }
 
-      for (const category of categories) {
-        const element = document.getElementById(category.key);
-        const uniqueAdvice = [...new Set(dailyAdvice[category.key])];
+      const uniqueAdvice = [...new Set(adviceList)];
 
-        showText(
-          element,
-          uniqueAdvice.length > 0
-            ? uniqueAdvice.join(" ")
-            : "今日のアドバイスはありません。"
-        );
+      container.replaceChildren();
+
+      if (uniqueAdvice.length === 0) {
+        showStatus(container, "この日の運勢はありません。");
+        return;
+      }
+
+      for (const advice of uniqueAdvice) {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = advice;
+        container.appendChild(paragraph);
       }
     }
 
-    async function initialize() {
-      setToday();
+    function renderTimeSchedule(schedule) {
+      const container = document.getElementById("timeSchedule");
+      container.replaceChildren();
 
-      try {
-        if (
-          !window.Astronomy ||
-          !window.PositionCalculator ||
-          !window.AspectDetector
-        ) {
-          throw new Error("天体計算ライブラリを読み込めませんでした。");
+      let displayedCount = 0;
+
+      for (const block of schedule.blocks) {
+        const advice =
+          block.fortuneData.signAdvice[signIndex]
+            ?.advice?.[selectedCategory];
+
+        if (!advice) continue;
+
+        const section = document.createElement("section");
+        section.className = "time-block";
+
+        const time = document.createElement("div");
+        time.className = "time";
+        time.textContent =
+          formatTime(block.startTime) +
+          " ～ " +
+          formatTime(block.endTime);
+
+        section.appendChild(time);
+
+        const fields = [
+          ["mainAdvice", ""],
+          ["personalFocus", "今日のポイント："],
+          ["caution", "気をつけたいこと："],
+          ["action", "おすすめの行動："]
+        ];
+
+        for (const [key, label] of fields) {
+          if (!advice[key]) continue;
+
+          const paragraph = document.createElement("p");
+
+          if (label) {
+            const labelElement = document.createElement("span");
+            labelElement.className = "detail-label";
+            labelElement.textContent = label;
+
+            paragraph.appendChild(labelElement);
+            paragraph.appendChild(document.createTextNode(" "));
+          }
+
+          paragraph.appendChild(
+            document.createTextNode(advice[key])
+          );
+
+          section.appendChild(paragraph);
         }
 
-        const parts = getJapanDateParts();
+        container.appendChild(section);
+        displayedCount++;
+      }
 
-        const dateString =
-          `${parts.year}-${parts.month}-${parts.day}`;
+      if (displayedCount === 0) {
+        showStatus(container, "時間帯別のアドバイスはありません。");
+      }
+    }
+
+    function updateCategoryButtons() {
+      document.querySelectorAll(".category-button").forEach(button => {
+        const isActive =
+          button.dataset.category === selectedCategory;
+
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+      });
+
+      document.getElementById("fortuneTitle").textContent =
+        categories[selectedCategory].title;
+    }
+
+    async function updateSchedule() {
+      const currentRequest = ++requestNumber;
+
+      document.getElementById("today").textContent =
+        formatDate(selectedDate);
+
+      updateCategoryButtons();
+
+      document.getElementById("prevButton").disabled = true;
+      document.getElementById("nextButton").disabled = true;
+
+      showStatus(
+        document.getElementById("dailyFortune"),
+        "運勢を計算しています。"
+      );
+
+      showStatus(
+        document.getElementById("timeSchedule"),
+        "時間帯別の運勢を計算しています。"
+      );
+
+      try {
+        if (!configs) {
+          configs = await loadConfigs("./config/");
+        }
+
+        if (currentRequest !== requestNumber) return;
 
         const startTime = new Date(
-          `${dateString}T00:00:00+09:00`
+          selectedDate + "T00:00:00+09:00"
         );
 
         const endTime = new Date(
-          `${dateString}T00:00:00+09:00`
+          startTime.getTime() + 24 * 60 * 60 * 1000
         );
-
-        endTime.setUTCDate(endTime.getUTCDate() + 1);
-
-        const configs = await loadConfigs("./config/");
 
         const schedule = buildScheduleBase(
           startTime,
@@ -413,31 +510,72 @@
           configs
         );
 
+        if (currentRequest !== requestNumber) return;
+
         if (
           !schedule.blocks ||
           schedule.blocks.length === 0 ||
           !schedule.blocks[0].fortuneData?.signAdvice?.[signIndex]
         ) {
-          throw new Error("今日の運勢データを作成できませんでした。");
+          throw new Error("運勢データを作成できませんでした。");
         }
 
         renderDailyFortune(schedule);
-        renderSchedule(schedule);
+        renderTimeSchedule(schedule);
 
       } catch (error) {
         console.error(error);
 
-        document.getElementById("timeSchedule").textContent =
-          "運勢の読み込みに失敗しました。ページを再読み込みしてください。";
+        if (currentRequest === requestNumber) {
+          showStatus(
+            document.getElementById("dailyFortune"),
+            "運勢の読み込みに失敗しました。"
+          );
 
-        for (const category of categories) {
-          document.getElementById(category.key).textContent =
-            "運勢を読み込めませんでした。";
+          showStatus(
+            document.getElementById("timeSchedule"),
+            "時間帯別の運勢を読み込めませんでした。"
+          );
+        }
+
+      } finally {
+        if (currentRequest === requestNumber) {
+          document.getElementById("prevButton").disabled = false;
+          document.getElementById("nextButton").disabled = false;
         }
       }
     }
 
-    initialize();
+    document.getElementById("prevButton").addEventListener(
+      "click",
+      () => changeDate(-1)
+    );
+
+    document.getElementById("nextButton").addEventListener(
+      "click",
+      () => changeDate(1)
+    );
+
+    document.querySelectorAll(".category-button").forEach(button => {
+      button.addEventListener("click", () => {
+        selectedCategory = button.dataset.category;
+        updateCategoryButtons();
+
+        if (window.currentSchedule) {
+          renderDailyFortune(window.currentSchedule);
+          renderTimeSchedule(window.currentSchedule);
+        }
+      });
+    });
+
+    // 表示中の日付の計算結果を保持する
+    const originalUpdateSchedule = updateSchedule;
+
+    async function startPage() {
+      await originalUpdateSchedule();
+    }
+
+    startPage();
   </script>
 </body>
 </html>
