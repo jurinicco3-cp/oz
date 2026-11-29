@@ -270,6 +270,7 @@ function getCategoryAction(theme, category, index) {
   return actions[index % actions.length];
 }
 
+
 function buildThemeText(theme, category) {
   const themeName = getCategoryTheme(theme.theme, category);
   const combinationText = getCombinationText(theme);
@@ -278,12 +279,12 @@ function buildThemeText(theme, category) {
   const influenceLevel = getInfluenceLevel(theme);
   const motionText = getMotionText(theme);
 
-  let opening = `${themeName}が意識されやすい時間帯です。`;
+  let opening = `今日は、${themeName}について考えることがポイントになりそうです。`;
 
   if (influenceLevel === "strong") {
-    opening = `${themeName}が比較的はっきり表れやすい時間帯です。`;
+    opening = `今日は、${themeName}が大切なテーマになりそうです。`;
   } else if (influenceLevel === "subtle") {
-    opening = `${themeName}を穏やかに見つめる時間帯です。`;
+    opening = `今日は、${themeName}を穏やかに見つめてみましょう。`;
   }
 
   return [
