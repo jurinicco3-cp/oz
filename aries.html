@@ -373,38 +373,105 @@
       element.appendChild(paragraph);
     }
 
-    // 1日分のカテゴリー別要約を作成
-    function renderDailyFortune(schedule) {
-      const container = document.getElementById("dailyFortune");
-      const themeMap = new Map();
-      let strongestAdvice = null;
 
-      for (const block of schedule.blocks) {
-        const advice =
-          block.fortuneData.signAdvice[signIndex]
-            ?.advice?.[selectedCategory];
+function renderDailyFortune(schedule) {
+  const container = document.getElementById("dailyFortune");
+  const themeMap = new Map();
+  let strongestAdvice = null;
 
-        if (!advice) continue;
+  for (const block of schedule.blocks) {
+    const advice =
+      block.fortuneData.signAdvice[signIndex]
+        ?.advice?.[selectedCategory];
 
-        // 最も影響度の高い時間帯の行動アドバイスを採用
-        const blockStrength = Math.max(
-          0,
-          ...(advice.themes || []).map(theme =>
-            typeof theme.influence === "number"
-              ? theme.influence
-              : 0
-          )
-        );
+    if (!advice) continue;
 
-        if (
-          !strongestAdvice ||
-          blockStrength > strongestAdvice.strength
-        ) {
-          strongestAdvice = {
-            strength: blockStrength,
-            action: advice.action
-          };
-        }
+    // 最も影響度の高い時間帯の行動アドバイスを採用
+    const blockStrength = Math.max(
+      0,
+      ...(advice.themes || []).map(theme =>
+        typeof theme.influence === "number"
+          ? theme.influence
+          : 0
+      )
+    );
+
+    if (
+      !strongestAdvice ||
+      blockStrength > strongestAdvice.strength
+    ) {
+      strongestAdvice = {
+        strength: blockStrength,
+        action: advice.action
+      };
+    }
+
+    // 全時間帯からテーマを集め、最も影響度の高い情報を残す
+    for (const theme of advice.themes || []) {
+      if (!theme.theme) continue;
+
+      const influence =
+        typeof theme.influence === "number"
+          ? theme.influence
+          : 0;
+
+      const existing = themeMap.get(theme.theme);
+
+      if (!existing || influence > existing.influence) {
+        themeMap.set(theme.theme, {
+          ...theme,
+          influence
+        });
+      }
+    }
+  }
+
+  container.replaceChildren();
+
+  const themes = Array.from(themeMap.values())
+    .sort((a, b) => b.influence - a.influence)
+    .slice(0, 2);
+
+  if (themes.length === 0) {
+    showStatus(
+      container,
+      "今日は自分の状況を確認しながら、無理のないペースで過ごしてみましょう。"
+    );
+    return;
+  }
+
+  const strongestTheme = themes[0];
+
+  const themeNames = themes.map(theme => theme.theme);
+
+  const paragraphs = [
+    `${themeNames.join("や")}が今日のポイントになりそうです。`,
+    strongestTheme.interpretation,
+    strongestTheme.aspectInterpretation,
+    strongestTheme.opportunity,
+    strongestAdvice?.action
+  ];
+
+  // 空の文章と重複する文章を取り除く
+  const uniqueParagraphs = paragraphs
+    .filter(text =>
+      typeof text === "string" && text.trim().length > 0
+    )
+    .filter((text, index, array) =>
+      array.indexOf(text) === index
+    );
+
+  for (const text of uniqueParagraphs) {
+    const paragraph = document.createElement("p");
+    paragraph.style.margin = "0 0 9px";
+    paragraph.style.color = "#77717d";
+    paragraph.style.fontSize = "14px";
+    paragraph.style.lineHeight = "1.9";
+    paragraph.textContent = text;
+
+    container.appendChild(paragraph);
+  }
+}
 
         // 全時間帯からテーマを集め、同じテーマは重複させない
         for (const theme of advice.themes || []) {
