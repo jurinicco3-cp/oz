@@ -202,6 +202,7 @@ function getAspectCaution(theme, category) {
   return base;
 }
 
+
 function getCategoryAction(theme, category, index) {
   const actions = CATEGORY_ACTIONS[category];
 
@@ -216,9 +217,12 @@ function getCategoryAction(theme, category, index) {
     return actions[0];
   }
 
+  if (theme.motion === "separating") {
+    return actions[2];
+  }
+
   return actions[index % actions.length];
 }
-
 
 function buildThemeText(theme, category) {
   const themeName = getCategoryTheme(theme.theme, category);
