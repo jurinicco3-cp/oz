@@ -165,23 +165,25 @@ function getMotionText(theme) {
   return "";
 }
 
+
 function getInfluenceText(theme) {
   const level = getInfluenceLevel(theme);
 
   if (level === "strong") {
-    return "このテーマは比較的強く表れています。";
+    return "このテーマが比較的はっきり表れています。";
   }
 
   if (level === "moderate") {
-    return "このテーマがほどよく意識されやすいでしょう。";
+    return "このテーマを意識する機会がありそうです。";
   }
 
   if (level === "subtle") {
-    return "このテーマは穏やかに意識されるでしょう。";
+    return "このテーマは背景のひとつとして捉えてみましょう。";
   }
 
   return "";
 }
+
 
 function getAspectCaution(theme, category) {
   const base = CATEGORY_CAUTIONS[category];
@@ -190,11 +192,11 @@ function getAspectCaution(theme, category) {
     theme.aspectType === "square" ||
     theme.aspectType === "opposition"
   ) {
-    return base + " 意見の違いや予定のずれには、柔軟に対応しましょう。";
+    return base + " 意見の違いがあるときは、すぐに結論を出さず、少し立ち止まってみましょう。";
   }
 
   if (theme.aspectType === "conjunction") {
-    return base + " 一つのことに意識が集中しすぎないよう、周囲も見渡しましょう。";
+    return base + " 一つのことに集中しすぎず、周囲の状況も確認しましょう。";
   }
 
   return base;
@@ -217,20 +219,36 @@ function getCategoryAction(theme, category, index) {
   return actions[index % actions.length];
 }
 
+
 function buildThemeText(theme, category) {
   const themeName = getCategoryTheme(theme.theme, category);
+
   const opportunity =
     typeof theme.opportunity === "string"
       ? theme.opportunity
       : "自分にとって大切なことを意識してみましょう。";
 
-  const influenceText = getInfluenceText(theme);
-  const motionText = getMotionText(theme);
+  const influenceLevel = getInfluenceLevel(theme);
+
+  let opening = `${themeName}が意識されやすい時間帯です。`;
+
+  if (influenceLevel === "strong") {
+    opening = `${themeName}が比較的はっきり表れやすい時間帯です。`;
+  } else if (influenceLevel === "subtle") {
+    opening = `${themeName}を穏やかに見つめる時間帯です。`;
+  }
+
+  let motionText = "";
+
+  if (theme.motion === "applying") {
+    motionText = "これから少しずつ意識が向きやすくなりそうです。";
+  } else if (theme.motion === "separating") {
+    motionText = "これまでの流れを振り返り、整理するのによさそうです。";
+  }
 
   return [
-    `${themeName}というテーマが意識されやすい時間帯です。`,
+    opening,
     opportunity,
-    influenceText,
     motionText
   ].filter(Boolean).join(" ");
 }
