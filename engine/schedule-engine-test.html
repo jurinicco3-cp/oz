@@ -216,6 +216,31 @@ const endTime = "2026-11-30T00:00:00+09:00";
           passed: adviceCategoryCheck
         });
 
+                // 14. 時間帯ごとのアドバイス文章を比較する
+        const adviceComparison = schedule.blocks.map(block => {
+          const advice = block.fortuneData.signAdvice[0].advice.overall;
+
+          return {
+            time: block.startTime + " ～ " + block.endTime,
+            mainAdvice: advice.mainAdvice,
+            personalFocus: advice.personalFocus,
+            caution: advice.caution,
+            action: advice.action
+          };
+        });
+
+        checks.push({
+          name: "時間帯ごとのアドバイス文章を比較できる",
+          passed: adviceComparison.length === schedule.blocks.length &&
+            adviceComparison.every(item =>
+              item.mainAdvice &&
+              item.personalFocus &&
+              item.caution &&
+              item.action
+            ),
+          actual: adviceComparison
+        });
+
         const passedCount = checks.filter(check => check.passed).length;
 
         resultsElement.textContent =
