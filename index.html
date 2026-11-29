@@ -1,1 +1,202 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f4f0">
+  <title>今日の星占い</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: #f7f4f0;
+      color: #34313b;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+        "Yu Gothic", sans-serif;
+    }
+
+    main {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 32px 16px;
+    }
+
+    header p {
+      color: #897f91;
+      font-size: 12px;
+      letter-spacing: 3px;
+    }
+
+    h1 {
+      margin: 12px 0;
+      font-size: 30px;
+      font-weight: 600;
+    }
+
+    .description {
+      color: #77717d;
+      font-size: 14px;
+    }
+
+    .date {
+      margin: 20px 0;
+      text-align: center;
+      color: #77717d;
+      font-size: 14px;
+    }
+
+    .section-title {
+      margin: 28px 0 14px;
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .sign-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .sign-button {
+      min-height: 88px;
+      padding: 12px 6px;
+      border: 1px solid #e6dfeb;
+      border-radius: 14px;
+      background: #ffffff;
+      color: #45404d;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .sign-button .symbol {
+      display: block;
+      margin-bottom: 7px;
+      color: #9277a8;
+      font-size: 25px;
+    }
+
+    .sign-button.selected {
+      border: 2px solid #9277a8;
+      background: #f0eaf5;
+    }
+
+    .selected-sign {
+      margin-top: 24px;
+      padding: 22px;
+      border-radius: 16px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .selected-sign h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+
+    .selected-sign p {
+      margin: 0;
+      color: #77717d;
+      font-size: 13px;
+    }
+
+    footer {
+      margin-top: 36px;
+      text-align: center;
+      color: #99919e;
+      font-size: 11px;
+    }
+
+    @media (max-width: 360px) {
+      .sign-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p>DAILY HOROSCOPE</p>
+      <h1>今日の星占い</h1>
+      <div class="description">
+        星を、毎日の暮らしを考えるきっかけに。
+      </div>
+    </header>
+
+    <div class="date" id="today"></div>
+
+    <h2 class="section-title">星座を選んでください</h2>
+
+    <div class="sign-grid" id="signGrid"></div>
+
+    <section class="selected-sign" id="selectedSign">
+      <h2>星座を選択してください</h2>
+      <p>選んだ星座の運勢をここに表示します。</p>
+    </section>
+
+    <footer>
+      星は行動を命令するものではなく、行動を考えるきっかけ。
+    </footer>
+  </main>
+
+  <script>
+    const signs = [
+      ["aries", "♈", "おひつじ座"],
+      ["taurus", "♉", "おうし座"],
+      ["gemini", "♊", "ふたご座"],
+      ["cancer", "♋", "かに座"],
+      ["leo", "♌", "しし座"],
+      ["virgo", "♍", "おとめ座"],
+      ["libra", "♎", "てんびん座"],
+      ["scorpio", "♏", "さそり座"],
+      ["sagittarius", "♐", "いて座"],
+      ["capricorn", "♑", "やぎ座"],
+      ["aquarius", "♒", "みずがめ座"],
+      ["pisces", "♓", "うお座"]
+    ];
+
+    const grid = document.getElementById("signGrid");
+    const selectedArea = document.getElementById("selectedSign");
+
+    document.getElementById("today").textContent =
+      new Intl.DateTimeFormat("ja-JP", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        weekday: "long"
+      }).format(new Date());
+
+    signs.forEach(sign => {
+      const button = document.createElement("button");
+      button.className = "sign-button";
+      button.type = "button";
+      button.innerHTML =
+        '<span class="symbol">' + sign[1] + '</span>' + sign[2];
+
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".sign-button").forEach(item => {
+          item.classList.remove("selected");
+        });
+
+        button.classList.add("selected");
+
+        selectedArea.innerHTML =
+          "<h2>" + sign[1] + " " + sign[2] + "</h2>" +
+          "<p>この星座の運勢を表示する準備ができました。</p>";
+      });
+
+      grid.appendChild(button);
+    });
+  </script>
+</body>
+</html>
