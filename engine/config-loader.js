@@ -1,22 +1,30 @@
 
 const CONFIG_PATHS = {
-  signs: "../config/signs.json",
-  planets: "../config/planets.json",
-  aspects: "../config/aspects.json",
-  houses: "../config/houses.json",
-  fortuneCategories: "../config/fortune-categories.json",
-  scoringRules: "../config/scoring-rules.json",
-  interpretationRules: "../config/interpretation-rules.json",
-  planetCombinations: "../config/planet-combinations.json"
+  signs: "signs.json",
+  planets: "planets.json",
+  aspects: "aspects.json",
+  houses: "houses.json",
+  fortuneCategories: "fortune-categories.json",
+  scoringRules: "scoring-rules.json",
+  interpretationRules: "interpretation-rules.json",
+  planetCombinations: "planet-combinations.json"
 };
 
 /**
  * 8つの設定ファイルを読み込む
+ *
+ * basePath:
+ * 設定ファイルが置かれているフォルダのURL
  */
-export async function loadConfigs() {
+export async function loadConfigs(basePath = "../config/") {
+  const normalizedBasePath = basePath.endsWith("/")
+    ? basePath
+    : basePath + "/";
+
   const entries = await Promise.all(
     Object.entries(CONFIG_PATHS).map(
-      async ([key, path]) => {
+      async ([key, fileName]) => {
+        const path = normalizedBasePath + fileName;
         const response = await fetch(path);
 
         if (!response.ok) {
@@ -60,33 +68,45 @@ export function validateConfigs(configs) {
     }
   }
 
-  if (!Array.isArray(configs.signs.signs) ||
-      configs.signs.signs.length !== 12) {
+  if (
+    !Array.isArray(configs.signs.signs) ||
+    configs.signs.signs.length !== 12
+  ) {
     throw new Error("星座設定は12星座必要です");
   }
 
-  if (!Array.isArray(configs.planets.planets) ||
-      configs.planets.planets.length !== 10) {
+  if (
+    !Array.isArray(configs.planets.planets) ||
+    configs.planets.planets.length !== 10
+  ) {
     throw new Error("惑星設定は10天体必要です");
   }
 
-  if (!Array.isArray(configs.aspects.aspects) ||
-      configs.aspects.aspects.length !== 5) {
+  if (
+    !Array.isArray(configs.aspects.aspects) ||
+    configs.aspects.aspects.length !== 5
+  ) {
     throw new Error("アスペクト設定は5種類必要です");
   }
 
-  if (!Array.isArray(configs.houses.houses) ||
-      configs.houses.houses.length !== 12) {
+  if (
+    !Array.isArray(configs.houses.houses) ||
+    configs.houses.houses.length !== 12
+  ) {
     throw new Error("ハウス設定は12個必要です");
   }
 
-  if (!Array.isArray(configs.fortuneCategories.categories) ||
-      configs.fortuneCategories.categories.length !== 4) {
+  if (
+    !Array.isArray(configs.fortuneCategories.categories) ||
+    configs.fortuneCategories.categories.length !== 4
+  ) {
     throw new Error("運勢カテゴリは4種類必要です");
   }
 
-  if (!configs.scoringRules.scoring ||
-      !configs.scoringRules.category_weights) {
+  if (
+    !configs.scoringRules.scoring ||
+    !configs.scoringRules.category_weights
+  ) {
     throw new Error("スコアリング設定の構造が不正です");
   }
 
