@@ -374,6 +374,7 @@
       element.appendChild(paragraph);
     }
 
+    
     // 1日の運勢の要約
     function renderDailyFortune(schedule) {
       const container = document.getElementById("dailyFortune");
@@ -427,9 +428,9 @@
 
       container.replaceChildren();
 
+      // 最も影響の強いテーマを1つだけ選ぶ
       const themes = Array.from(themeMap.values())
-        .sort((a, b) => b.influence - a.influence)
-        .slice(0, 2);
+        .sort((a, b) => b.influence - a.influence);
 
       if (themes.length === 0) {
         showStatus(
@@ -441,30 +442,36 @@
 
       const strongestTheme = themes[0];
 
-      // 解釈文を優先して、テーマ名の羅列を避ける
       const interpretation =
         typeof strongestTheme.interpretation === "string"
           ? strongestTheme.interpretation.trim()
           : "";
 
-      let opening;
+      const opportunity =
+        typeof strongestTheme.opportunity === "string"
+          ? strongestTheme.opportunity.trim()
+          : "";
 
-      if (interpretation.includes("感情")) {
-        opening =
-          "今日は、自分の気持ちと向き合い、心の変化を受け止めることがポイントになりそうです。";
-      } else if (interpretation) {
-        opening =
-          `今日は、${interpretation.replace(/[。！!？?]+$/, "")}ことを意識してみましょう。`;
+      // 今日の大切なポイント
+      let opening = "";
+
+      if (interpretation) {
+        const core = interpretation.replace(/[。！!？?]+$/, "");
+
+        if (core.endsWith("こと")) {
+          opening = `今日は、${core}を大切にしたい日。`;
+        } else {
+          opening = `今日は、${core}ことを意識してみましょう。`;
+        }
       } else {
         opening =
-          "今日は、自分の内面や身近な状況を振り返ることがポイントになりそうです。";
+          "今日は、自分の気持ちや身近な状況を大切にしたい日。";
       }
 
+      // 理由と行動を添える
       const paragraphs = [
         opening,
-        interpretation,
-        strongestTheme.aspectInterpretation,
-        strongestTheme.opportunity,
+        opportunity,
         strongestAdvice?.action
       ];
 
@@ -472,6 +479,7 @@
         .filter(text =>
           typeof text === "string" && text.trim().length > 0
         )
+        .map(text => text.trim())
         .filter((text, index, array) =>
           array.indexOf(text) === index
         );
