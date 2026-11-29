@@ -9,18 +9,18 @@ const CATEGORY_INTRODUCTIONS = {
 const CATEGORY_ACTIONS = {
   overall: [
     "自分のペースを大切にし、心と行動のバランスを整えてみましょう。",
-    "目の前のことを一つずつ進め、無理のない一日を意識してみましょう。",
-    "気になっていることを整理して、自分に合った過ごし方を選んでみましょう。"
+    "気持ちや予定を整理し、今できることから取り組んでみましょう。",
+    "周囲の状況も見ながら、自分に合った過ごし方を選んでみましょう。"
   ],
   love: [
     "相手の気持ちを決めつけず、まずは素直に話を聞いてみましょう。",
-    "自分の気持ちも大切にしながら、相手との心地よい距離を探してみましょう。",
+    "自分の気持ちも大切にしながら、心地よい距離を探してみましょう。",
     "小さな言葉や気遣いを通して、関係をゆっくり育ててみましょう。"
   ],
   money: [
     "大きな判断は急がず、情報や条件を確認してから考えてみましょう。",
-    "日々の支出や持ち物を見直し、自分にとって大切なものを整理してみましょう。",
-    "収入や資産については、無理のない範囲で計画を立ててみましょう。"
+    "日々の支出や持ち物を見直し、大切なものを整理してみましょう。",
+    "収入や資産について、無理のない範囲で計画を立ててみましょう。"
   ],
   work: [
     "優先順位を整理して、重要なことから取り組んでみましょう。",
@@ -36,84 +36,52 @@ const CATEGORY_HOUSE_INTRODUCTIONS = {
   work: "仕事や社会的な活動では、"
 };
 
-// カテゴリーごとの天体の重要度
 const CATEGORY_PLANET_WEIGHTS = {
   overall: {
-    sun: 1.0,
-    moon: 1.2,
-    mercury: 1.0,
-    venus: 0.9,
-    mars: 0.9,
-    jupiter: 0.8,
-    saturn: 0.8,
-    uranus: 0.7,
-    neptune: 0.7,
-    pluto: 0.7
+    sun: 1, moon: 1.2, mercury: 1, venus: 0.9,
+    mars: 0.9, jupiter: 0.8, saturn: 0.8,
+    uranus: 0.7, neptune: 0.7, pluto: 0.7
   },
   love: {
-    moon: 1.2,
-    venus: 1.3,
-    mars: 0.9,
-    mercury: 0.9,
-    jupiter: 0.8,
-    saturn: 0.7
+    moon: 1.2, venus: 1.3, mars: 0.9,
+    mercury: 0.9, jupiter: 0.8, saturn: 0.7
   },
   money: {
-    venus: 1.2,
-    jupiter: 1.2,
-    saturn: 1.0,
-    mercury: 1.0,
-    mars: 0.8,
-    pluto: 0.9,
-    uranus: 0.8
+    venus: 1.2, jupiter: 1.2, saturn: 1,
+    mercury: 1, mars: 0.8, pluto: 0.9, uranus: 0.8
   },
   work: {
-    sun: 1.2,
-    mercury: 1.2,
-    mars: 1.0,
-    saturn: 1.1,
-    jupiter: 0.9,
-    moon: 0.8
+    sun: 1.2, mercury: 1.2, mars: 1,
+    saturn: 1.1, jupiter: 0.9, moon: 0.8
   }
 };
 
-// カテゴリーごとのハウスの重要度
 const CATEGORY_HOUSE_WEIGHTS = {
   overall: {
-    1: 1.0, 2: 1.0, 3: 0.8, 4: 0.7,
-    5: 1.0, 6: 0.9, 7: 1.0, 8: 0.9,
-    9: 0.7, 10: 1.0, 11: 0.8, 12: 0.7
+    1: 1, 2: 1, 3: 0.8, 4: 0.7,
+    5: 1, 6: 0.9, 7: 1, 8: 0.9,
+    9: 0.7, 10: 1, 11: 0.8, 12: 0.7
   },
   love: {
     1: 0.7, 2: 0.7, 4: 0.8, 5: 1.3,
     7: 1.2, 8: 1.1, 11: 0.8
   },
   money: {
-    2: 1.3, 6: 0.8, 8: 1.2, 10: 1.0,
-    11: 0.9
+    2: 1.3, 6: 0.8, 8: 1.2,
+    10: 1, 11: 0.9
   },
   work: {
-    2: 0.8, 3: 0.8, 6: 1.3, 9: 0.7,
-    10: 1.3, 11: 0.9
+    2: 0.8, 3: 0.8, 6: 1.3,
+    9: 0.7, 10: 1.3, 11: 0.9
   }
 };
 
 const CATEGORY_CAUTIONS = {
-  overall:
-    "流れがよいときも、必要なことを一つずつ確かめ、自分のペースを保ちましょう。",
-  love:
-    "相手の気持ちを決めつけず、自分の思いも丁寧に伝えることを意識しましょう。",
-  money:
-    "期待や安心感だけで判断せず、金額や条件を落ち着いて確認しましょう。",
-  work:
-    "勢いや慣れだけに頼らず、優先順位や必要な確認事項を整理しましょう。"
+  overall: "必要なことを一つずつ確かめ、自分のペースを保ちましょう。",
+  love: "相手の気持ちを決めつけず、自分の思いも丁寧に伝えましょう。",
+  money: "期待だけで判断せず、金額や条件を落ち着いて確認しましょう。",
+  work: "勢いや慣れだけに頼らず、優先順位や確認事項を整理しましょう。"
 };
-
-const ADVICE_TEMPLATES = [
-  "{theme}というテーマが意識されやすい時間帯です。{opportunity}",
-  "{theme}に目を向けるきっかけになりそうです。{opportunity}",
-  "{theme}に関することを見直してみるとよさそうです。{opportunity}"
-];
 
 const CATEGORY_THEME_WORDS = {
   overall: {
@@ -163,59 +131,116 @@ function validateCategoryData(categoryData) {
 }
 
 function getCategoryTheme(theme, category) {
-  const replacements = CATEGORY_THEME_WORDS[category];
-
-  if (replacements[theme]) {
-    return replacements[theme];
-  }
-
-  return theme;
+  return CATEGORY_THEME_WORDS[category][theme] || theme;
 }
 
-function buildThemeText(theme, category, index) {
-  const template =
-    ADVICE_TEMPLATES[index % ADVICE_TEMPLATES.length];
+function getInfluenceLevel(theme) {
+  if (
+    typeof theme.influence !== "number" ||
+    !Number.isFinite(theme.influence)
+  ) {
+    return "normal";
+  }
 
+  if (theme.influence >= 70) {
+    return "strong";
+  }
+
+  if (theme.influence >= 35) {
+    return "moderate";
+  }
+
+  return "subtle";
+}
+
+function getMotionText(theme) {
+  if (theme.motion === "applying") {
+    return "これから意識が向きやすくなるテーマです。";
+  }
+
+  if (theme.motion === "separating") {
+    return "少しずつ落ち着き、振り返りや整理に向かいやすいテーマです。";
+  }
+
+  return "";
+}
+
+function getInfluenceText(theme) {
+  const level = getInfluenceLevel(theme);
+
+  if (level === "strong") {
+    return "このテーマは比較的強く表れています。";
+  }
+
+  if (level === "moderate") {
+    return "このテーマがほどよく意識されやすいでしょう。";
+  }
+
+  if (level === "subtle") {
+    return "このテーマは穏やかに意識されるでしょう。";
+  }
+
+  return "";
+}
+
+function getAspectCaution(theme, category) {
+  const base = CATEGORY_CAUTIONS[category];
+
+  if (
+    theme.aspectType === "square" ||
+    theme.aspectType === "opposition"
+  ) {
+    return base + " 意見の違いや予定のずれには、柔軟に対応しましょう。";
+  }
+
+  if (theme.aspectType === "conjunction") {
+    return base + " 一つのことに意識が集中しすぎないよう、周囲も見渡しましょう。";
+  }
+
+  return base;
+}
+
+function getCategoryAction(theme, category, index) {
+  const actions = CATEGORY_ACTIONS[category];
+
+  if (
+    theme.aspectType === "square" ||
+    theme.aspectType === "opposition"
+  ) {
+    return actions[1];
+  }
+
+  if (theme.motion === "applying") {
+    return actions[0];
+  }
+
+  return actions[index % actions.length];
+}
+
+function buildThemeText(theme, category) {
   const themeName = getCategoryTheme(theme.theme, category);
   const opportunity =
     typeof theme.opportunity === "string"
       ? theme.opportunity
       : "自分にとって大切なことを意識してみましょう。";
 
-  return template
-    .replace("{theme}", themeName)
-    .replace("{opportunity}", opportunity);
-}
+  const influenceText = getInfluenceText(theme);
+  const motionText = getMotionText(theme);
 
-function buildCautionText(theme, category) {
-  const categoryCaution = CATEGORY_CAUTIONS[category];
-
-  if (!theme || typeof theme.caution !== "string") {
-    return categoryCaution;
-  }
-
-  // 共通的な注意文はカテゴリー別の文章に置き換える
-  if (theme.caution.includes("順調さに任せきり")) {
-    return categoryCaution;
-  }
-
-  // 個別の注意文がある場合は、カテゴリー別の注意も添える
-  if (theme.caution === categoryCaution) {
-    return categoryCaution;
-  }
-
-  return categoryCaution + " " + theme.caution;
+  return [
+    `${themeName}というテーマが意識されやすい時間帯です。`,
+    opportunity,
+    influenceText,
+    motionText
+  ].filter(Boolean).join(" ");
 }
 
 function getContextRelevance(context, category) {
-  const planetWeights = CATEGORY_PLANET_WEIGHTS[category];
-  const houseWeights = CATEGORY_HOUSE_WEIGHTS[category];
-
   const planetWeight =
-    planetWeights[context.planet] || 0;
+    CATEGORY_PLANET_WEIGHTS[category][context.planet] || 0;
 
   const houseWeight =
-    houseWeights[context.house] || 0.25;
+    CATEGORY_HOUSE_WEIGHTS[category][context.house] || 0.25;
 
   return planetWeight + houseWeight;
 }
@@ -237,10 +262,7 @@ function buildHouseFocus(themes, category) {
       }
 
       const key = context.house + ":" + context.theme;
-      const relevance = getContextRelevance(
-        context,
-        category
-      );
+      const relevance = getContextRelevance(context, category);
 
       const existing = contextMap.get(key);
 
@@ -255,22 +277,19 @@ function buildHouseFocus(themes, category) {
 
   const contexts = Array.from(contextMap.values());
 
-  if (contexts.length === 0) {
-    return "";
-  }
-
-  // カテゴリーとの関係が強い分野を先に表示する
   contexts.sort((a, b) => b.relevance - a.relevance);
 
   const focus = contexts
     .slice(0, 3)
     .map(context => context.theme);
 
-  return (
-    CATEGORY_HOUSE_INTRODUCTIONS[category] +
+  if (focus.length === 0) {
+    return "";
+  }
+
+  return CATEGORY_HOUSE_INTRODUCTIONS[category] +
     focus.join("、") +
-    "に関することも意識されやすいでしょう。"
-  );
+    "に関することも意識されやすいでしょう。";
 }
 
 export function generateCategoryAdvice(category, categoryData) {
@@ -297,9 +316,7 @@ export function generateCategoryAdvice(category, categoryData) {
   }
 
   const mainAdvice = selectedThemes
-    .map((theme, index) => {
-      return buildThemeText(theme, category, index);
-    })
+    .map(theme => buildThemeText(theme, category))
     .join(" ");
 
   const personalFocus = buildHouseFocus(
@@ -307,12 +324,16 @@ export function generateCategoryAdvice(category, categoryData) {
     category
   );
 
-  const caution = buildCautionText(
+  const caution = getAspectCaution(
     selectedThemes[0],
     category
   );
 
-  const actionIndex = selectedThemes.length > 1 ? 1 : 0;
+  const action = getCategoryAction(
+    selectedThemes[0],
+    category,
+    selectedThemes.length - 1
+  );
 
   return {
     category,
@@ -321,11 +342,14 @@ export function generateCategoryAdvice(category, categoryData) {
     mainAdvice,
     personalFocus,
     caution,
-    action: CATEGORY_ACTIONS[category][actionIndex],
+    action,
     themes: selectedThemes.map(theme => ({
       theme: getCategoryTheme(theme.theme, category),
       planets: theme.planets,
       aspectType: theme.aspectType,
+      influence: theme.influence ?? null,
+      motion: theme.motion ?? null,
+      orb: theme.orb ?? null,
       houseContexts: theme.houseContexts || []
     }))
   };
