@@ -421,6 +421,9 @@
 
       const strongestTheme = themes[0];
 
+      console.log("今日選ばれたテーマ:", strongestTheme.theme);
+      console.log("読み込まれた要約ルール:", configs.dailySummaryRules);
+
       // テーマに対応する要約ルールを取得
       const rules =
         configs.dailySummaryRules?.summary_rules || {};
