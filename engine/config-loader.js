@@ -52,7 +52,7 @@ export async function loadConfigs(basePath = "../config/") {
  * 設定ファイルの基本構造を確認する
  */
 export function validateConfigs(configs) {
-  const requiredKeys = [
+    const requiredKeys = [
     "signs",
     "planets",
     "aspects",
@@ -60,7 +60,8 @@ export function validateConfigs(configs) {
     "fortuneCategories",
     "scoringRules",
     "interpretationRules",
-    "planetCombinations"
+    "planetCombinations",
+    "dailySummaryRules"
   ];
 
   for (const key of requiredKeys) {
