@@ -7,7 +7,8 @@ const CONFIG_PATHS = {
   fortuneCategories: "fortune-categories.json",
   scoringRules: "scoring-rules.json",
   interpretationRules: "interpretation-rules.json",
-  planetCombinations: "planet-combinations.json"
+  planetCombinations: "planet-combinations.json",
+  dailySummaryRules: "daily-summary-rules.json"
 };
 
 /**
