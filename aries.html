@@ -379,7 +379,6 @@
     function renderDailyFortune(schedule) {
       const container = document.getElementById("dailyFortune");
       const themeMap = new Map();
-      let strongestAdvice = null;
 
       for (const block of schedule.blocks) {
         const advice =
@@ -387,25 +386,6 @@
             ?.advice?.[selectedCategory];
 
         if (!advice) continue;
-
-        const blockStrength = Math.max(
-          0,
-          ...(advice.themes || []).map(theme =>
-            typeof theme.influence === "number"
-              ? theme.influence
-              : 0
-          )
-        );
-
-        if (
-          !strongestAdvice ||
-          blockStrength > strongestAdvice.strength
-        ) {
-          strongestAdvice = {
-            strength: blockStrength,
-            action: advice.action
-          };
-        }
 
         for (const theme of advice.themes || []) {
           if (!theme.theme) continue;
@@ -428,7 +408,6 @@
 
       container.replaceChildren();
 
-      // 最も影響の強いテーマを1つだけ選ぶ
       const themes = Array.from(themeMap.values())
         .sort((a, b) => b.influence - a.influence);
 
@@ -442,6 +421,39 @@
 
       const strongestTheme = themes[0];
 
+      // テーマに対応する要約ルールを取得
+      const rules =
+        configs.dailySummaryRules?.summary_rules || {};
+
+      const matchedRule = Object.values(rules).find(
+        rule => rule.theme === strongestTheme.theme
+      );
+
+      // 専用ルールがあれば、その文章を表示
+      if (matchedRule) {
+        const paragraphs = [
+          matchedRule.opening,
+          matchedRule.guidance,
+          matchedRule.action
+        ];
+
+        for (const text of paragraphs) {
+          if (typeof text !== "string" || !text.trim()) continue;
+
+          const paragraph = document.createElement("p");
+          paragraph.style.margin = "0 0 9px";
+          paragraph.style.color = "#77717d";
+          paragraph.style.fontSize = "14px";
+          paragraph.style.lineHeight = "1.9";
+          paragraph.textContent = text;
+
+          container.appendChild(paragraph);
+        }
+
+        return;
+      }
+
+      // 専用ルールがないテーマは、従来の文章を表示
       const interpretation =
         typeof strongestTheme.interpretation === "string"
           ? strongestTheme.interpretation.trim()
@@ -452,7 +464,6 @@
           ? strongestTheme.opportunity.trim()
           : "";
 
-      // 今日の大切なポイント
       let opening = "";
 
       if (interpretation) {
@@ -468,11 +479,9 @@
           "今日は、自分の気持ちや身近な状況を大切にしたい日。";
       }
 
-      // 理由と行動を添える
       const paragraphs = [
         opening,
-        opportunity,
-        strongestAdvice?.action
+        opportunity
       ];
 
       const uniqueParagraphs = paragraphs
@@ -495,6 +504,7 @@
         container.appendChild(paragraph);
       }
     }
+
 
     // 今日を表示しているときだけ、現在時刻に該当する時間帯を表示
     function renderCurrentTimeFortune(schedule) {
