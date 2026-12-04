@@ -5,15 +5,27 @@
  * 8天体共通・逆行期間検出モジュール
  *
  * 依存:
+ * - Astronomy Engine
  * - PositionCalculator
  *
  * 対象:
  * Mercury, Venus, Mars, Jupiter,
  * Saturn, Uranus, Neptune, Pluto
+ *
+ * 機能:
+ * - 逆行・順行の判定
+ * - 逆行開始時刻の検出
+ * - 逆行終了時刻の検出
+ * - 切り替わり時刻の精密化
+ * - 指定期間の逆行期間一覧
  */
 
 (function (global) {
   "use strict";
+
+  // ==========================================
+  // 1. 設定
+  // ==========================================
 
   const PLANETS = [
     "mercury",
@@ -26,156 +38,473 @@
     "pluto"
   ];
 
-  // 黄経の変化量を計算（-180〜180度に正規化）
+  // 逆行・順行の切り替わりを探す間隔
+  const SCAN_INTERVAL_HOURS = 6;
+
+  // 速度計算に使用する前後の時間
+  const SPEED_INTERVAL_HOURS = 1;
+
+  // 切り替わり時刻の探索精度
+  const TIME_TOLERANCE_MS = 1000;
+
+  // ==========================================
+  // 2. 入力日時の正規化
+  // ==========================================
+
+  function normalizeDate(date) {
+    const result =
+      date instanceof Date
+        ? new Date(date.getTime())
+        : new Date(date);
+
+    if (Number.isNaN(result.getTime())) {
+      throw new Error("有効な日時を指定してください。");
+    }
+
+    return result;
+  }
+
+  // ==========================================
+  // 3. 黄経差を -180〜180度に正規化
+  // ==========================================
+
   function getAngleDifference(from, to) {
     return ((to - from + 540) % 360) - 180;
   }
 
-  // 指定日時の天体の黄経を取得
+  // ==========================================
+  // 4. 天体の黄経を取得
+  // ==========================================
+
   function getLongitude(planet, date) {
-    const position =
-      PositionCalculator.calculatePlanetPosition(
-        planet,
-        date
+    if (!PLANETS.includes(planet)) {
+      throw new Error(
+        `未対応の天体です: ${planet}`
       );
-
-    return position.longitude;
-  }
-
-  // 指定期間の逆行・順行状態を調べる
-  function detectDirection(
-    planet,
-    startDate,
-    endDate,
-    stepHours = 6
-  ) {
-    const start = new Date(startDate);
-    const end = new Date(endDate);
-
-    if (
-      Number.isNaN(start.getTime()) ||
-      Number.isNaN(end.getTime()) ||
-      start >= end
-    ) {
-      throw new Error("有効な計算期間を指定してください。");
     }
 
-    if (
-      !Number.isFinite(stepHours) ||
-      stepHours <= 0
-    ) {
-      throw new Error("stepHoursは正の数にしてください。");
-    }
-
-    const stepMilliseconds =
-      stepHours * 60 * 60 * 1000;
-
-    const samples = [];
-
-    let previousDate = start;
-    let previousLongitude = getLongitude(
-      planet,
-      previousDate
-    );
-
-    while (previousDate.getTime() < end.getTime()) {
-      const nextDate = new Date(
-        Math.min(
-          previousDate.getTime() + stepMilliseconds,
-          end.getTime()
-        )
-      );
-
-      const nextLongitude = getLongitude(
-        planet,
-        nextDate
-      );
-
-      const difference = getAngleDifference(
-        previousLongitude,
-        nextLongitude
-      );
-
-      const direction =
-        difference < 0 ? "retrograde" : "direct";
-
-      samples.push({
-        time: nextDate.toISOString(),
-        longitude: nextLongitude,
-        direction,
-        movement: difference
-      });
-
-      previousDate = nextDate;
-      previousLongitude = nextLongitude;
-    }
-
-    return samples;
-  }
-
-  // 逆行・順行の切り替わりを前後のサンプルから検出
-  function findDirectionChanges(samples) {
-    const changes = [];
-
-    for (let i = 1; i < samples.length; i++) {
-      const previous = samples[i - 1];
-      const current = samples[i];
-
-      if (previous.direction !== current.direction) {
-        changes.push({
-          from: previous.direction,
-          to: current.direction,
-          bracket_start_utc: previous.time,
-          bracket_end_utc: current.time
-        });
-      }
-    }
-
-    return changes;
-  }
-
-  // 8天体の逆行状態をまとめて検出
-  function detectAll(
-    startDate,
-    endDate,
-    stepHours = 6
-  ) {
     if (!global.PositionCalculator) {
       throw new Error(
         "PositionCalculatorが読み込まれていません。"
       );
     }
 
+    const position =
+      global.PositionCalculator.calculatePlanetPosition(
+        planet,
+        date
+      );
+
+    if (
+      !position ||
+      !Number.isFinite(position.longitude)
+    ) {
+      throw new Error(
+        `${planet}の黄経を取得できませんでした。`
+      );
+    }
+
+    return position.longitude;
+  }
+
+  // ==========================================
+  // 5. 天体の黄経移動速度を計算
+  // ==========================================
+
+  function calculateLongitudeSpeed(
+    planet,
+    date
+  ) {
+    const targetDate = normalizeDate(date);
+
+    const interval =
+      SPEED_INTERVAL_HOURS * 60 * 60 * 1000;
+
+    const beforeDate = new Date(
+      targetDate.getTime() - interval
+    );
+
+    const afterDate = new Date(
+      targetDate.getTime() + interval
+    );
+
+    const beforeLongitude = getLongitude(
+      planet,
+      beforeDate
+    );
+
+    const afterLongitude = getLongitude(
+      planet,
+      afterDate
+    );
+
+    const difference = getAngleDifference(
+      beforeLongitude,
+      afterLongitude
+    );
+
+    // 1日あたりの黄経移動量（度）
+    return difference / (
+      SPEED_INTERVAL_HOURS * 2 / 24
+    );
+  }
+
+  // ==========================================
+  // 6. 逆行・順行状態を判定
+  // ==========================================
+
+  function getDirection(planet, date) {
+    const speed = calculateLongitudeSpeed(
+      planet,
+      date
+    );
+
+    return {
+      direction:
+        speed < 0 ? "retrograde" : "direct",
+
+      speed_degrees_per_day: speed
+    };
+  }
+
+  // ==========================================
+  // 7. 速度の符号が変わる時刻を精密化
+  // ==========================================
+
+  function refineStationTime(
+    planet,
+    startDate,
+    endDate
+  ) {
+    let low = normalizeDate(startDate).getTime();
+    let high = normalizeDate(endDate).getTime();
+
+    let lowSpeed = calculateLongitudeSpeed(
+      planet,
+      new Date(low)
+    );
+
+    let highSpeed = calculateLongitudeSpeed(
+      planet,
+      new Date(high)
+    );
+
+    if (
+      lowSpeed === 0 ||
+      highSpeed === 0 ||
+      Math.sign(lowSpeed) === Math.sign(highSpeed)
+    ) {
+      throw new Error(
+        "逆行・順行の切り替わりを挟む区間ではありません。"
+      );
+    }
+
+    while (high - low > TIME_TOLERANCE_MS) {
+      const middle = Math.floor(
+        (low + high) / 2
+      );
+
+      const middleSpeed =
+        calculateLongitudeSpeed(
+          planet,
+          new Date(middle)
+        );
+
+      if (middleSpeed === 0) {
+        low = middle;
+        high = middle;
+        break;
+      }
+
+      if (
+        Math.sign(middleSpeed) ===
+        Math.sign(lowSpeed)
+      ) {
+        low = middle;
+        lowSpeed = middleSpeed;
+      } else {
+        high = middle;
+        highSpeed = middleSpeed;
+      }
+    }
+
+    const estimatedTime = Math.floor(
+      (low + high) / 2
+    );
+
+    const before = getDirection(
+      planet,
+      new Date(estimatedTime - 60000)
+    );
+
+    const after = getDirection(
+      planet,
+      new Date(estimatedTime + 60000)
+    );
+
+    return {
+      time_utc: new Date(
+        estimatedTime
+      ).toISOString(),
+
+      bracket_start_utc: new Date(
+        low
+      ).toISOString(),
+
+      bracket_end_utc: new Date(
+        high
+      ).toISOString(),
+
+      from: before.direction,
+      to: after.direction
+    };
+  }
+
+  // ==========================================
+  // 8. 指定期間の逆行・順行切り替わりを検出
+  // ==========================================
+
+  function findStationEvents(
+    planet,
+    startDate,
+    endDate
+  ) {
+    const start = normalizeDate(startDate);
+    const end = normalizeDate(endDate);
+
+    if (start >= end) {
+      throw new Error(
+        "開始日時は終了日時より前にしてください。"
+      );
+    }
+
+    const step =
+      SCAN_INTERVAL_HOURS * 60 * 60 * 1000;
+
+    const events = [];
+
+    let previousTime = start.getTime();
+
+    let previousSpeed =
+      calculateLongitudeSpeed(
+        planet,
+        new Date(previousTime)
+      );
+
+    while (previousTime < end.getTime()) {
+      const currentTime = Math.min(
+        previousTime + step,
+        end.getTime()
+      );
+
+      const currentSpeed =
+        calculateLongitudeSpeed(
+          planet,
+          new Date(currentTime)
+        );
+
+      const directionChanged =
+        Math.sign(previousSpeed) !==
+        Math.sign(currentSpeed);
+
+      if (directionChanged) {
+        const event = refineStationTime(
+          planet,
+          new Date(previousTime),
+          new Date(currentTime)
+        );
+
+        events.push({
+          ...event,
+          type:
+            event.to === "retrograde"
+              ? "retrograde_start"
+              : "retrograde_end"
+        });
+      }
+
+      previousTime = currentTime;
+      previousSpeed = currentSpeed;
+    }
+
+    return events;
+  }
+
+  // ==========================================
+  // 9. 逆行期間を組み立てる
+  // ==========================================
+
+  function buildRetrogradePeriods(
+    planet,
+    startDate,
+    endDate,
+    events
+  ) {
+    const start = normalizeDate(startDate);
+    const end = normalizeDate(endDate);
+
+    const startState = getDirection(
+      planet,
+      start
+    );
+
+    let isRetrograde =
+      startState.direction === "retrograde";
+
+    let periodStart = isRetrograde
+      ? start.toISOString()
+      : null;
+
+    const periods = [];
+
+    for (const event of events) {
+      if (event.type === "retrograde_start") {
+        if (!isRetrograde) {
+          isRetrograde = true;
+          periodStart = event.time_utc;
+        }
+      } else if (
+        event.type === "retrograde_end"
+      ) {
+        if (isRetrograde) {
+          periods.push({
+            planet,
+            start_utc: periodStart,
+            end_utc: event.time_utc,
+            start_type:
+              periodStart === start.toISOString()
+                ? "already_in_progress"
+                : "detected",
+            end_type: "detected"
+          });
+
+          isRetrograde = false;
+          periodStart = null;
+        }
+      }
+    }
+
+    if (isRetrograde) {
+      periods.push({
+        planet,
+        start_utc: periodStart,
+        end_utc: end.toISOString(),
+        start_type:
+          periodStart === start.toISOString()
+            ? "already_in_progress"
+            : "detected",
+        end_type: "continues_after_period"
+      });
+    }
+
+    return periods;
+  }
+
+  // ==========================================
+  // 10. 1天体の逆行情報を取得
+  // ==========================================
+
+  function detectPlanet(
+    planet,
+    startDate,
+    endDate
+  ) {
+    if (!PLANETS.includes(planet)) {
+      throw new Error(
+        `未対応の天体です: ${planet}`
+      );
+    }
+
+    const start = normalizeDate(startDate);
+    const end = normalizeDate(endDate);
+
+    if (start >= end) {
+      throw new Error(
+        "開始日時は終了日時より前にしてください。"
+      );
+    }
+
+    const events = findStationEvents(
+      planet,
+      start,
+      end
+    );
+
+    const periods = buildRetrogradePeriods(
+      planet,
+      start,
+      end,
+      events
+    );
+
+    const currentState = getDirection(
+      planet,
+      new Date()
+    );
+
+    return {
+      planet,
+
+      current_direction:
+        currentState.direction,
+
+      current_speed_degrees_per_day:
+        currentState.speed_degrees_per_day,
+
+      retrograde_periods: periods,
+
+      direction_changes: events
+    };
+  }
+
+  // ==========================================
+  // 11. 8天体すべてを検出
+  // ==========================================
+
+  function detectAll(
+    startDate,
+    endDate
+  ) {
+    const start = normalizeDate(startDate);
+    const end = normalizeDate(endDate);
+
+    if (start >= end) {
+      throw new Error(
+        "開始日時は終了日時より前にしてください。"
+      );
+    }
+
     const results = {};
 
     for (const planet of PLANETS) {
-      const samples = detectDirection(
+      results[planet] = detectPlanet(
         planet,
-        startDate,
-        endDate,
-        stepHours
+        start,
+        end
       );
-
-      results[planet] = {
-        samples,
-        direction_changes:
-          findDirectionChanges(samples)
-      };
     }
 
     return {
-      start_utc: new Date(startDate).toISOString(),
-      end_utc: new Date(endDate).toISOString(),
-      step_hours: stepHours,
+      start_utc: start.toISOString(),
+      end_utc: end.toISOString(),
+
       planets: results
     };
   }
 
+  // ==========================================
+  // 12. 外部公開API
+  // ==========================================
+
   global.RetrogradeDetector = Object.freeze({
     detectAll,
-    detectDirection,
-    findDirectionChanges,
-    planets: Object.freeze(PLANETS.slice())
+    detectPlanet,
+    getDirection,
+    calculateLongitudeSpeed,
+
+    planets: Object.freeze(
+      PLANETS.slice()
+    )
   });
 
 })(window);
