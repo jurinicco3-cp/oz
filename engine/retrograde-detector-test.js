@@ -529,13 +529,14 @@ function testYearBoundary() {
 
   return results;
 }
-
- global.RetrogradeDetectorTest =
+  
+global.RetrogradeDetectorTest =
   Object.freeze({
     runTest,
     compareMercuryReference,
     compareOtherPlanetReferences,
-    compareSpeedIntervals
+    compareSpeedIntervals,
+    testYearBoundary
   });
 
 })(window);
