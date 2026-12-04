@@ -170,7 +170,7 @@
   // ==========================================
   // 7. 速度の符号が変わる時刻を精密化
   // ==========================================
-
+  
   function refineStationTime(
     planet,
     startDate,
@@ -178,17 +178,17 @@
   ) {
     let low = normalizeDate(startDate).getTime();
     let high = normalizeDate(endDate).getTime();
-
+  
     let lowSpeed = calculateLongitudeSpeed(
       planet,
       new Date(low)
     );
-
+  
     let highSpeed = calculateLongitudeSpeed(
       planet,
       new Date(high)
     );
-
+  
     if (
       lowSpeed === 0 ||
       highSpeed === 0 ||
@@ -198,28 +198,23 @@
         "逆行・順行の切り替わりを挟む区間ではありません。"
       );
     }
-
+  
+    // 速度の符号が変わる時刻を1秒以内まで絞り込む
     while (high - low > TIME_TOLERANCE_MS) {
-      const middle = Math.floor(
-        (low + high) / 2
+      const middle = Math.floor((low + high) / 2);
+  
+      const middleSpeed = calculateLongitudeSpeed(
+        planet,
+        new Date(middle)
       );
-
-      const middleSpeed =
-        calculateLongitudeSpeed(
-          planet,
-          new Date(middle)
-        );
-
+  
       if (middleSpeed === 0) {
         low = middle;
         high = middle;
         break;
       }
-
-      if (
-        Math.sign(middleSpeed) ===
-        Math.sign(lowSpeed)
-      ) {
+  
+      if (Math.sign(middleSpeed) === Math.sign(lowSpeed)) {
         low = middle;
         lowSpeed = middleSpeed;
       } else {
@@ -227,38 +222,41 @@
         highSpeed = middleSpeed;
       }
     }
-
-    const estimatedTime = Math.floor(
-      (low + high) / 2
-    );
-
+  
+    const estimatedTime = Math.floor((low + high) / 2);
+  
+    // 切り替わり時刻の前後24時間で方向を判定する
+    const CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000;
+  
     const before = getDirection(
       planet,
-      new Date(estimatedTime - 60000)
+      new Date(estimatedTime - CHECK_INTERVAL_MS)
     );
-
+  
     const after = getDirection(
       planet,
-      new Date(estimatedTime + 60000)
+      new Date(estimatedTime + CHECK_INTERVAL_MS)
     );
-
+  
+    // 実際に方向が変わっていなければイベントにしない
+    if (before.direction === after.direction) {
+      throw new Error(
+        `${planet}の方向転換を確認できませんでした。`
+      );
+    }
+  
     return {
-      time_utc: new Date(
-        estimatedTime
-      ).toISOString(),
-
-      bracket_start_utc: new Date(
-        low
-      ).toISOString(),
-
-      bracket_end_utc: new Date(
-        high
-      ).toISOString(),
-
+      time_utc: new Date(estimatedTime).toISOString(),
+  
+      bracket_start_utc: new Date(low).toISOString(),
+  
+      bracket_end_utc: new Date(high).toISOString(),
+  
       from: before.direction,
       to: after.direction
     };
   }
+
 
   // ==========================================
   // 8. 指定期間の逆行・順行切り替わりを検出
