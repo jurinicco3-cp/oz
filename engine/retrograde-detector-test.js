@@ -498,6 +498,37 @@
 
     return comparisons;
   }
+// 年またぎの逆行期間テスト
+function testYearBoundary() {
+  const start = new Date("2026-12-01T00:00:00Z");
+  const end = new Date("2027-05-01T00:00:00Z");
+
+  const planets = ["jupiter", "uranus"];
+  const results = [];
+
+  for (const planet of planets) {
+    const result = RetrogradeDetector.detectPlanet(
+      planet,
+      start,
+      end
+    );
+
+    for (const period of result.periods) {
+      results.push({
+        planet,
+        start_utc: period.start_utc,
+        end_utc: period.end_utc,
+        start_type: period.start_type,
+        end_type: period.end_type
+      });
+    }
+  }
+
+  console.log("年またぎの逆行期間テスト");
+  console.table(results);
+
+  return results;
+}
 
  global.RetrogradeDetectorTest =
   Object.freeze({
