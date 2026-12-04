@@ -295,9 +295,86 @@
     return report;
   }
 
-  global.RetrogradeDetectorTest =
+    // 外部基準時刻との比較テスト（水星）
+  function compareMercuryReference() {
+    const reference = [
+      {
+        time: "2027-02-09T17:36:00Z",
+        type: "retrograde_start"
+      },
+      {
+        time: "2027-03-03T12:35:00Z",
+        type: "retrograde_end"
+      },
+      {
+        time: "2027-06-10T18:19:00Z",
+        type: "retrograde_start"
+      },
+      {
+        time: "2027-07-04T19:40:00Z",
+        type: "retrograde_end"
+      },
+      {
+        time: "2027-10-07T14:40:00Z",
+        type: "retrograde_start"
+      },
+      {
+        time: "2027-10-28T14:10:00Z",
+        type: "retrograde_end"
+      }
+    ];
+
+    const result = RetrogradeDetector.detectPlanet(
+      "mercury",
+      TEST_START,
+      TEST_END
+    );
+
+    const comparisons = [];
+
+    for (const ref of reference) {
+      const actual = result.direction_changes.find(
+        event => event.type === ref.type &&
+          Math.abs(
+            new Date(event.time_utc).getTime() -
+            new Date(ref.time).getTime()
+          ) < 24 * 60 * 60 * 1000
+      );
+
+      if (!actual) {
+        comparisons.push({
+          type: ref.type,
+          reference_utc: ref.time,
+          result: "NOT_FOUND"
+        });
+        continue;
+      }
+
+      const differenceMinutes =
+        (
+          new Date(actual.time_utc).getTime() -
+          new Date(ref.time).getTime()
+        ) / 60000;
+
+      comparisons.push({
+        type: ref.type,
+        reference_utc: ref.time,
+        app_utc: actual.time_utc,
+        difference_minutes:
+          Number(differenceMinutes.toFixed(2))
+      });
+    }
+
+    console.log("水星・外部基準時刻との比較");
+    console.table(comparisons);
+
+    return comparisons;
+  }
+
+    global.RetrogradeDetectorTest =
     Object.freeze({
-      runTest
+      runTest,
+      compareMercuryReference
     });
 
 })(window);
