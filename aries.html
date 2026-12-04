@@ -420,6 +420,9 @@
 
       const strongestTheme = themes[0];
 
+      console.log("選ばれたテーマ:", strongestTheme.theme);
+      console.log("一致したルール:", Object.values(configs.dailySummaryRules || {}).find(rule => rule.theme === strongestTheme.theme));
+
       // JSONから選ばれたテーマに対応するルールを取得
       const rules = configs.dailySummaryRules || {};
       const matchedRule = Object.values(rules).find(
