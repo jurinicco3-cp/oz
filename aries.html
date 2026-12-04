@@ -425,9 +425,12 @@
 
       // JSONから選ばれたテーマに対応するルールを取得
       const rules = configs.dailySummaryRules || {};
-      const matchedRule = Object.values(rules).find(
-        rule => rule.theme === strongestTheme.theme
-      );
+      const planetKey = strongestTheme.planets
+      .map(planet => planet.toLowerCase())
+      .sort()
+      .join("_");
+    
+      const matchedRule = rules[planetKey];
 
       if (matchedRule) {
         const paragraphs = [
