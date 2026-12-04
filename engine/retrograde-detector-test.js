@@ -371,10 +371,87 @@
     return comparisons;
   }
 
-    global.RetrogradeDetectorTest =
+      // 水星以外の惑星・外部基準時刻との比較
+  function compareOtherPlanetReferences() {
+    const references = {
+      mars: [
+        { time: "2027-01-10T13:01:00Z", type: "retrograde_start" },
+        { time: "2027-04-01T14:11:00Z", type: "retrograde_end" }
+      ],
+      jupiter: [
+        { time: "2027-04-13T02:13:00Z", type: "retrograde_end" }
+      ],
+      saturn: [
+        { time: "2027-08-09T17:52:00Z", type: "retrograde_start" },
+        { time: "2027-12-24T02:50:00Z", type: "retrograde_end" }
+      ],
+      uranus: [
+        { time: "2027-02-08T12:23:00Z", type: "retrograde_end" },
+        { time: "2027-09-15T09:15:00Z", type: "retrograde_start" }
+      ],
+      neptune: [
+        { time: "2027-07-09T22:50:00Z", type: "retrograde_start" },
+        { time: "2027-12-15T09:43:00Z", type: "retrograde_end" }
+      ],
+      pluto: [
+        { time: "2027-05-08T12:15:00Z", type: "retrograde_start" },
+        { time: "2027-10-18T03:51:00Z", type: "retrograde_end" }
+      ]
+    };
+
+    const comparisons = [];
+
+    for (const planet of Object.keys(references)) {
+      const result = RetrogradeDetector.detectPlanet(
+        planet,
+        TEST_START,
+        TEST_END
+      );
+
+      for (const ref of references[planet]) {
+        const actual = result.direction_changes.find(event =>
+          event.type === ref.type &&
+          Math.abs(
+            new Date(event.time_utc).getTime() -
+            new Date(ref.time).getTime()
+          ) < 24 * 60 * 60 * 1000
+        );
+
+        if (!actual) {
+          comparisons.push({
+            planet,
+            type: ref.type,
+            reference_utc: ref.time,
+            result: "NOT_FOUND"
+          });
+          continue;
+        }
+
+        const differenceMinutes =
+          (new Date(actual.time_utc).getTime() -
+           new Date(ref.time).getTime()) / 60000;
+
+        comparisons.push({
+          planet,
+          type: ref.type,
+          reference_utc: ref.time,
+          app_utc: actual.time_utc,
+          difference_minutes: Number(differenceMinutes.toFixed(2))
+        });
+      }
+    }
+
+    console.log("水星以外の惑星・外部基準時刻との比較");
+    console.table(comparisons);
+
+    return comparisons;
+  }
+
+  global.RetrogradeDetectorTest =
     Object.freeze({
       runTest,
-      compareMercuryReference
+      compareMercuryReference,
+      compareOtherPlanetReferences
     });
 
 })(window);
