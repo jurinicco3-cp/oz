@@ -373,7 +373,7 @@
 
     // 速度計算の時間間隔を比較するテスト（冥王星）
   function compareSpeedIntervals() {
-    const planet = "pluto";
+    const planet = "mercury";
     const intervals = [0.5, 1, 2, 3];
 
     const testDate = new Date("2027-05-09T12:22:30Z");
