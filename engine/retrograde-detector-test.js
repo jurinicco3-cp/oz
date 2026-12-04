@@ -371,6 +371,58 @@
     return comparisons;
   }
 
+    // 速度計算の時間間隔を比較するテスト（冥王星）
+  function compareSpeedIntervals() {
+    const planet = "pluto";
+    const intervals = [0.5, 1, 2, 3];
+
+    const testDate = new Date("2027-05-08T12:22:30Z");
+
+    const rows = [];
+
+    for (const hours of intervals) {
+      const intervalMs = hours * 60 * 60 * 1000;
+
+      const before = new Date(
+        testDate.getTime() - intervalMs
+      );
+
+      const after = new Date(
+        testDate.getTime() + intervalMs
+      );
+
+      const beforePosition =
+        PositionCalculator.calculatePlanetPosition(
+          planet,
+          before
+        );
+
+      const afterPosition =
+        PositionCalculator.calculatePlanetPosition(
+          planet,
+          after
+        );
+
+      let difference =
+        afterPosition.longitude - beforePosition.longitude;
+
+      if (difference > 180) difference -= 360;
+      if (difference < -180) difference += 360;
+
+      const speed = difference / (hours * 2 / 24);
+
+      rows.push({
+        interval_hours: hours,
+        speed_degrees_per_day: speed
+      });
+    }
+
+    console.log("冥王星・速度計算間隔の比較");
+    console.table(rows);
+
+    return rows;
+  }
+
       // 水星以外の惑星・外部基準時刻との比較
   function compareOtherPlanetReferences() {
     const references = {
@@ -447,11 +499,12 @@
     return comparisons;
   }
 
-  global.RetrogradeDetectorTest =
-    Object.freeze({
-      runTest,
-      compareMercuryReference,
-      compareOtherPlanetReferences
-    });
+ global.RetrogradeDetectorTest =
+  Object.freeze({
+    runTest,
+    compareMercuryReference,
+    compareOtherPlanetReferences,
+    compareSpeedIntervals
+  });
 
 })(window);
