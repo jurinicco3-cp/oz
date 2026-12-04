@@ -376,7 +376,7 @@
     const planet = "pluto";
     const intervals = [0.5, 1, 2, 3];
 
-    const testDate = new Date("2027-05-07T12:22:30Z");
+    const testDate = new Date("2027-05-09T12:22:30Z");
 
     const rows = [];
 
