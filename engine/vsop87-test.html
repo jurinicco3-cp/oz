@@ -25,7 +25,8 @@
 </head>
 <body>
   <h1>海王星の逆行時刻比較</h1>
-  <p>2026年の逆行開始・終了時刻を比較します。</p>
+  <p>VSOP87CとAstronomy Engineの逆行時刻を比較します。</p>
+
   <button id="runButton">比較テストを実行</button>
   <pre id="output">実行待ち...</pre>
 
@@ -68,6 +69,75 @@
       return Math.sqrt(x*x + y*y + z*z);
     }
 
+    // J2000平均黄道座標から日付の平均黄道座標へ変換
+    function rotateJ2000ToDate(x, y, z, date) {
+      const arcsecToRad = Math.PI / (180 * 3600);
+
+      const tt = Astronomy.MakeTime(date).tt;
+      const jd = tt + 2451545.0;
+      const T = (jd - 2451545.0) / 36525;
+
+      const zeta =
+        (2306.083227 * T +
+         0.2988499 * T * T +
+         0.01801828 * T * T * T) * arcsecToRad;
+
+      const zAngle =
+        (2306.077181 * T +
+         1.0927348 * T * T +
+         0.01826837 * T * T * T) * arcsecToRad;
+
+      const theta =
+        (2004.191903 * T -
+         0.4294934 * T * T -
+         0.04182264 * T * T * T) * arcsecToRad;
+
+      const eps0 = 84381.406 * arcsecToRad;
+
+      const eps =
+        (84381.406 -
+         46.836769 * T -
+         0.0001831 * T * T +
+         0.00200340 * T * T * T -
+         0.000000576 * T ** 4 -
+         0.0000000434 * T ** 5) * arcsecToRad;
+
+      // 黄道から赤道へ
+      const x0 = x;
+      const y0 = Math.cos(eps0) * y - Math.sin(eps0) * z;
+      const z0 = Math.sin(eps0) * y + Math.cos(eps0) * z;
+
+      // J2000赤道から日付の赤道へ
+      const cz = Math.cos(zAngle);
+      const sz = Math.sin(zAngle);
+      const czeta = Math.cos(zeta);
+      const szeta = Math.sin(zeta);
+      const ct = Math.cos(theta);
+      const st = Math.sin(theta);
+
+      const x1 =
+        (cz * ct * czeta - sz * szeta) * x0 +
+        (cz * ct * szeta + sz * czeta) * y0 +
+        cz * st * z0;
+
+      const y1 =
+        (-sz * ct * czeta - cz * szeta) * x0 +
+        (-sz * ct * szeta + cz * czeta) * y0 -
+        sz * st * z0;
+
+      const z1 =
+        -st * czeta * x0 -
+        st * szeta * y0 +
+        ct * z0;
+
+      // 日付の赤道から日付の平均黄道へ
+      return {
+        x: x1,
+        y: Math.cos(eps) * y1 + Math.sin(eps) * z1,
+        z: -Math.sin(eps) * y1 + Math.cos(eps) * z1
+      };
+    }
+
     // VSOP87Cによる光行時間補正付き地心黄経
     function vsopLongitude(date) {
       const time = Astronomy.MakeTime(date);
@@ -86,21 +156,26 @@
 
       const body = positions.neptune;
 
-      return longitude({
-        x: body.x - earth.x,
-        y: body.y - earth.y,
-        z: body.z - earth.z
-      });
+      const dateVector = rotateJ2000ToDate(
+        body.x - earth.x,
+        body.y - earth.y,
+        body.z - earth.z,
+        date
+      );
+
+      return longitude(dateVector);
     }
 
     // Astronomy Engineによる地心黄経
     function astronomyLongitude(date) {
       const time = Astronomy.MakeTime(date);
+
       const vector = Astronomy.GeoVector(
         Astronomy.Body.Neptune,
         time,
         true
       );
+
       return Astronomy.Ecliptic(vector).elon;
     }
 
@@ -108,6 +183,7 @@
       const before = new Date(
         date.getTime() - SPEED_INTERVAL
       );
+
       const after = new Date(
         date.getTime() + SPEED_INTERVAL
       );
@@ -122,11 +198,9 @@
       let low = start;
       let high = end;
 
-      const lowSpeed = calculateSpeed(
-        getLongitude, low
+      const directionBefore = Math.sign(
+        calculateSpeed(getLongitude, low)
       );
-
-      const directionBefore = Math.sign(lowSpeed);
 
       while (high.getTime() - low.getTime() > TOLERANCE) {
         const middle = new Date(
@@ -134,7 +208,8 @@
         );
 
         const speed = calculateSpeed(
-          getLongitude, middle
+          getLongitude,
+          middle
         );
 
         if (Math.sign(speed) === directionBefore) {
@@ -160,9 +235,10 @@
 
       return {
         date: station,
-        type: beforeSpeed > 0 && afterSpeed < 0
-          ? "逆行開始"
-          : "逆行終了"
+        type:
+          beforeSpeed > 0 && afterSpeed < 0
+            ? "逆行開始"
+            : "逆行終了"
       };
     }
 
@@ -171,9 +247,11 @@
       const end = new Date("2027-01-01T00:00:00Z");
 
       const events = [];
+
       let previousDate = start;
       let previousSpeed = calculateSpeed(
-        getLongitude, previousDate
+        getLongitude,
+        previousDate
       );
 
       for (
@@ -183,7 +261,8 @@
       ) {
         const currentDate = new Date(t);
         const currentSpeed = calculateSpeed(
-          getLongitude, currentDate
+          getLongitude,
+          currentDate
         );
 
         if (
@@ -206,6 +285,16 @@
       return events;
     }
 
+    function formatEvents(events) {
+      return events.map(event => ({
+        種類: event.type,
+        UTC: event.date.toISOString(),
+        JST: new Date(
+          event.date.getTime() + 9 * HOUR
+        ).toISOString().replace("Z", "+09:00")
+      }));
+    }
+
     button.addEventListener("click", () => {
       output.textContent = "計算中...";
 
@@ -213,74 +302,31 @@
         const vsopEvents = findStations(vsopLongitude);
         const aeEvents = findStations(astronomyLongitude);
 
-        function format(events) {
-          return events.map(event => ({
-            種類: event.type,
-            UTC: event.date.toISOString(),
-            JST: new Date(
-              event.date.getTime() + 9 * HOUR
-            ).toISOString().replace("Z", "+09:00")
-          }));
-        }
-
         const result = {
-          VSOP87C: format(vsopEvents),
-          AstronomyEngine: format(aeEvents)
+          VSOP87C_日付平均黄道変換あり:
+            formatEvents(vsopEvents),
+
+          AstronomyEngine:
+            formatEvents(aeEvents)
         };
 
         output.textContent =
           JSON.stringify(result, null, 2) +
-          "\n\n注意：両者の座標基準や補正条件は完全には一致していません。" +
-          "\nこの結果は暫定比較であり、精度の優劣を確定するものではありません。";
+          "\n\n注意：VSOP87C側は日付平均黄道への変換を行っています。" +
+          "\nAstronomy Engine側は真黄道を使用しています。" +
+          "\n章動などの補正条件が異なるため、まだ暫定比較です。";
 
         console.log("逆行時刻比較:", result);
 
       } catch (error) {
         output.textContent =
           "エラー:\n" + error.message;
+
         console.error(error);
       }
     });
   </script>
-  <script>
-function rotateJ2000ToDate(x, y, z, date) {
-  const jd = date.getTime() / 86400000 + 2440587.5;
-  const T = (jd - 2451545.0) / 36525;
-
-  const arcsecToRad = Math.PI / (180 * 3600);
-
-  const zeta =
-    (2306.2181 * T +
-     0.30188 * T * T +
-     0.017998 * T * T * T) * arcsecToRad;
-
-  const theta =
-    (2004.3109 * T -
-     0.42665 * T * T -
-     0.041833 * T * T * T) * arcsecToRad;
-
-  const zAngle =
-    (2306.2181 * T +
-     1.09468 * T * T +
-     0.018203 * T * T * T) * arcsecToRad;
-
-  const A = Math.cos(zeta) * x + Math.sin(zeta) * y;
-  const B = -Math.sin(zeta) * x + Math.cos(zeta) * y;
-
-  const C =
-    Math.cos(theta) * A -
-    Math.sin(theta) * z;
-
-  const D =
-    Math.sin(theta) * A +
-    Math.cos(theta) * z;
-
-  return {
-    x: Math.cos(zAngle) * C + Math.sin(zAngle) * B,
-    y: -Math.sin(zAngle) * C + Math.cos(zAngle) * B,
-    z: D
-  };
-}
-</script>
+</body>
+</html>
 </body>
 </html>
