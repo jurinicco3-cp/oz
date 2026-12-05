@@ -1,1 +1,78 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VSOP87 動作確認</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    button {
+      padding: 10px 18px;
+      cursor: pointer;
+    }
+    pre {
+      background: #f3f3f3;
+      padding: 15px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <h1>VSOP87 動作確認</h1>
+
+  <p>JavaScript版VSOP87の読み込みテスト</p>
+
+  <button id="runButton">計算テストを実行</button>
+
+  <pre id="output">まだ実行していません。</pre>
+
+  <script type="module">
+    const output = document.getElementById("output");
+    const button = document.getElementById("runButton");
+
+    button.addEventListener("click", async () => {
+      output.textContent = "VSOP87を読み込んでいます...";
+
+      try {
+        const module = await import(
+          "https://esm.sh/vsop87@1.0.5/dist/vsop87c"
+        );
+
+        const vsop87c = module.default;
+
+        if (typeof vsop87c !== "function") {
+          throw new Error("VSOP87の関数を取得できませんでした。");
+        }
+
+        // J2000.0（2000年1月1日12時）
+        const julianDate = 2451545.0;
+
+        const coordinates = vsop87c(julianDate);
+
+        output.textContent =
+          "VSOP87 読み込み成功！\n\n" +
+          "計算日時：J2000.0\n" +
+          "ユリウス日：" + julianDate + "\n\n" +
+          "戻り値の型：" + typeof coordinates + "\n\n" +
+          "天体データ：\n" +
+          JSON.stringify(coordinates, null, 2);
+
+        console.log("VSOP87計算結果:", coordinates);
+
+      } catch (error) {
+        output.textContent =
+          "エラーが発生しました。\n\n" +
+          error.message;
+
+        console.error(error);
+      }
+    });
+  </script>
+</body>
+</html>
