@@ -213,6 +213,13 @@ function vsop87cLongitude(date) {
     neptuneJ2000
   );
 
+  console.log("変換前の海王星:", positions.neptune);
+console.log("変換後の海王星:", neptuneAtObservation);
+console.log("座標変換後の差:", distance(
+  positions.neptune,
+  neptuneAtObservation
+));
+
   // 同じ座標基準で地球との差を計算
   const geocentric = {
     x: neptuneAtObservation.x - earth.x,
