@@ -691,6 +691,45 @@ function equatorialJ2000Longitude(vector) {
   };
 }
 
+    function compareHeliocentricVSOP87A(date) {
+  const time = Astronomy.MakeTime(date);
+  const jd = time.tt + 2451545.0;
+
+  const positions = vsop87a(jd);
+
+  const bodies = ["earth", "neptune"];
+  const result = {};
+
+  for (const body of bodies) {
+    const vsop = eclipticToEquatorialJ2000(
+      positions[body]
+    );
+
+    const astronomy = Astronomy.HelioVector(
+      body === "earth"
+        ? Astronomy.Body.Earth
+        : Astronomy.Body.Neptune,
+      time
+    );
+
+    result[body] = {
+      VSOP87A_AU: vsop,
+      AstronomyEngine_AU: {
+        x: astronomy.x,
+        y: astronomy.y,
+        z: astronomy.z
+      },
+      差_AU: Math.hypot(
+        vsop.x - astronomy.x,
+        vsop.y - astronomy.y,
+        vsop.z - astronomy.z
+      )
+    };
+  }
+
+  return result;
+}
+
     function compareAberrationSpeeds(date) {
   const interval = HOUR;
 
@@ -984,6 +1023,11 @@ const aeNoLightEvents = findStations(
     new Date("2026-07-07T10:00:00Z")
   );
 
+        const heliocentricComparison =
+  compareHeliocentricVSOP87A(
+    new Date("2026-07-07T11:21:00Z")
+  );
+
                 const speedComparisons = [
   compareSpeeds(new Date("2026-07-07T05:42:00Z")),
   compareSpeeds(new Date("2026-07-07T05:50:00Z")),
@@ -1030,7 +1074,9 @@ AstronomyEngine_光行時間補正なし: aeNoLightEvents,
           逆行開始前後の速度比較:
             speedComparisons,
 
-                          光行差補正後の速度比較: aberrationSpeedComparison
+                          光行差補正後の速度比較: aberrationSpeedComparison,
+
+                          太陽中心位置の比較: heliocentricComparison
         };
 
         
