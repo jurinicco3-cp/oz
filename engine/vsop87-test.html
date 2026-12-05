@@ -86,180 +86,207 @@
       return Math.sqrt(x*x + y*y + z*z);
     }
 
-    
-// VSOP87AのJ2000座標を、日付の平均黄道座標へ変換する行列
-function getVSOP87DateMatrix(jd) {
-  const T = (jd - 2451545.0) / 365250;
-  const xi = 0.243817483530 * T;
+    // VSOP87AのJ2000座標を日付の平均黄道座標へ変換する行列
+    function getVSOP87DateMatrix(jd) {
+      const T = (jd - 2451545.0) / 365250;
+      const xi = 0.243817483530 * T;
 
-  const sinXi = Math.sin(xi);
-  const cosXi = Math.cos(xi);
+      const sinXi = Math.sin(xi);
+      const cosXi = Math.cos(xi);
 
-  const coefficients = {
-    s11: [0, 0, -538867722, -270670, 1138205, 8604, -813],
-    c11: [1e12, 0, -20728, -19147, -149390, -34, 617],
-    s12: [-1e12, 0, 2575043, -56157, 140001, 383, -613],
-    c12: [0, 0, -539329786, -479046, 1144883, 8884, -830],
-    s13: [0, 2269380040, -24745348, -2422542, 78247, -468, -134],
-    c13: [0, -203607820, -94040878, 2307025, 37729, -4862, 25],
-    a31: [0, 203607820, 94040878, -1083606, -50218, 929, 11],
-    a32: [0, 2269380040, -24745348, -2532307, 27473, 643, -1],
-    a33: [1e12, 0, -2595771, 37009, 1236, -13, 0]
-  };
+      const coefficients = {
+        s11: [0, 0, -538867722, -270670, 1138205, 8604, -813],
+        c11: [1e12, 0, -20728, -19147, -149390, -34, 617],
+        s12: [-1e12, 0, 2575043, -56157, 140001, 383, -613],
+        c12: [0, 0, -539329786, -479046, 1144883, 8884, -830],
+        s13: [0, 2269380040, -24745348, -2422542, 78247, -468, -134],
+        c13: [0, -203607820, -94040878, 2307025, 37729, -4862, 25],
+        a31: [0, 203607820, 94040878, -1083606, -50218, 929, 11],
+        a32: [0, 2269380040, -24745348, -2532307, 27473, 643, -1],
+        a33: [1e12, 0, -2595771, 37009, 1236, -13, 0]
+      };
 
-  function polynomial(values) {
-    let result = 0;
+      function polynomial(values) {
+        let result = 0;
 
-    for (let i = values.length - 1; i >= 0; i--) {
-      result = result * T + values[i];
+        for (let i = values.length - 1; i >= 0; i--) {
+          result = result * T + values[i];
+        }
+
+        return result * 1e-12;
+      }
+
+      const s11 = polynomial(coefficients.s11);
+      const c11 = polynomial(coefficients.c11);
+      const s12 = polynomial(coefficients.s12);
+      const c12 = polynomial(coefficients.c12);
+      const s13 = polynomial(coefficients.s13);
+      const c13 = polynomial(coefficients.c13);
+
+      return [
+        [
+          s11 * sinXi + c11 * cosXi,
+          s12 * sinXi + c12 * cosXi,
+          s13 * sinXi + c13 * cosXi
+        ],
+        [
+          c11 * sinXi - s11 * cosXi,
+          c12 * sinXi - s12 * cosXi,
+          c13 * sinXi - s13 * cosXi
+        ],
+        [
+          polynomial(coefficients.a31),
+          polynomial(coefficients.a32),
+          polynomial(coefficients.a33)
+        ]
+      ];
     }
 
-    return result * 1e-12;
-  }
+    // 3次元ベクトルに行列を適用
+    function applyMatrix(matrix, vector) {
+      return {
+        x:
+          matrix[0][0] * vector.x +
+          matrix[0][1] * vector.y +
+          matrix[0][2] * vector.z,
 
-  const s11 = polynomial(coefficients.s11);
-  const c11 = polynomial(coefficients.c11);
-  const s12 = polynomial(coefficients.s12);
-  const c12 = polynomial(coefficients.c12);
-  const s13 = polynomial(coefficients.s13);
-  const c13 = polynomial(coefficients.c13);
+        y:
+          matrix[1][0] * vector.x +
+          matrix[1][1] * vector.y +
+          matrix[1][2] * vector.z,
 
-  return [
-    [
-      s11 * sinXi + c11 * cosXi,
-      s12 * sinXi + c12 * cosXi,
-      s13 * sinXi + c13 * cosXi
-    ],
-    [
-      c11 * sinXi - s11 * cosXi,
-      c12 * sinXi - s12 * cosXi,
-      c13 * sinXi - s13 * cosXi
-    ],
-    [
-      polynomial(coefficients.a31),
-      polynomial(coefficients.a32),
-      polynomial(coefficients.a33)
-    ]
-  ];
-}
+        z:
+          matrix[2][0] * vector.x +
+          matrix[2][1] * vector.y +
+          matrix[2][2] * vector.z
+      };
+    }
 
-// 3次元ベクトルに行列を適用
-function applyMatrix(matrix, vector) {
-  return {
-    x: matrix[0][0] * vector.x +
-       matrix[0][1] * vector.y +
-       matrix[0][2] * vector.z,
+    // 行列の転置
+    function transposeMatrix(matrix) {
+      return matrix[0].map((_, column) =>
+        matrix.map(row => row[column])
+      );
+    }
 
-    y: matrix[1][0] * vector.x +
-       matrix[1][1] * vector.y +
-       matrix[1][2] * vector.z,
+    // VSOP87Cの海王星を観測時刻の座標基準に変換
+    function transformNeptuneToObservation(
+      neptune,
+      emissionJd,
+      observationJd
+    ) {
+      const emissionMatrix =
+        getVSOP87DateMatrix(emissionJd);
 
-    z: matrix[2][0] * vector.x +
-       matrix[2][1] * vector.y +
-       matrix[2][2] * vector.z
-  };
-}
+      const observationMatrix =
+        getVSOP87DateMatrix(observationJd);
 
-// 行列の転置
-function transposeMatrix(matrix) {
-  return matrix[0].map((_, column) =>
-    matrix.map(row => row[column])
-  );
-}
+      const neptuneJ2000 = applyMatrix(
+        transposeMatrix(emissionMatrix),
+        neptune
+      );
 
+      return applyMatrix(
+        observationMatrix,
+        neptuneJ2000
+      );
+    }
 
     // VSOP87C
-    // 日付の平均黄道座標を使用
-    // 従来の計算方法を比較用に残す
-    
-function vsop87cLongitude(date) {
-  const time = Astronomy.MakeTime(date);
-  const jd = time.tt + 2451545.0;
+    // 光行時間補正中も地球と海王星の座標基準を統一する
+    function vsop87cLongitude(date) {
+      const time = Astronomy.MakeTime(date);
+      const jd = time.tt + 2451545.0;
 
-  // 地球は観測時刻の座標基準
-  const earth = vsop87c(jd).earth;
+      // 観測時刻の地球
+      const earth = vsop87c(jd).earth;
 
-  let lightDays = 0;
-  let positions;
+      let lightDays = 0;
+      let neptuneAtObservation;
 
-  // 海王星の光行時間を反復計算
-  for (let i = 0; i < 8; i++) {
-    const emissionJd = jd - lightDays;
-    positions = vsop87c(emissionJd);
+      // 海王星の光行時間を反復計算
+      for (let i = 0; i < 10; i++) {
+        const emissionJd = jd - lightDays;
 
-    lightDays =
-      distance(positions.neptune, earth) *
-      LIGHT_TIME;
-  }
+        const positions = vsop87c(emissionJd);
 
-  const emissionJd = jd - lightDays;
+        // 海王星を観測時刻の座標基準へ変換
+        neptuneAtObservation =
+          transformNeptuneToObservation(
+            positions.neptune,
+            emissionJd,
+            jd
+          );
 
-  // 出発時刻と観測時刻、それぞれの座標変換行列
-  const emissionMatrix =
-    getVSOP87DateMatrix(emissionJd);
+        // 同じ座標基準で距離を計算
+        const newLightDays =
+          distance(neptuneAtObservation, earth) *
+          LIGHT_TIME;
 
-  const observationMatrix =
-    getVSOP87DateMatrix(jd);
+        if (Math.abs(newLightDays - lightDays) < 1e-12) {
+          lightDays = newLightDays;
+          break;
+        }
 
-  // 出発時刻の平均黄道座標からJ2000座標へ戻す
-  const neptuneJ2000 = applyMatrix(
-    transposeMatrix(emissionMatrix),
-    positions.neptune
-  );
+        lightDays = newLightDays;
+      }
 
-  // J2000座標から観測時刻の平均黄道座標へ変換
-  const neptuneAtObservation = applyMatrix(
-    observationMatrix,
-    neptuneJ2000
-  );
+      // 最終的な光行時間で位置を再計算
+      const finalEmissionJd = jd - lightDays;
+      const finalPositions = vsop87c(finalEmissionJd);
 
-  console.log("変換前の海王星:", positions.neptune);
-console.log("変換後の海王星:", neptuneAtObservation);
-console.log("座標変換後の差:", distance(
-  positions.neptune,
-  neptuneAtObservation
-));
+      neptuneAtObservation =
+        transformNeptuneToObservation(
+          finalPositions.neptune,
+          finalEmissionJd,
+          jd
+        );
 
-  // 同じ座標基準で地球との差を計算
-  const geocentric = {
-    x: neptuneAtObservation.x - earth.x,
-    y: neptuneAtObservation.y - earth.y,
-    z: neptuneAtObservation.z - earth.z
-  };
+      // 地球と海王星の相対位置
+      const geocentric = {
+        x: neptuneAtObservation.x - earth.x,
+        y: neptuneAtObservation.y - earth.y,
+        z: neptuneAtObservation.z - earth.z
+      };
 
-  return longitude(geocentric);
-}
+      return longitude(geocentric);
+    }
 
     // VSOP87A
     // J2000固定座標を使用
-    // 地球と海王星を同じ座標基準で計算する
     function vsop87aLongitude(date) {
       const time = Astronomy.MakeTime(date);
       const jd = time.tt + 2451545.0;
 
-      // 観測時刻の地球の位置
+      // 観測時刻の地球
       const earth = vsop87a(jd).earth;
 
       let lightDays = 0;
       let positions;
 
       // 海王星の光行時間補正
-      for (let i = 0; i < 8; i++) {
+      for (let i = 0; i < 10; i++) {
         positions = vsop87a(jd - lightDays);
 
-        lightDays =
+        const newLightDays =
           distance(positions.neptune, earth) *
           LIGHT_TIME;
+
+        if (Math.abs(newLightDays - lightDays) < 1e-12) {
+          lightDays = newLightDays;
+          break;
+        }
+
+        lightDays = newLightDays;
       }
 
-      // 地球と海王星の相対位置
-      // 両方ともJ2000固定座標
-      const body = positions.neptune;
+      // 最終的な光行時間で再計算
+      positions = vsop87a(jd - lightDays);
 
       const geocentric = {
-        x: body.x - earth.x,
-        y: body.y - earth.y,
-        z: body.z - earth.z
+        x: positions.neptune.x - earth.x,
+        y: positions.neptune.y - earth.y,
+        z: positions.neptune.z - earth.z
       };
 
       return longitude(geocentric);
@@ -338,7 +365,6 @@ console.log("座標変換後の差:", distance(
 
       return {
         date: station,
-
         type:
           beforeSpeed > 0 && afterSpeed < 0
             ? "逆行開始"
@@ -401,9 +427,7 @@ console.log("座標変換後の差:", distance(
     function formatEvents(events) {
       return events.map(event => ({
         種類: event.type,
-
         UTC: event.date.toISOString(),
-
         JST: new Date(
           event.date.getTime() + 9 * HOUR
         ).toISOString().replace("Z", "+09:00")
@@ -429,7 +453,7 @@ console.log("座標変換後の差:", distance(
         );
 
         const result = {
-          VSOP87C_従来方式:
+          VSOP87C_観測時刻基準に統一:
             formatEvents(cEvents),
 
           VSOP87A_J2000固定座標:
@@ -446,9 +470,9 @@ console.log("座標変換後の差:", distance(
 
           "\nVSOP87C：日付の平均黄道座標" +
 
-          "\nVSOP87A：J2000固定座標" +
+          "\nVSOP87C：光行時間補正中も座標基準を統一" +
 
-          "\nVSOP87A：地球と海王星を同じ座標基準で計算" +
+          "\nVSOP87A：J2000固定座標" +
 
           "\n両VSOP87方式：光行時間補正あり" +
 
@@ -456,9 +480,11 @@ console.log("座標変換後の差:", distance(
 
           "\n\n【注意】" +
 
-          "\n座標の基準はまだAstronomy Engineと一致していません。" +
+          "\n座標変換行列の正しさは未検証です。" +
 
-          "\n今回はVSOP87AとVSOP87Cの差を調べるための比較です。";
+          "\nAstronomy Engineとは座標条件が完全には一致していません。" +
+
+          "\nこの結果だけで天文計算の精度を確定することはできません。";
 
         console.log("座標基準比較:", result);
 
