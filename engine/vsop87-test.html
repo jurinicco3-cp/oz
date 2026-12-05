@@ -423,6 +423,110 @@ function compareVSOP87Coordinates(date) {
       return Astronomy.Ecliptic(vector).elon;
     }
 
+    // VSOP87Aの黄道座標をJ2000赤道座標に変換
+function eclipticToEquatorialJ2000(vector) {
+  const epsilon = 23.439291111 * Math.PI / 180;
+  const cosE = Math.cos(epsilon);
+  const sinE = Math.sin(epsilon);
+
+  return {
+    x: vector.x,
+    y: vector.y * cosE - vector.z * sinE,
+    z: vector.y * sinE + vector.z * cosE
+  };
+}
+
+// VSOP87Aで求めた海王星の地心位置（J2000赤道座標）
+function vsop87aEquatorialVector(date) {
+  const time = Astronomy.MakeTime(date);
+  const jd = time.tt + 2451545.0;
+
+  const earthRaw = vsop87a(jd).earth;
+  const earth = eclipticToEquatorialJ2000(earthRaw);
+
+  let lightDays = 0;
+  let neptune;
+
+  for (let i = 0; i < 10; i++) {
+    const positions = vsop87a(jd - lightDays);
+
+    neptune = eclipticToEquatorialJ2000(
+      positions.neptune
+    );
+
+    const dx = neptune.x - earth.x;
+    const dy = neptune.y - earth.y;
+    const dz = neptune.z - earth.z;
+
+    const distanceAU = Math.hypot(dx, dy, dz);
+    const newLightDays = distanceAU * LIGHT_TIME;
+
+    if (Math.abs(newLightDays - lightDays) < 1e-12) {
+      lightDays = newLightDays;
+      break;
+    }
+
+    lightDays = newLightDays;
+  }
+
+  const finalPositions = vsop87a(jd - lightDays);
+
+  neptune = eclipticToEquatorialJ2000(
+    finalPositions.neptune
+  );
+
+  return {
+    x: neptune.x - earth.x,
+    y: neptune.y - earth.y,
+    z: neptune.z - earth.z
+  };
+}
+
+// Astronomy Engineの海王星の地心位置（J2000赤道座標）
+function astronomyEquatorialVector(date) {
+  const time = Astronomy.MakeTime(date);
+
+  return Astronomy.GeoVector(
+    Astronomy.Body.Neptune,
+    time,
+    false
+  );
+}
+
+    function compareEquatorialVectors(date) {
+  const vsop = vsop87aEquatorialVector(date);
+  const astronomy = astronomyEquatorialVector(date);
+
+  const dot =
+    vsop.x * astronomy.x +
+    vsop.y * astronomy.y +
+    vsop.z * astronomy.z;
+
+  const lengthVSOP = Math.hypot(vsop.x, vsop.y, vsop.z);
+  const lengthAstronomy = Math.hypot(
+    astronomy.x,
+    astronomy.y,
+    astronomy.z
+  );
+
+  const cosine = Math.max(
+    -1,
+    Math.min(1, dot / (lengthVSOP * lengthAstronomy))
+  );
+
+  const angleDegrees =
+    Math.acos(cosine) * 180 / Math.PI;
+
+  return {
+    日時: date.toISOString(),
+    VSOP87A_AU: vsop,
+    AstronomyEngine_AU: astronomy,
+    位置の角度差_秒角: angleDegrees * 3600,
+    距離の差_AU: Math.abs(lengthVSOP - lengthAstronomy)
+  };
+}
+    
+
     // 黄経の変化から速度を計算
     function calculateSpeed(getLongitude, date) {
       const before = new Date(
