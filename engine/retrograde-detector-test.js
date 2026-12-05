@@ -844,6 +844,7 @@ function testAllPlanetEvents() {
 global.RetrogradeDetectorTest =
   Object.freeze({
     runTest,
+    runMultiYearTest,
     compareMercuryReference,
     compareOtherPlanetReferences,
     compareSpeedIntervals,
