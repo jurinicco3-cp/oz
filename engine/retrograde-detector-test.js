@@ -546,6 +546,40 @@ function testContinuesAfterPeriod() {
 
   return result.retrograde_periods;
 }
+// 8天体の逆行開始・終了イベント確認
+function testAllPlanetEvents() {
+  const start = new Date("2026-12-01T00:00:00Z");
+  const end = new Date("2028-01-01T00:00:00Z");
+
+  const results = [];
+
+  for (const planet of RetrogradeDetector.planets) {
+    const result = RetrogradeDetector.detectPlanet(
+      planet,
+      start,
+      end
+    );
+
+    for (const event of result.direction_changes) {
+      results.push({
+        planet,
+        type: event.type,
+        time_utc: event.time_utc,
+        from: event.from,
+        to: event.to
+      });
+    }
+  }
+
+  results.sort((a, b) =>
+    new Date(a.time_utc) - new Date(b.time_utc)
+  );
+
+  console.log("8天体の逆行・順行切り替わりイベント");
+  console.table(results);
+
+  return results;
+}
   
 global.RetrogradeDetectorTest =
   Object.freeze({
@@ -554,7 +588,8 @@ global.RetrogradeDetectorTest =
     compareOtherPlanetReferences,
     compareSpeedIntervals,
     testYearBoundary,
-    testContinuesAfterPeriod
+    testContinuesAfterPeriod,
+    testAllPlanetEvents
   });
 
 })(window);
