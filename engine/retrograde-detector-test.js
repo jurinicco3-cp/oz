@@ -634,6 +634,7 @@ global.RetrogradeDetectorTest =
     compareMercuryReference,
     compareOtherPlanetReferences,
     compareSpeedIntervals,
+    inspectPlanetLongitudes,
     testYearBoundary,
     testContinuesAfterPeriod,
     testAllPlanetEvents
