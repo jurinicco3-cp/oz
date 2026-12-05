@@ -526,21 +526,21 @@ function vsop87aEquatorialVectorNoLight(date) {
   };
 }
 
-    function vsop87aEquatorialVectorWithAberration(date) {
+    function vsop87aEquatorialVectorWithLightTime(date) {
   const time = Astronomy.MakeTime(date);
   const jd = time.tt + 2451545.0;
 
+  // 地球は観測時刻、海王星は光を出した時刻の位置を使う
+  const earth = eclipticToEquatorialJ2000(
+    vsop87a(jd).earth
+  );
+
   let lightDays = 0;
-  let earth;
   let neptune;
 
   for (let i = 0; i < 10; i++) {
     const emissionJd = jd - lightDays;
     const positions = vsop87a(emissionJd);
-
-    earth = eclipticToEquatorialJ2000(
-      positions.earth
-    );
 
     neptune = eclipticToEquatorialJ2000(
       positions.neptune
@@ -563,10 +563,6 @@ function vsop87aEquatorialVectorNoLight(date) {
 
   const finalPositions = vsop87a(jd - lightDays);
 
-  earth = eclipticToEquatorialJ2000(
-    finalPositions.earth
-  );
-
   neptune = eclipticToEquatorialJ2000(
     finalPositions.neptune
   );
@@ -578,9 +574,9 @@ function vsop87aEquatorialVectorNoLight(date) {
   };
 }
 
-    function vsop87aLongitudeWithAberration(date) {
+    function vsop87aLongitudeWithLightTime(date) {
   return equatorialJ2000Longitude(
-    vsop87aEquatorialVectorWithAberration(date)
+    vsop87aEquatorialVectorWithLightTime(date)
   );
 }
 
@@ -654,7 +650,7 @@ function equatorialJ2000Longitude(vector) {
 }
     function compareAberrationVectors(date) {
   const vsop =
-    vsop87aEquatorialVectorWithAberration(date);
+    vsop87aEquatorialVectorWithLightTime(date);
 
   const astronomy =
     astronomyEquatorialVectorWithAberration(date);
@@ -757,7 +753,7 @@ function equatorialJ2000Longitude(vector) {
     日時: date.toISOString(),
 
     VSOP87A_度毎時: getSpeed(
-      vsop87aEquatorialVectorWithAberration
+      vsop87aEquatorialVectorWithLightTime
     ),
 
     AstronomyEngine_度毎時: getSpeed(
@@ -1010,8 +1006,8 @@ const aeNoLightEvents = findStations(
     vsop87aEquatorialVector(date)
   )
 );
-        const aAberrationEvents = findStations(
-  vsop87aLongitudeWithAberration
+        const aLightTimeEvents = findStations(
+  vsop87aLongitudeWithLightTime
 );
 
                 const positionComparison = compareEquatorialVectors(
@@ -1061,7 +1057,7 @@ AstronomyEngine_光行時間補正なし: aeNoLightEvents,
           同一座標系での位置比較:
             positionComparison,
 
-                          VSOP87A_光行差補正あり: aAberrationEvents,
+                          VSOP87A_光行時間補正あり: formatEvents(aLightTimeEvents),
 
                           逆行開始前後の位置差: [
   comparePositionAt(new Date("2026-07-07T05:52:43Z")),
@@ -1069,12 +1065,12 @@ AstronomyEngine_光行時間補正なし: aeNoLightEvents,
   comparePositionAt(new Date("2026-07-07T06:02:49Z"))
 ],
 
-                          光行差補正後の位置比較: aberrationPositionComparison,
+                          光行時間のみのVSOP87Aと見かけ位置の比較: aberrationPositionComparison,
 
           逆行開始前後の速度比較:
             speedComparisons,
 
-                          光行差補正後の速度比較: aberrationSpeedComparison,
+                          光行時間のみのVSOP87Aと見かけ位置の速度比較: aberrationSpeedComparison,
 
                           太陽中心位置の比較: heliocentricComparison
         };
@@ -1098,7 +1094,7 @@ AstronomyEngine_光行時間補正なし: aeNoLightEvents,
 
           "\n\n【注意】" +
 
-          "\n座標変換行列の正しさは未検証です。" +
+          "\n座標変換行列はVSOP87論文Table 4の係数に基づき、J2000から日付座標への変換として実装しています。" +
 
           "\nAstronomy Engineとは座標条件が完全には一致していません。" +
 
