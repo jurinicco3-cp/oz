@@ -493,6 +493,21 @@ function astronomyEquatorialVector(date) {
   );
 }
 
+    // J2000赤道座標からJ2000黄道座標へ戻して黄経を求める
+function equatorialJ2000Longitude(vector) {
+  const epsilon = 23.439291111 * Math.PI / 180;
+
+  const y =
+    vector.y * Math.cos(epsilon) +
+    vector.z * Math.sin(epsilon);
+
+  return longitude({
+    x: vector.x,
+    y: y,
+    z: 0
+  });
+}
+
     function compareEquatorialVectors(date) {
   const vsop = vsop87aEquatorialVector(date);
   const astronomy = astronomyEquatorialVector(date);
@@ -525,22 +540,27 @@ function astronomyEquatorialVector(date) {
     距離の差_AU: Math.abs(lengthVSOP - lengthAstronomy)
   };
 }
-
-    // 同じJ2000赤道座標・光行時間補正条件で速度を比較
+    
+// 同じJ2000黄道座標で黄経速度を比較
 function compareSpeeds(date) {
-  const interval = 60 * 60 * 1000;
+  const interval = HOUR;
 
   function getSpeed(getVector) {
     const before = new Date(date.getTime() - interval);
     const after = new Date(date.getTime() + interval);
 
-    const a = getVector(before);
-    const b = getVector(after);
+    const longitudeBefore = equatorialJ2000Longitude(
+      getVector(before)
+    );
 
-    const longitudeA = longitude(a);
-    const longitudeB = longitude(b);
+    const longitudeAfter = equatorialJ2000Longitude(
+      getVector(after)
+    );
 
-    return angleDifference(longitudeB, longitudeA) / 2;
+    return angleDifference(
+      longitudeAfter,
+      longitudeBefore
+    ) / 2;
   }
 
   return {
