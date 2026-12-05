@@ -88,59 +88,89 @@
 
     // VSOP87AのJ2000座標を日付の平均黄道座標へ変換する行列
     function getVSOP87DateMatrix(jd) {
-      const T = (jd - 2451545.0) / 365250;
-      const xi = 0.243817483530 * T;
+  // J2000からの経過時間（千ユリウス年）
+  const T = (jd - 2451545.0) / 365250.0;
 
-      const sinXi = Math.sin(xi);
-      const cosXi = Math.cos(xi);
+  // VSOP87論文のTable 4で使われる角度
+  const xi = 0.243817483530 * T;
 
-      const coefficients = {
-        s11: [0, 0, -538867722, -270670, 1138205, 8604, -813],
-        c11: [1e12, 0, -20728, -19147, -149390, -34, 617],
-        s12: [-1e12, 0, 2575043, -56157, 140001, 383, -613],
-        c12: [0, 0, -539329786, -479046, 1144883, 8884, -830],
-        s13: [0, 2269380040, -24745348, -2422542, 78247, -468, -134],
-        c13: [0, -203607820, -94040878, 2307025, 37729, -4862, 25],
-        a31: [0, 203607820, 94040878, -1083606, -50218, 929, 11],
-        a32: [0, 2269380040, -24745348, -2532307, 27473, 643, -1],
-        a33: [1e12, 0, -2595771, 37009, 1236, -13, 0]
-      };
+  const sinXi = Math.sin(xi);
+  const cosXi = Math.cos(xi);
 
-      function polynomial(values) {
-        let result = 0;
+  // Table 4の多項式を計算（係数は定数項から順）
+  function polynomial(coefficients) {
+    let result = 0;
 
-        for (let i = values.length - 1; i >= 0; i--) {
-          result = result * T + values[i];
-        }
-
-        return result * 1e-12;
-      }
-
-      const s11 = polynomial(coefficients.s11);
-      const c11 = polynomial(coefficients.c11);
-      const s12 = polynomial(coefficients.s12);
-      const c12 = polynomial(coefficients.c12);
-      const s13 = polynomial(coefficients.s13);
-      const c13 = polynomial(coefficients.c13);
-
-      return [
-        [
-          s11 * sinXi + c11 * cosXi,
-          s12 * sinXi + c12 * cosXi,
-          s13 * sinXi + c13 * cosXi
-        ],
-        [
-          c11 * sinXi - s11 * cosXi,
-          c12 * sinXi - s12 * cosXi,
-          c13 * sinXi - s13 * cosXi
-        ],
-        [
-          polynomial(coefficients.a31),
-          polynomial(coefficients.a32),
-          polynomial(coefficients.a33)
-        ]
-      ];
+    for (let i = coefficients.length - 1; i >= 0; i--) {
+      result = result * T + coefficients[i];
     }
+
+    return result * 1e-12;
+  }
+
+  const s11 = polynomial([
+    0, 0, -538867722, -270670,
+    1138205, 8604, -813
+  ]);
+
+  const c11 = polynomial([
+    1e12, 0, -20728, -19147,
+    -149390, -34, 617
+  ]);
+
+  const s12 = polynomial([
+    -1e12, 0, 2575043, -56157,
+    140001, 383, -613
+  ]);
+
+  const c12 = polynomial([
+    0, 0, -539329786, -479046,
+    1144883, 8884, -830
+  ]);
+
+  const s13 = polynomial([
+    0, 2269380040, -24745348, -2422542,
+    78247, -468, -134
+  ]);
+
+  const c13 = polynomial([
+    0, -203607820, -94040878, 2307025,
+    37729, -4862, 25
+  ]);
+
+  const a31 = polynomial([
+    0, 203607820, 94040878, -1083606,
+    -50218, 929, 11
+  ]);
+
+  const a32 = polynomial([
+    0, 2269380040, -24745348, -2532307,
+    27473, 643, -1
+  ]);
+
+  const a33 = polynomial([
+    1e12, 0, -2595771, 37009,
+    1236, -13, 0
+  ]);
+
+  return [
+    [
+      s11 * sinXi + c11 * cosXi,
+      s12 * sinXi + c12 * cosXi,
+      s13 * sinXi + c13 * cosXi
+    ],
+    [
+      c11 * sinXi - s11 * cosXi,
+      c12 * sinXi - s12 * cosXi,
+      c13 * sinXi - s13 * cosXi
+    ],
+    [
+      a31,
+      a32,
+      a33
+    ]
+  ];
+}
 
     // 3次元ベクトルに行列を適用
     function applyMatrix(matrix, vector) {
