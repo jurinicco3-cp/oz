@@ -525,6 +525,27 @@ function astronomyEquatorialVector(date) {
     距離の差_AU: Math.abs(lengthVSOP - lengthAstronomy)
   };
 }
+
+    // 指定日時の前後で黄経の移動速度を比較
+function compareSpeeds(date) {
+  const interval = 60 * 60 * 1000;
+
+  function getSpeed(getLongitude) {
+    const before = new Date(date.getTime() - interval);
+    const after = new Date(date.getTime() + interval);
+
+    const a = getLongitude(before);
+    const b = getLongitude(after);
+
+    return angleDifference(b, a) / 2;
+  }
+
+  return {
+    日時: date.toISOString(),
+    VSOP87A_度毎時: getSpeed(vsop87aLongitude),
+    AstronomyEngine_度毎時: getSpeed(astronomyLongitude)
+  };
+}
     
 
     // 黄経の変化から速度を計算
@@ -678,18 +699,30 @@ function astronomyEquatorialVector(date) {
           new Date("2026-07-07T11:21:00Z")
         );
 
-                const result = {
-          VSOP87C_観測時刻基準に統一:
+                const speedComparisons = [
+          compareSpeeds(new Date("2026-07-07T06:34:00Z")),
+          compareSpeeds(new Date("2026-07-07T07:34:00Z")),
+          compareSpeeds(new Date("2026-07-07T08:34:00Z")),
+          compareSpeeds(new Date("2026-07-07T10:21:00Z")),
+          compareSpeeds(new Date("2026-07-07T11:21:00Z")),
+          compareSpeeds(new Date("2026-07-07T12:21:00Z"))
+        ];
+
+                        const result = {
+          VSOP87C_逆行時刻:
             formatEvents(cEvents),
 
-          VSOP87A_観測時刻基準に統一:
+          VSOP87A_逆行時刻:
             formatEvents(aEvents),
 
-          AstronomyEngine:
+          AstronomyEngine_逆行時刻:
             formatEvents(aeEvents),
 
           同一座標系での位置比較:
-            positionComparison
+            positionComparison,
+
+          逆行開始前後の速度比較:
+            speedComparisons
         };
 
         output.textContent =
