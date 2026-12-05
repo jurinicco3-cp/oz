@@ -538,6 +538,63 @@
     return rows;
   }
 
+  
+  // 逆行開始前後の1分ごとの黄経変化を調べるテスト
+  function inspectMinuteLongitudeChanges() {
+    const samples = [
+      {
+        planet: "neptune",
+        station: new Date("2027-07-09T22:30:00Z")
+      },
+      {
+        planet: "pluto",
+        station: new Date("2027-05-08T12:22:30Z")
+      }
+    ];
+
+    const rows = [];
+
+    for (const sample of samples) {
+      let previousLongitude = null;
+
+      for (let offset = -30; offset <= 30; offset++) {
+        const targetDate = new Date(
+          sample.station.getTime() + offset * 60 * 1000
+        );
+
+        const position =
+          PositionCalculator.calculatePlanetPosition(
+            sample.planet,
+            targetDate
+          );
+
+        let difference = null;
+
+        if (previousLongitude !== null) {
+          difference = position.longitude - previousLongitude;
+
+          if (difference > 180) difference -= 360;
+          if (difference < -180) difference += 360;
+        }
+
+        rows.push({
+          planet: sample.planet,
+          offset_minutes: offset,
+          longitude: position.longitude,
+          change_from_previous: difference
+        });
+
+        previousLongitude = position.longitude;
+      }
+    }
+
+    console.log("逆行開始前後の1分ごとの黄経変化");
+    console.table(rows);
+
+    return rows;
+  }
+
+
 
       // 水星以外の惑星・外部基準時刻との比較
   function compareOtherPlanetReferences() {
