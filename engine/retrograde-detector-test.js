@@ -433,6 +433,43 @@
     return allRows;
   }
 
+  
+  // 天体位置の小数桁を確認するテスト
+  function inspectPlanetLongitudes() {
+    const samples = [
+      {
+        planet: "neptune",
+        date: "2027-07-08T22:30:00Z"
+      },
+      {
+        planet: "pluto",
+        date: "2027-05-07T12:22:30Z"
+      }
+    ];
+
+    const rows = [];
+
+    for (const sample of samples) {
+      const position =
+        PositionCalculator.calculatePlanetPosition(
+          sample.planet,
+          new Date(sample.date)
+        );
+
+      rows.push({
+        planet: sample.planet,
+        date_utc: sample.date,
+        longitude: position.longitude,
+        latitude: position.latitude,
+        longitude_digits: String(position.longitude).split(".")[1]?.length || 0
+      });
+    }
+
+    console.log("天体位置の小数桁確認");
+    console.table(rows);
+
+    return rows;
+  }
 
       // 水星以外の惑星・外部基準時刻との比較
   function compareOtherPlanetReferences() {
