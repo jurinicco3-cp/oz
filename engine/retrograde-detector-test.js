@@ -373,66 +373,76 @@
 
     
   // 速度計算の時間間隔を比較するテスト
-  function compareSpeedIntervals() {
-    const planets = ["neptune", "pluto"];
-    const intervals = [0.5, 1, 2, 3];
+ function compareSpeedIntervals() {
+  const planets = ["neptune", "pluto"];
 
-    // 逆行開始の前後を調べる
-    const testDates = {
-      neptune: new Date("2027-07-08T22:30:00Z"),
-      pluto: new Date("2027-05-07T12:22:30Z")
-    };
+  // 比較する時間間隔（時間単位）
+  const intervals = [
+    15 / 3600,
+    30 / 3600,
+    1 / 60,
+    5 / 60,
+    15 / 60,
+    30 / 60,
+    1
+  ];
 
-    const allRows = [];
+  const testDates = {
+    neptune: new Date("2027-07-09T22:30:00Z"),
+    pluto: new Date("2027-05-08T12:22:30Z")
+  };
 
-    for (const planet of planets) {
-      const testDate = testDates[planet];
+  const allRows = [];
 
-      for (const hours of intervals) {
-        const intervalMs = hours * 60 * 60 * 1000;
+  for (const planet of planets) {
+    const testDate = testDates[planet];
 
-        const before = new Date(
-          testDate.getTime() - intervalMs
-        );
+    for (const hours of intervals) {
+      const intervalMs = hours * 60 * 60 * 1000;
 
-        const after = new Date(
-          testDate.getTime() + intervalMs
-        );
+      const before = new Date(
+        testDate.getTime() - intervalMs
+      );
 
-        const beforePosition =
-          PositionCalculator.calculatePlanetPosition(
-            planet,
-            before
-          );
+      const after = new Date(
+        testDate.getTime() + intervalMs
+      );
 
-        const afterPosition =
-          PositionCalculator.calculatePlanetPosition(
-            planet,
-            after
-          );
-
-        let difference =
-          afterPosition.longitude - beforePosition.longitude;
-
-        if (difference > 180) difference -= 360;
-        if (difference < -180) difference += 360;
-
-        const speed = difference / (hours * 2 / 24);
-
-        allRows.push({
+      const beforePosition =
+        PositionCalculator.getEclipticCoordinates(
           planet,
-          interval_hours: hours,
-          speed_degrees_per_day: speed
-        });
-      }
+          before
+        );
+
+      const afterPosition =
+        PositionCalculator.getEclipticCoordinates(
+          planet,
+          after
+        );
+
+      let difference =
+        afterPosition.longitude -
+        beforePosition.longitude;
+
+      if (difference > 180) difference -= 360;
+      if (difference < -180) difference += 360;
+
+      const speed =
+        difference / (hours * 2 / 24);
+
+      allRows.push({
+        planet,
+        interval_minutes: Number((hours * 60).toFixed(4)),
+        speed_degrees_per_day: speed
+      });
     }
-
-    console.log("海王星・冥王星の速度計算間隔の比較");
-    console.table(allRows);
-
-    return allRows;
   }
 
+  console.log("海王星・冥王星の短時間速度比較");
+  console.table(allRows);
+
+  return allRows;
+}
   
   // 天体位置の小数桁を確認するテスト
   function inspectPlanetLongitudes() {
