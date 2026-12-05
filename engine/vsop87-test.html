@@ -574,8 +574,8 @@ function compareVSOP87Coordinates(date) {
           VSOP87C_観測時刻基準に統一:
             formatEvents(cEvents),
 
-          VSOP87A_J2000固定座標:
-            formatEvents(aEvents),
+          VSOP87A_観測時刻基準に統一:
+  formatEvents(aEvents),
 
           AstronomyEngine:
             formatEvents(aeEvents)
@@ -590,7 +590,7 @@ function compareVSOP87Coordinates(date) {
 
           "\nVSOP87C：光行時間補正中も座標基準を統一" +
 
-          "\nVSOP87A：J2000固定座標" +
+          "\nVSOP87A：J2000座標を観測日時の座標系に変換" +
 
           "\n両VSOP87方式：光行時間補正あり" +
 
