@@ -987,6 +987,75 @@ function compareNeptuneSpeedIntervals() {
 
   return rows;
 }
+
+
+function compareNeptuneAberration() {
+  checkDependencies();
+
+  const start = new Date("2026-07-07T08:00:00Z");
+  const end = new Date("2026-07-07T14:00:00Z");
+
+  function longitude(date, aberration) {
+    const time = Astronomy.MakeTime(date);
+
+    const vector = Astronomy.GeoVector(
+      Astronomy.Body.Neptune,
+      time,
+      aberration
+    );
+
+    return Astronomy.Ecliptic(vector).elon;
+  }
+
+  function speed(date, aberration) {
+    const interval = 60 * 60 * 1000;
+
+    const before = longitude(
+      new Date(date.getTime() - interval),
+      aberration
+    );
+
+    const after = longitude(
+      new Date(date.getTime() + interval),
+      aberration
+    );
+
+    let difference = after - before;
+
+    if (difference > 180) difference -= 360;
+    if (difference < -180) difference += 360;
+
+    return difference / (2 / 24);
+  }
+
+  function findStation(aberration) {
+    let low = start.getTime();
+    let high = end.getTime();
+
+    while (high - low > 1000) {
+      const middle = Math.floor((low + high) / 2);
+      const value = speed(new Date(middle), aberration);
+
+      if (value > 0) {
+        low = middle;
+      } else {
+        high = middle;
+      }
+    }
+
+    return new Date((low + high) / 2).toISOString();
+  }
+
+  const result = {
+    aberration_corrected: findStation(true),
+    aberration_uncorrected: findStation(false)
+  };
+
+  console.log("海王星・光行差補正の比較");
+  console.table(result);
+
+  return result;
+}
   
 global.RetrogradeDetectorTest =
   Object.freeze({
@@ -995,6 +1064,7 @@ global.RetrogradeDetectorTest =
     inspectNeptune2026Station,
     compareNeptuneSpeedIntervals,
     inspectRetrogradeTimes2026,
+    compareNeptuneAberration,
     compareMercuryReference,
     compareOtherPlanetReferences,
     compareSpeedIntervals,
