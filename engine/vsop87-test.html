@@ -169,6 +169,27 @@
       );
     }
 
+    // 行列の逆変換テスト
+function testMatrixRoundTrip(jd) {
+  const matrix = getVSOP87DateMatrix(jd);
+  const inverse = transposeMatrix(matrix);
+
+  const original = {
+    x: 1.234,
+    y: -2.345,
+    z: 0.678
+  };
+
+  const converted = applyMatrix(matrix, original);
+  const restored = applyMatrix(inverse, converted);
+
+  return {
+    original,
+    restored,
+    error: distance(original, restored)
+  };
+}
+
     // VSOP87Cの海王星を観測時刻の座標基準に変換
     function transformNeptuneToObservation(
       neptune,
