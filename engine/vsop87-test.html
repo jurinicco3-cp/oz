@@ -4,21 +4,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>海王星の逆行時刻比較</title>
-
+  <title>海王星の光行時間補正テスト</title>
   <style>
     body {
       font-family: sans-serif;
       padding: 20px;
       line-height: 1.6;
     }
-
     button {
       padding: 10px 18px;
       margin: 10px 0;
       cursor: pointer;
     }
-
     pre {
       background: #f3f3f3;
       padding: 15px;
@@ -27,17 +24,14 @@
     }
   </style>
 </head>
-
 <body>
-  <h1>海王星の逆行時刻比較</h1>
-
+  <h1>海王星の光行時間補正テスト</h1>
   <p>
-    VSOP87CとAstronomy Engineの逆行時刻を比較します。
-    VSOP87Cには追加の座標回転を適用しません。
+    VSOP87Cの光行時間補正あり・なしを比較します。
+    Astronomy Engineの結果も参考として表示します。
   </p>
 
   <button id="runButton">比較テストを実行</button>
-
   <pre id="output">実行待ち...</pre>
 
   <script src="../astronomy/astronomy.browser.min.js"></script>
@@ -49,29 +43,22 @@
     const module = await import(
       "https://esm.sh/vsop87@1.0.5/dist/vsop87c"
     );
-
     const vsop87c = module.default;
 
     const HOUR = 60 * 60 * 1000;
     const DAY = 24 * HOUR;
-
     const SPEED_INTERVAL = HOUR;
     const SCAN_INTERVAL = 6 * HOUR;
     const TOLERANCE = 1000;
-
     const LIGHT_TIME = 499.004783836 / 86400;
 
-    // 角度の差を -180度から+180度に収める
     function angleDifference(a, b) {
       let d = a - b;
-
       if (d > 180) d -= 360;
       if (d < -180) d += 360;
-
       return d;
     }
 
-    // 直交座標から黄経を計算
     function longitude(vector) {
       return (
         Math.atan2(vector.y, vector.x) *
@@ -79,50 +66,48 @@
       ) % 360;
     }
 
-    // 2点間の距離
     function distance(a, b) {
       const x = a.x - b.x;
       const y = a.y - b.y;
       const z = a.z - b.z;
-
       return Math.sqrt(x*x + y*y + z*z);
     }
 
-    // VSOP87Cによる光行時間補正付き地心黄経
-    // VSOP87Cの日付座標をそのまま使用する
-    function vsopLongitude(date) {
+    // VSOP87Cの地心黄経
+    // lightTimeCorrectionで光行時間補正を切り替える
+    function vsopLongitude(date, lightTimeCorrection) {
       const time = Astronomy.MakeTime(date);
       const jd = time.tt + 2451545.0;
 
-      // 地球の位置
       const earth = vsop87c(jd).earth;
 
-      let lightDays = 0;
       let positions;
+      let lightDays = 0;
 
-      // 光が届くまでの時間を反復計算
-      for (let i = 0; i < 8; i++) {
-        positions = vsop87c(jd - lightDays);
+      if (lightTimeCorrection) {
+        for (let i = 0; i < 8; i++) {
+          positions = vsop87c(jd - lightDays);
 
-        lightDays =
-          distance(positions.neptune, earth) *
-          LIGHT_TIME;
+          lightDays =
+            distance(positions.neptune, earth) *
+            LIGHT_TIME;
+        }
+      } else {
+        positions = vsop87c(jd);
       }
 
       const body = positions.neptune;
 
-      // 地球から見た海王星の相対位置
       const geocentric = {
         x: body.x - earth.x,
         y: body.y - earth.y,
         z: body.z - earth.z
       };
 
-      // 追加の座標回転は行わない
       return longitude(geocentric);
     }
 
-    // Astronomy Engineによる地心黄経
+    // Astronomy Engineの地心黄経
     function astronomyLongitude(date) {
       const time = Astronomy.MakeTime(date);
 
@@ -135,12 +120,10 @@
       return Astronomy.Ecliptic(vector).elon;
     }
 
-    // 黄経の変化から速度を計算
     function calculateSpeed(getLongitude, date) {
       const before = new Date(
         date.getTime() - SPEED_INTERVAL
       );
-
       const after = new Date(
         date.getTime() + SPEED_INTERVAL
       );
@@ -151,7 +134,6 @@
       return angleDifference(b, a) / 2;
     }
 
-    // 逆行開始・終了の時刻を細かく特定
     function refineStation(getLongitude, start, end) {
       let low = start;
       let high = end;
@@ -160,9 +142,7 @@
         calculateSpeed(getLongitude, low)
       );
 
-      while (
-        high.getTime() - low.getTime() > TOLERANCE
-      ) {
+      while (high.getTime() - low.getTime() > TOLERANCE) {
         const middle = new Date(
           (low.getTime() + high.getTime()) / 2
         );
@@ -195,7 +175,6 @@
 
       return {
         date: station,
-
         type:
           beforeSpeed > 0 && afterSpeed < 0
             ? "逆行開始"
@@ -203,20 +182,13 @@
       };
     }
 
-    // 2026年の逆行イベントを探す
     function findStations(getLongitude) {
-      const start = new Date(
-        "2026-01-01T00:00:00Z"
-      );
-
-      const end = new Date(
-        "2027-01-01T00:00:00Z"
-      );
+      const start = new Date("2026-01-01T00:00:00Z");
+      const end = new Date("2027-01-01T00:00:00Z");
 
       const events = [];
 
       let previousDate = start;
-
       let previousSpeed = calculateSpeed(
         getLongitude,
         previousDate
@@ -228,7 +200,6 @@
         t += SCAN_INTERVAL
       ) {
         const currentDate = new Date(t);
-
         const currentSpeed = calculateSpeed(
           getLongitude,
           currentDate
@@ -254,63 +225,59 @@
       return events;
     }
 
-    // UTCと日本時間を表示
     function formatEvents(events) {
       return events.map(event => ({
         種類: event.type,
-
         UTC: event.date.toISOString(),
-
         JST: new Date(
           event.date.getTime() + 9 * HOUR
         ).toISOString().replace("Z", "+09:00")
       }));
     }
 
-    // 比較テスト
     button.addEventListener("click", () => {
+      button.disabled = true;
       output.textContent = "計算中...";
 
-      button.disabled = true;
-
       try {
-        const vsopEvents = findStations(vsopLongitude);
+        const withoutCorrection = findStations(
+          date => vsopLongitude(date, false)
+        );
 
-        const aeEvents = findStations(
+        const withCorrection = findStations(
+          date => vsopLongitude(date, true)
+        );
+
+        const astronomyEvents = findStations(
           astronomyLongitude
         );
 
         const result = {
-          VSOP87C_追加回転なし:
-            formatEvents(vsopEvents),
+          VSOP87C_光行時間補正なし:
+            formatEvents(withoutCorrection),
+
+          VSOP87C_光行時間補正あり:
+            formatEvents(withCorrection),
 
           AstronomyEngine:
-            formatEvents(aeEvents)
+            formatEvents(astronomyEvents)
         };
 
         output.textContent =
           JSON.stringify(result, null, 2) +
+          "\n\n【共通条件】" +
+          "\n・2026年の逆行開始・終了を検索" +
+          "\n・速度計算は前後1時間の差分" +
+          "\n・時刻の探索精度は約1秒" +
+          "\n\n【注意】" +
+          "\n光行時間補正以外の座標条件は完全には一致していません。" +
+          "\nこのテストは光行時間補正の影響を調べるためのものです。";
 
-          "\n\n【今回の比較条件】" +
-
-          "\nVSOP87C：日付の平均黄道座標を使用" +
-
-          "\nVSOP87C：追加の座標回転なし" +
-
-          "\nVSOP87C：光行時間補正あり" +
-
-          "\nAstronomy Engine：GeoVectorの見かけの位置を使用" +
-
-          "\n\n注意：平均黄道と真黄道では座標の基準が異なります。" +
-
-          "\n章動などの補正条件も異なるため、まだ暫定比較です。";
-
-        console.log("逆行時刻比較:", result);
+        console.log("光行時間補正テスト:", result);
 
       } catch (error) {
         output.textContent =
           "エラー:\n" + error.message;
-
         console.error(error);
 
       } finally {
