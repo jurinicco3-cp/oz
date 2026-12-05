@@ -503,7 +503,7 @@ function testYearBoundary() {
   const start = new Date("2026-12-01T00:00:00Z");
   const end = new Date("2027-05-01T00:00:00Z");
 
-  const planets = ["jupiter", "uranus"];
+  const planets = RetrogradeDetector.planets;
   const results = [];
 
   for (const planet of planets) {
