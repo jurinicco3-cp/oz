@@ -529,6 +529,23 @@ function testYearBoundary() {
 
   return results;
 }
+
+// 逆行が検索期間の終了後も続くか確認するテスト
+function testContinuesAfterPeriod() {
+  const start = new Date("2027-09-20T00:00:00Z");
+  const end = new Date("2027-10-01T00:00:00Z");
+
+  const result = RetrogradeDetector.detectPlanet(
+    "uranus",
+    start,
+    end
+  );
+
+  console.log("期間終了後も続く逆行のテスト");
+  console.table(result.retrograde_periods);
+
+  return result.retrograde_periods;
+}
   
 global.RetrogradeDetectorTest =
   Object.freeze({
