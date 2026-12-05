@@ -295,6 +295,84 @@
     return report;
   }
 
+  
+  // 複数年の逆行検出テスト
+  function runMultiYearTest() {
+    checkDependencies();
+
+    const periods = [
+      {
+        start: "2026-01-01T00:00:00.000Z",
+        end: "2027-01-01T00:00:00.000Z"
+      },
+      {
+        start: "2027-01-01T00:00:00.000Z",
+        end: "2028-01-01T00:00:00.000Z"
+      },
+      {
+        start: "2028-01-01T00:00:00.000Z",
+        end: "2029-01-01T00:00:00.000Z"
+      },
+      {
+        start: "2029-01-01T00:00:00.000Z",
+        end: "2030-01-01T00:00:00.000Z"
+      },
+      {
+        start: "2030-01-01T00:00:00.000Z",
+        end: "2031-01-01T00:00:00.000Z"
+      }
+    ];
+
+    const reports = [];
+
+    for (const period of periods) {
+      const results = [];
+
+      for (const planet of PLANETS) {
+        try {
+          const result = RetrogradeDetector.detectPlanet(
+            planet,
+            period.start,
+            period.end
+          );
+
+          results.push({
+            planet,
+            result: "PASS",
+            event_count: result.direction_changes.length,
+            retrograde_period_count: result.retrograde_periods.length
+          });
+        } catch (error) {
+          results.push({
+            planet,
+            result: "ERROR",
+            errors: [error.message]
+          });
+        }
+      }
+
+      const failed = results.filter(
+        item => item.result !== "PASS"
+      ).length;
+
+      reports.push({
+        start_utc: period.start,
+        end_utc: period.end,
+        passed: results.length - failed,
+        failed,
+        result: failed === 0 ? "ALL_PASS" : "CHECK_REQUIRED",
+        planets: results
+      });
+    }
+
+    console.log("2026〜2030年・複数年逆行検出テスト");
+    console.log(reports);
+
+    console.log(JSON.stringify(reports, null, 2));
+
+    return reports;
+  }
+
     // 外部基準時刻との比較テスト（水星）
   function compareMercuryReference() {
     const reference = [
