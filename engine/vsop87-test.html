@@ -578,6 +578,12 @@ function vsop87aEquatorialVectorNoLight(date) {
   };
 }
 
+    function vsop87aLongitudeWithAberration(date) {
+  return equatorialJ2000Longitude(
+    vsop87aEquatorialVectorWithAberration(date)
+  );
+}
+
 // Astronomy Engine：光行時間補正なし
 function astronomyEquatorialVectorNoLight(date) {
   const time = Astronomy.MakeTime(date);
@@ -886,6 +892,9 @@ const aeNoLightEvents = findStations(
   date => equatorialJ2000Longitude(
     vsop87aEquatorialVector(date)
   )
+);
+        const aAberrationEvents = findStations(
+  vsop87aLongitudeWithAberration
 );
 
                 const positionComparison = compareEquatorialVectors(
