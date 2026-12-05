@@ -881,6 +881,7 @@ global.RetrogradeDetectorTest =
   Object.freeze({
     runTest,
     runMultiYearTest,
+    inspectRetrogradeTimes2026,
     compareMercuryReference,
     compareOtherPlanetReferences,
     compareSpeedIntervals,
