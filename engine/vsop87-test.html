@@ -338,7 +338,7 @@
   function runCoordinateValidation() {
     const output = document.getElementById("output");
 
-    if (typeof rotateJ2000ToDate !== "function") {
+    if (typeof window.rotateJ2000ToDate !== "function") {
       output.textContent =
         "エラー：座標変換関数が見つかりません。";
       return;
@@ -352,7 +352,7 @@
       z: 0.35
     };
 
-    const converted = rotateJ2000ToDate(
+    const converted = window.rotateJ2000ToDate(
       original.x,
       original.y,
       original.z,
