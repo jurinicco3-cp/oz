@@ -326,5 +326,84 @@
       }
     });
   </script>
+  
+<script>
+(function () {
+  function vectorLength(v) {
+    return Math.sqrt(
+      v.x * v.x + v.y * v.y + v.z * v.z
+    );
+  }
+
+  function runCoordinateValidation() {
+    const output = document.getElementById("output");
+
+    if (typeof rotateJ2000ToDate !== "function") {
+      output.textContent =
+        "エラー：座標変換関数が見つかりません。";
+      return;
+    }
+
+    const testDate = new Date("2026-07-07T11:21:00Z");
+
+    const original = {
+      x: 1.2,
+      y: -0.8,
+      z: 0.35
+    };
+
+    const converted = rotateJ2000ToDate(
+      original.x,
+      original.y,
+      original.z,
+      testDate
+    );
+
+    const originalLength = vectorLength(original);
+    const convertedLength = vectorLength(converted);
+
+    const lengthDifference =
+      convertedLength - originalLength;
+
+    const result = {
+      test: "J2000から日付平均黄道への変換",
+      date: testDate.toISOString(),
+
+      originalVector: original,
+      convertedVector: converted,
+
+      originalLength: originalLength,
+      convertedLength: convertedLength,
+
+      lengthDifference: lengthDifference,
+
+      lengthPreserved:
+        Math.abs(lengthDifference) < 1e-10
+    };
+
+    output.textContent =
+      "座標変換の基本検証\n\n" +
+      JSON.stringify(result, null, 2);
+
+    console.log("座標変換検証:", result);
+  }
+
+  const button = document.createElement("button");
+  button.textContent = "座標変換の検証";
+  button.style.margin = "10px 0";
+
+  button.addEventListener(
+    "click",
+    runCoordinateValidation
+  );
+
+  const output = document.getElementById("output");
+
+  if (output && output.parentNode) {
+    output.parentNode.insertBefore(button, output);
+  }
+})();
+</script>
+
 </body>
 </html>
