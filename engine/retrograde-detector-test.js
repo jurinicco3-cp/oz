@@ -876,6 +876,54 @@ function testAllPlanetEvents() {
 
   return results;
 }
+
+
+// 2026年・海王星の逆行開始時刻を詳しく調べる
+function inspectNeptune2026Station() {
+  checkDependencies();
+
+  const candidates = [
+    new Date("2026-07-07T10:55:00Z"),
+    new Date("2026-07-07T11:21:00Z")
+  ];
+
+  const intervalsMinutes = [1, 15, 30, 60, 120, 180];
+  const rows = [];
+
+  for (const candidate of candidates) {
+    for (const minutes of intervalsMinutes) {
+      const intervalMs = minutes * 60 * 1000;
+
+      const before = PositionCalculator.getEclipticCoordinates(
+        "neptune",
+        new Date(candidate.getTime() - intervalMs)
+      );
+
+      const after = PositionCalculator.getEclipticCoordinates(
+        "neptune",
+        new Date(candidate.getTime() + intervalMs)
+      );
+
+      let difference = after.longitude - before.longitude;
+
+      if (difference > 180) difference -= 360;
+      if (difference < -180) difference += 360;
+
+      const speed = difference / (minutes * 2 / 1440);
+
+      rows.push({
+        candidate_utc: candidate.toISOString(),
+        interval_minutes: minutes,
+        longitude_speed_deg_per_day: speed
+      });
+    }
+  }
+
+  console.log("海王星・2026年逆行開始時刻の比較");
+  console.table(rows);
+
+  return rows;
+}
   
 global.RetrogradeDetectorTest =
   Object.freeze({
