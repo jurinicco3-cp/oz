@@ -541,6 +541,12 @@ function vsop87aLongitude(date) {
         button.disabled = false;
       }
     });
+
+    const matrixTest = testMatrixRoundTrip(
+  Astronomy.MakeTime(new Date("2026-07-07T00:00:00Z")).tt + 2451545.0
+);
+
+console.log("行列の逆変換テスト:", matrixTest);
   </script>
 </body>
 </html>
