@@ -674,6 +674,10 @@ function astronomyEquatorialVector(date) {
           astronomyLongitude
         );
 
+                const positionComparison = compareEquatorialVectors(
+          new Date("2026-07-07T11:21:00Z")
+        );
+
         const result = {
           VSOP87C_観測時刻基準に統一:
             formatEvents(cEvents),
