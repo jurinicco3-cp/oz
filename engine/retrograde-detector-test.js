@@ -761,6 +761,7 @@ global.RetrogradeDetectorTest =
     compareSpeedIntervals,
     inspectPlanetLongitudes,
     inspectStationSpeedChanges,
+    inspectMinuteLongitudeChanges,
     testYearBoundary,
     testContinuesAfterPeriod,
     testAllPlanetEvents
