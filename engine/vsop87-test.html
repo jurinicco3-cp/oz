@@ -493,6 +493,17 @@ function astronomyEquatorialVector(date) {
   );
 }
 
+    // Astronomy Engine：光行時間・光行差補正あり
+function astronomyEquatorialVectorWithAberration(date) {
+  const time = Astronomy.MakeTime(date);
+
+  return Astronomy.GeoVector(
+    Astronomy.Body.Neptune,
+    time,
+    true
+  );
+}
+
 // VSOP87A：光行時間補正なし
 function vsop87aEquatorialVectorNoLight(date) {
   const time = Astronomy.MakeTime(date);
@@ -779,6 +790,12 @@ function vsop87aLongitudeNoLight(date) {
 function astronomyLongitudeNoLight(date) {
   return equatorialJ2000Longitude(
     astronomyEquatorialVectorNoLight(date)
+  );
+}
+      // Astronomy Engine：光行差補正ありの黄経
+function astronomyLongitudeWithAberration(date) {
+  return equatorialJ2000Longitude(
+    astronomyEquatorialVectorWithAberration(date)
   );
 }
 
