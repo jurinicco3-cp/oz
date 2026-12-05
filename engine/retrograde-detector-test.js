@@ -513,7 +513,7 @@ function testYearBoundary() {
       end
     );
 
-    for (const period of result.periods) {
+    for (const period of result.retrograde_periods) {
       results.push({
         planet,
         start_utc: period.start_utc,
