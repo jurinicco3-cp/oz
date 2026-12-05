@@ -242,5 +242,45 @@
       }
     });
   </script>
+  <script>
+function rotateJ2000ToDate(x, y, z, date) {
+  const jd = date.getTime() / 86400000 + 2440587.5;
+  const T = (jd - 2451545.0) / 36525;
+
+  const arcsecToRad = Math.PI / (180 * 3600);
+
+  const zeta =
+    (2306.2181 * T +
+     0.30188 * T * T +
+     0.017998 * T * T * T) * arcsecToRad;
+
+  const theta =
+    (2004.3109 * T -
+     0.42665 * T * T -
+     0.041833 * T * T * T) * arcsecToRad;
+
+  const zAngle =
+    (2306.2181 * T +
+     1.09468 * T * T +
+     0.018203 * T * T * T) * arcsecToRad;
+
+  const A = Math.cos(zeta) * x + Math.sin(zeta) * y;
+  const B = -Math.sin(zeta) * x + Math.cos(zeta) * y;
+
+  const C =
+    Math.cos(theta) * A -
+    Math.sin(theta) * z;
+
+  const D =
+    Math.sin(theta) * A +
+    Math.cos(theta) * z;
+
+  return {
+    x: Math.cos(zAngle) * C + Math.sin(zAngle) * B,
+    y: -Math.sin(zAngle) * C + Math.cos(zAngle) * B,
+    z: D
+  };
+}
+</script>
 </body>
 </html>
