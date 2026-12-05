@@ -924,12 +924,76 @@ function inspectNeptune2026Station() {
 
   return rows;
 }
+
+
+// 海王星の逆行開始時刻を計算間隔ごとに比較
+function compareNeptuneSpeedIntervals() {
+  checkDependencies();
+
+  const intervals = [0.25, 0.5, 1, 2, 3, 6];
+  const start = new Date("2026-07-07T08:00:00Z");
+  const end = new Date("2026-07-07T14:00:00Z");
+
+  function calculateSpeed(date, intervalHours) {
+    const interval = intervalHours * 60 * 60 * 1000;
+
+    const before = PositionCalculator.getEclipticCoordinates(
+      "neptune",
+      new Date(date.getTime() - interval)
+    ).longitude;
+
+    const after = PositionCalculator.getEclipticCoordinates(
+      "neptune",
+      new Date(date.getTime() + interval)
+    ).longitude;
+
+    let difference = after - before;
+
+    if (difference > 180) difference -= 360;
+    if (difference < -180) difference += 360;
+
+    return difference / (intervalHours * 2 / 24);
+  }
+
+  const rows = [];
+
+  for (const hours of intervals) {
+    let low = start.getTime();
+    let high = end.getTime();
+
+    // 速度がプラスからマイナスに変わる位置を二分探索
+    while (high - low > 1000) {
+      const middle = Math.floor((low + high) / 2);
+      const speed = calculateSpeed(new Date(middle), hours);
+
+      if (speed > 0) {
+        low = middle;
+      } else {
+        high = middle;
+      }
+    }
+
+    const station = new Date((low + high) / 2);
+
+    rows.push({
+      interval_hours: hours,
+      station_utc: station.toISOString(),
+      speed_at_station: calculateSpeed(station, hours)
+    });
+  }
+
+  console.log("海王星・計算間隔別の逆行開始時刻");
+  console.table(rows);
+
+  return rows;
+}
   
 global.RetrogradeDetectorTest =
   Object.freeze({
     runTest,
     runMultiYearTest,
     inspectNeptune2026Station,
+    compareNeptuneSpeedIntervals,
     inspectRetrogradeTimes2026,
     compareMercuryReference,
     compareOtherPlanetReferences,
