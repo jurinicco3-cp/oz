@@ -371,57 +371,68 @@
     return comparisons;
   }
 
-    // 速度計算の時間間隔を比較するテスト（冥王星）
+    
+  // 速度計算の時間間隔を比較するテスト
   function compareSpeedIntervals() {
-    const planet = "mercury";
+    const planets = ["neptune", "pluto"];
     const intervals = [0.5, 1, 2, 3];
 
-    const testDate = new Date("2027-05-09T12:22:30Z");
+    // 逆行開始の前後を調べる
+    const testDates = {
+      neptune: new Date("2027-07-09T22:30:00Z"),
+      pluto: new Date("2027-05-08T12:22:30Z")
+    };
 
-    const rows = [];
+    const allRows = [];
 
-    for (const hours of intervals) {
-      const intervalMs = hours * 60 * 60 * 1000;
+    for (const planet of planets) {
+      const testDate = testDates[planet];
 
-      const before = new Date(
-        testDate.getTime() - intervalMs
-      );
+      for (const hours of intervals) {
+        const intervalMs = hours * 60 * 60 * 1000;
 
-      const after = new Date(
-        testDate.getTime() + intervalMs
-      );
-
-      const beforePosition =
-        PositionCalculator.calculatePlanetPosition(
-          planet,
-          before
+        const before = new Date(
+          testDate.getTime() - intervalMs
         );
 
-      const afterPosition =
-        PositionCalculator.calculatePlanetPosition(
-          planet,
-          after
+        const after = new Date(
+          testDate.getTime() + intervalMs
         );
 
-      let difference =
-        afterPosition.longitude - beforePosition.longitude;
+        const beforePosition =
+          PositionCalculator.calculatePlanetPosition(
+            planet,
+            before
+          );
 
-      if (difference > 180) difference -= 360;
-      if (difference < -180) difference += 360;
+        const afterPosition =
+          PositionCalculator.calculatePlanetPosition(
+            planet,
+            after
+          );
 
-      const speed = difference / (hours * 2 / 24);
+        let difference =
+          afterPosition.longitude - beforePosition.longitude;
 
-      rows.push({
-        interval_hours: hours,
-        speed_degrees_per_day: speed
-      });
+        if (difference > 180) difference -= 360;
+        if (difference < -180) difference += 360;
+
+        const speed = difference / (hours * 2 / 24);
+
+        allRows.push({
+          planet,
+          interval_hours: hours,
+          speed_degrees_per_day: speed
+        });
+      }
     }
 
-    console.log("冥王星・速度計算間隔の比較");
-    console.table(rows);
+    console.log("海王星・冥王星の速度計算間隔の比較");
+    console.table(allRows);
 
-    return rows;
+    return allRows;
   }
+
 
       // 水星以外の惑星・外部基準時刻との比較
   function compareOtherPlanetReferences() {
