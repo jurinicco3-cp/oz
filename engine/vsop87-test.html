@@ -11,10 +11,13 @@
       padding: 20px;
       line-height: 1.6;
     }
+
     button {
       padding: 10px 18px;
       margin: 10px 0;
+      cursor: pointer;
     }
+
     pre {
       background: #f3f3f3;
       padding: 15px;
@@ -23,11 +26,14 @@
     }
   </style>
 </head>
+
 <body>
   <h1>海王星の逆行時刻比較</h1>
   <p>VSOP87CとAstronomy Engineの逆行時刻を比較します。</p>
 
   <button id="runButton">比較テストを実行</button>
+  <button id="validationButton">座標変換の検証</button>
+
   <pre id="output">実行待ち...</pre>
 
   <script src="../astronomy/astronomy.browser.min.js"></script>
@@ -35,10 +41,13 @@
   <script type="module">
     const output = document.getElementById("output");
     const button = document.getElementById("runButton");
+    const validationButton =
+      document.getElementById("validationButton");
 
     const module = await import(
       "https://esm.sh/vsop87@1.0.5/dist/vsop87c"
     );
+
     const vsop87c = module.default;
 
     const HOUR = 60 * 60 * 1000;
@@ -50,8 +59,10 @@
 
     function angleDifference(a, b) {
       let d = a - b;
+
       if (d > 180) d -= 360;
       if (d < -180) d += 360;
+
       return d;
     }
 
@@ -66,6 +77,7 @@
       const x = a.x - b.x;
       const y = a.y - b.y;
       const z = a.z - b.z;
+
       return Math.sqrt(x*x + y*y + z*z);
     }
 
@@ -104,8 +116,10 @@
 
       // 黄道から赤道へ
       const x0 = x;
-      const y0 = Math.cos(eps0) * y - Math.sin(eps0) * z;
-      const z0 = Math.sin(eps0) * y + Math.cos(eps0) * z;
+      const y0 =
+        Math.cos(eps0) * y - Math.sin(eps0) * z;
+      const z0 =
+        Math.sin(eps0) * y + Math.cos(eps0) * z;
 
       // J2000赤道から日付の赤道へ
       const cz = Math.cos(zAngle);
@@ -150,6 +164,7 @@
 
       for (let i = 0; i < 8; i++) {
         positions = vsop87c(jd - lightDays);
+
         lightDays =
           distance(positions.neptune, earth) * LIGHT_TIME;
       }
@@ -249,6 +264,7 @@
       const events = [];
 
       let previousDate = start;
+
       let previousSpeed = calculateSpeed(
         getLongitude,
         previousDate
@@ -260,6 +276,7 @@
         t += SCAN_INTERVAL
       ) {
         const currentDate = new Date(t);
+
         const currentSpeed = calculateSpeed(
           getLongitude,
           currentDate
@@ -295,6 +312,7 @@
       }));
     }
 
+    // 比較テスト
     button.addEventListener("click", () => {
       output.textContent = "計算中...";
 
@@ -325,85 +343,70 @@
         console.error(error);
       }
     });
-  </script>
-  
-<script>
-(function () {
-  function vectorLength(v) {
-    return Math.sqrt(
-      v.x * v.x + v.y * v.y + v.z * v.z
-    );
-  }
 
-  function runCoordinateValidation() {
-    const output = document.getElementById("output");
-
-    if (typeof window.rotateJ2000ToDate !== "function") {
-      output.textContent =
-        "エラー：座標変換関数が見つかりません。";
-      return;
+    // ベクトルの長さを計算
+    function vectorLength(v) {
+      return Math.sqrt(
+        v.x * v.x +
+        v.y * v.y +
+        v.z * v.z
+      );
     }
 
-    const testDate = new Date("2026-07-07T11:21:00Z");
+    // 座標変換の基本検証
+    validationButton.addEventListener("click", () => {
+      try {
+        const testDate =
+          new Date("2026-07-07T11:21:00Z");
 
-    const original = {
-      x: 1.2,
-      y: -0.8,
-      z: 0.35
-    };
+        const original = {
+          x: 1.2,
+          y: -0.8,
+          z: 0.35
+        };
 
-    const converted = window.rotateJ2000ToDate(
-      original.x,
-      original.y,
-      original.z,
-      testDate
-    );
+        const converted = rotateJ2000ToDate(
+          original.x,
+          original.y,
+          original.z,
+          testDate
+        );
 
-    const originalLength = vectorLength(original);
-    const convertedLength = vectorLength(converted);
+        const originalLength = vectorLength(original);
+        const convertedLength = vectorLength(converted);
 
-    const lengthDifference =
-      convertedLength - originalLength;
+        const lengthDifference =
+          convertedLength - originalLength;
 
-    const result = {
-      test: "J2000から日付平均黄道への変換",
-      date: testDate.toISOString(),
+        const result = {
+          test: "J2000から日付平均黄道への変換",
+          date: testDate.toISOString(),
 
-      originalVector: original,
-      convertedVector: converted,
+          originalVector: original,
+          convertedVector: converted,
 
-      originalLength: originalLength,
-      convertedLength: convertedLength,
+          originalLength: originalLength,
+          convertedLength: convertedLength,
 
-      lengthDifference: lengthDifference,
+          lengthDifference: lengthDifference,
 
-      lengthPreserved:
-        Math.abs(lengthDifference) < 1e-10
-    };
+          lengthPreserved:
+            Math.abs(lengthDifference) < 1e-10
+        };
 
-    output.textContent =
-      "座標変換の基本検証\n\n" +
-      JSON.stringify(result, null, 2);
+        output.textContent =
+          "座標変換の基本検証\n\n" +
+          JSON.stringify(result, null, 2);
 
-    console.log("座標変換検証:", result);
-  }
+        console.log("座標変換検証:", result);
 
-  const button = document.createElement("button");
-  button.textContent = "座標変換の検証";
-  button.style.margin = "10px 0";
+      } catch (error) {
+        output.textContent =
+          "検証エラー:\n" + error.message;
 
-  button.addEventListener(
-    "click",
-    runCoordinateValidation
-  );
-
-  const output = document.getElementById("output");
-
-  if (output && output.parentNode) {
-    output.parentNode.insertBefore(button, output);
-  }
-})();
-</script>
-
+        console.error(error);
+      }
+    });
+  </script>
 </body>
 </html>
