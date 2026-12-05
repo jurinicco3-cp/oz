@@ -553,7 +553,8 @@ global.RetrogradeDetectorTest =
     compareMercuryReference,
     compareOtherPlanetReferences,
     compareSpeedIntervals,
-    testYearBoundary
+    testYearBoundary,
+    testContinuesAfterPeriod
   });
 
 })(window);
