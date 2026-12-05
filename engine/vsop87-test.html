@@ -678,15 +678,18 @@ function astronomyEquatorialVector(date) {
           new Date("2026-07-07T11:21:00Z")
         );
 
-        const result = {
+                const result = {
           VSOP87C_観測時刻基準に統一:
             formatEvents(cEvents),
 
           VSOP87A_観測時刻基準に統一:
-  formatEvents(aEvents),
+            formatEvents(aEvents),
 
           AstronomyEngine:
-            formatEvents(aeEvents)
+            formatEvents(aeEvents),
+
+          同一座標系での位置比較:
+            positionComparison
         };
 
         output.textContent =
