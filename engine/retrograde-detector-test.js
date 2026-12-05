@@ -373,6 +373,42 @@
     return reports;
   }
 
+  // 2026年の逆行開始・終了時刻を一覧表示
+function inspectRetrogradeTimes2026() {
+  checkDependencies();
+
+  const start = "2026-01-01T00:00:00.000Z";
+  const end = "2027-01-01T00:00:00.000Z";
+
+  const results = [];
+
+  for (const planet of PLANETS) {
+    const result = RetrogradeDetector.detectPlanet(
+      planet,
+      start,
+      end
+    );
+
+    for (const event of result.direction_changes) {
+      results.push({
+        planet,
+        type: event.type,
+        time_utc: event.time_utc
+      });
+    }
+  }
+
+  results.sort(
+    (a, b) =>
+      new Date(a.time_utc) - new Date(b.time_utc)
+  );
+
+  console.log("2026年・逆行開始終了時刻（UTC）");
+  console.table(results);
+
+  return results;
+}
+
     // 外部基準時刻との比較テスト（水星）
   function compareMercuryReference() {
     const reference = [
