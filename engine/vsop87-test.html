@@ -4,16 +4,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VSOP87・Astronomy Engine比較</title>
+  <title>海王星の逆行時刻比較</title>
   <style>
     body {
       font-family: sans-serif;
       padding: 20px;
       line-height: 1.6;
     }
-    input, button {
-      padding: 9px;
-      margin: 5px 0;
+    button {
+      padding: 10px 18px;
+      margin: 10px 0;
     }
     pre {
       background: #f3f3f3;
@@ -24,24 +24,10 @@
   </style>
 </head>
 <body>
-  <h1>VSOP87・Astronomy Engine比較</h1>
-
-  <p>同じ観測日時で惑星の黄経を比較します。</p>
-
-  <label>
-    観測日時（UTC）
-    <br>
-    <input
-      id="dateInput"
-      type="datetime-local"
-      value="2026-07-07T11:21"
-    >
-  </label>
-
-  <br>
+  <h1>海王星の逆行時刻比較</h1>
+  <p>2026年の逆行開始・終了時刻を比較します。</p>
   <button id="runButton">比較テストを実行</button>
-
-  <pre id="output">まだ実行していません。</pre>
+  <pre id="output">実行待ち...</pre>
 
   <script src="../astronomy/astronomy.browser.min.js"></script>
 
@@ -49,186 +35,209 @@
     const output = document.getElementById("output");
     const button = document.getElementById("runButton");
 
-    const PLANETS = [
-      "mercury",
-      "venus",
-      "mars",
-      "jupiter",
-      "saturn",
-      "uranus",
-      "neptune"
-    ];
+    const module = await import(
+      "https://esm.sh/vsop87@1.0.5/dist/vsop87c"
+    );
+    const vsop87c = module.default;
 
-    const LIGHT_TIME_DAYS_PER_AU =
-      499.004783836 / 86400;
+    const HOUR = 60 * 60 * 1000;
+    const DAY = 24 * HOUR;
+    const SPEED_INTERVAL = HOUR;
+    const SCAN_INTERVAL = 6 * HOUR;
+    const TOLERANCE = 1000;
+    const LIGHT_TIME = 499.004783836 / 86400;
 
-    function getLongitude(vector) {
+    function angleDifference(a, b) {
+      let d = a - b;
+      if (d > 180) d -= 360;
+      if (d < -180) d += 360;
+      return d;
+    }
+
+    function longitude(vector) {
       return (
         Math.atan2(vector.y, vector.x) *
         180 / Math.PI + 360
       ) % 360;
     }
 
-    function getAngleDifference(a, b) {
-      let difference = a - b;
-
-      if (difference > 180) difference -= 360;
-      if (difference < -180) difference += 360;
-
-      return difference;
+    function distance(a, b) {
+      const x = a.x - b.x;
+      const y = a.y - b.y;
+      const z = a.z - b.z;
+      return Math.sqrt(x*x + y*y + z*z);
     }
 
-    function getDistance(a, b) {
-      const dx = a.x - b.x;
-      const dy = a.y - b.y;
-      const dz = a.z - b.z;
+    // VSOP87Cによる光行時間補正付き地心黄経
+    function vsopLongitude(date) {
+      const time = Astronomy.MakeTime(date);
+      const jd = time.tt + 2451545.0;
 
-      return Math.sqrt(dx * dx + dy * dy + dz * dz);
-    }
+      const earth = vsop87c(jd).earth;
 
-    function calculateVsop(
-      vsop87c,
-      planet,
-      earth,
-      receptionJD
-    ) {
-      let lightTimeDays = 0;
-      let emissionPositions;
+      let lightDays = 0;
+      let positions;
 
       for (let i = 0; i < 8; i++) {
-        emissionPositions = vsop87c(
-          receptionJD - lightTimeDays
-        );
-
-        const distance = getDistance(
-          emissionPositions[planet],
-          earth
-        );
-
-        lightTimeDays =
-          distance * LIGHT_TIME_DAYS_PER_AU;
+        positions = vsop87c(jd - lightDays);
+        lightDays =
+          distance(positions.neptune, earth) * LIGHT_TIME;
       }
 
-      const body = emissionPositions[planet];
+      const body = positions.neptune;
 
-      return {
+      return longitude({
         x: body.x - earth.x,
         y: body.y - earth.y,
-        z: body.z - earth.z,
-        lightTimeMinutes: lightTimeDays * 1440
+        z: body.z - earth.z
+      });
+    }
+
+    // Astronomy Engineによる地心黄経
+    function astronomyLongitude(date) {
+      const time = Astronomy.MakeTime(date);
+      const vector = Astronomy.GeoVector(
+        Astronomy.Body.Neptune,
+        time,
+        true
+      );
+      return Astronomy.Ecliptic(vector).elon;
+    }
+
+    function calculateSpeed(getLongitude, date) {
+      const before = new Date(
+        date.getTime() - SPEED_INTERVAL
+      );
+      const after = new Date(
+        date.getTime() + SPEED_INTERVAL
+      );
+
+      const a = getLongitude(before);
+      const b = getLongitude(after);
+
+      return angleDifference(b, a) / 2;
+    }
+
+    function refineStation(getLongitude, start, end) {
+      let low = start;
+      let high = end;
+
+      const lowSpeed = calculateSpeed(
+        getLongitude, low
+      );
+
+      const directionBefore = Math.sign(lowSpeed);
+
+      while (high.getTime() - low.getTime() > TOLERANCE) {
+        const middle = new Date(
+          (low.getTime() + high.getTime()) / 2
+        );
+
+        const speed = calculateSpeed(
+          getLongitude, middle
+        );
+
+        if (Math.sign(speed) === directionBefore) {
+          low = middle;
+        } else {
+          high = middle;
+        }
+      }
+
+      const station = new Date(
+        (low.getTime() + high.getTime()) / 2
+      );
+
+      const beforeSpeed = calculateSpeed(
+        getLongitude,
+        new Date(station.getTime() - DAY)
+      );
+
+      const afterSpeed = calculateSpeed(
+        getLongitude,
+        new Date(station.getTime() + DAY)
+      );
+
+      return {
+        date: station,
+        type: beforeSpeed > 0 && afterSpeed < 0
+          ? "逆行開始"
+          : "逆行終了"
       };
     }
 
-    button.addEventListener("click", async () => {
+    function findStations(getLongitude) {
+      const start = new Date("2026-01-01T00:00:00Z");
+      const end = new Date("2027-01-01T00:00:00Z");
+
+      const events = [];
+      let previousDate = start;
+      let previousSpeed = calculateSpeed(
+        getLongitude, previousDate
+      );
+
+      for (
+        let t = start.getTime() + SCAN_INTERVAL;
+        t <= end.getTime();
+        t += SCAN_INTERVAL
+      ) {
+        const currentDate = new Date(t);
+        const currentSpeed = calculateSpeed(
+          getLongitude, currentDate
+        );
+
+        if (
+          Math.sign(previousSpeed) !==
+          Math.sign(currentSpeed)
+        ) {
+          events.push(
+            refineStation(
+              getLongitude,
+              previousDate,
+              currentDate
+            )
+          );
+        }
+
+        previousDate = currentDate;
+        previousSpeed = currentSpeed;
+      }
+
+      return events;
+    }
+
+    button.addEventListener("click", () => {
       output.textContent = "計算中...";
 
       try {
-        if (!window.Astronomy) {
-          throw new Error(
-            "Astronomy Engineを読み込めませんでした。"
-          );
+        const vsopEvents = findStations(vsopLongitude);
+        const aeEvents = findStations(astronomyLongitude);
+
+        function format(events) {
+          return events.map(event => ({
+            種類: event.type,
+            UTC: event.date.toISOString(),
+            JST: new Date(
+              event.date.getTime() + 9 * HOUR
+            ).toISOString().replace("Z", "+09:00")
+          }));
         }
 
-        const module = await import(
-          "https://esm.sh/vsop87@1.0.5/dist/vsop87c"
-        );
-
-        const vsop87c = module.default;
-
-        const input =
-          document.getElementById("dateInput").value;
-
-        if (!input) {
-          throw new Error("日時を入力してください。");
-        }
-
-        const date = new Date(input + ":00Z");
-
-        if (Number.isNaN(date.getTime())) {
-          throw new Error("日時が正しくありません。");
-        }
-
-        // Astronomy EngineでUTCからTTを取得
-        const astroTime = Astronomy.MakeTime(date);
-        const ttJD = astroTime.tt + 2451545.0;
-
-        // VSOP87CはTTのユリウス日で計算
-        const receptionPositions = vsop87c(ttJD);
-        const earth = receptionPositions.earth;
-
-        const results = {};
-
-        for (const planet of PLANETS) {
-          // VSOP87C：光行時間補正あり
-          const vsopVector = calculateVsop(
-            vsop87c,
-            planet,
-            earth,
-            ttJD
-          );
-
-          const vsopLongitude =
-            getLongitude(vsopVector);
-
-          // Astronomy Engine：光行差補正なし
-          // 光行時間補正はライブラリ側の計算に任せる
-          const body = Astronomy.Body[
-            planet.charAt(0).toUpperCase() +
-            planet.slice(1)
-          ];
-
-          const aeVector = Astronomy.GeoVector(
-            body,
-            astroTime,
-            false
-          );
-
-          const aeEcliptic =
-            Astronomy.Ecliptic(aeVector);
-
-          const aeLongitude = aeEcliptic.elon;
-
-          const difference = getAngleDifference(
-            vsopLongitude,
-            aeLongitude
-          );
-
-          results[planet] = {
-            vsop87c_longitude_deg:
-              Number(vsopLongitude.toFixed(8)),
-
-            astronomy_engine_longitude_deg:
-              Number(aeLongitude.toFixed(8)),
-
-            difference_degrees:
-              Number(difference.toFixed(8)),
-
-            difference_arcseconds:
-              Number((difference * 3600).toFixed(3)),
-
-            light_time_minutes:
-              Number(
-                vsopVector.lightTimeMinutes.toFixed(4)
-              )
-          };
-        }
+        const result = {
+          VSOP87C: format(vsopEvents),
+          AstronomyEngine: format(aeEvents)
+        };
 
         output.textContent =
-          "比較計算成功！\n\n" +
-          "観測日時 UTC: " + date.toISOString() + "\n" +
-          "TT ユリウス日: " + ttJD + "\n\n" +
-          JSON.stringify(results, null, 2) +
-          "\n\n注意：VSOP87Cは平均黄道、" +
-          "Astronomy Engineは真黄道です。" +
-          "座標基準の差が残るため、" +
-          "この差は暫定比較です。";
+          JSON.stringify(result, null, 2) +
+          "\n\n注意：両者の座標基準や補正条件は完全には一致していません。" +
+          "\nこの結果は暫定比較であり、精度の優劣を確定するものではありません。";
 
-        console.log("VSOP87・AE比較結果:", results);
+        console.log("逆行時刻比較:", result);
 
       } catch (error) {
         output.textContent =
           "エラー:\n" + error.message;
-
         console.error(error);
       }
     });
