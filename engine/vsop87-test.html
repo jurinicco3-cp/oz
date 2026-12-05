@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>海王星の逆行時刻比較</title>
+
   <style>
     body {
       font-family: sans-serif;
@@ -29,10 +30,13 @@
 
 <body>
   <h1>海王星の逆行時刻比較</h1>
-  <p>VSOP87CとAstronomy Engineの逆行時刻を比較します。</p>
+
+  <p>
+    VSOP87CとAstronomy Engineの逆行時刻を比較します。
+    VSOP87Cには追加の座標回転を適用しません。
+  </p>
 
   <button id="runButton">比較テストを実行</button>
-  <button id="validationButton">座標変換の検証</button>
 
   <pre id="output">実行待ち...</pre>
 
@@ -41,8 +45,6 @@
   <script type="module">
     const output = document.getElementById("output");
     const button = document.getElementById("runButton");
-    const validationButton =
-      document.getElementById("validationButton");
 
     const module = await import(
       "https://esm.sh/vsop87@1.0.5/dist/vsop87c"
@@ -52,11 +54,14 @@
 
     const HOUR = 60 * 60 * 1000;
     const DAY = 24 * HOUR;
+
     const SPEED_INTERVAL = HOUR;
     const SCAN_INTERVAL = 6 * HOUR;
     const TOLERANCE = 1000;
+
     const LIGHT_TIME = 499.004783836 / 86400;
 
+    // 角度の差を -180度から+180度に収める
     function angleDifference(a, b) {
       let d = a - b;
 
@@ -66,6 +71,7 @@
       return d;
     }
 
+    // 直交座標から黄経を計算
     function longitude(vector) {
       return (
         Math.atan2(vector.y, vector.x) *
@@ -73,6 +79,7 @@
       ) % 360;
     }
 
+    // 2点間の距離
     function distance(a, b) {
       const x = a.x - b.x;
       const y = a.y - b.y;
@@ -81,104 +88,38 @@
       return Math.sqrt(x*x + y*y + z*z);
     }
 
-    // J2000平均黄道座標から日付の平均黄道座標へ変換
-    function rotateJ2000ToDate(x, y, z, date) {
-      const arcsecToRad = Math.PI / (180 * 3600);
-
-      const tt = Astronomy.MakeTime(date).tt;
-      const jd = tt + 2451545.0;
-      const T = (jd - 2451545.0) / 36525;
-
-      const zeta =
-        (2306.083227 * T +
-         0.2988499 * T * T +
-         0.01801828 * T * T * T) * arcsecToRad;
-
-      const zAngle =
-        (2306.077181 * T +
-         1.0927348 * T * T +
-         0.01826837 * T * T * T) * arcsecToRad;
-
-      const theta =
-        (2004.191903 * T -
-         0.4294934 * T * T -
-         0.04182264 * T * T * T) * arcsecToRad;
-
-      const eps0 = 84381.406 * arcsecToRad;
-
-      const eps =
-        (84381.406 -
-         46.836769 * T -
-         0.0001831 * T * T +
-         0.00200340 * T * T * T -
-         0.000000576 * T ** 4 -
-         0.0000000434 * T ** 5) * arcsecToRad;
-
-      // 黄道から赤道へ
-      const x0 = x;
-      const y0 =
-        Math.cos(eps0) * y - Math.sin(eps0) * z;
-      const z0 =
-        Math.sin(eps0) * y + Math.cos(eps0) * z;
-
-      // J2000赤道から日付の赤道へ
-      const cz = Math.cos(zAngle);
-      const sz = Math.sin(zAngle);
-      const czeta = Math.cos(zeta);
-      const szeta = Math.sin(zeta);
-      const ct = Math.cos(theta);
-      const st = Math.sin(theta);
-
-      const x1 =
-        (cz * ct * czeta - sz * szeta) * x0 +
-        (cz * ct * szeta + sz * czeta) * y0 +
-        cz * st * z0;
-
-      const y1 =
-        (-sz * ct * czeta - cz * szeta) * x0 +
-        (-sz * ct * szeta + cz * czeta) * y0 -
-        sz * st * z0;
-
-      const z1 =
-        -st * czeta * x0 -
-        st * szeta * y0 +
-        ct * z0;
-
-      // 日付の赤道から日付の平均黄道へ
-      return {
-        x: x1,
-        y: Math.cos(eps) * y1 + Math.sin(eps) * z1,
-        z: -Math.sin(eps) * y1 + Math.cos(eps) * z1
-      };
-    }
-
     // VSOP87Cによる光行時間補正付き地心黄経
+    // VSOP87Cの日付座標をそのまま使用する
     function vsopLongitude(date) {
       const time = Astronomy.MakeTime(date);
       const jd = time.tt + 2451545.0;
 
+      // 地球の位置
       const earth = vsop87c(jd).earth;
 
       let lightDays = 0;
       let positions;
 
+      // 光が届くまでの時間を反復計算
       for (let i = 0; i < 8; i++) {
         positions = vsop87c(jd - lightDays);
 
         lightDays =
-          distance(positions.neptune, earth) * LIGHT_TIME;
+          distance(positions.neptune, earth) *
+          LIGHT_TIME;
       }
 
       const body = positions.neptune;
 
-      const dateVector = rotateJ2000ToDate(
-        body.x - earth.x,
-        body.y - earth.y,
-        body.z - earth.z,
-        date
-      );
+      // 地球から見た海王星の相対位置
+      const geocentric = {
+        x: body.x - earth.x,
+        y: body.y - earth.y,
+        z: body.z - earth.z
+      };
 
-      return longitude(dateVector);
+      // 追加の座標回転は行わない
+      return longitude(geocentric);
     }
 
     // Astronomy Engineによる地心黄経
@@ -194,6 +135,7 @@
       return Astronomy.Ecliptic(vector).elon;
     }
 
+    // 黄経の変化から速度を計算
     function calculateSpeed(getLongitude, date) {
       const before = new Date(
         date.getTime() - SPEED_INTERVAL
@@ -209,6 +151,7 @@
       return angleDifference(b, a) / 2;
     }
 
+    // 逆行開始・終了の時刻を細かく特定
     function refineStation(getLongitude, start, end) {
       let low = start;
       let high = end;
@@ -217,7 +160,9 @@
         calculateSpeed(getLongitude, low)
       );
 
-      while (high.getTime() - low.getTime() > TOLERANCE) {
+      while (
+        high.getTime() - low.getTime() > TOLERANCE
+      ) {
         const middle = new Date(
           (low.getTime() + high.getTime()) / 2
         );
@@ -250,6 +195,7 @@
 
       return {
         date: station,
+
         type:
           beforeSpeed > 0 && afterSpeed < 0
             ? "逆行開始"
@@ -257,9 +203,15 @@
       };
     }
 
+    // 2026年の逆行イベントを探す
     function findStations(getLongitude) {
-      const start = new Date("2026-01-01T00:00:00Z");
-      const end = new Date("2027-01-01T00:00:00Z");
+      const start = new Date(
+        "2026-01-01T00:00:00Z"
+      );
+
+      const end = new Date(
+        "2027-01-01T00:00:00Z"
+      );
 
       const events = [];
 
@@ -302,10 +254,13 @@
       return events;
     }
 
+    // UTCと日本時間を表示
     function formatEvents(events) {
       return events.map(event => ({
         種類: event.type,
+
         UTC: event.date.toISOString(),
+
         JST: new Date(
           event.date.getTime() + 9 * HOUR
         ).toISOString().replace("Z", "+09:00")
@@ -316,12 +271,17 @@
     button.addEventListener("click", () => {
       output.textContent = "計算中...";
 
+      button.disabled = true;
+
       try {
         const vsopEvents = findStations(vsopLongitude);
-        const aeEvents = findStations(astronomyLongitude);
+
+        const aeEvents = findStations(
+          astronomyLongitude
+        );
 
         const result = {
-          VSOP87C_日付平均黄道変換あり:
+          VSOP87C_追加回転なし:
             formatEvents(vsopEvents),
 
           AstronomyEngine:
@@ -330,9 +290,20 @@
 
         output.textContent =
           JSON.stringify(result, null, 2) +
-          "\n\n注意：VSOP87C側は日付平均黄道への変換を行っています。" +
-          "\nAstronomy Engine側は真黄道を使用しています。" +
-          "\n章動などの補正条件が異なるため、まだ暫定比較です。";
+
+          "\n\n【今回の比較条件】" +
+
+          "\nVSOP87C：日付の平均黄道座標を使用" +
+
+          "\nVSOP87C：追加の座標回転なし" +
+
+          "\nVSOP87C：光行時間補正あり" +
+
+          "\nAstronomy Engine：GeoVectorの見かけの位置を使用" +
+
+          "\n\n注意：平均黄道と真黄道では座標の基準が異なります。" +
+
+          "\n章動などの補正条件も異なるため、まだ暫定比較です。";
 
         console.log("逆行時刻比較:", result);
 
@@ -341,70 +312,9 @@
           "エラー:\n" + error.message;
 
         console.error(error);
-      }
-    });
 
-    // ベクトルの長さを計算
-    function vectorLength(v) {
-      return Math.sqrt(
-        v.x * v.x +
-        v.y * v.y +
-        v.z * v.z
-      );
-    }
-
-    // 座標変換の基本検証
-    validationButton.addEventListener("click", () => {
-      try {
-        const testDate =
-          new Date("2026-07-07T11:21:00Z");
-
-        const original = {
-          x: 1.2,
-          y: -0.8,
-          z: 0.35
-        };
-
-        const converted = rotateJ2000ToDate(
-          original.x,
-          original.y,
-          original.z,
-          testDate
-        );
-
-        const originalLength = vectorLength(original);
-        const convertedLength = vectorLength(converted);
-
-        const lengthDifference =
-          convertedLength - originalLength;
-
-        const result = {
-          test: "J2000から日付平均黄道への変換",
-          date: testDate.toISOString(),
-
-          originalVector: original,
-          convertedVector: converted,
-
-          originalLength: originalLength,
-          convertedLength: convertedLength,
-
-          lengthDifference: lengthDifference,
-
-          lengthPreserved:
-            Math.abs(lengthDifference) < 1e-10
-        };
-
-        output.textContent =
-          "座標変換の基本検証\n\n" +
-          JSON.stringify(result, null, 2);
-
-        console.log("座標変換検証:", result);
-
-      } catch (error) {
-        output.textContent =
-          "検証エラー:\n" + error.message;
-
-        console.error(error);
+      } finally {
+        button.disabled = false;
       }
     });
   </script>
