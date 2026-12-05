@@ -392,6 +392,23 @@ function vsop87aLongitude(date) {
   return longitude(geocentric);
 }
 
+    // VSOP87AとVSOP87Cの黄経を直接比較
+function compareVSOP87Coordinates(date) {
+  const longitudeA = vsop87aLongitude(date);
+  const longitudeC = vsop87cLongitude(date);
+
+  let difference = longitudeA - longitudeC;
+
+  // 角度差を -180度〜+180度に正規化
+  difference = ((difference + 540) % 360) - 180;
+
+  return {
+    VSOP87A: longitudeA,
+    VSOP87C: longitudeC,
+    differenceDegrees: difference,
+    differenceArcseconds: difference * 3600
+  };
+}
 
     // Astronomy Engine
     function astronomyLongitude(date) {
@@ -622,6 +639,15 @@ console.log("行列の性質テスト:", matrixProperties);
     console.log(
   "J2000基準行列:",
   getVSOP87DateMatrix(2451545.0)
+);
+
+    const coordinateComparison = compareVSOP87Coordinates(
+  new Date("2026-07-07T00:00:00Z")
+);
+
+console.log(
+  "VSOP87A・C座標比較:",
+  coordinateComparison
 );
   </script>
 </body>
