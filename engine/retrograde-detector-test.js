@@ -379,8 +379,8 @@
 
     // 逆行開始の前後を調べる
     const testDates = {
-      neptune: new Date("2027-07-09T22:30:00Z"),
-      pluto: new Date("2027-05-08T12:22:30Z")
+      neptune: new Date("2027-07-08T22:30:00Z"),
+      pluto: new Date("2027-05-07T12:22:30Z")
     };
 
     const allRows = [];
