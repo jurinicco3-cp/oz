@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VSOP87 地球中心座標テスト</title>
+  <title>VSOP87 光行時間補正テスト</title>
   <style>
     body {
       font-family: sans-serif;
@@ -24,9 +24,9 @@
   </style>
 </head>
 <body>
-  <h1>VSOP87 地球中心座標テスト</h1>
+  <h1>VSOP87 光行時間補正テスト</h1>
 
-  <p>地球から見た惑星の黄経を計算します。</p>
+  <p>惑星の光行時間を反映した地球中心座標を計算します。</p>
 
   <label>
     計算日時（UTC）
@@ -42,6 +42,47 @@
     const output = document.getElementById("output");
     const button = document.getElementById("runButton");
 
+    // 光が1AU進む時間（日）
+    const LIGHT_TIME_DAYS_PER_AU = 499.004783836 / 86400;
+
+    const PLANETS = [
+      "mercury",
+      "venus",
+      "mars",
+      "jupiter",
+      "saturn",
+      "uranus",
+      "neptune"
+    ];
+
+    function getJulianDate(date) {
+      return date.getTime() / 86400000 + 2440587.5;
+    }
+
+    function getDistance(a, b) {
+      const dx = a.x - b.x;
+      const dy = a.y - b.y;
+      const dz = a.z - b.z;
+
+      return Math.sqrt(dx * dx + dy * dy + dz * dz);
+    }
+
+    function getSphericalCoordinates(vector) {
+      const longitude =
+        (Math.atan2(vector.y, vector.x) * 180 / Math.PI + 360) % 360;
+
+      const latitude =
+        Math.atan2(
+          vector.z,
+          Math.sqrt(vector.x * vector.x + vector.y * vector.y)
+        ) * 180 / Math.PI;
+
+      return {
+        longitude: Number(longitude.toFixed(8)),
+        latitude: Number(latitude.toFixed(8))
+      };
+    }
+
     button.addEventListener("click", async () => {
       output.textContent = "計算中...";
 
@@ -52,62 +93,91 @@
 
         const vsop87c = module.default;
 
+        if (typeof vsop87c !== "function") {
+          throw new Error("VSOP87を読み込めませんでした。");
+        }
+
         const input = document.getElementById("dateInput").value;
 
         if (!input) {
           throw new Error("日時を入力してください。");
         }
 
-        // 入力値をUTCとして解釈
         const date = new Date(input + ":00Z");
+        const receptionJD = getJulianDate(date);
 
-        const julianDate =
-          date.getTime() / 86400000 + 2440587.5;
-
-        const positions = vsop87c(julianDate);
-        const earth = positions.earth;
+        // 観測時刻における地球の位置
+        const receptionPositions = vsop87c(receptionJD);
+        const earth = receptionPositions.earth;
 
         const results = {};
 
-        for (const planet of [
-          "mercury",
-          "venus",
-          "mars",
-          "jupiter",
-          "saturn",
-          "uranus",
-          "neptune"
-        ]) {
-          const body = positions[planet];
+        for (const planet of PLANETS) {
+          // 補正前の惑星位置
+          const geometricPlanet =
+            receptionPositions[planet];
 
-          // 太陽中心座標から地球中心座標へ
-          const x = body.x - earth.x;
-          const y = body.y - earth.y;
-          const z = body.z - earth.z;
+          const geometricVector = {
+            x: geometricPlanet.x - earth.x,
+            y: geometricPlanet.y - earth.y,
+            z: geometricPlanet.z - earth.z
+          };
 
-          // 黄経・黄緯（度）
-          const longitude =
-            (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+          const geometricDistance = Math.sqrt(
+            geometricVector.x ** 2 +
+            geometricVector.y ** 2 +
+            geometricVector.z ** 2
+          );
 
-          const latitude =
-            Math.atan2(
-              z,
-              Math.sqrt(x * x + y * y)
-            ) * 180 / Math.PI;
+          // 光行時間を繰り返し計算
+          let lightTimeDays =
+            geometricDistance * LIGHT_TIME_DAYS_PER_AU;
+
+          let emissionPositions;
+
+          for (let i = 0; i < 5; i++) {
+            const emissionJD = receptionJD - lightTimeDays;
+
+            emissionPositions = vsop87c(emissionJD);
+
+            const distance = getDistance(
+              emissionPositions[planet],
+              earth
+            );
+
+            lightTimeDays =
+              distance * LIGHT_TIME_DAYS_PER_AU;
+          }
+
+          // 惑星は光が出発した時刻、地球は観測時刻
+          const correctedVector = {
+            x: emissionPositions[planet].x - earth.x,
+            y: emissionPositions[planet].y - earth.y,
+            z: emissionPositions[planet].z - earth.z
+          };
 
           results[planet] = {
-            longitude: Number(longitude.toFixed(8)),
-            latitude: Number(latitude.toFixed(8))
+            geometric: getSphericalCoordinates(geometricVector),
+            light_time_corrected:
+              getSphericalCoordinates(correctedVector),
+            distance_au: Number(
+              getDistance(correctedVector, earth) === 0
+                ? 0
+                : getDistance(emissionPositions[planet], earth).toFixed(8)
+            ),
+            light_time_minutes: Number(
+              (lightTimeDays * 1440).toFixed(4)
+            )
           };
         }
 
         output.textContent =
-          "VSOP87 地球中心座標の計算成功！\n\n" +
-          "日時 UTC: " + date.toISOString() + "\n" +
-          "ユリウス日: " + julianDate + "\n\n" +
+          "VSOP87 光行時間補正の計算成功！\n\n" +
+          "観測日時 UTC: " + date.toISOString() + "\n" +
+          "ユリウス日: " + receptionJD + "\n\n" +
           JSON.stringify(results, null, 2);
 
-        console.log("VSOP87 地球中心座標:", results);
+        console.log("VSOP87 光行時間補正結果:", results);
 
       } catch (error) {
         output.textContent =
