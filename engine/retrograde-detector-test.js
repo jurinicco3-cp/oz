@@ -992,8 +992,8 @@ function compareNeptuneSpeedIntervals() {
 function compareNeptuneAberration() {
   checkDependencies();
 
-  const start = new Date("2026-07-07T08:00:00Z");
-  const end = new Date("2026-07-07T14:00:00Z");
+  const start = new Date("2026-07-06T00:00:00Z");
+  const end = new Date("2026-07-08T00:00:00Z");
 
   function longitude(date, aberration) {
     const time = Astronomy.MakeTime(date);
