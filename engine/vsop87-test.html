@@ -150,7 +150,7 @@
 
         // Astronomy EngineでUTCからTTを取得
         const astroTime = Astronomy.MakeTime(date);
-        const ttJD = astroTime.tt;
+        const ttJD = astroTime.tt + 2451545.0;
 
         // VSOP87CはTTのユリウス日で計算
         const receptionPositions = vsop87c(ttJD);
