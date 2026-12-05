@@ -111,43 +111,43 @@
   // 5. 天体の黄経移動速度を計算
   // ==========================================
 
-  function calculateLongitudeSpeed(
+  function calculateLongitudeSpeed(planet, date) {
+  const targetDate = normalizeDate(date);
+
+  const interval =
+    SPEED_INTERVAL_HOURS * 60 * 60 * 1000;
+
+  const centerLongitude = getLongitude(
     planet,
-    date
-  ) {
-    const targetDate = normalizeDate(date);
+    targetDate
+  );
 
-    const interval =
-      SPEED_INTERVAL_HOURS * 60 * 60 * 1000;
-
-    const beforeDate = new Date(
-      targetDate.getTime() - interval
+  function getOffset(hours) {
+    const sampleDate = new Date(
+      targetDate.getTime() + hours * interval
     );
 
-    const afterDate = new Date(
-      targetDate.getTime() + interval
-    );
-
-    const beforeLongitude = getLongitude(
-      planet,
-      beforeDate
-    );
-
-    const afterLongitude = getLongitude(
-      planet,
-      afterDate
-    );
-
-    const difference = getAngleDifference(
-      beforeLongitude,
-      afterLongitude
-    );
-
-    // 1日あたりの黄経移動量（度）
-    return difference / (
-      SPEED_INTERVAL_HOURS * 2 / 24
+    return getAngleDifference(
+      centerLongitude,
+      getLongitude(planet, sampleDate)
     );
   }
+
+  const minusTwo = getOffset(-2);
+  const minusOne = getOffset(-1);
+  const plusOne = getOffset(1);
+  const plusTwo = getOffset(2);
+
+  const intervalDays = SPEED_INTERVAL_HOURS / 24;
+
+  // 5点差分法で黄経の移動速度を計算
+  return (
+    minusTwo -
+    8 * minusOne +
+    8 * plusOne -
+    plusTwo
+  ) / (12 * intervalDays);
+}
 
   // ==========================================
   // 6. 逆行・順行状態を判定
