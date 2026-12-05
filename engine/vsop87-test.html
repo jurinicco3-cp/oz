@@ -652,6 +652,44 @@ function equatorialJ2000Longitude(vector) {
     距離の差_AU: Math.abs(lengthVSOP - lengthAstronomy)
   };
 }
+    function compareAberrationVectors(date) {
+  const vsop =
+    vsop87aEquatorialVectorWithAberration(date);
+
+  const astronomy =
+    astronomyEquatorialVectorWithAberration(date);
+
+  const dot =
+    vsop.x * astronomy.x +
+    vsop.y * astronomy.y +
+    vsop.z * astronomy.z;
+
+  const vsopLength = Math.hypot(
+    vsop.x, vsop.y, vsop.z
+  );
+
+  const astronomyLength = Math.hypot(
+    astronomy.x, astronomy.y, astronomy.z
+  );
+
+  const cosine = Math.max(
+    -1,
+    Math.min(1, dot / (vsopLength * astronomyLength))
+  );
+
+  return {
+    日時: date.toISOString(),
+    角度差_秒角:
+      Math.acos(cosine) * 180 / Math.PI * 3600,
+    距離差_AU:
+      Math.abs(vsopLength - astronomyLength),
+    座標差_AU: Math.hypot(
+      vsop.x - astronomy.x,
+      vsop.y - astronomy.y,
+      vsop.z - astronomy.z
+    )
+  };
+}
 
     // 指定日時の前後でJ2000座標の位置差を比較
 function comparePositionAt(date) {
@@ -887,6 +925,10 @@ const aeNoLightEvents = findStations(
     astronomyEquatorialVector(date)
   )
 );
+        const aberrationPositionComparison =
+  compareAberrationVectors(
+    new Date("2026-07-07T11:21:00Z")
+  );
 
         const aJ2000Events = findStations(
   date => equatorialJ2000Longitude(
@@ -942,9 +984,12 @@ AstronomyEngine_光行時間補正なし: aeNoLightEvents,
   comparePositionAt(new Date("2026-07-07T06:02:49Z"))
 ],
 
+                          光行差補正後の位置比較: aberrationPositionComparison,
+
           逆行開始前後の速度比較:
             speedComparisons
         };
+        
 
         output.textContent =
           JSON.stringify(result, null, 2) +
