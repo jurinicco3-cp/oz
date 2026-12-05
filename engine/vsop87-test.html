@@ -820,6 +820,10 @@ const aeNoLightEvents = findStations(
   astronomyLongitudeNoLight
 );
 
+        const aeAberrationEvents = findStations(
+  astronomyLongitudeWithAberration
+);
+
         const aeJ2000Events = findStations(
   date => equatorialJ2000Longitude(
     astronomyEquatorialVector(date)
@@ -860,6 +864,8 @@ AstronomyEngine_J2000_逆行時刻:
 
                           VSOP87A_光行時間補正なし: aNoLightEvents,
 AstronomyEngine_光行時間補正なし: aeNoLightEvents,
+
+                          AstronomyEngine_光行差補正あり: aeAberrationEvents,
 
                           VSOP87A_J2000_逆行時刻:
   formatEvents(aJ2000Events),
