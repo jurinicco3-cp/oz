@@ -471,6 +471,74 @@
     return rows;
   }
 
+  
+  // 逆行開始前後の速度変化を調べるテスト
+  function inspectStationSpeedChanges() {
+    const samples = [
+      {
+        planet: "neptune",
+        station: new Date("2027-07-09T22:30:00Z")
+      },
+      {
+        planet: "pluto",
+        station: new Date("2027-05-08T12:22:30Z")
+      }
+    ];
+
+    const rows = [];
+    const intervalHours = 1;
+
+    for (const sample of samples) {
+      for (let offset = -24; offset <= 24; offset += 3) {
+        const targetDate = new Date(
+          sample.station.getTime() + offset * 60 * 60 * 1000
+        );
+
+        const before = new Date(
+          targetDate.getTime() - intervalHours * 60 * 60 * 1000
+        );
+
+        const after = new Date(
+          targetDate.getTime() + intervalHours * 60 * 60 * 1000
+        );
+
+        const beforePosition =
+          PositionCalculator.calculatePlanetPosition(
+            sample.planet,
+            before
+          );
+
+        const afterPosition =
+          PositionCalculator.calculatePlanetPosition(
+            sample.planet,
+            after
+          );
+
+        let difference =
+          afterPosition.longitude - beforePosition.longitude;
+
+        if (difference > 180) difference -= 360;
+        if (difference < -180) difference += 360;
+
+        const speed = difference / (2 / 24);
+
+        rows.push({
+          planet: sample.planet,
+          offset_hours: offset,
+          date_utc: targetDate.toISOString(),
+          speed_degrees_per_day: speed,
+          direction: speed > 0 ? "順行" : speed < 0 ? "逆行" : "停止"
+        });
+      }
+    }
+
+    console.log("逆行開始前後の速度変化");
+    console.table(rows);
+
+    return rows;
+  }
+
+
       // 水星以外の惑星・外部基準時刻との比較
   function compareOtherPlanetReferences() {
     const references = {
