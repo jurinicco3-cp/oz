@@ -726,6 +726,12 @@ function compareSpeeds(date) {
   )
 );
 
+        const aJ2000Events = findStations(
+  date => equatorialJ2000Longitude(
+    vsop87aEquatorialVector(date)
+  )
+);
+
                 const positionComparison = compareEquatorialVectors(
           new Date("2026-07-07T11:21:00Z")
         );
