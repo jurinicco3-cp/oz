@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VSOP87 動作確認</title>
+  <title>VSOP87 地球中心座標テスト</title>
   <style>
     body {
       font-family: sans-serif;
@@ -24,11 +24,17 @@
   </style>
 </head>
 <body>
-  <h1>VSOP87 動作確認</h1>
+  <h1>VSOP87 地球中心座標テスト</h1>
 
-  <p>JavaScript版VSOP87の読み込みテスト</p>
+  <p>地球から見た惑星の黄経を計算します。</p>
 
-  <button id="runButton">計算テストを実行</button>
+  <label>
+    計算日時（UTC）
+    <input id="dateInput" type="datetime-local" value="2026-07-07T11:21">
+  </label>
+
+  <br><br>
+  <button id="runButton">計算する</button>
 
   <pre id="output">まだ実行していません。</pre>
 
@@ -37,7 +43,7 @@
     const button = document.getElementById("runButton");
 
     button.addEventListener("click", async () => {
-      output.textContent = "VSOP87を読み込んでいます...";
+      output.textContent = "計算中...";
 
       try {
         const module = await import(
@@ -46,29 +52,66 @@
 
         const vsop87c = module.default;
 
-        if (typeof vsop87c !== "function") {
-          throw new Error("VSOP87の関数を取得できませんでした。");
+        const input = document.getElementById("dateInput").value;
+
+        if (!input) {
+          throw new Error("日時を入力してください。");
         }
 
-        // J2000.0（2000年1月1日12時）
-        const julianDate = 2451545.0;
+        // 入力値をUTCとして解釈
+        const date = new Date(input + ":00Z");
 
-        const coordinates = vsop87c(julianDate);
+        const julianDate =
+          date.getTime() / 86400000 + 2440587.5;
+
+        const positions = vsop87c(julianDate);
+        const earth = positions.earth;
+
+        const results = {};
+
+        for (const planet of [
+          "mercury",
+          "venus",
+          "mars",
+          "jupiter",
+          "saturn",
+          "uranus",
+          "neptune"
+        ]) {
+          const body = positions[planet];
+
+          // 太陽中心座標から地球中心座標へ
+          const x = body.x - earth.x;
+          const y = body.y - earth.y;
+          const z = body.z - earth.z;
+
+          // 黄経・黄緯（度）
+          const longitude =
+            (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+
+          const latitude =
+            Math.atan2(
+              z,
+              Math.sqrt(x * x + y * y)
+            ) * 180 / Math.PI;
+
+          results[planet] = {
+            longitude: Number(longitude.toFixed(8)),
+            latitude: Number(latitude.toFixed(8))
+          };
+        }
 
         output.textContent =
-          "VSOP87 読み込み成功！\n\n" +
-          "計算日時：J2000.0\n" +
-          "ユリウス日：" + julianDate + "\n\n" +
-          "戻り値の型：" + typeof coordinates + "\n\n" +
-          "天体データ：\n" +
-          JSON.stringify(coordinates, null, 2);
+          "VSOP87 地球中心座標の計算成功！\n\n" +
+          "日時 UTC: " + date.toISOString() + "\n" +
+          "ユリウス日: " + julianDate + "\n\n" +
+          JSON.stringify(results, null, 2);
 
-        console.log("VSOP87計算結果:", coordinates);
+        console.log("VSOP87 地球中心座標:", results);
 
       } catch (error) {
         output.textContent =
-          "エラーが発生しました。\n\n" +
-          error.message;
+          "エラー:\n" + error.message;
 
         console.error(error);
       }
