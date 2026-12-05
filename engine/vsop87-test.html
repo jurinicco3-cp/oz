@@ -768,6 +768,20 @@ function compareSpeeds(date) {
       button.disabled = true;
       output.textContent = "計算中...";
 
+      // 光行時間補正なしのVSOP87A経度
+function vsop87aLongitudeNoLight(date) {
+  return equatorialJ2000Longitude(
+    vsop87aEquatorialVectorNoLight(date)
+  );
+}
+
+// 光行時間補正なしのAstronomy Engine経度
+function astronomyLongitudeNoLight(date) {
+  return equatorialJ2000Longitude(
+    astronomyEquatorialVectorNoLight(date)
+  );
+}
+
       try {
         const cEvents = findStations(
           vsop87cLongitude
@@ -780,6 +794,14 @@ function compareSpeeds(date) {
         const aeEvents = findStations(
           astronomyLongitude
         );
+
+        const aNoLightEvents = findStations(
+  vsop87aLongitudeNoLight
+);
+
+const aeNoLightEvents = findStations(
+  astronomyLongitudeNoLight
+);
 
         const aeJ2000Events = findStations(
   date => equatorialJ2000Longitude(
