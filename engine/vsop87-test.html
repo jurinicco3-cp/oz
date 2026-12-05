@@ -610,6 +610,15 @@ console.log("行列の逆変換テスト:", matrixTest);
 );
 
 console.log("行列の性質テスト:", matrixProperties);
+
+    console.log(
+  "VSOP87変換行列:",
+  getVSOP87DateMatrix(
+    Astronomy.MakeTime(
+      new Date("2026-07-07T00:00:00Z")
+    ).tt + 2451545.0
+  )
+);
   </script>
 </body>
 </html>
