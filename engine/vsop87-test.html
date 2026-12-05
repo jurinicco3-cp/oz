@@ -254,43 +254,65 @@
 
     // VSOP87A
     // J2000固定座標を使用
-    function vsop87aLongitude(date) {
-      const time = Astronomy.MakeTime(date);
-      const jd = time.tt + 2451545.0;
 
-      // 観測時刻の地球
-      const earth = vsop87a(jd).earth;
+function vsop87aLongitude(date) {
+  const time = Astronomy.MakeTime(date);
+  const jd = time.tt + 2451545.0;
 
-      let lightDays = 0;
-      let positions;
+  // 観測時刻の座標変換行列
+  const observationMatrix =
+    getVSOP87DateMatrix(jd);
 
-      // 海王星の光行時間補正
-      for (let i = 0; i < 10; i++) {
-        positions = vsop87a(jd - lightDays);
+  // 地球のJ2000座標を観測時刻の座標へ変換
+  const earthJ2000 = vsop87a(jd).earth;
 
-        const newLightDays =
-          distance(positions.neptune, earth) *
-          LIGHT_TIME;
+  const earth = applyMatrix(
+    observationMatrix,
+    earthJ2000
+  );
 
-        if (Math.abs(newLightDays - lightDays) < 1e-12) {
-          lightDays = newLightDays;
-          break;
-        }
+  let lightDays = 0;
+  let neptuneAtObservation;
 
-        lightDays = newLightDays;
-      }
+  // 光行時間を反復計算
+  for (let i = 0; i < 10; i++) {
+    const positions = vsop87a(jd - lightDays);
 
-      // 最終的な光行時間で再計算
-      positions = vsop87a(jd - lightDays);
+    // 海王星のJ2000座標を観測時刻の座標へ変換
+    neptuneAtObservation = applyMatrix(
+      observationMatrix,
+      positions.neptune
+    );
 
-      const geocentric = {
-        x: positions.neptune.x - earth.x,
-        y: positions.neptune.y - earth.y,
-        z: positions.neptune.z - earth.z
-      };
+    const newLightDays =
+      distance(neptuneAtObservation, earth) *
+      LIGHT_TIME;
 
-      return longitude(geocentric);
+    if (Math.abs(newLightDays - lightDays) < 1e-12) {
+      lightDays = newLightDays;
+      break;
     }
+
+    lightDays = newLightDays;
+  }
+
+  // 最終的な光行時間で再計算
+  const finalPositions = vsop87a(jd - lightDays);
+
+  neptuneAtObservation = applyMatrix(
+    observationMatrix,
+    finalPositions.neptune
+  );
+
+  const geocentric = {
+    x: neptuneAtObservation.x - earth.x,
+    y: neptuneAtObservation.y - earth.y,
+    z: neptuneAtObservation.z - earth.z
+  };
+
+  return longitude(geocentric);
+}
+
 
     // Astronomy Engine
     function astronomyLongitude(date) {
