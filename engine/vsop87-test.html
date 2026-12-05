@@ -526,6 +526,58 @@ function vsop87aEquatorialVectorNoLight(date) {
   };
 }
 
+    function vsop87aEquatorialVectorWithAberration(date) {
+  const time = Astronomy.MakeTime(date);
+  const jd = time.tt + 2451545.0;
+
+  let lightDays = 0;
+  let earth;
+  let neptune;
+
+  for (let i = 0; i < 10; i++) {
+    const emissionJd = jd - lightDays;
+    const positions = vsop87a(emissionJd);
+
+    earth = eclipticToEquatorialJ2000(
+      positions.earth
+    );
+
+    neptune = eclipticToEquatorialJ2000(
+      positions.neptune
+    );
+
+    const dx = neptune.x - earth.x;
+    const dy = neptune.y - earth.y;
+    const dz = neptune.z - earth.z;
+
+    const distance = Math.hypot(dx, dy, dz);
+    const newLightDays = distance * LIGHT_TIME;
+
+    if (Math.abs(newLightDays - lightDays) < 1e-12) {
+      lightDays = newLightDays;
+      break;
+    }
+
+    lightDays = newLightDays;
+  }
+
+  const finalPositions = vsop87a(jd - lightDays);
+
+  earth = eclipticToEquatorialJ2000(
+    finalPositions.earth
+  );
+
+  neptune = eclipticToEquatorialJ2000(
+    finalPositions.neptune
+  );
+
+  return {
+    x: neptune.x - earth.x,
+    y: neptune.y - earth.y,
+    z: neptune.z - earth.z
+  };
+}
+
 // Astronomy Engine：光行時間補正なし
 function astronomyEquatorialVectorNoLight(date) {
   const time = Astronomy.MakeTime(date);
