@@ -178,7 +178,6 @@
   ) {
     let low = normalizeDate(startDate).getTime();
     let high = normalizeDate(endDate).getTime();
-    let zeroHitCount = 0;
   
     let lowSpeed = calculateLongitudeSpeed(
       planet,
@@ -210,7 +209,6 @@
       );
   
       if (middleSpeed === 0) {
-        zeroHitCount++;
         low = middle;
         high = middle;
         break;
@@ -246,11 +244,6 @@
         `${planet}の方向転換を確認できませんでした。`
       );
     }
-
-    console.log(
-      `${planet} ゼロ判定回数:`,
-      zeroHitCount
-    );
   
     return {
       time_utc: new Date(estimatedTime).toISOString(),
