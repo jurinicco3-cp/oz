@@ -493,6 +493,49 @@ function astronomyEquatorialVector(date) {
   );
 }
 
+// VSOP87A：光行時間補正なし
+function vsop87aEquatorialVectorNoLight(date) {
+  const time = Astronomy.MakeTime(date);
+  const jd = time.tt + 2451545.0;
+
+  const positions = vsop87a(jd);
+
+  const earth = eclipticToEquatorialJ2000(
+    positions.earth
+  );
+
+  const neptune = eclipticToEquatorialJ2000(
+    positions.neptune
+  );
+
+  return {
+    x: neptune.x - earth.x,
+    y: neptune.y - earth.y,
+    z: neptune.z - earth.z
+  };
+}
+
+// Astronomy Engine：光行時間補正なし
+function astronomyEquatorialVectorNoLight(date) {
+  const time = Astronomy.MakeTime(date);
+
+  const earth = Astronomy.HelioVector(
+    Astronomy.Body.Earth,
+    time
+  );
+
+  const neptune = Astronomy.HelioVector(
+    Astronomy.Body.Neptune,
+    time
+  );
+
+  return {
+    x: neptune.x - earth.x,
+    y: neptune.y - earth.y,
+    z: neptune.z - earth.z
+  };
+}
+    
     // J2000赤道座標からJ2000黄道座標へ戻して黄経を求める
 function equatorialJ2000Longitude(vector) {
   const epsilon = 23.439291111 * Math.PI / 180;
