@@ -77,35 +77,35 @@
   // ==========================================
 
   function getLongitude(planet, date) {
-    if (!PLANETS.includes(planet)) {
-      throw new Error(
-        `未対応の天体です: ${planet}`
-      );
-    }
-
-    if (!global.PositionCalculator) {
-      throw new Error(
-        "PositionCalculatorが読み込まれていません。"
-      );
-    }
-
-    const position =
-      global.PositionCalculator.calculatePlanetPosition(
-        planet,
-        date
-      );
-
-    if (
-      !position ||
-      !Number.isFinite(position.longitude)
-    ) {
-      throw new Error(
-        `${planet}の黄経を取得できませんでした。`
-      );
-    }
-
-    return position.longitude;
+  if (!PLANETS.includes(planet)) {
+    throw new Error(
+      `未対応の天体です: ${planet}`
+    );
   }
+
+  if (!global.PositionCalculator) {
+    throw new Error(
+      "PositionCalculatorが読み込まれていません。"
+    );
+  }
+
+  const position =
+    global.PositionCalculator.getEclipticCoordinates(
+      planet,
+      date
+    );
+
+  if (
+    !position ||
+    !Number.isFinite(position.longitude)
+  ) {
+    throw new Error(
+      `${planet}の黄経を取得できませんでした。`
+    );
+  }
+
+  return position.longitude;
+}
 
   // ==========================================
   // 5. 天体の黄経移動速度を計算
