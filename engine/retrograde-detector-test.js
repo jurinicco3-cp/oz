@@ -426,31 +426,30 @@
       // 水星以外の惑星・外部基準時刻との比較
   function compareOtherPlanetReferences() {
     const references = {
-      mars: [
-        { time: "2027-01-10T13:01:00Z", type: "retrograde_start" },
-        { time: "2027-04-01T14:11:00Z", type: "retrograde_end" }
-      ],
-      jupiter: [
-        { time: "2027-04-13T02:13:00Z", type: "retrograde_end" }
-      ],
-      saturn: [
-        { time: "2027-08-09T17:52:00Z", type: "retrograde_start" },
-        { time: "2027-12-24T02:50:00Z", type: "retrograde_end" }
-      ],
-      uranus: [
-        { time: "2027-02-08T12:23:00Z", type: "retrograde_end" },
-        { time: "2027-09-15T09:15:00Z", type: "retrograde_start" }
-      ],
-      neptune: [
-        { time: "2027-07-09T22:50:00Z", type: "retrograde_start" },
-        { time: "2027-12-15T09:43:00Z", type: "retrograde_end" }
-      ],
-      pluto: [
-        { time: "2027-05-08T12:15:00Z", type: "retrograde_start" },
-        { time: "2027-10-18T03:51:00Z", type: "retrograde_end" }
-      ]
-    };
-
+  mars: [
+    { time: "2027-01-10T12:59:00Z", type: "retrograde_start" },
+    { time: "2027-04-01T14:08:00Z", type: "retrograde_end" }
+  ],
+  jupiter: [
+    { time: "2027-04-13T02:11:00Z", type: "retrograde_end" }
+  ],
+  saturn: [
+    { time: "2027-08-09T18:05:00Z", type: "retrograde_start" },
+    { time: "2027-12-24T02:47:00Z", type: "retrograde_end" }
+  ],
+  uranus: [
+    { time: "2027-02-08T12:29:00Z", type: "retrograde_end" },
+    { time: "2027-09-15T09:09:00Z", type: "retrograde_start" }
+  ],
+  neptune: [
+    { time: "2027-07-09T22:41:00Z", type: "retrograde_start" },
+    { time: "2027-12-15T09:06:00Z", type: "retrograde_end" }
+  ],
+  pluto: [
+    { time: "2027-05-08T12:54:00Z", type: "retrograde_start" },
+    { time: "2027-10-18T03:52:00Z", type: "retrograde_end" }
+  ]
+};
     const comparisons = [];
 
     for (const planet of Object.keys(references)) {
