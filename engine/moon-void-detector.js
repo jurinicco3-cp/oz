@@ -281,14 +281,13 @@
       position
     );
 
-    const nextLongitude = getMoonLongitude(
-      endDate.getTime(),
-      position
-    );
+    const nextSignIndex =
+  (currentSign.sign_index + 1) % 12;
 
-    const nextSign = position.getSignPosition(
-      nextLongitude
-    );
+const nextSign = {
+  sign: position.signs[nextSignIndex],
+  sign_index: nextSignIndex
+};
 
     const lastAspect = findLastAspect(
       startDate,
