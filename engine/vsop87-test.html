@@ -392,6 +392,11 @@ function vsop87aLongitude(date) {
   return longitude(geocentric);
 }
 
+function vsop87aLongitudeGeometric(date) {
+  const vector = vsop87aEquatorialVectorGeometric(date);
+  return equatorialJ2000Longitude(vector);
+}
+
     // VSOP87AとVSOP87Cの黄経を直接比較
 function compareVSOP87Coordinates(date) {
   const longitudeA = vsop87aLongitude(date);
@@ -565,6 +570,28 @@ function vsop87aEquatorialVectorNoLight(date) {
 
   neptune = eclipticToEquatorialJ2000(
     finalPositions.neptune
+  );
+
+  return {
+    x: neptune.x - earth.x,
+    y: neptune.y - earth.y,
+    z: neptune.z - earth.z
+  };
+}
+
+    
+function vsop87aEquatorialVectorGeometric(date) {
+  const time = Astronomy.MakeTime(date);
+  const jd = time.tt + 2451545.0;
+
+  const positions = vsop87a(jd);
+
+  const earth = eclipticToEquatorialJ2000(
+    positions.earth
+  );
+
+  const neptune = eclipticToEquatorialJ2000(
+    positions.neptune
   );
 
   return {
@@ -1145,6 +1172,60 @@ console.log(
   "VSOP87A・C座標比較:",
   coordinateComparison
 );
+
+    
+function findGeometricStation(dateStart, dateEnd) {
+  const start = new Date(dateStart).getTime();
+  const end = new Date(dateEnd).getTime();
+
+  function getSpeed(time) {
+    const interval = 60 * 60 * 1000;
+    const before = new Date(time - interval);
+    const after = new Date(time + interval);
+
+    const lon1 = vsop87aLongitudeGeometric(before);
+    const lon2 = vsop87aLongitudeGeometric(after);
+
+    let diff = lon2 - lon1;
+    if (diff > 180) diff -= 360;
+    if (diff < -180) diff += 360;
+
+    return diff;
+  }
+
+  let low = start;
+  let high = end;
+  let lowSpeed = getSpeed(low);
+
+  if (lowSpeed * getSpeed(high) > 0) {
+    throw new Error("指定範囲内に速度の変化がありません");
+  }
+
+  while (high - low > 1000) {
+    const mid = (low + high) / 2;
+    const midSpeed = getSpeed(mid);
+
+    if (lowSpeed * midSpeed <= 0) {
+      high = mid;
+    } else {
+      low = mid;
+      lowSpeed = midSpeed;
+    }
+  }
+
+  return new Date((low + high) / 2).toISOString();
+}
+
+function testGeometricStation() {
+  const result = findGeometricStation(
+    "2026-07-07T05:45:00Z",
+    "2026-07-07T06:00:00Z"
+  );
+
+  console.log("VSOP87A 幾何学的な逆行開始:", result);
+  return result;
+}
+
   </script>
 </body>
 </html>
