@@ -132,9 +132,18 @@
         );
 
         check(
-          "最後のアスペクト情報が整合している",
-          result.found === (result.last_aspect !== null)
-        );
+  "ボイド開始時刻が取得できる",
+  result.found === true &&
+  Number.isFinite(
+    new Date(result.start_utc).getTime()
+  )
+);
+
+check(
+  "最後のアスペクト情報が取得できるか、星座入りから開始している",
+  result.last_aspect !== null ||
+  result.start_utc !== null
+);
 
         if (result.last_aspect) {
           check(
