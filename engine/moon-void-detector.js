@@ -369,12 +369,14 @@ const lastAspect = findLastAspect(
   aspectDetector
 );
 
-    return {
-      found: lastAspect !== null,
+    const voidStart = lastAspect
+  ? lastAspect.exact_time
+  : signIngressDate.toISOString();
 
-      start_utc: lastAspect
-        ? lastAspect.exact_time
-        : null,
+return {
+  found: true,
+
+  start_utc: voidStart,
 
       end_utc: endDate.toISOString(),
 
