@@ -395,44 +395,59 @@ const lastAspect = findLastAspect(
   // 8. 指定期間のボイドタイムを取得
   // ==========================================
 
-  function detectRange(startDate, endDate) {
-    const start = normalizeDate(startDate);
-    const end = normalizeDate(endDate);
+function detectRange(startDate, endDate) {
+  const start = normalizeDate(startDate);
+  const end = normalizeDate(endDate);
 
-    if (end <= start) {
+  if (end <= start) {
+    throw new Error(
+      "終了日時は開始日時より後にしてください。"
+    );
+  }
+
+  const results = [];
+  let cursor = start;
+  let safetyCount = 0;
+
+  while (cursor < end) {
+    safetyCount++;
+
+    if (safetyCount > 20) {
       throw new Error(
-        "終了日時は開始日時より後にしてください。"
+        "探索回数が上限を超えました。"
       );
     }
 
-    const results = [];
-    let cursor = start;
+    const result = detectVoidOfCourse(cursor);
 
-    while (cursor < end) {
-      const result = detectVoidOfCourse(cursor);
-
-      if (
-        result.start_utc &&
-        result.end_utc &&
-        new Date(result.end_utc) > start &&
-        new Date(result.start_utc) < end
-      ) {
-        results.push(result);
-      }
-
-      const next = new Date(result.end_utc);
-
-      if (next <= cursor) {
-        throw new Error(
-          "ボイドタイムの探索が進行しませんでした。"
-        );
-      }
-
-      cursor = next;
+    if (
+      result.start_utc &&
+      result.end_utc &&
+      new Date(result.end_utc) > start &&
+      new Date(result.start_utc) < end
+    ) {
+      results.push(result);
     }
 
-    return results;
+    if (!result.end_utc) {
+      throw new Error(
+        "ボイド終了時刻を取得できませんでした。"
+      );
+    }
+
+    const next = new Date(result.end_utc);
+
+    if (next <= cursor) {
+      throw new Error(
+        "探索が次の期間に進みませんでした。"
+      );
+    }
+
+    cursor = next;
   }
+
+  return results;
+}
 
   // ==========================================
   // 9. 外部公開API
