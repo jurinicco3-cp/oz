@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海王星ステーション時刻・黄経差診断</title>
+<style>
+body{font-family:system-ui,sans-serif;line-height:1.6;max-width:1100px;margin:24px auto;padding:0 16px}
+button{padding:10px 16px;font-size:16px}pre{white-space:pre-wrap;overflow:auto;background:#f4f4f4;padding:14px;border-radius:8px}
+.note{background:#fff8e7;padding:12px;border-left:4px solid #d5a33a}
+</style>
+</head>
+<body>
+<h1>海王星ステーション時刻・黄経差診断</h1>
+<p>2027年の海王星について、VSOP87A（光行時間＋一次年周光行差＋Astronomy EngineのECT変換）とAstronomy Engineの幾何学位置・見かけ位置を、同じ時刻で直接比較します。</p>
+<p class="note">これは診断専用です。本番コードは変更しません。VSOP87AとAstronomy Engineは同じVSOP87理論を基礎にするため、独立した理論同士の比較ではありません。参照時刻は分単位に丸められた照合用です。</p>
+<button id="run" disabled>ライブラリ読み込み中...</button>
+<pre id="out">準備中...</pre>
+<script src="../astronomy/astronomy.browser.min.js"></script>
+<script type="module">
+const out=document.getElementById("out"), button=document.getElementById("run");
+const mod=await import("https://esm.sh/vsop87@1.0.5/dist/vsop87a");
+const vsop=mod.default;
+const H=3600000, DAY=86400000, C_AU_DAY=173.144632674240;
+const EPS=23.439291111*Math.PI/180;
+const refs=[
+ {type:"retrograde_start",time:"2027-07-09T22:41:00Z"},
+ {type:"retrograde_end",time:"2027-12-15T09:06:00Z"}
+];
+const body=Astronomy.Body.Neptune;
+function jdTT(d){return Astronomy.MakeTime(d).tt+2451545.0}
+function vecSub(a,b){return{x:a.x-b.x,y:a.y-b.y,z:a.z-b.z}}
+function vecAdd(a,b){return{x:a.x+b.x,y:a.y+b.y,z:a.z+b.z}}
+function vecScale(a,s){return{x:a.x*s,y:a.y*s,z:a.z*s}}
+function dot(a,b){return a.x*b.x+a.y*b.y+a.z*b.z}
+function norm(a){return Math.hypot(a.x,a.y,a.z)}
+function unit(a){return vecScale(a,1/norm(a))}
+function eclToEqj(v){return{x:v.x,y:v.y*Math.cos(EPS)-v.z*Math.sin(EPS),z:v.y*Math.sin(EPS)+v.z*Math.cos(EPS)}}
+function lonFromEqj(v){return ((Astronomy.Ecliptic(v).elon%360)+360)%360}
+function vsopApparent(date){
+ const jd=jdTT(date), earth=vsop(jd).earth;
+ let delay=0, geo;
+ for(let i=0;i<12;i++){
+  const p=vsop(jd-delay);
+  geo=vecSub(p.neptune,earth);
+  const next=norm(geo)*499.004783836/86400;
+  if(Math.abs(next-delay)<1e-13){delay=next;break}
+  delay=next;
+ }
+ const p=vsop(jd-delay);
+ geo=vecSub(p.neptune,earth);
+ const dt=0.01, em=vsop(jd-dt).earth, ep=vsop(jd+dt).earth;
+ const velocity=vecScale(vecSub(ep,em),1/(2*dt));
+ const beta=vecScale(velocity,1/C_AU_DAY);
+ const n=unit(geo);
+ const aberrated=unit(vecAdd(n,vecSub(beta,vecScale(n,dot(beta,n)))));
+ return lonFromEqj(eclToEqj(aberrated));
+}
+function aeLon(date,aberration){
+ const v=Astronomy.GeoVector(body,Astronomy.MakeTime(date),aberration);
+ return ((Astronomy.Ecliptic(v).elon%360)+360)%360;
+}
+function diff(a,b){return ((b-a+540)%360)-180}
+function speed(fn,date){
+ const c=fn(date);
+ const off=h=>diff(c,fn(new Date(date.getTime()+h*H)));
+ return (off(-2)-8*off(-1)+8*off(1)-off(2))/(12/24);
+}
+function refine(fn,lo,hi){
+ let a=lo.getTime(),b=hi.getTime(),sa=speed(fn,new Date(a));
+ while(b-a>500){const m=Math.floor((a+b)/2),sm=speed(fn,new Date(m));if(Math.sign(sm)===Math.sign(sa)){a=m;sa=sm}else b=m}
+ return new Date(Math.floor((a+b)/2));
+}
+function stations(fn){
+ const start=Date.parse("2027-01-01T00:00:00Z"),end=Date.parse("2028-01-01T00:00:00Z");
+ const found=[];let t=start,s=speed(fn,new Date(t));
+ while(t<end){const nt=Math.min(t+6*H,end),ns=speed(fn,new Date(nt));if(Math.sign(s)!==Math.sign(ns)){const d=refine(fn,new Date(t),new Date(nt));const before=speed(fn,new Date(d.getTime()-DAY)),after=speed(fn,new Date(d.getTime()+DAY));found.push({type:before>0&&after<0?"retrograde_start":"retrograde_end",time_utc:d.toISOString()})}t=nt;s=ns}
+ return found;
+}
+function arcsec(a,b){return diff(a,b)*3600}
+function rounded(x,n=6){return Number(x.toFixed(n))}
+function run(){
+ const methods={
+  VSOP87A_light_time_plus_annual_aberration:vsopApparent,
+  AstronomyEngine_no_aberration:d=>aeLon(d,false),
+  AstronomyEngine_apparent:d=>aeLon(d,true)
+ };
+ const stationResults={};
+ for(const [name,fn] of Object.entries(methods))stationResults[name]=stations(fn);
+ const diagnostics=refs.map(ref=>{
+  const center=new Date(ref.time), samples=[];
+  for(let h=-36;h<=36;h+=6){
+   const d=new Date(center.getTime()+h*H);
+   const v=vsopApparent(d),g=aeLon(d,false),a=aeLon(d,true);
+   samples.push({
+    offset_hours:h,
+    time_utc:d.toISOString(),
+    vsop87a_apparent_longitude_deg:rounded(v,9),
+    astronomy_engine_no_aberration_longitude_deg:rounded(g,9),
+    astronomy_engine_apparent_longitude_deg:rounded(a,9),
+    vsop_minus_ae_apparent_arcsec:rounded(arcsec(a,v),4),
+    vsop_speed_deg_per_day:rounded(speed(vsopApparent,d),9),
+    ae_apparent_speed_deg_per_day:rounded(speed(x=>aeLon(x,true),d),9)
+   });
+  }
+  return {reference_type:ref.type,reference_utc:ref.time,samples};
+ });
+ return {
+  test_name:"Neptune station direct longitude and speed diagnostic",
+  period_utc:{start:"2027-01-01T00:00:00Z",end:"2028-01-01T00:00:00Z"},
+  method_notes:[
+   "VSOP87A heliocentric rectangular J2000 ecliptic coordinates; Earth at observation time and Neptune iterated to emission time.",
+   "First-order annual aberration: n_app = normalize(n + beta - (beta dot n)n), with beta from centered Earth heliocentric finite difference divided by c.",
+   "The aberrated J2000 ecliptic vector is rotated to EQJ and converted by Astronomy.Ecliptic() to ECT.",
+   "Astronomy Engine GeoVector(..., false) still includes light-time correction; true additionally includes aberration.",
+   "Station roots use a five-point longitude derivative and bisection; numerical root resolution is not a claim of physical accuracy."
+  ],
+  station_events:stationResults,
+  reference_centered_longitude_and_speed_samples:diagnostics
+ };
+}
+button.disabled=false;button.textContent="海王星の黄経・速度を比較";
+button.addEventListener("click",()=>{
+ button.disabled=true;out.textContent="計算中...";
+ setTimeout(()=>{try{const report=run();window.neptuneStationDiagnostic=report;out.textContent=JSON.stringify(report,null,2);console.log(report)}catch(e){out.textContent="エラー: "+e.stack;console.error(e)}finally{button.disabled=false}},0);
+});
+</script>
+</body>
+</html>
