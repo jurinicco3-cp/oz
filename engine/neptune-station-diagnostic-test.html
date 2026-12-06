@@ -36,7 +36,7 @@ function dot(a,b){return a.x*b.x+a.y*b.y+a.z*b.z}
 function norm(a){return Math.hypot(a.x,a.y,a.z)}
 function unit(a){return vecScale(a,1/norm(a))}
 function eclToEqj(v){return{x:v.x,y:v.y*Math.cos(EPS)-v.z*Math.sin(EPS),z:v.y*Math.sin(EPS)+v.z*Math.cos(EPS)}}
-function lonFromEqj(v){return ((Astronomy.Ecliptic(v).elon%360)+360)%360}
+function lonFromEqj(v,date){const timedVector={x:v.x,y:v.y,z:v.z,t:Astronomy.MakeTime(date)};return ((Astronomy.Ecliptic(timedVector).elon%360)+360)%360}
 function vsopApparent(date){
  const jd=jdTT(date), earth=vsop(jd).earth;
  let delay=0, geo;
@@ -54,7 +54,7 @@ function vsopApparent(date){
  const beta=vecScale(velocity,1/C_AU_DAY);
  const n=unit(geo);
  const aberrated=unit(vecAdd(n,vecSub(beta,vecScale(n,dot(beta,n)))));
- return lonFromEqj(eclToEqj(aberrated));
+ return lonFromEqj(eclToEqj(aberrated),date);
 }
 function aeLon(date,aberration){
  const v=Astronomy.GeoVector(body,Astronomy.MakeTime(date),aberration);
