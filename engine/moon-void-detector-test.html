@@ -147,6 +147,33 @@
           );
         }
 
+        
+const rangeResults = MoonVoidDetector.detectRange(
+  new Date("2026-12-07T00:00:00Z"),
+  new Date("2026-12-09T00:00:00Z")
+);
+
+check(
+  "複数日分の結果が配列で取得できる",
+  Array.isArray(rangeResults)
+);
+
+check(
+  "複数日分の各ボイド開始・終了時刻が正常",
+  rangeResults.every(item =>
+    item.start_utc &&
+    item.end_utc &&
+    new Date(item.start_utc) < new Date(item.end_utc)
+  )
+);
+
+outputElement.textContent =
+  JSON.stringify({
+    single: result,
+    range: rangeResults
+  }, null, 2);
+
+
         outputElement.textContent =
           JSON.stringify(result, null, 2);
 
