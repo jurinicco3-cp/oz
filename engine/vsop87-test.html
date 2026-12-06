@@ -1236,6 +1236,33 @@ function findGeometricStation(dateStart, dateEnd) {
   return new Date((low + high) / 2).toISOString();
 }
 
+    function vsop87aEclipticVectorGeometric(date) {
+  const time = Astronomy.MakeTime(date);
+  const jd = time.tt + 2451545.0;
+  const positions = vsop87a(jd);
+
+  return {
+    x: positions.neptune.x - positions.earth.x,
+    y: positions.neptune.y - positions.earth.y,
+    z: positions.neptune.z - positions.earth.z
+  };
+}
+
+function compareGeometricEclipticPositionAt(date) {
+  const v = vsop87aEclipticVectorGeometric(date);
+
+  return {
+    日時: date.toISOString(),
+    X_AU: v.x,
+    Y_AU: v.y,
+    Z_AU: v.z,
+    距離_AU: Math.hypot(v.x, v.y, v.z)
+  };
+}
+
+window.compareGeometricEclipticPositionAt =
+  compareGeometricEclipticPositionAt;
+
 function testGeometricStation() {
   const result = findGeometricStation(
     "2026-07-07T05:45:00Z",
