@@ -74,44 +74,32 @@
     const length = v => Math.hypot(v.x, v.y, v.z);
     const unit = v => scale(v, 1 / length(v));
 
-    function polynomial(coefficients, t) {
-      return coefficients.reduce((sum, coefficient, index) =>
-        sum + coefficient * Math.pow(t, index), 0);
-    }
+    // VSOP87AはJ2000平均黄道座標。まずJ2000平均赤道(EQJ)へ回し、
+    // Astronomy Engineと同じ「真黄道・真春分点（ECT）」変換を適用する。
+    const J2000_OBLIQUITY = 23.439291111 * Math.PI / 180;
 
-    // VSOP87AのJ2000黄道座標を、観測日の平均黄道・春分点へ回転する行列。
-    function getDateMatrix(jd) {
-      const T = (jd - 2451545.0) / 365250.0;
-      const xi = 0.243817483530 * T;
-      const sinXi = Math.sin(xi);
-      const cosXi = Math.cos(xi);
-      const s11 = polynomial([0, 0, -538867722, -270670, 1138205, 8604, -813], T);
-      const c11 = polynomial([1e12, 0, -20728, -19147, -149390, -34, 617], T);
-      const s12 = polynomial([-1e12, 0, 2575043, -56157, 140001, 383, -613], T);
-      const c12 = polynomial([0, 0, -539329786, -479046, 1144883, 8884, -830], T);
-      const s13 = polynomial([0, 2269380040, -24745348, -2422542, 78247, -468, -134], T);
-      const c13 = polynomial([0, -203607820, -94040878, 2307025, 37729, -4862, 25], T);
-      const a31 = polynomial([0, 203607820, 94040878, -1083606, -50218, 929, 11], T);
-      const a32 = polynomial([0, 2269380040, -24745348, -2532307, 27473, 643, -1], T);
-      const a33 = polynomial([1e12, 0, -2595771, 37009, 1236, -13, 0], T);
-      return [
-        [s11 * sinXi + c11 * cosXi, s12 * sinXi + c12 * cosXi, s13 * sinXi + c13 * cosXi],
-        [c11 * sinXi - s11 * cosXi, c12 * sinXi - s12 * cosXi, c13 * sinXi - s13 * cosXi],
-        [a31, a32, a33]
-      ];
-    }
-
-    function applyMatrix(matrix, v) {
+    function eclipticJ2000ToEquatorialJ2000(v) {
+      const c = Math.cos(J2000_OBLIQUITY);
+      const s = Math.sin(J2000_OBLIQUITY);
       return {
-        x: matrix[0][0] * v.x + matrix[0][1] * v.y + matrix[0][2] * v.z,
-        y: matrix[1][0] * v.x + matrix[1][1] * v.y + matrix[1][2] * v.z,
-        z: matrix[2][0] * v.x + matrix[2][1] * v.y + matrix[2][2] * v.z
+        x: v.x,
+        y: v.y * c - v.z * s,
+        z: v.y * s + v.z * c
       };
     }
 
-    function geometricVector(planet, date) {
+    function trueEclipticLongitude(vEclJ2000, date) {
+      const eqj = eclipticJ2000ToEquatorialJ2000(vEclJ2000);
+      const vector = {
+        x: eqj.x, y: eqj.y, z: eqj.z,
+        t: Astronomy.MakeTime(date)
+      };
+      return norm(Astronomy.Ecliptic(vector).elon);
+    }
+
+    function geometricVectorJ2000(planet, date) {
       const positions = vsop87a(jdTT(date));
-      return applyMatrix(getDateMatrix(jdTT(date)), sub(positions[planet], positions.earth));
+      return sub(positions[planet], positions.earth);
     }
 
     function lightTimeVectorJ2000(planet, date) {
@@ -129,12 +117,7 @@
       return sub(target, earth);
     }
 
-    function lightTimeVector(planet, date) {
-      const jd = jdTT(date);
-      return applyMatrix(getDateMatrix(jd), lightTimeVectorJ2000(planet, date));
-    }
-
-    function aberratedVector(planet, date) {
+    function aberratedVectorJ2000(planet, date) {
       const jd = jdTT(date);
       const position = lightTimeVectorJ2000(planet, date);
       const before = vsop87a(jd - VELOCITY_STEP_DAYS).earth;
@@ -142,18 +125,18 @@
       const earthVelocity = scale(sub(after, before), 1 / (2 * VELOCITY_STEP_DAYS));
       const beta = scale(earthVelocity, 1 / C_AU_PER_DAY);
       const n = unit(position);
-      // 年周光行差：観測者の速度方向へ見かけの視線方向を補正
+      // 一次近似の年周光行差。観測者速度の視線直交成分を加える。
       const correctedDirection = add(n, sub(beta, scale(n, dot(n, beta))));
-      return applyMatrix(getDateMatrix(jd), scale(unit(correctedDirection), length(position)));
+      return scale(unit(correctedDirection), length(position));
     }
 
     function vsopLongitude(mode, planet, date) {
       const v = mode === "geometric"
-        ? geometricVector(planet, date)
+        ? geometricVectorJ2000(planet, date)
         : mode === "light_time"
-          ? lightTimeVector(planet, date)
-          : aberratedVector(planet, date);
-      return norm(Math.atan2(v.y, v.x) * 180 / Math.PI);
+          ? lightTimeVectorJ2000(planet, date)
+          : aberratedVectorJ2000(planet, date);
+      return trueEclipticLongitude(v, date);
     }
 
     function astronomyLongitude(planet, date) {
@@ -222,10 +205,10 @@
         test_name: "VSOP87A annual aberration station-time comparison",
         period_utc: {start:"2027-01-01T00:00:00Z", end:"2028-01-01T00:00:00Z"},
         method_notes: [
-          "VSOP87A heliocentric rectangular coordinates are used in the fixed J2000 ecliptic frame.",
+          "VSOP87A heliocentric rectangular coordinates are computed in J2000 mean ecliptic and rotated to EQJ, then Astronomy Engine Ecliptic() converts them to true ecliptic of date (ECT).",
           "Light time is iterated for the target planet while Earth remains at observation time.",
           "Annual aberration is applied to the geocentric line-of-sight using Earth's heliocentric velocity from a centered finite difference.",
-          "This is a first-order v/c aberration correction; nutation is not included.",
+          "The first-order annual aberration is applied in J2000 mean ecliptic; the final ECT conversion includes Astronomy Engine precession, nutation, and obliquity drift.",
           "Reference times are rounded to the minute and are not sub-second truth."
         ],
         results: []
