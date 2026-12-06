@@ -92,14 +92,14 @@ async function fetchHorizonsWindow(startTime,stopTime){
  if(!response.ok)throw new Error("JPL Horizons HTTP "+response.status);
  const payload=await response.json();
  if(payload.error)throw new Error("JPL Horizons: "+payload.error);
- const lines=String(payload.result||"").split(/\\r?\\n/);
+ const lines=String(payload.result||"").split(/\r?\n/);
  const begin=lines.findIndex(x=>x.includes("$SOE"));
  const finish=lines.findIndex(x=>x.includes("$EOE"));
  if(begin<0||finish<=begin)throw new Error("JPL Horizonsの表データを解析できません: "+String(payload.result).slice(0,900));
  const month={Jan:"01",Feb:"02",Mar:"03",Apr:"04",May:"05",Jun:"06",Jul:"07",Aug:"08",Sep:"09",Oct:"10",Nov:"11",Dec:"12"};
  const rows=[];
  for(const line of lines.slice(begin+1,finish)){
-  const m=line.match(/^\\s*(\\d{4})-([A-Za-z]{3})-(\\d{2})\\s+(\\d{2}:\\d{2}:\\d{2}\\.\\d+)\\s*,\\s*([+-]?\\d+(?:\\.\\d+)?)/);
+  const m=line.match(/^\s*(\d{4})-([A-Za-z]{3})-(\d{2})\s+(\d{2}:\d{2}:\d{2}\.\d+)\s*,\s*([+-]?\d+(?:\.\d+)?)/);
   if(!m)continue;
   const iso=m[1]+"-"+month[m[2]]+"-"+m[3]+"T"+m[4]+"Z";
   rows.push({time_utc:iso,longitude_deg:Number(m[5])});
@@ -175,9 +175,19 @@ async function run(){
  };
 }
 button.disabled=false;button.textContent="海王星の黄経・速度を比較";
-button.addEventListener("click",()=>{
+button.addEventListener("click",async()=>{
  button.disabled=true;out.textContent="計算中...";
- setTimeout(()=>{try{const report=run();window.neptuneStationDiagnostic=report;out.textContent=JSON.stringify(report,null,2);console.log(report)}catch(e){out.textContent="エラー: "+e.stack;console.error(e)}finally{button.disabled=false}},0);
+ try{
+  const report=await run();
+  window.neptuneStationDiagnostic=report;
+  out.textContent=JSON.stringify(report,null,2);
+  console.log(report);
+ }catch(e){
+  out.textContent="エラー: "+(e&&e.stack?e.stack:String(e));
+  console.error(e);
+ }finally{
+  button.disabled=false;
+ }
 });
 </script>
 </body>
