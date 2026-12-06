@@ -202,6 +202,78 @@
     );
   }
 
+  
+  // ==========================================
+  // 月が現在の星座に入った時刻を探索
+  // ==========================================
+
+  function findPreviousSignIngress(startDate, position) {
+    const start = startDate.getTime();
+
+    const currentLongitude = getMoonLongitude(
+      start,
+      position
+    );
+
+    const currentSign = position.getSignPosition(
+      currentLongitude
+    );
+
+    let inside = start;
+    let outside = start - SCAN_INTERVAL_HOURS * 3600000;
+
+    // 現在とは異なる星座になるまで過去へ探索
+    let found = false;
+
+    while (start - outside < 5 * 24 * 3600000) {
+      const longitude = getMoonLongitude(
+        outside,
+        position
+      );
+
+      const sign = position.getSignPosition(longitude);
+
+      if (sign.sign_index !== currentSign.sign_index) {
+        found = true;
+        break;
+      }
+
+      inside = outside;
+      outside -= SCAN_INTERVAL_HOURS * 3600000;
+    }
+
+    if (!found) {
+      throw new Error(
+        "月が現在の星座に入った時刻を見つけられませんでした。"
+      );
+    }
+
+    // 二分探索で星座移動時刻を絞り込む
+    while (inside - outside > TIME_TOLERANCE_MS) {
+      const middle = Math.floor(
+        (outside + inside) / 2
+      );
+
+      const longitude = getMoonLongitude(
+        middle,
+        position
+      );
+
+      const sign = position.getSignPosition(longitude);
+
+      if (sign.sign_index === currentSign.sign_index) {
+        inside = middle;
+      } else {
+        outside = middle;
+      }
+    }
+
+    return new Date(
+      Math.round((outside + inside) / 2)
+    );
+  }
+
+
   // ==========================================
   // 6. 最後の正確なアスペクトを取得
   // ==========================================
@@ -289,12 +361,17 @@ const nextSign = {
   sign_index: nextSignIndex
 };
 
-    const lastAspect = findLastAspect(
-      startDate,
-      endDate,
-      position,
-      aspectDetector
-    );
+    const signIngressDate = findPreviousSignIngress(
+  startDate,
+  position
+);
+
+const lastAspect = findLastAspect(
+  signIngressDate,
+  endDate,
+  position,
+  aspectDetector
+);
 
     return {
       found: lastAspect !== null,
