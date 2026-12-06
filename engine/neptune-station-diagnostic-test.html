@@ -19,8 +19,17 @@ button{padding:10px 16px;font-size:16px}pre{white-space:pre-wrap;overflow:auto;b
 <script src="../astronomy/astronomy.browser.min.js"></script>
 <script type="module">
 const out=document.getElementById("out"), button=document.getElementById("run");
-const mod=await import("https://esm.sh/vsop87@1.0.5/dist/vsop87a");
-const vsop=mod.default;
+let vsop=null, vsopLoadError=null;
+try {
+ const mod=await import("https://esm.sh/vsop87@1.0.5/dist/vsop87a");
+ vsop=mod.default;
+ if(typeof vsop!=="function") throw new Error("VSOP87Aモジュールの形式が想定と異なります。");
+} catch(error) {
+ vsopLoadError=error;
+ out.textContent="VSOP87Aライブラリの読み込みに失敗しました。\n"+(error&&error.stack?error.stack:String(error));
+ button.disabled=false;
+ button.textContent="読み込みエラーを確認";
+}
 const H=3600000, DAY=86400000, C_AU_DAY=173.144632674240;
 const EPS=23.439291111*Math.PI/180;
 const refs=[
@@ -174,21 +183,27 @@ async function run(){
   reference_centered_longitude_and_speed_samples:diagnostics
  };
 }
-button.disabled=false;button.textContent="海王星の黄経・速度を比較";
-button.addEventListener("click",async()=>{
- button.disabled=true;out.textContent="計算中...";
- try{
-  const report=await run();
-  window.neptuneStationDiagnostic=report;
-  out.textContent=JSON.stringify(report,null,2);
-  console.log(report);
- }catch(e){
-  out.textContent="エラー: "+(e&&e.stack?e.stack:String(e));
-  console.error(e);
- }finally{
-  button.disabled=false;
- }
-});
+if(vsopLoadError) {
+ button.addEventListener("click",()=> {
+  out.textContent="VSOP87Aライブラリの読み込みに失敗しています。\n"+(vsopLoadError&&vsopLoadError.stack?vsopLoadError.stack:String(vsopLoadError));
+ });
+} else {
+ button.disabled=false;button.textContent="海王星の黄経・速度を比較";
+ button.addEventListener("click",async()=>{
+  button.disabled=true;out.textContent="計算中...";
+  try{
+   const report=await run();
+   window.neptuneStationDiagnostic=report;
+   out.textContent=JSON.stringify(report,null,2);
+   console.log(report);
+  }catch(e){
+   out.textContent="エラー: "+(e&&e.stack?e.stack:String(e));
+   console.error(e);
+  }finally{
+   button.disabled=false;
+  }
+ });
+}
 </script>
 </body>
 </html>
