@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VSOP87 光行差補正 検証</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.6; padding: 20px; max-width: 1100px; margin: auto; }
+    button { padding: 10px 18px; cursor: pointer; }
+    pre { background: #f3f3f3; padding: 14px; overflow: auto; white-space: pre-wrap; }
+    .note { background: #fff8e7; padding: 12px; border-left: 4px solid #d5a33a; }
+  </style>
+</head>
+<body>
+  <h1>VSOP87 光行差補正 検証</h1>
+  <p>VSOP87Aの地心位置について、幾何学的位置・光行時間補正・光行時間＋年周光行差を段階的に比較します。Astronomy Engineの見かけの位置も同じ基準時刻で比較します。</p>
+  <p class="note">
+    検証専用ページです。年周光行差は地球の太陽周回速度からベクトル補正します。このページでは章動補正を加えていません。VSOP87AとAstronomy Engineは異なる理論・実装なので、最終判定は外部の天文暦との照合も必要です。結果をそのまま本番計算に採用しないでください。
+  </p>
+  <button id="runButton" disabled>ライブラリ読み込み中...</button>
+  <pre id="output">準備中...</pre>
+
+  <script src="../astronomy/astronomy.browser.min.js"></script>
+  <script type="module">
+    const output = document.getElementById("output");
+    const button = document.getElementById("runButton");
+    const moduleA = await import("https://esm.sh/vsop87@1.0.5/dist/vsop87a");
+    const vsop87a = moduleA.default;
+
+    const HOUR = 3600000;
+    const DAY = 24 * HOUR;
+    const SCAN_STEP = DAY;
+    const TOLERANCE = 1000;
+    const LIGHT_DAYS_PER_AU = 499.004783836 / 86400;
+    const C_AU_PER_DAY = 173.1446326846693;
+    const VELOCITY_STEP_DAYS = 0.01;
+
+    const PLANETS = ["mercury", "mars", "jupiter", "saturn", "uranus", "neptune"];
+    const REFERENCES = {
+      mercury: [
+        ["2027-02-09T17:36:00Z", "retrograde_start"],
+        ["2027-03-03T12:35:00Z", "retrograde_end"],
+        ["2027-06-10T18:19:00Z", "retrograde_start"],
+        ["2027-07-04T19:40:00Z", "retrograde_end"],
+        ["2027-10-07T14:40:00Z", "retrograde_start"],
+        ["2027-10-28T14:10:00Z", "retrograde_end"]
+      ],
+      mars: [
+        ["2027-01-10T12:59:00Z", "retrograde_start"],
+        ["2027-04-01T14:08:00Z", "retrograde_end"]
+      ],
+      jupiter: [["2027-04-13T02:11:00Z", "retrograde_end"]],
+      saturn: [
+        ["2027-08-09T18:05:00Z", "retrograde_start"],
+        ["2027-12-24T02:47:00Z", "retrograde_end"]
+      ],
+      uranus: [
+        ["2027-02-08T12:29:00Z", "retrograde_end"],
+        ["2027-09-15T09:09:00Z", "retrograde_start"]
+      ],
+      neptune: [
+        ["2027-07-09T22:41:00Z", "retrograde_start"],
+        ["2027-12-15T09:06:00Z", "retrograde_end"]
+      ]
+    };
+
+    const jdTT = date => Astronomy.MakeTime(date).tt + 2451545.0;
+    const norm = angle => ((angle % 360) + 360) % 360;
+    const diff = (a, b) => ((b - a + 540) % 360) - 180;
+    const sub = (a, b) => ({x:a.x-b.x, y:a.y-b.y, z:a.z-b.z});
+    const add = (a, b) => ({x:a.x+b.x, y:a.y+b.y, z:a.z+b.z});
+    const scale = (v, k) => ({x:v.x*k, y:v.y*k, z:v.z*k});
+    const dot = (a, b) => a.x*b.x + a.y*b.y + a.z*b.z;
+    const length = v => Math.hypot(v.x, v.y, v.z);
+    const unit = v => scale(v, 1 / length(v));
+
+    function geometricVector(planet, date) {
+      const jd = jdTT(date);
+      const p = vsop87a(jd);
+      return sub(p[planet], p.earth);
+    }
+
+    function lightTimeVector(planet, date) {
+      const jd = jdTT(date);
+      const earth = vsop87a(jd).earth;
+      let delay = 0;
+      let target;
+      for (let i = 0; i < 12; i++) {
+        target = vsop87a(jd - delay)[planet];
+        const next = length(sub(target, earth)) * LIGHT_DAYS_PER_AU;
+        if (Math.abs(next - delay) < 1e-13) { delay = next; break; }
+        delay = next;
+      }
+      target = vsop87a(jd - delay)[planet];
+      return sub(target, earth);
+    }
+
+    function aberratedVector(planet, date) {
+      const jd = jdTT(date);
+      const position = lightTimeVector(planet, date);
+      const before = vsop87a(jd - VELOCITY_STEP_DAYS).earth;
+      const after = vsop87a(jd + VELOCITY_STEP_DAYS).earth;
+      const earthVelocity = scale(sub(after, before), 1 / (2 * VELOCITY_STEP_DAYS));
+      const beta = scale(earthVelocity, 1 / C_AU_PER_DAY);
+      const n = unit(position);
+      // 年周光行差：観測者の速度方向へ見かけの視線方向を補正
+      const correctedDirection = add(n, sub(beta, scale(n, dot(n, beta))));
+      return scale(unit(correctedDirection), length(position));
+    }
+
+    function vsopLongitude(mode, planet, date) {
+      const v = mode === "geometric"
+        ? geometricVector(planet, date)
+        : mode === "light_time"
+          ? lightTimeVector(planet, date)
+          : aberratedVector(planet, date);
+      return norm(Math.atan2(v.y, v.x) * 180 / Math.PI);
+    }
+
+    function astronomyLongitude(planet, date) {
+      const body = Astronomy.Body[planet[0].toUpperCase() + planet.slice(1)];
+      const v = Astronomy.GeoVector(body, Astronomy.MakeTime(date), true);
+      return norm(Astronomy.Ecliptic(v).elon);
+    }
+
+    function speed(getLongitude, planet, date) {
+      const center = getLongitude(planet, date);
+      const at = hours => diff(center, getLongitude(planet, new Date(date.getTime() + hours * HOUR)));
+      return (at(-2) - 8 * at(-1) + 8 * at(1) - at(2)) / (12 / 24);
+    }
+
+    function coarseSpeed(getLongitude, planet, date) {
+      const a = getLongitude(planet, new Date(date.getTime() - HOUR));
+      const b = getLongitude(planet, new Date(date.getTime() + HOUR));
+      return diff(a, b) / (2 / 24);
+    }
+
+    function refine(getLongitude, planet, lo, hi) {
+      let slo = speed(getLongitude, planet, new Date(lo));
+      let shi = speed(getLongitude, planet, new Date(hi));
+      if (!Number.isFinite(slo) || !Number.isFinite(shi) || Math.sign(slo) === Math.sign(shi)) {
+        throw new Error("不正な探索区間: " + planet);
+      }
+      while (hi - lo > TOLERANCE) {
+        const mid = Math.floor((lo + hi) / 2);
+        const smid = speed(getLongitude, planet, new Date(mid));
+        if (Math.sign(smid) === Math.sign(slo)) { lo = mid; slo = smid; }
+        else { hi = mid; shi = smid; }
+      }
+      const t = new Date(Math.floor((lo + hi) / 2));
+      const before = speed(getLongitude, planet, new Date(t.getTime() - DAY));
+      const after = speed(getLongitude, planet, new Date(t.getTime() + DAY));
+      return {type: before > 0 && after < 0 ? "retrograde_start" : "retrograde_end", time_utc: t.toISOString()};
+    }
+
+    function stations(getLongitude, planet) {
+      const start = Date.parse("2027-01-01T00:00:00Z");
+      const end = Date.parse("2028-01-01T00:00:00Z");
+      const found = [];
+      let t0 = start;
+      let s0 = coarseSpeed(getLongitude, planet, new Date(t0));
+      while (t0 < end) {
+        const t1 = Math.min(t0 + SCAN_STEP, end);
+        const s1 = coarseSpeed(getLongitude, planet, new Date(t1));
+        if (Math.sign(s0) !== Math.sign(s1)) found.push(refine(getLongitude, planet, t0, t1));
+        t0 = t1; s0 = s1;
+      }
+      return found;
+    }
+
+    function compare(planet, events) {
+      return (REFERENCES[planet] || []).map(([time, type]) => {
+        const match = events.filter(e => e.type === type).map(e => ({
+          ...e, difference_minutes: (Date.parse(e.time_utc) - Date.parse(time)) / 60000
+        })).sort((a,b) => Math.abs(a.difference_minutes) - Math.abs(b.difference_minutes))[0];
+        return {type, reference_utc:time, actual_utc:match?.time_utc ?? null,
+          difference_minutes:match ? Number(match.difference_minutes.toFixed(3)) : null};
+      });
+    }
+
+    async function run() {
+      const report = {
+        test_name: "VSOP87A annual aberration station-time comparison",
+        period_utc: {start:"2027-01-01T00:00:00Z", end:"2028-01-01T00:00:00Z"},
+        method_notes: [
+          "VSOP87A heliocentric rectangular coordinates are used in the fixed J2000 ecliptic frame.",
+          "Light time is iterated for the target planet while Earth remains at observation time.",
+          "Annual aberration is applied to the geocentric line-of-sight using Earth's heliocentric velocity from a centered finite difference.",
+          "This is a first-order v/c aberration correction; nutation is not included.",
+          "Reference times are rounded to the minute and are not sub-second truth."
+        ],
+        results: []
+      };
+      const methods = {
+        VSOP87A_geometric: (p,d) => vsopLongitude("geometric",p,d),
+        VSOP87A_light_time: (p,d) => vsopLongitude("light_time",p,d),
+        VSOP87A_light_time_plus_annual_aberration: (p,d) => vsopLongitude("aberration",p,d),
+        AstronomyEngine_apparent: astronomyLongitude
+      };
+      let count = 0;
+      const total = PLANETS.length * Object.keys(methods).length;
+      for (const planet of PLANETS) {
+        const item = {planet, methods:{}};
+        for (const [name, getter] of Object.entries(methods)) {
+          const events = stations(getter, planet);
+          item.methods[name] = {events, reference_comparison:compare(planet,events)};
+          count++;
+          output.textContent = "計算中... " + count + "/" + total + "（" + planet + " / " + name + "）";
+          await new Promise(resolve => setTimeout(resolve, 0));
+        }
+        report.results.push(item);
+      }
+      output.textContent = JSON.stringify(report, null, 2);
+      window.vsop87AberrationReport = report;
+      console.log("VSOP87 aberration comparison", report);
+      return report;
+    }
+
+    button.disabled = false;
+    button.textContent = "2027年の補正比較を実行";
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      output.textContent = "計算中...";
+      try { await run(); }
+      catch (error) { output.textContent = "エラー: " + error.message; console.error(error); }
+      finally { button.disabled = false; }
+    });
+  </script>
+</body>
+</html>
