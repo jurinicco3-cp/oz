@@ -176,6 +176,31 @@ check(
   )
 );
 
+const originalAspectDetector = window.AspectDetector;
+let noAspectResult = null;
+
+try {
+  window.AspectDetector = {
+    findExactAspectTime: function() {
+      return { events: [] };
+    }
+  };
+
+  noAspectResult = MoonVoidDetector.detectVoidOfCourse(testDate);
+} finally {
+  window.AspectDetector = originalAspectDetector;
+}
+
+check(
+  "アスペクトが一つもない場合も正常にボイド開始・終了時刻を取得できる",
+  noAspectResult !== null &&
+  noAspectResult.found === true &&
+  noAspectResult.last_aspect === null &&
+  Number.isFinite(new Date(noAspectResult.start_utc).getTime()) &&
+  Number.isFinite(new Date(noAspectResult.end_utc).getTime()) &&
+  new Date(noAspectResult.start_utc) < new Date(noAspectResult.end_utc)
+);
+
 outputElement.textContent =
   JSON.stringify({
     single: result,
