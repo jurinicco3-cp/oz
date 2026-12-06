@@ -601,6 +601,26 @@ function vsop87aEquatorialVectorGeometric(date) {
   };
 }
 
+    
+function compareGeometricPositionAt(date) {
+  const vsop = vsop87aEquatorialVectorGeometric(date);
+
+  const dx = vsop.x;
+  const dy = vsop.y;
+  const dz = vsop.z;
+
+  return {
+    日時: date.toISOString(),
+    VSOP87A_X_AU: vsop.x,
+    VSOP87A_Y_AU: vsop.y,
+    VSOP87A_Z_AU: vsop.z,
+    距離_AU: Math.hypot(dx, dy, dz)
+  };
+}
+
+window.compareGeometricPositionAt = compareGeometricPositionAt;
+
+    
     function vsop87aLongitudeWithLightTime(date) {
   return equatorialJ2000Longitude(
     vsop87aEquatorialVectorWithLightTime(date)
