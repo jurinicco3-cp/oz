@@ -397,6 +397,27 @@ function vsop87aLongitudeGeometric(date) {
   return equatorialJ2000Longitude(vector);
 }
 
+    function compareEclipticGeometricPositionAt(date) {
+  const time = Astronomy.MakeTime(date);
+  const jd = time.tt + 2451545.0;
+  const positions = vsop87a(jd);
+
+  const x = positions.neptune.x - positions.earth.x;
+  const y = positions.neptune.y - positions.earth.y;
+  const z = positions.neptune.z - positions.earth.z;
+
+  return {
+    日時: date.toISOString(),
+    X_AU: x,
+    Y_AU: y,
+    Z_AU: z,
+    距離_AU: Math.hypot(x, y, z)
+  };
+}
+
+window.compareEclipticGeometricPositionAt =
+  compareEclipticGeometricPositionAt;
+
     // VSOP87AとVSOP87Cの黄経を直接比較
 function compareVSOP87Coordinates(date) {
   const longitudeA = vsop87aLongitude(date);
