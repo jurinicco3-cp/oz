@@ -1,1 +1,181 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>月のボイドタイム検出テスト</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      line-height: 1.7;
+      padding: 20px;
+      max-width: 850px;
+      margin: auto;
+      color: #333;
+    }
+    h1 { font-size: 1.5rem; }
+    button {
+      padding: 12px 20px;
+      cursor: pointer;
+      margin: 10px 0;
+    }
+    .result {
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 6px;
+      background: #f3f3f3;
+    }
+    .pass { color: #16753b; }
+    .fail { color: #c62828; }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #f5f5f5;
+      padding: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1>月のボイドタイム検出テスト</h1>
+  <p>既存の天体位置計算とアスペクト検出を利用して検証します。</p>
+
+  <button id="runTest">テストを実行</button>
+
+  <div id="summary" class="result">
+    まだテストは実行されていません。
+  </div>
+
+  <div id="results"></div>
+  <h2>計算結果</h2>
+  <pre id="output">---</pre>
+
+  <script src="../astronomy/astronomy.browser.min.js"></script>
+  <script src="position-calculator.js"></script>
+  <script src="aspect-detector.js"></script>
+  <script src="moon-void-detector.js"></script>
+
+  <script>
+    const resultsElement =
+      document.getElementById("results");
+
+    const summaryElement =
+      document.getElementById("summary");
+
+    const outputElement =
+      document.getElementById("output");
+
+    function addResult(name, passed, detail) {
+      const div = document.createElement("div");
+      div.className = "result " + (passed ? "pass" : "fail");
+
+      div.textContent =
+        (passed ? "✓ PASS: " : "✗ FAIL: ") +
+        name +
+        (detail ? " - " + detail : "");
+
+      resultsElement.appendChild(div);
+    }
+
+    function runTest() {
+      resultsElement.innerHTML = "";
+      outputElement.textContent = "---";
+
+      let passed = 0;
+      let failed = 0;
+      let result = null;
+
+      function check(name, condition, detail) {
+        addResult(name, condition, detail);
+
+        if (condition) {
+          passed++;
+        } else {
+          failed++;
+        }
+      }
+
+      try {
+        const testDate =
+          new Date("2026-12-06T00:00:00Z");
+
+        result =
+          MoonVoidDetector.detectVoidOfCourse(testDate);
+
+        check(
+          "結果がオブジェクトである",
+          result !== null && typeof result === "object"
+        );
+
+        check(
+          "現在の星座が取得できる",
+          typeof result.start_sign === "string"
+        );
+
+        check(
+          "次の星座が取得できる",
+          typeof result.next_sign === "string"
+        );
+
+        check(
+          "終了時刻が有効な日時である",
+          Number.isFinite(
+            new Date(result.end_utc).getTime()
+          )
+        );
+
+        check(
+          "開始時刻が終了時刻より前である",
+          !result.start_utc ||
+          new Date(result.start_utc) <
+          new Date(result.end_utc)
+        );
+
+        check(
+          "最後のアスペクト情報が整合している",
+          result.found === (result.last_aspect !== null)
+        );
+
+        if (result.last_aspect) {
+          check(
+            "アスペクト成立時刻が取得できる",
+            Number.isFinite(
+              new Date(
+                result.last_aspect.exact_time
+              ).getTime()
+            )
+          );
+        }
+
+        outputElement.textContent =
+          JSON.stringify(result, null, 2);
+
+      } catch (error) {
+        failed++;
+
+        addResult(
+          "テスト実行",
+          false,
+          error.message
+        );
+
+        outputElement.textContent =
+          error.stack || error.message;
+      }
+
+      summaryElement.textContent =
+        "テスト結果： " +
+        passed + " 件成功 / " +
+        failed + " 件失敗";
+
+      summaryElement.className =
+        "result " + (failed === 0 ? "pass" : "fail");
+    }
+
+    document
+      .getElementById("runTest")
+      .addEventListener("click", runTest);
+  </script>
+</body>
+</html>
+
