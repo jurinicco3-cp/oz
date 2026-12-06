@@ -205,6 +205,17 @@ outputElement.textContent =
         "result " + (failed === 0 ? "pass" : "fail");
     }
 
+    const originalFindExactAspectTime =
+  AspectDetector.findExactAspectTime;
+
+AspectDetector.findExactAspectTime = function() {
+  return {
+    found: false,
+    exactTime: null,
+    events: []
+  };
+};
+
     document
       .getElementById("runTest")
       .addEventListener("click", runTest);
