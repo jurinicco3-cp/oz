@@ -197,9 +197,7 @@
       }
     }
 
-    return new Date(
-      Math.round((left + right) / 2)
-    );
+    return new Date(right);
   }
 
   
@@ -268,9 +266,7 @@
       }
     }
 
-    return new Date(
-      Math.round((outside + inside) / 2)
-    );
+    return new Date(inside);
   }
 
 
