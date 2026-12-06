@@ -1269,6 +1269,8 @@ function findGeometricStation(dateStart, dateEnd) {
   };
 }
 
+    window.rawVSOP87A = (jd) => vsop87a(jd);
+
 function compareGeometricEclipticPositionAt(date) {
   const v = vsop87aEclipticVectorGeometric(date);
 
