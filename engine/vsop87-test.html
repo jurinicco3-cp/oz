@@ -1271,6 +1271,27 @@ function findGeometricStation(dateStart, dateEnd) {
 
     window.rawVSOP87A = (jd) => vsop87a(jd);
 
+    window.getVSOP87AGeocentricSpeed = (date) => {
+  const dt = 60 / 86400;
+
+  const before = new Date(date.getTime() - 60000);
+  const after = new Date(date.getTime() + 60000);
+
+  const p1 = vsop87aEclipticVectorGeometric(before);
+  const p2 = vsop87aEclipticVectorGeometric(after);
+
+  const vx = (p2.x - p1.x) / (2 * dt);
+  const vy = (p2.y - p1.y) / (2 * dt);
+
+  const p = vsop87aEclipticVectorGeometric(date);
+
+  const speed =
+    (p.x * vy - p.y * vx) /
+    (p.x * p.x + p.y * p.y);
+
+  return speed * 180 / Math.PI;
+};  
+
 function compareGeometricEclipticPositionAt(date) {
   const v = vsop87aEclipticVectorGeometric(date);
 
