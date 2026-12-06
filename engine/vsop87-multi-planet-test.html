@@ -34,7 +34,7 @@
 
     const HOUR = 60 * 60 * 1000;
     const DAY_MS = 24 * HOUR;
-    const SCAN_STEP = 6 * HOUR;
+    const SCAN_STEP = DAY_MS; // station探索は1日刻み。惑星の方向転換間隔に対して十分細かい。
     const SPEED_STEP_HOURS = 1;
     const TIME_TOLERANCE_MS = 1000;
     const LIGHT_TIME_AU_DAYS = 499.004783836 / 86400;
@@ -209,25 +209,34 @@
       return normLongitude(Astronomy.Ecliptic(vector).elon);
     }
 
-    function speed(getLongitude, planet, date) {
-      const h = SPEED_STEP_HOURS;
+    // 粗い走査では2点差分を使い、計算回数を抑える。
+    function coarseSpeed(getLongitude, planet, date) {
+      const before = getLongitude(planet, new Date(date.getTime() - HOUR));
+      const after = getLongitude(planet, new Date(date.getTime() + HOUR));
+      return angleDifference(before, after) / (2 / 24);
+    }
+
+    // ステーション時刻の最終確定では5点差分を使う。
+    function preciseSpeed(getLongitude, planet, date) {
       const center = getLongitude(planet, date);
       function offset(hours) {
-        const sample = new Date(date.getTime() + hours * HOUR);
-        return angleDifference(center, getLongitude(planet, sample));
+        return angleDifference(
+          center,
+          getLongitude(planet, new Date(date.getTime() + hours * HOUR))
+        );
       }
       const m2 = offset(-2);
       const m1 = offset(-1);
       const p1 = offset(1);
       const p2 = offset(2);
-      return (m2 - 8 * m1 + 8 * p1 - p2) / (12 * (h / 24));
+      return (m2 - 8 * m1 + 8 * p1 - p2) / (12 / 24);
     }
 
     function refineStation(getLongitude, planet, startMs, endMs) {
       let low = startMs;
       let high = endMs;
-      let lowSpeed = speed(getLongitude, planet, new Date(low));
-      let highSpeed = speed(getLongitude, planet, new Date(high));
+      let lowSpeed = preciseSpeed(getLongitude, planet, new Date(low));
+      let highSpeed = preciseSpeed(getLongitude, planet, new Date(high));
 
       if (!Number.isFinite(lowSpeed) || !Number.isFinite(highSpeed) ||
           Math.sign(lowSpeed) === Math.sign(highSpeed)) {
@@ -236,7 +245,7 @@
 
       while (high - low > TIME_TOLERANCE_MS) {
         const middle = Math.floor((low + high) / 2);
-        const middleSpeed = speed(getLongitude, planet, new Date(middle));
+        const middleSpeed = preciseSpeed(getLongitude, planet, new Date(middle));
         if (Math.sign(middleSpeed) === Math.sign(lowSpeed)) {
           low = middle;
           lowSpeed = middleSpeed;
@@ -247,8 +256,8 @@
       }
 
       const time = new Date(Math.floor((low + high) / 2));
-      const before = speed(getLongitude, planet, new Date(time.getTime() - DAY_MS));
-      const after = speed(getLongitude, planet, new Date(time.getTime() + DAY_MS));
+      const before = preciseSpeed(getLongitude, planet, new Date(time.getTime() - DAY_MS));
+      const after = preciseSpeed(getLongitude, planet, new Date(time.getTime() + DAY_MS));
 
       return {
         planet,
@@ -262,11 +271,11 @@
       const end = new Date("2028-01-01T00:00:00Z").getTime();
       const events = [];
       let previousTime = start;
-      let previousSpeed = speed(getLongitude, planet, new Date(previousTime));
+      let previousSpeed = coarseSpeed(getLongitude, planet, new Date(previousTime));
 
       while (previousTime < end) {
         const currentTime = Math.min(previousTime + SCAN_STEP, end);
-        const currentSpeed = speed(getLongitude, planet, new Date(currentTime));
+        const currentSpeed = coarseSpeed(getLongitude, planet, new Date(currentTime));
         if (Math.sign(previousSpeed) !== Math.sign(currentSpeed)) {
           events.push(refineStation(getLongitude, planet, previousTime, currentTime));
         }
@@ -298,9 +307,13 @@
       });
     }
 
-    function run() {
+    const yieldToBrowser = () => new Promise(resolve => setTimeout(resolve, 0));
+
+    async function run() {
       const results = [];
       const allPlanets = [...PLANETS, "pluto"];
+      let completed = 0;
+      const total = PLANETS.length * 4 + allPlanets.length;
 
       for (const planet of allPlanets) {
         const result = { planet, methods: {} };
@@ -315,6 +328,9 @@
                 events,
                 reference_comparison: compareWithReferences(planet, events)
               };
+              completed++;
+              output.textContent = "計算中... " + completed + "/" + total + "（" + planet + " / VSOP87" + variant + " " + correction + "）";
+              await yieldToBrowser();
             }
           }
         }
@@ -324,6 +340,9 @@
           events: astronomyEvents,
           reference_comparison: compareWithReferences(planet, astronomyEvents)
         };
+        completed++;
+        output.textContent = "計算中... " + completed + "/" + total + "（" + planet + " / Astronomy Engine）";
+        await yieldToBrowser();
 
         results.push(result);
       }
@@ -354,9 +373,9 @@
     button.addEventListener("click", () => {
       button.disabled = true;
       output.textContent = "計算中...";
-      setTimeout(() => {
+      setTimeout(async () => {
         try {
-          window.vsop87MultiPlanetReport = run();
+          window.vsop87MultiPlanetReport = await run();
         } catch (error) {
           output.textContent = "エラー: " + error.message;
           console.error(error);
