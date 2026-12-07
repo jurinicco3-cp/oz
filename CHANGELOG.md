@@ -3,6 +3,9 @@
 このファイルには、利用者に影響する機能変更と、開発・検証方針に関わる重要な変更を新しい順に記録する。
 
 ## [Unreleased]
+- プロジェクトの中心体験を「今日のポイント」と「時間ごとの運勢」からなる時間帯別予報としてPROJECT_OVERVIEW.mdに明記。
+- 海王星2027年の留時刻について、pyswisseph 2.10.03のMoshier方式による追加照合結果をvalidation/neptune-station-moshier-crosscheck-2027.mdに記録。Astrodienst掲載時刻と約13秒・約0.3秒差で一致したが、独立したJPL DE441等との照合は未完了で、本番計算方式は変更していない。
+- 上記の追加検証結果と残課題をPROGRESS.mdに反映。
 - プロジェクトの目的・世界観・基本方針をPROJECT_OVERVIEW.mdに整理。
 - 現行実装と完成目標を区別した仕様をSPECIFICATIONS.mdに整理。
 - 実装済み項目、検証結果、未解決課題、次の作業をPROGRESS.mdに整理。
