@@ -42,6 +42,15 @@ Moshier apparent と Astrodienst の差:
 
 Moshier apparent は Astrodienst にほぼ一致する一方、Astronomy Engine と VSOP87A は同じ方向に遅い。Astronomy Engine と VSOP87A はどちらも VSOP87 系を基礎にするため、互いに近い結果であっても独立した理論による裏付けとはならない。
 
+## 追加調査: 座標系と参照暦の確認（2026-12-07）
+
+- Astronomy Engine公式JavaScriptリファレンスでは、GeoVectorは地心ベクトルに光行時間補正を適用し、aberration=trueで光行差を補正すると説明されている。EclipticはJ2000平均赤道座標を、歳差・章動を含む当日の真黄道座標（ECT）へ変換する。
+- Astronomy Engineのプロジェクト説明では、全般的な位置精度の設計目標をNOVAS等に対して概ね±1分角としている。この一般精度説明だけでは、黄経速度がゼロになるステーション時刻を1分以内で求められる保証にはならない。
+- Swiss Ephemerisの公式説明では、通常のswe_calcは地心の見かけ位置を当日の真分点基準の黄道座標で返す。2026年5月以降のSwiss EphemerisはJPL DE441を基礎とするとのAstrodienst案内がある。
+- 今回参照したAstrodienst PDFは2026年5月31日付の版であるため、DE441ベースのSwiss Ephemerisで作成された可能性が高い。ただし、当該PDFの個々の表の計算フラグや実際に使われた暦ファイルまでは資料から確定できていない。
+- したがって、Moshier結果がAstrodienst表と数秒以内で一致した事実は有力な照合結果ではあるが、AstrodienstがMoshierを使った証拠でも、MoshierがDE441と同等である証明でもない。
+- Astronomy Engineの現行診断コードはGeoVector(..., true)とEcliptic(...)を使用しており、光行時間・光行差・真黄道座標への変換をすでに要求している。差の原因を「補正が丸ごと欠けている」とは説明できない。
+
 ## 現時点の判断
 1. 既存の二分探索（1秒幅）や5点差分の刻み幅だけが約30〜37分差の原因とは考えにくい。根の探索精度を上げても、元の黄経・速度モデルの差は解消しない。
 2. 章動・年周光行差を含む apparent position の条件を揃えることは必須。補正を省くとステーション時刻が大きく変わる。
@@ -49,7 +58,9 @@ Moshier apparent は Astrodienst にほぼ一致する一方、Astronomy Engine 
 4. 次の決定的な照合は、JPL Horizons（可能なら DE441）から同じ観測条件の地心見かけ黄経を取得し、黄経速度のゼロ点を独立に求めること。ブラウザーからのAPI取得失敗は未解決のまま。
 
 ## 次の作業
-- JPL Horizons の DE441 相当の出力を別経路で取得し、両ステーション周辺の黄経・速度を比較する。
+- JPL HorizonsのDE441相当の出力、またはSwiss EphemerisのSWIEPH（DE441データ）を別経路で取得し、同一時刻の黄経・速度を比較する。
+- Astrodienst PDFの版・生成日とSwiss EphemerisのDE441移行時期を記録し、Moshier一致を「参照方式の特定」と誤解しない。
+- Astronomy Engineの同一時刻の位置・速度を、MoshierおよびDE441系と数時間刻みで比較し、位置差の時間変化と速度差を直接測定する。
 - Swiss Ephemeris の SWIEPH（DE441データファイル利用時）と Moshier を分けて比較できる環境があれば追加検証する。
 - Neptune だけでなく、他の外惑星の留時刻でも同じモデル差が生じるか検証する。
 - 原因が特定できるまでは、本番計算コードに時刻補正を追加しない。
