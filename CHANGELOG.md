@@ -3,6 +3,7 @@
 このファイルには、利用者に影響する機能変更と、開発・検証方針に関わる重要な変更を新しい順に記録する。
 
 ## [Unreleased]
+- 海王星の留時刻差の原因調査で、Astronomy Engineの光行時間・光行差・真黄道座標変換が既に有効であること、Astrodienst側のSwiss Ephemerisが2026年5月以降DE441を基礎とすることを公式資料で確認。Moshierの一致をAstrodienstの計算方式の証明としないよう検証レポートと進捗を補足。
 - プロジェクトの中心体験を「今日のポイント」と「時間ごとの運勢」からなる時間帯別予報としてPROJECT_OVERVIEW.mdに明記。
 - 海王星2027年の留時刻について、pyswisseph 2.10.03のMoshier方式による追加照合結果をvalidation/neptune-station-moshier-crosscheck-2027.mdに記録。Astrodienst掲載時刻と約13秒・約0.3秒差で一致したが、独立したJPL DE441等との照合は未完了で、本番計算方式は変更していない。
 - 上記の追加検証結果と残課題をPROGRESS.mdに反映。
