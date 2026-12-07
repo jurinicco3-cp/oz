@@ -3,6 +3,8 @@
 このファイルには、利用者に影響する機能変更と、開発・検証方針に関わる重要な変更を新しい順に記録する。
 
 ## [Unreleased]
+- 2027-12-15のJPL Horizons ID 8（DE441 Neptune Barycenter）とID 899（Neptune physical center / nep098_merged）の地心見かけ黄道座標151点を比較し、差分・丸めによる停滞区間・EOP予測範囲の注意点を検証レポートに記録。位置の近似一致を留時刻精度の証明として扱わない方針を明記。
+- JPL Horizonsマニュアルでquantity 31（apparent ecliptic-of-date position）とquantity 2/3（apparent RA/Dec rates）の定義・単位を再確認。RA/Dec ratesを黄経速度として直接使用しないことを検証記録に追加。
 - DE441海王星系重心の高精度RA/DECから黄経速度ゼロ点を推定する初回解析を記録。2027-07-09逆行開始は暫定22:41:29 UTC（平均黄道傾斜角による近似変換）。
 - JPL Horizons診断リンクをquantity 2,3,31およびEXTRA_PREC=YESに更新し、DE441黄経の高精度再取得と角速度の補助確認に対応。
 - 2027-07-09のDE441生データを検証記録に追加。7桁丸めで黄経最大表示が22:23〜23:00に平坦化するため、現データだけでは留時刻を確定できないと記録。
