@@ -96,8 +96,8 @@ function horizonsUrl(command,startTime,stopTime){
   format:"text",COMMAND:"'"+command+"'",OBJ_DATA:"'YES'",MAKE_EPHEM:"'YES'",
   EPHEM_TYPE:"'OBSERVER'",CENTER:"'500@399'",
   START_TIME:"'"+startTime+"'",STOP_TIME:"'"+stopTime+"'",
-  STEP_SIZE:"'1 m'",QUANTITIES:"'31'",TIME_TYPE:"'UT'",
-  TIME_DIGITS:"'FRACSEC'",ANG_FORMAT:"'DEG'",CSV_FORMAT:"'YES'"
+  STEP_SIZE:"'1 m'",QUANTITIES:"'2,3,31'",TIME_TYPE:"'UT'",
+  TIME_DIGITS:"'FRACSEC'",ANG_FORMAT:"'DEG'",EXTRA_PREC:"'YES'",CSV_FORMAT:"'YES'"
  });
  return "https://ssd.jpl.nasa.gov/api/horizons.api?"+params.toString();
 }
