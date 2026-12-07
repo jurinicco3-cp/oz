@@ -112,6 +112,8 @@ function showJplLinks(){
    '<a target="_blank" rel="noopener" href="'+horizonsUrl("899",w.start,w.stop)+'">ID 899：海王星中心</a></p>').join("");
 }
 
+showJplLinks();
+
 async function run(){
  const methods={
   VSOP87A_light_time_plus_annual_aberration:vsopApparent,
@@ -166,7 +168,6 @@ if(vsopLoadError) {
  button.addEventListener("click",async()=>{
   button.disabled=true;out.textContent="計算中...";
   try{
-   showJplLinks();
    const report=await run();
    window.neptuneStationDiagnostic=report;
    out.textContent=JSON.stringify(report,null,2);
