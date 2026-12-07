@@ -92,3 +92,15 @@ pyswisseph 2.10.03のcalc_utにFLG_MOSEPH | FLG_SPEED（返却フラグ260）を
 - Swiss Ephemeris programming interface (ephemeris flags / apparent positions): https://www.astro.com/swisseph/swephprg.htm
 - Swiss Ephemeris documentation (Moshier ephemeris and accuracy): https://www.astro.com/swisseph/swisseph.htm?lang=j&nho2=302&nhor=301
 - JPL Horizons manual, quantity 31 (observer ecliptic longitude/latitude): https://ssd.jpl.nasa.gov/horizons/manual.html
+
+## DE441直接照合の準備（2026-12-07）
+
+JPL Horizons公式マニュアルを確認し、DE441の惑星系重心データを指定する対象IDを確認した。海王星系重心は `COMMAND='8'`、海王星の惑星中心は `COMMAND='899'` であり、両者は同一ではない。Horizonsのマニュアルは、ID 0〜10を惑星系重心、末尾99のIDを惑星中心と説明し、DE441を惑星系重心の基礎暦として明記している。
+
+既存診断ページは従来 `COMMAND='899'` を使用していたため、DE441系の独立照合には不適切だった。今回、診断ページを `COMMAND='8'` に変更し、海王星系重心のDE441ベース出力を取得する設定に修正した。対象は地心（`CENTER='500@399'`）、観測者中心の地心見かけ黄道経度・緯度（quantity 31）、UT時刻、1分間隔。
+
+注意: Swiss Ephemeris/Moshierとの比較では、惑星中心と惑星系重心の違いが混ざる可能性がある。DE441は海王星系重心の基準として使い、惑星中心（899）のHorizons出力も必要に応じて別途比較する。Horizons quantity 31は、光行時間・重力光偏向・恒星光行差を含む当日黄道面上の観測者中心見かけ黄経・黄緯である。したがって、Astronomy Engineとの比較では座標基準・補正条件の差も記録し、完全同条件と誤認しない。
+
+今回の変更は診断ページのみ。本番天体位置・逆行計算コードは変更していない。ブラウザーでJPL Horizons APIからデータを取得できるか、また取得された表の列形式がパーサーの想定と一致するかは、ページ実行による確認が必要。
+
+参考: JPL Horizons API documentation https://ssd-api.jpl.nasa.gov/doc/horizons.html ; Horizons manual https://ssd.jpl.nasa.gov/horizons/manual.html
