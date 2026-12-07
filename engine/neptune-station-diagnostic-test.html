@@ -16,7 +16,16 @@ button{padding:10px 16px;font-size:16px}pre{white-space:pre-wrap;overflow:auto;b
 <p class="note">これは診断専用です。本番コードは変更しません。VSOP87AとAstronomy Engineは同じVSOP87理論を基礎にするため、独立した理論同士の比較ではありません。参照時刻は分単位に丸められた照合用です。</p>
 <p class="note">JPL Horizons APIはNASAのCORSポリシーにより一般ウェブサイトから直接fetchできないため、このページはAPIを自動取得しません。代わりにJPL公式APIを直接開くリンクを表示します。ID 8はDE441の海王星系重心、ID 899は海王星中心です。両方を取得し、中心と系重心の違いを分けて比較してください。</p>
 <button id="run" disabled>ライブラリ読み込み中...</button>
-<div id="jplLinks"></div>
+<section id="jplLinks">
+<h2>JPL Horizons公式データ（直接リンク）</h2>
+<p>以下はJavaScriptの読み込みに依存しないリンクです。ID 8のリンクがDE441の海王星系重心データです。開いた先の表を保存してください。</p>
+<ul>
+<li><a href="https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%278%27&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500%40399%27&START_TIME=%272027-07-09%2021:30%27&STOP_TIME=%272027-07-09%2023:30%27&STEP_SIZE=%271%20m%27&QUANTITIES=%272%2C3%2C31%27&TIME_TYPE=%27UT%27&TIME_DIGITS=%27FRACSEC%27&ANG_FORMAT=%27DEG%27&EXTRA_PREC=%27YES%27&CSV_FORMAT=%27YES%27" target="_blank" rel="noopener">逆行開始付近・ID 8（海王星系重心／DE441）</a></li>
+<li><a href="https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27899%27&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500%40399%27&START_TIME=%272027-07-09%2021:30%27&STOP_TIME=%272027-07-09%2023:30%27&STEP_SIZE=%271%20m%27&QUANTITIES=%272%2C3%2C31%27&TIME_TYPE=%27UT%27&TIME_DIGITS=%27FRACSEC%27&ANG_FORMAT=%27DEG%27&EXTRA_PREC=%27YES%27&CSV_FORMAT=%27YES%27" target="_blank" rel="noopener">逆行開始付近・ID 899（海王星中心）</a></li>
+<li><a href="https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%278%27&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500%40399%27&START_TIME=%272027-12-15%2008:00%27&STOP_TIME=%272027-12-15%2010:30%27&STEP_SIZE=%271%20m%27&QUANTITIES=%272%2C3%2C31%27&TIME_TYPE=%27UT%27&TIME_DIGITS=%27FRACSEC%27&ANG_FORMAT=%27DEG%27&EXTRA_PREC=%27YES%27&CSV_FORMAT=%27YES%27" target="_blank" rel="noopener">順行開始付近・ID 8（海王星系重心／DE441）</a></li>
+<li><a href="https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27899%27&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500%40399%27&START_TIME=%272027-12-15%2008:00%27&STOP_TIME=%272027-12-15%2010:30%27&STEP_SIZE=%271%20m%27&QUANTITIES=%272%2C3%2C31%27&TIME_TYPE=%27UT%27&TIME_DIGITS=%27FRACSEC%27&ANG_FORMAT=%27DEG%27&EXTRA_PREC=%27YES%27&CSV_FORMAT=%27YES%27" target="_blank" rel="noopener">順行開始付近・ID 899（海王星中心）</a></li>
+</ul>
+</section>
 <pre id="out">準備中...</pre>
 <script src="../astronomy/astronomy.browser.min.js"></script>
 <script type="module">
