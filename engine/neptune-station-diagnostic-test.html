@@ -12,8 +12,9 @@ button{padding:10px 16px;font-size:16px}pre{white-space:pre-wrap;overflow:auto;b
 </head>
 <body>
 <h1>海王星ステーション時刻・黄経差診断</h1>
-<p>2027年の海王星について、VSOP87A（光行時間＋一次年周光行差＋Astronomy EngineのECT変換）とAstronomy Engineの幾何学位置・見かけ位置を、同じ時刻で直接比較します。</p>
+<p>2027年の海王星について、JPL Horizonsの海王星系重心（ID 8、DE441系）から地心見かけ黄経を取得し、Moshier・Astronomy Engineと同じ時刻で直接比較します。VSOP87Aは補助比較として残します。</p>
 <p class="note">これは診断専用です。本番コードは変更しません。VSOP87AとAstronomy Engineは同じVSOP87理論を基礎にするため、独立した理論同士の比較ではありません。参照時刻は分単位に丸められた照合用です。</p>
+<p class="note">JPL照合では天体中心ID 899ではなく、JPLがDE441の対象として明記する海王星系重心ID 8を使用します。これは「海王星中心」ではなく「海王星系重心」の結果です。Swiss Ephemerisの惑星中心位置との比較では、衛星系重心と惑星中心の差を別途評価する必要があります。</p>
 <button id="run" disabled>ライブラリ読み込み中...</button>
 <pre id="out">準備中...</pre>
 <script src="../astronomy/astronomy.browser.min.js"></script>
@@ -91,7 +92,7 @@ function rounded(x,n=6){return Number(x.toFixed(n))}
 
 async function fetchHorizonsWindow(startTime,stopTime){
  const params=new URLSearchParams({
-  format:"json",COMMAND:"'899'",OBJ_DATA:"'NO'",MAKE_EPHEM:"'YES'",
+  format:"json",COMMAND:"'8'",OBJ_DATA:"'NO'",MAKE_EPHEM:"'YES'",
   EPHEM_TYPE:"'OBSERVER'",CENTER:"'500@399'",
   START_TIME:"'"+startTime+"'",STOP_TIME:"'"+stopTime+"'",
   STEP_SIZE:"'1 m'",QUANTITIES:"'31'",TIME_TYPE:"'UT'",
@@ -131,7 +132,7 @@ async function fetchHorizonsWindow(startTime,stopTime){
    events.push({type:a.speed_deg_per_day>0?"retrograde_start":"retrograde_end",time_utc:time.toISOString(),bracket_start_utc:a.time_utc,bracket_end_utc:b.time_utc});
   }
  }
- return {source:"NASA/JPL Horizons API",quantities:"31 (apparent geocentric ecliptic longitude, IAU76/80 ecliptic-of-date)",sample_interval:"1 minute",sample_count:rows.length,station_events:events,sample_rows:[rows[0],rows[Math.floor(rows.length/2)],rows[rows.length-1]]};
+ return {source:"NASA/JPL Horizons API; Neptune system barycenter ID 8 (DE441)",quantities:"31 (apparent geocentric ecliptic longitude, IAU76/80 ecliptic-of-date)",sample_interval:"1 minute",sample_count:rows.length,station_events:events,sample_rows:[rows[0],rows[Math.floor(rows.length/2)],rows[rows.length-1]]};
 }
 
 async function run(){
