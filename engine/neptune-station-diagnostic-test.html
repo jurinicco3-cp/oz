@@ -13,7 +13,7 @@ button{padding:10px 16px;font-size:16px}pre{white-space:pre-wrap;overflow:auto;b
 <body>
 <h1>海王星ステーション時刻・黄経差診断</h1>
 <p>2027年の海王星について、JPL Horizonsの海王星系重心（ID 8、DE441系）から地心見かけ黄経を取得し、Moshier・Astronomy Engineと同じ時刻で直接比較します。VSOP87Aは補助比較として残します。</p>
-<p class="note">追加検証：quantity 45・46はICRF慣性座標系での見かけ赤経・赤緯とその角速度です。quantity 47は見かけの空の移動速度と方向角です。これはquantity 3のof-date赤経・赤緯速度の合成値に対応するため、quantity 3との照合に使います。quantity 46はICRF慣性系の速度なので、47と直接同一視しません。quantity 2・3の真赤道・真春分点-of-date座標の角速度とは異なり、座標軸の歳差・章動による時間変化を分離しやすくなります。45・46からICRF上の見かけ方向とその微分を再構成し、quantity 3と47の整合性を確認したうえで、J2000固定黄道と黄道-of-dateの違いを確認します。ICRFの値も見かけ位置なので、光行時間・重力光偏向・恒星光行差は含みます。</p>
+<p class="note">追加検証：quantity 45・46はICRF慣性座標系での見かけ赤経・赤緯とその角速度です。quantity 47は見かけの空面上の合成角速度（arcsec/min）と位置角などです。quantity 46のICRF赤経・赤緯速度2成分から平方和平方根で求めた角速度の大きさを単位換算し、47のSky_motionと照合します。quantity 2・3の真赤道・真春分点-of-date座標の角速度とは異なり、座標軸の歳差・章動による時間変化を分離しやすくなります。45・46からICRF上の見かけ方向とその微分を再構成し、quantity 46から計算した合成角速度と47のSky_motionを照合したうえで、J2000固定黄道と黄道-of-dateの違いを確認します。ICRFの値も見かけ位置なので、光行時間・重力光偏向・恒星光行差は含みます。</p>
 <p class="note">これは診断専用です。本番コードは変更しません。VSOP87AとAstronomy Engineは同じVSOP87理論を基礎にするため、独立した理論同士の比較ではありません。参照時刻は分単位に丸められた照合用です。</p>
 <p class="note">JPL Horizons APIはNASAのCORSポリシーにより一般ウェブサイトから直接fetchできないため、このページはAPIを自動取得しません。代わりにJPL公式APIを直接開くリンクを表示します。ID 8はDE441の海王星系重心、ID 899は海王星中心です。両方を取得し、中心と系重心の違いを分けて比較してください。</p>
 <button id="run" disabled>ライブラリ読み込み中...</button>
@@ -111,7 +111,7 @@ function horizonsUrl(command,startTime,stopTime){
   format:"text",COMMAND:"'"+command+"'",OBJ_DATA:"'YES'",MAKE_EPHEM:"'YES'",
   EPHEM_TYPE:"'OBSERVER'",CENTER:"'500@399'",
   START_TIME:"'"+startTime+"'",STOP_TIME:"'"+stopTime+"'",
-  STEP_SIZE:"'1 m'",QUANTITIES:"'45,46,47,31'",TIME_TYPE:"'UT'",
+  STEP_SIZE:"'1 m'",QUANTITIES:"'2,3,31,45,46,47'",TIME_TYPE:"'UT'",
   TIME_DIGITS:"'FRACSEC'",ANG_FORMAT:"'DEG'",EXTRA_PREC:"'YES'",CSV_FORMAT:"'YES'"
  });
  return "https://ssd.jpl.nasa.gov/api/horizons.api?"+params.toString();
