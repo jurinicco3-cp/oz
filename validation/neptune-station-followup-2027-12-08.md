@@ -115,3 +115,37 @@ A diagnostic equatorial-to-ecliptic rotation can align the quantity 2 position w
 3. The comparable scale of the quantity 2/3 and quantity 45/46 discrepancies points to a broader apparent-position/rate convention or correction issue, but does not identify its cause.
 4. The supplied December 15 dataset currently available for this comparison contains quantities 31 and 45/46/47, but not quantities 2/3. A like-for-like December quantity 2/3 test remains outstanding.
 5. No production code was changed. The one-minute station-time accuracy goal remains not yet achieved / not independently validated.
+
+
+## December 2027 Horizons quantity 2/3 follow-up — 2026-12-08
+
+A further Horizons output was supplied for geocentric Neptune physical center 899 on 2027-12-15 08:30–10:30 UTC at one-minute cadence. It contains quantities 2/3 (apparent RA/DEC and date-frame rates), quantity 31 (apparent ecliptic-of-date longitude/latitude), and quantities 45/46/47. This complements the earlier 08:00–10:30 quantity 31/45/46/47 table. The new table's EOP file is `eop.261207.p270305`, with predictions only through 2027-03-04, earlier than the 2027-12-15 sample.
+
+### Quantity 2 position versus quantity 3 rate
+
+At 09:06 UTC, quantity 2 positions at 09:04 and 09:08 were differenced over a centered four-minute interval. The RA coordinate difference was converted to eastward tangent-plane rate with cos(mean DEC). This is compared with the mean quantity 3 rate across the same interval.
+
+| Component | From quantity 2 positions (09:04–09:08) | Mean quantity 3 | Difference |
+|---|---:|---:|---:|
+| East / RA*cos(DEC) | -0.0423897 arcsec/hour | -0.0410780 arcsec/hour | -0.0013117 arcsec/hour |
+| North / DEC | +0.0981180 arcsec/hour | +0.0986710 arcsec/hour | -0.0005530 arcsec/hour |
+
+Residual vector magnitude is approximately **0.0014235 arcsec/hour**. Repeating the centered difference with 2-, 10-, 20-, and 30-minute windows gives a similar residual magnitude (approximately 0.00135–0.00143 arcsec/hour). Thus the mismatch is small and stable over the tested windows, and is about one tenth of the ~0.01481 arcsec/hour quantity 45/46 residual found in the earlier December sample.
+
+This is a materially different result from the July 9 quantity 2/3 check, which found a residual magnitude of approximately 0.01691 arcsec/hour at 22:41 UTC using a centered two-minute difference. The December date-frame pair is substantially more self-consistent in this local test. Do not generalize the July discrepancy to all quantity 2/3 data, and do not infer a Horizons defect from either comparison. The differences may depend on frame, rate convention, correction treatment, or numerical differentiation; the precise cause remains unresolved.
+
+### Diagnostic position transformation to quantity 31
+
+As a rough diagnostic only, quantity 2 apparent RA/DEC at 09:06 was rotated to ecliptic coordinates using the true obliquity returned by local Swiss Ephemeris Moshier calculations (about 23.43564269 degrees). The resulting longitude/latitude are approximately 3.852626927 degrees and -1.432630648 degrees, compared with quantity 31 values 3.8525949 degrees and -1.4327168 degrees. Differences are about +0.1153 arcsec in longitude and +0.3101 arcsec in latitude.
+
+This is **not** a validated reconstruction of Horizons' full EOP-corrected IAU76/80 date-frame/ecliptic transformation. In particular, the Horizons EOP prediction file does not cover the 2027-12-15 date. The small position offsets must not be interpreted as an accuracy result or used to tune production code.
+
+The transformed quantity 2 longitude has a local minimum near 09:06 in the tested interval, consistent with the broad minimum plateau in printed quantity 31. However, quantity 31 is rounded to seven decimal degrees and remains too coarse to independently locate the zero-speed instant to one minute.
+
+### Updated interpretation
+
+1. The 2027-12-15 quantity 2/3 pair is substantially more self-consistent than the 2027-07-09 quantity 2/3 pair in the local centered-difference checks.
+2. The December quantity 2/3 residual is about 0.00142 arcsec/hour; the July residual previously recorded is about 0.01691 arcsec/hour. This date dependence argues against a blanket statement that quantity 3 always disagrees with the derivative of quantity 2.
+3. A simple obliquity rotation gives a close but not exact position correspondence with quantity 31. The exact Horizons frame transformation, including EOP treatment and its time derivative, remains unverified.
+4. Quantity 31 rounding still prevents an independent one-minute station-time validation.
+5. No production code was changed. The one-minute station-time accuracy goal remains not yet achieved / not independently validated.
