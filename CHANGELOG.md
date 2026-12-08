@@ -3,6 +3,7 @@
 このファイルには、利用者に影響する機能変更と、開発・検証方針に関わる重要な変更を新しい順に記録する。
 
 ## [Unreleased]
+- 2026-12-08: 海王星の留時刻をpyswisseph 2.10.03で再計算。JPLHOR指定はJPL暦ファイル不在によりMoshierへフォールバックしたため、DE441照合とは扱わないこと、quantity 45/46のIAU76/80黄道-of-date時変変換が未完了であることを検証レポートに記録。製品コード変更なし。
 - 2027-12-15のJPL Horizons ID 8（DE441 Neptune Barycenter）とID 899（Neptune physical center / nep098_merged）の地心見かけ黄道座標151点を比較し、差分・丸めによる停滞区間・EOP予測範囲の注意点を検証レポートに記録。位置の近似一致を留時刻精度の証明として扱わない方針を明記。
 - JPL Horizonsマニュアルでquantity 31（apparent ecliptic-of-date position）とquantity 2/3（apparent RA/Dec rates）の定義・単位を再確認。RA/Dec ratesを黄経速度として直接使用しないことを検証記録に追加。
 - DE441海王星系重心の高精度RA/DECから黄経速度ゼロ点を推定する初回解析を記録。2027-07-09逆行開始は暫定22:41:29 UTC（平均黄道傾斜角による近似変換）。
