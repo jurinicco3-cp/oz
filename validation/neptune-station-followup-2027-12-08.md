@@ -25,6 +25,10 @@ Using pyswisseph 2.10.03, geocentric Neptune, apparent longitude speed (FLG_SPEE
 
 For comparison, the previously recorded Moshier roots were 22:41:01.813 and 09:06:20.722 UTC. The small differences from this rerun (about 0.11 s and 0.04 s) are consistent with numerical/iteration differences in the root calculation and do not change the conclusion.
 
+## Horizons frame-definition clarification (checked 2026-12-08)
+
+The JPL Horizons manual states that its modern true-of-date output uses IAU76/80 precession-nutation, corrected daily by GPS measurements, and that its ecliptic-of-date is a dynamic frame. This is more specific than a plain textbook IAU76/80 matrix. The user-supplied tables state that their EOP prediction file only extends through 2027-03-04, earlier than both 2027 station windows. Therefore, a transformation using only an uncorrected standard IAU76/80 matrix may not reproduce Horizons quantity 31 exactly. The EOP correction/prediction convention and the exact ecliptic-of-date construction must be resolved before treating a reconstructed rate as a direct Horizons match. JPL reference: https://ssd.jpl.nasa.gov/horizons/manual.html
+
 ## Current conclusion
 
 1. The Moshier roots remain very close to the published Astrodienst reference times, but that does not establish the reference table's calculation flags or prove DE441 agreement.
