@@ -83,3 +83,35 @@ The July sample's printed quantity 31 maximum likewise forms a broad plateau aro
 4. Quantity 31's seven-decimal rounding remains insufficient for independent one-minute station-time validation.
 
 No production ephemeris or station-detection code was changed. The one-minute station-time accuracy goal remains not yet achieved / not independently validated.
+
+
+## July 2027 Horizons quantity 2/3/31/45/46/47 follow-up — 2026-12-08
+
+A further Horizons output was supplied for geocentric Neptune physical center 899 on 2027-07-09 21:30–23:30 UTC at one-minute cadence. Unlike the previously supplied July output, this table includes both quantity 2/3 (apparent RA/DEC and date-frame rates) and quantity 31 (apparent ecliptic-of-date longitude/latitude), as well as quantities 45/46/47.
+
+### Local position/rate check for quantity 2/3
+
+At 22:41 UTC, the quantity 2 apparent RA/DEC position was differentiated using the adjacent 22:40 and 22:42 rows (a centered two-minute difference). The RA component was converted to eastward tangent-plane rate with cos(DEC).
+
+| Component | From quantity 2 positions (22:40–22:42) | Quantity 3 at 22:41 | Difference |
+|---|---:|---:|---:|
+| East / RA*cos(DEC) | +0.0536612 arcsec/hour | +0.038067 arcsec/hour | +0.0155942 arcsec/hour |
+| North / DEC | -0.1243080 arcsec/hour | -0.130840 arcsec/hour | +0.0065320 arcsec/hour |
+
+The residual magnitude is approximately 0.0169070 arcsec/hour. This is a local diagnostic based on the printed nine-decimal-degree positions and the printed quantity 3 rates; it is not a full-series regression. The scale is similar to the previously observed quantity 45/46 position-rate residual (~0.0148 arcsec/hour on the December sample). It therefore suggests the discrepancy is not limited to the ICRF quantity 45/46 pair.
+
+This does **not** establish a Horizons defect. The quantity 2/3 labels describe apparent date-frame coordinates/rates, but the numerical comparison shows that quantity 3 should not yet be assumed to be the direct time derivative of the printed quantity 2 coordinates. The precise rate convention and correction treatment need further clarification.
+
+### Position consistency and station neighborhood
+
+At 22:41 UTC, quantity 2 gives apparent date-frame RA 6.674167064 degrees and DEC +1.344012740 degrees; quantity 31 gives ecliptic-of-date longitude 6.6595363 degrees and latitude -1.4150266 degrees. The quantity 31 longitude reaches its printed maximum value 6.6595363 degrees across a broad interval around 22:34–22:53 UTC. Its seven-decimal rounding prevents a one-minute station-time determination.
+
+A diagnostic equatorial-to-ecliptic rotation can align the quantity 2 position with quantity 31 at the central epoch using an obliquity of approximately 23.43734585 degrees. This is only a one-epoch fitted alignment, not an independent validation of Horizons' full IAU76/80 + EOP frame transformation. It must not be treated as proof that the exact date-frame conversion has been reconstructed.
+
+### Updated interpretation
+
+1. Quantity 2 positions and quantity 31 positions are suitable for investigating the date-equator/date-ecliptic position transformation, but the displayed quantity 31 longitude is still too coarsely rounded to locate the station precisely.
+2. Quantity 3 differs from the centered derivative of quantity 2 positions by about 0.01691 arcsec/hour at 22:41 UTC. Do not use quantity 3 as the derivative of quantity 2 until its convention is clarified.
+3. The comparable scale of the quantity 2/3 and quantity 45/46 discrepancies points to a broader apparent-position/rate convention or correction issue, but does not identify its cause.
+4. The supplied December 15 dataset currently available for this comparison contains quantities 31 and 45/46/47, but not quantities 2/3. A like-for-like December quantity 2/3 test remains outstanding.
+5. No production code was changed. The one-minute station-time accuracy goal remains not yet achieved / not independently validated.
