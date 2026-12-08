@@ -46,3 +46,40 @@ The JPL Horizons manual states that its modern true-of-date output uses IAU76/80
 ## Status
 
 The one-minute station-time accuracy goal remains **not yet achieved / not yet independently validated**. Numerical root refinement to sub-second resolution is only solver precision, not ephemeris accuracy.
+
+
+## High-precision Horizons quantity 45/46 audit — 2026-12-08
+
+A new high-precision geocentric Neptune (899) Horizons sample was supplied for 2027-12-15 08:00–10:30 UTC at one-minute cadence. It contains 151 rows; quantity 45 RA/DEC are printed to nine decimal degrees, quantity 46 rates are printed to the displayed precision, and quantity 31 remains rounded to seven decimal degrees.
+
+### Position/rate consistency check
+
+The derivative of quantity 45 positions was estimated by centered 30-minute differences and compared with the mean quantity 46 rates over the same windows. The RA component is converted to the eastward tangent-plane rate using cos(DEC).
+
+| Component | From quantity 45 positions | Quantity 46 rate | Difference |
+|---|---:|---:|---:|
+| East / RA*cos(DEC) | -0.0541592 arcsec/hour | -0.0405963 arcsec/hour | -0.0135629 arcsec/hour |
+| North / DEC | +0.0929386 arcsec/hour | +0.0988801 arcsec/hour | -0.0059415 arcsec/hour |
+
+The residual vector magnitude is 0.0148072 arcsec/hour. It is stable across the 30-minute windows (component standard deviations only a few millionths of an arcsecond/hour). Its magnitude and direction are strongly consistent with the time derivative of annual stellar aberration caused by Earth's changing orbital velocity (a circular-orbit scale estimate is about 0.01469 arcsec/hour). This is a diagnostic inference, not proof of the precise internal cause.
+
+Quantity 47 is internally consistent with quantity 46: max absolute difference between the reported Sky_motion and sqrt(I_dRA*cosD^2 + I_d(DEC)/dt^2)/60 is about 7.95e-8 arcsec/min over the 151 rows. Thus quantity 47 confirms the internal consistency of the rate columns, but does not show that quantity 46 is the time derivative of the printed quantity 45 positions.
+
+The current Horizons manual describes quantity 46 as inertial apparent RA/DEC rates with light-time, gravitational deflection, and stellar aberration. The observed position/rate discrepancy therefore needs clarification; do not silently treat quantity 46 as the derivative of quantity 45, and do not label this a confirmed Horizons defect. Manual: https://ssd.jpl.nasa.gov/horizons/manual.html
+
+An endpoint-based check of the previously supplied 2027-07-09 high-precision sample gives the same pattern at approximate level: position secant about (+0.05153, -0.12514) arcsec/hour versus endpoint-mean quantity 46 rates about (+0.03868, -0.13059) arcsec/hour, a residual magnitude about 0.01396 arcsec/hour. This corroborates the scale but is not a full-row regression.
+
+### Quantity 31 station neighborhood
+
+For the new 2027-12-15 sample, the minimum printed quantity 31 longitude is 3.8525949 degrees from 08:51 through 09:21 UTC (31 consecutive rows). The plateau midpoint is 09:06 UTC. This is consistent with the Moshier zero-speed result at 09:06:20.684 UTC and the Astrodienst reference at 09:06:21 UTC, but the 30-minute quantization plateau cannot independently validate a one-minute station time.
+
+The July sample's printed quantity 31 maximum likewise forms a broad plateau around the station neighborhood (approximately 22:34–22:53 UTC in the supplied sample). Its seven-decimal precision does not resolve the station to one minute.
+
+### Updated interpretation and next checks
+
+1. The quantity 45 position samples are precise enough to support position differentiation over multi-minute windows. However, quantity 46 has a systematic offset from that derivative, with the scale and direction expected from annual aberration drift.
+2. Before using quantity 46 to construct an ecliptic-of-date longitude rate, resolve this discrepancy. A useful next Horizons comparison is to request quantities 2 and 3 (apparent RA/DEC and rates in the Earth true-equator/equinox-of-date frame) alongside quantity 31, then check their position/rate consistency and perform the corresponding date-frame-to-ecliptic transformation.
+3. Alternatively, differentiate the high-precision quantity 45 position series itself, then apply the exact time-dependent IAU76/80 frame transformation and its derivative. The EOP prediction-coverage caveat already recorded above still applies.
+4. Quantity 31's seven-decimal rounding remains insufficient for independent one-minute station-time validation.
+
+No production ephemeris or station-detection code was changed. The one-minute station-time accuracy goal remains not yet achieved / not independently validated.
