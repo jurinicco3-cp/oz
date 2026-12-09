@@ -239,3 +239,60 @@ The time derivative of the IAU76/80 true-equator/equinox-of-date frame, includin
 ### Next decisive calculation
 
 Reconstruct the full IAU76/80 precession-nutation matrix and its time derivative at both July and December epochs, applying the EOP treatment indicated in each Horizons header. Predict the date-frame angular-rate term and compare it with the observed Q2-versus-Q45 position-series derivative. This will test whether the frame's instantaneous angular velocity explains the strong seasonal change in Q2/3 residuals.
+
+
+## IAU 1976/1980 matrix reconstruction and position-series transformation — 2026-12-09
+
+### Method
+
+The original 121-row Horizons exports were used for both dates: 2027-07-09 21:30–23:30 UTC and 2027-12-15 08:30–10:30 UTC, geocentric Neptune physical center 899. The Q45 apparent ICRF RA/DEC values were converted to unit vectors at each timestamp. Each vector was transformed into the true equator/equinox-of-date frame using the classical IAU 1976/1980 precession-nutation matrix:
+
+- P: IAU 1976 precession matrix, using the SOFA/ERFA prec76 and pmat76 equations.
+- N: IAU 1980 nutation matrix, using the SOFA/ERFA nut80, obl80, and nutm80 equations.
+- PN = N × P, with the SOFA convention v(date) = PN × v(J2000).
+
+The matrix was evaluated at each observation timestamp, not just at the center of the interval. The Q45 vectors after transformation were converted back to RA/DEC and compared with the corresponding Q2 apparent RA/DEC positions. Central finite differences were then computed over identical total windows of 2, 4, 10, 20, and 30 minutes. RA differences were converted to east tangent-plane rates with cos(mean DEC); declination differences give north rates. TT was approximated as UTC + 69.184 seconds, using the 37-second TAI−UTC value held constant for these future Horizons dates.
+
+The IAU 1976/1980 model equations and matrix direction follow SOFA/ERFA reference routines: https://github.com/liberfa/erfa/blob/master/src/pmat76.c ; https://github.com/liberfa/erfa/blob/master/src/prec76.c ; https://github.com/liberfa/erfa/blob/master/src/nut80.c ; https://github.com/liberfa/erfa/blob/master/src/obl80.c ; https://github.com/liberfa/erfa/blob/master/src/nutm80.c ; https://github.com/liberfa/erfa/blob/master/src/pnm80.c . The matrix convention is also documented in the SOFA PNM80 specification. Horizons quantity 2/3/45 definitions and future EOP handling are in https://ssd.jpl.nasa.gov/horizons/manual.html.
+
+### Position-series derivative agreement
+
+Residual below is the magnitude of (Q2 position-derived rate − position-derived rate from Q45 after time-dependent PN transformation), in arcsec/hour.
+
+| Total centered window | 2027-07-09 residual | 2027-12-15 residual |
+|---:|---:|---:|
+| 2 min | 0.0000955 | 0.0000518 |
+| 4 min | 0.0000262 | 0.0000114 |
+| 10 min | 0.0000155 | 0.0000132 |
+| 20 min | 0.0000111 | 0.0000130 |
+| 30 min | 0.0000128 | 0.0000037 |
+
+At the 4-minute window:
+
+- July 9: Q2-derived rate = (+0.05360725, −0.12430800); transformed-Q45-derived rate = (+0.05362423, −0.12432799). Difference = (−0.00001698, +0.00001999), magnitude 0.0000262 arcsec/hour.
+- December 15: Q2-derived rate = (−0.04238970, +0.09811800); transformed-Q45-derived rate = (−0.04238638, +0.09810709). Difference = (−0.00000332, +0.00001091), magnitude 0.0000114 arcsec/hour.
+
+For a further check, the theoretical PN matrix derivative was evaluated numerically with central steps from 10 to 600 seconds. The resulting tangent-plane frame-rate vector was stable to better than 0.0000001 arcsec/hour across those step sizes. It is strongly date-dependent: approximately (+0.00269396, +0.00107413) arcsec/hour on July 9 and (+0.01224625, +0.00538004) arcsec/hour on December 15.
+
+### Position offsets and limits
+
+Across all 121 rows, Q2 minus transformed-Q45 position has an almost constant tangent-plane offset:
+
+- July 9 mean: (−0.10500472, −0.04646312) arcsec; standard deviations (0.00000143, 0.00000164) arcsec.
+- December 15 mean: (−0.10528793, −0.04626642) arcsec; standard deviations (0.00000141, 0.00000150) arcsec.
+
+Thus, the uncorrected IAU76/80 matrix reproduces the time variation of the Q2/Q45 frame transformation extremely well, while leaving a nearly constant position offset of about 0.115 arcsec. The constant offset may involve the EOP celestial-pole corrections held by Horizons outside its prediction interval and/or frame-bias conventions; it is not attributed definitively here.
+
+The two Horizons exports are beyond their EOP prediction coverage. Horizons states that the last predicted EOP values are held constant outside the prediction interval. The calculation above does not include those exact constant EOP corrections, nor an explicit ICRF-to-dynamical-J2000 frame-bias correction. Their exact values were not available in the supplied table headers. This limits the position match, but the near-constant offset and very small derivative residuals show that the time-dependent IAU76/80 frame transformation accounts for the large seasonal Q2/Q45 rate difference to high accuracy.
+
+### Assessment
+
+1. The strong seasonal change in Q2-versus-Q45 position-derived rates is explained by the time-dependent IAU76/80 precession-nutation frame transformation, including its derivative.
+2. The earlier nutation-rate seasonal correlation is now supported by a full matrix transformation rather than only a scalar Δψ-rate estimate.
+3. The results do not indicate a Horizons defect. Q2 and Q45 are expressed in different frames; their coordinate-rate components cannot be compared directly without transforming the full time series.
+4. This does not yet validate the one-minute Neptune station instant. Quantity 31 is still printed to only seven decimal degrees, and the EOP prediction interval is exceeded.
+5. No production code was changed.
+
+### Next step
+
+Add the date-dependent equatorial-to-ecliptic-of-date rotation (including the time derivative of true obliquity) to transform the Q2/3 or transformed Q45/46 series into the exact quantity-31 frame. Then evaluate the resulting apparent ecliptic-longitude rate near station and compare its zero crossing with the Moshier/Astrodienst roots. The held-constant EOP corrections should be included if the final predicted EOP values can be obtained.
