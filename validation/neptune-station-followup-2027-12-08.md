@@ -149,3 +149,19 @@ The transformed quantity 2 longitude has a local minimum near 09:06 in the teste
 3. A simple obliquity rotation gives a close but not exact position correspondence with quantity 31. The exact Horizons frame transformation, including EOP treatment and its time derivative, remains unverified.
 4. Quantity 31 rounding still prevents an independent one-minute station-time validation.
 5. No production code was changed. The one-minute station-time accuracy goal remains not yet achieved / not independently validated.
+
+
+## Horizons manual cross-check of quantities 2/3/31 — 2026-12-09
+
+The current JPL Horizons manual (version 4.98d, dated 2025-11-21) was rechecked for the exact definitions of the quantities used in the July and December 2027 samples.
+
+- **Quantity 2 (Apparent RA & DEC):** for Earth-based observing centers, apparent coordinates are referred to the true equator and Earth equinox of date, using EOP-corrected IAU76/80 precession and nutation, with light-time, gravitational deflection, and stellar aberration.
+- **Quantity 3 (Rates: RA & DEC):** the manual describes these as the angular rates of change in apparent RA and DEC with respect to the non-inertial IAU76/80 Earth true-equator and equinox-of-date frame. The RA rate is multiplied by cos(DEC) and the units are arcseconds/hour.
+- **Quantity 31:** observer-centered IAU76/80 ecliptic-of-date longitude and latitude of the apparent target position, with light-time, gravitational deflection, and stellar aberration.
+- **Quantities 45/46:** these are instead apparent RA/DEC and rates in an inertial ICRF or FK4/B1950 frame. They must not be conflated with the date-frame quantity 2/3 pair.
+
+This confirms that quantity 2/3 is the appropriate pair for a local position-versus-rate consistency test in the date-dependent equatorial frame, while quantity 31 is the corresponding apparent ecliptic-of-date position output. It does **not** by itself explain the different observed residual magnitudes in the July 9 and December 15 samples (about 0.01691 and 0.00142 arcsec/hour respectively). The exact rate-generation convention, EOP treatment, time handling, and any remaining numerical or output-setting differences still require investigation. No Horizons defect is inferred.
+
+Reference: https://ssd.jpl.nasa.gov/horizons/manual.html (sections “2. Apparent RA & DEC”, “3. Rates: RA & DEC”, “31. Observer ecliptic longitude & latitude”, and “45/46”).
+
+No production code was changed. The one-minute station-time accuracy goal remains not yet achieved / not independently validated.
