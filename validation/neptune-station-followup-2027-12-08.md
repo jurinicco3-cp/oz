@@ -165,3 +165,48 @@ This confirms that quantity 2/3 is the appropriate pair for a local position-ver
 Reference: https://ssd.jpl.nasa.gov/horizons/manual.html (sections “2. Apparent RA & DEC”, “3. Rates: RA & DEC”, “31. Observer ecliptic longitude & latitude”, and “45/46”).
 
 No production code was changed. The one-minute station-time accuracy goal remains not yet achieved / not independently validated.
+
+
+## Seasonal difference in quantity 2/3 versus 45/46 residuals — 2026-12-09
+
+### Same-window December 15 re-analysis
+
+The supplied 2027-12-15 08:30–10:30 UTC table was re-parsed from the original 121-row Horizons output. At 09:06 UTC, position-derived tangent-plane rates were recomputed from the quantity 2 and quantity 45 coordinate series over identical centered windows, and compared with the mean quantity 3 and quantity 46 rates over the same rows. The RA coordinate difference was converted to eastward tangent-plane rate using cos(mean DEC).
+
+| Centered window | Q2-position minus mean Q3 (east, north) arcsec/hour | Residual magnitude | Q45-position minus mean Q46 (east, north) arcsec/hour | Residual magnitude |
+|---|---:|---:|---:|---:|
+| 4 min | (-0.0013117, -0.0005530) | 0.0014235 | (-0.0135560, -0.0059460) | 0.0148027 |
+| 10 min | (-0.0013016, -0.0005638) | 0.0014185 | (-0.0135552, -0.0059568) | 0.0148064 |
+| 20 min | (-0.0013121, -0.0005636) | 0.0014280 | (-0.0135664, -0.0059352) | 0.0148079 |
+| 30 min | (-0.0013165, -0.0005563) | 0.0014292 | (-0.0135626, -0.0059422) | 0.0148072 |
+
+The two residuals are stable as the differentiation window changes from 4 to 30 minutes. This makes a simple finite-difference-window artifact an unlikely explanation for the December result.
+
+The mean date-frame and inertial rate columns themselves are nearly identical in this interval: over the 4-minute window, mean Q3 is approximately (-0.041078, +0.098671) arcsec/hour and mean Q46 is approximately (-0.041092, +0.098664) arcsec/hour. In contrast, the derivatives of the corresponding printed position series differ by about (+0.012258, +0.005398) arcsec/hour (Q2 position derivative minus Q45 position derivative). This is strong evidence that the time dependence of the coordinate-frame transformation is material to the comparison; it is not evidence that either output quantity is defective.
+
+### Why July and December may differ
+
+The July 9 quantity 2/3 residual at 22:41 UTC was previously calculated as approximately (+0.015594, +0.006532) arcsec/hour, magnitude 0.0169070. The July quantity 45/46 comparison available so far is only an approximate endpoint-secant check over the supplied wider interval, about (+0.01285, +0.00545) arcsec/hour, magnitude about 0.01396. It is not the same centered window as the July quantity 2/3 calculation, so a precise July frame-derivative vector has not yet been established.
+
+Even with that caveat, the July and December samples show a consistent pattern worth testing: Q3 and Q46 rates are close at the listed epochs, while the time derivative of the date-frame position series relative to the inertial position series appears to change significantly. The likely candidate is the instantaneous angular velocity of the Earth true-equator/equinox-of-date frame, especially the time derivative of nutation, rather than a change in target, observer, or ephemeris source.
+
+A local Swiss Ephemeris diagnostic (finite differences of its nutation angles around each epoch) gives:
+- 2027-07-09 22:41 UTC: d(Delta-psi)/dt about -0.0028359 arcsec/hour; d(Delta-epsilon)/dt about -0.0007133 arcsec/hour.
+- 2027-12-15 09:06 UTC: d(Delta-psi)/dt about +0.0076393 arcsec/hour; d(Delta-epsilon)/dt about +0.0010977 arcsec/hour.
+
+The change in d(Delta-psi)/dt between these dates is about +0.010475 arcsec/hour. Its approximate projection by cos(mean obliquity) is about +0.00961 arcsec/hour, close in scale to the roughly +0.00951 arcsec/hour change in the east component inferred from the July-versus-December frame-term comparison. This is a promising diagnostic correlation, not a completed IAU76/80 + EOP frame-derivative calculation. The north component and full vector still need a rigorous matrix treatment.
+
+### EOP and time-scale controls
+
+Both supplied 2027 tables identify the same EOP file, `eop.261207.p270305`, whose prediction coverage ends 2027-03-04. The Horizons manual says that beyond the available EOP data-fit/prediction interval, the last predicted values are used as constants. Thus July 9 and December 15 are both outside the same EOP prediction interval; they are not using different measured EOP epochs. The underlying theoretical precession/nutation model remains time-dependent, however, and its instantaneous angular velocity can vary with date. Horizons also notes that future UTC conversion uses the last known leap-second as a constant beyond the next July or January 1; this common future-time convention is not presently supported as the source of the approximately twelve-fold residual difference.
+
+Reference: https://ssd.jpl.nasa.gov/horizons/manual.html (quantities 2/3/31; IAU76/80 and EOP sections).
+
+### Current assessment and next decisive test
+
+1. The December Q2/3 and Q45/46 residuals are independently reproducible across 4–30 minute windows; finite-difference span is not the main cause.
+2. The near-equality of Q3 and Q46 rates alongside different derivatives of their corresponding coordinate series points toward the time derivative of the date-dependent frame transformation.
+3. The seasonal change in local nutation-angle rates is of the right scale to explain much of the change in the inferred frame term, especially its east component. This remains a hypothesis, not a verified attribution.
+4. The July Q45/46 comparison must be recomputed over the exact same centered 2-, 4-, 10-, 20-, and 30-minute windows used for July Q2/3. The full July raw table is needed for this apples-to-apples test.
+5. The decisive calculation is to reconstruct the full IAU76/80 precession-nutation rotation matrix at each timestamp, include its time derivative, and apply the same held-constant EOP corrections indicated by the Horizons header. Compare the predicted frame-rate term with the observed Q2-versus-Q45 position-series derivative.
+6. No production code was changed. One-minute station-time accuracy remains not yet achieved / not independently validated.
