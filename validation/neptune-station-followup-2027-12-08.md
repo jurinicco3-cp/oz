@@ -341,3 +341,30 @@ Transforming the quantity 3 RA/DEC rates into ecliptic longitude rate gives appr
 5. No production code was changed.
 
 Next, reproduce the exact Horizons ecliptic-of-date basis including the final held-constant EOP corrections, then repeat the zero-crossing calculation from both quantity 2 positions and quantity 45 positions transformed through the full IAU76/80 matrix. Do not change the production station detector until those independent series and the reference roots reconcile.
+
+
+## JPL EOP archive and Swiss Ephemeris comparison route — 2026-12-09
+
+### JPL public EOP archive lead
+
+The JPL EOP2 public archive was inspected as a possible source of Earth-orientation data relevant to the Horizons exports. A file listed for the 2026-12-08 publication date was identified:
+
+`261208_190003-marge_eop2.long`
+
+The user-provided Horizons July export header identifies an internal EOP file named `eop.261208.p270306`. The shared `261208` date is a useful search clue, and the `p270306` suffix is consistent in broad terms with a forecast horizon extending into early March 2027. However, the public EOP2 archive file and the Horizons internal EOP file have **not** been shown to be identical in format, contents, or processing. Filename/date similarity is not proof of equivalence. Do not substitute the EOP2 file for the Horizons file without checking its schema, reference conventions, and correction fields.
+
+JPL Horizons documentation states that beyond the available EOP data-fit/prediction interval, the final predicted EOP values are held constant. Both 2027 station epochs under investigation lie beyond the prediction interval recorded in their supplied headers. This means the future-date reconstruction needs to model both the time-dependent IAU76/80 precession/nutation frame and the constant terminal EOP corrections used by Horizons.
+
+### Swiss Ephemeris route
+
+Swiss Ephemeris JPLHORA/JPLHOR-related functionality and IERS Earth-orientation data were identified as another possible comparison route. This is a research lead only at this stage. The exact flag semantics, required external files, supported EOP format, and whether the available environment can run the intended mode have not yet been re-verified for this specific test. Earlier local trials of a JPL flag path fell back to Moshier because no Swiss Ephemeris JPL ephemeris file was installed; those fallback results are not DE441 results and must not be treated as an independent JPL-ephemeris comparison.
+
+### Next steps
+
+1. Inspect the JPL EOP2 file format and determine which quantities it contains (for example, polar motion, UT1-UTC, and celestial-pole/nutation corrections), their units, epochs, and reference conventions.
+2. Check whether JPL provides the exact Horizons internal EOP file or a documented conversion/retrieval route for archived Horizons runs. Do not infer identity from the matching publication-date prefix.
+3. Separately inspect the IERS data series and identify the IAU 1980-compatible celestial-pole/nutation corrections relevant to the 2027 epochs.
+4. Verify the Swiss Ephemeris JPLHORA/JPLHOR documentation and runtime requirements before attempting a numerical reproduction; explicitly confirm whether the run used Moshier, Swiss Ephemeris files, or a JPL ephemeris.
+5. Once the actual terminal EOP corrections and conventions are known, add them to the date-dependent IAU76/80 and ecliptic-of-date transformation, then re-evaluate the quantity 31 longitude-rate zero crossings for both station events.
+
+No production code was changed. The one-minute station-time target remains unvalidated.
