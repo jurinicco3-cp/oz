@@ -296,3 +296,48 @@ The two Horizons exports are beyond their EOP prediction coverage. Horizons stat
 ### Next step
 
 Add the date-dependent equatorial-to-ecliptic-of-date rotation (including the time derivative of true obliquity) to transform the Q2/3 or transformed Q45/46 series into the exact quantity-31 frame. Then evaluate the resulting apparent ecliptic-longitude rate near station and compare its zero crossing with the Moshier/Astrodienst roots. The held-constant EOP corrections should be included if the final predicted EOP values can be obtained.
+
+
+## Quantity 31 ecliptic-of-date reconstruction from quantity 2 — 2026-12-09
+
+### Frame choice and position cross-check
+
+Horizons quantity 2 is apparent RA/DEC in the EOP-corrected IAU76/80 true equator/equinox-of-date frame. Quantity 31 is observer-centered IAU76/80 ecliptic-of-date longitude/latitude. The Horizons output header explicitly distinguishes these frames and states that the July export's EOP prediction coverage ends 2027-03-05, before the 2027-07-09 observation interval.
+
+The high-precision quantity 2 RA/DEC positions were converted to ecliptic coordinates at each timestamp using the IAU 1980 mean obliquity polynomial (TT), not the true obliquity. This is an empirical frame check: using the mean obliquity gives a much closer match to quantity 31 than using the true obliquity. The time-varying mean obliquity was recalculated at every sample, so its time derivative is included in the transformed position series.
+
+Across all 121 rows, the transformed quantity 2 longitude minus quantity 31 longitude, and latitude minus quantity 31 latitude, are nearly constant:
+
+| Date | Mean longitude offset | Longitude offset SD | Mean latitude offset | Latitude offset SD |
+|---|---:|---:|---:|---:|
+| 2027-07-09 | +0.144395 arcsec | 0.000095 arcsec | +0.682563 arcsec | 0.000115 arcsec |
+| 2027-12-15 | +0.114063 arcsec | 0.000104 arcsec | +0.307086 arcsec | 0.000115 arcsec |
+
+The near-constant offsets support the use of the time-varying mean-obliquity transformation for recovering the *time variation* of quantity 31, but the non-zero offsets show that this is not yet a complete reproduction of Horizons' ecliptic frame. The held-constant future EOP corrections and exact equinox/ecliptic frame conventions still need to be reproduced.
+
+### Provisional longitude-rate zero crossings
+
+The quantity 2 positions were transformed sample-by-sample, then fitted with local quadratic polynomials over centered windows. The fitted zero crossings were stable across ±30, ±45, and ±60 minute windows:
+
+| Date | ±30 min fit | ±45 min fit | ±60 min fit | Provisional result |
+|---|---:|---:|---:|---:|
+| 2027-07-09 | 22:43:14.77 UTC | 22:43:14.94 UTC | 22:43:15.07 UTC | ~22:43:15 UTC |
+| 2027-12-15 | 09:05:37.88 UTC | 09:05:37.45 UTC | 09:05:37.45 UTC | ~09:05:37 UTC |
+
+These are *provisional reconstructed roots*, not validated Horizons station instants. For comparison, the previously recorded Swiss Ephemeris Moshier roots are 2027-07-09 22:41:01.922 UTC and 2027-12-15 09:06:20.684 UTC; the Astrodienst reference values are 22:41:15 UTC and 09:06:21 UTC. The July reconstructed root is about 2 minutes later than those references, while the December reconstructed root is about 43 seconds earlier. This disagreement means the current transform cannot yet be used as a definitive station-time result.
+
+Quantity 31's printed longitude has only seven decimal degrees of precision. In the July export its maximum printed value 6.6595363° persists from 22:22 to 23:05 UTC (44 rows); in the December export its minimum printed value 3.8525949° persists from 08:51 to 09:21 UTC (31 rows). Those plateaus are too broad to independently resolve a one-minute or second-level root.
+
+### Rate-column cross-check
+
+Transforming the quantity 3 RA/DEC rates into ecliptic longitude rate gives approximately −0.016736 arcsec/hour at the July 22:41 sample and +0.001450 arcsec/hour at the December 09:06 sample. In contrast, the high-precision quantity 2 position-series fit gives approximately +0.000126 and +0.000022 arcsec/hour at those sample times. The large July difference and smaller December difference are consistent with the already observed quantity 2 position-derivative versus quantity 3 rate-column residuals. Therefore the station root in this section is derived from the quantity 2 position series, not by treating quantity 3 as its direct derivative.
+
+### Assessment and next work
+
+1. The IAU80 mean-obliquity transformation reproduces the *shape and time variation* of quantity 31 very closely, leaving nearly constant offsets across each two-hour sample.
+2. The provisional zero crossings are stable under the tested polynomial window lengths, but they do not yet agree with the independently recorded Moshier/Astrodienst roots.
+3. The mismatch could arise from the incomplete EOP/equinox/ecliptic frame reproduction or differences in the apparent-position conventions; the available data do not identify the cause.
+4. The printed quantity 31 precision cannot independently validate a minute-level root.
+5. No production code was changed.
+
+Next, reproduce the exact Horizons ecliptic-of-date basis including the final held-constant EOP corrections, then repeat the zero-crossing calculation from both quantity 2 positions and quantity 45 positions transformed through the full IAU76/80 matrix. Do not change the production station detector until those independent series and the reference roots reconcile.
