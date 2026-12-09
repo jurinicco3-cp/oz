@@ -210,3 +210,32 @@ Reference: https://ssd.jpl.nasa.gov/horizons/manual.html (quantities 2/3/31; IAU
 4. The July Q45/46 comparison must be recomputed over the exact same centered 2-, 4-, 10-, 20-, and 30-minute windows used for July Q2/3. The full July raw table is needed for this apples-to-apples test.
 5. The decisive calculation is to reconstruct the full IAU76/80 precession-nutation rotation matrix at each timestamp, include its time derivative, and apply the same held-constant EOP corrections indicated by the Horizons header. Compare the predicted frame-rate term with the observed Q2-versus-Q45 position-series derivative.
 6. No production code was changed. One-minute station-time accuracy remains not yet achieved / not independently validated.
+
+
+## Same-window July 9, 2027 quantity 2/3 versus 45/46 re-analysis — 2026-12-09
+
+The original user-provided Horizons table for geocentric Neptune physical center 899 on 2027-07-09 21:30–23:30 UTC was re-read from all 121 one-minute rows. It includes quantities 2, 3, 31, 45, 46 and 47. Its EOP file is `eop.261208.p270306`, with predictions through 2027-03-05; the July 9 observation is beyond the prediction interval.
+
+At 22:41 UTC, both coordinate/rate pairs were reprocessed using identical centered 2-, 4-, 10-, 20- and 30-minute windows. For each position series, the endpoint RA difference was converted to eastward tangent-plane rate using cos(mean DEC), and the DEC difference gives the north component. These derived rates were compared with the mean Q3 or Q46 rates over the same interval.
+
+| Centered window | Q2-position minus mean Q3 (east, north), arcsec/hour | Magnitude | Q45-position minus mean Q46 (east, north), arcsec/hour | Magnitude |
+|---|---:|---:|---:|---:|
+| 2 min | (+0.0154863, +0.0065353) | 0.0168088 | (+0.0127540, +0.0055500) | 0.0139093 |
+| 4 min | (+0.0155402, +0.0065360) | 0.0168588 | (+0.0128620, +0.0054440) | 0.0139667 |
+| 10 min | (+0.0155510, +0.0065131) | 0.0168599 | (+0.0128404, +0.0054438) | 0.0139467 |
+| 20 min | (+0.0155402, +0.0065241) | 0.0168542 | (+0.0128512, +0.0054439) | 0.0139567 |
+| 30 min | (+0.0155510, +0.0065277) | 0.0168655 | (+0.0128548, +0.0054443) | 0.0139602 |
+
+The residuals are stable over the tested window lengths. Thus, finite-difference span is unlikely to be the main cause. At the four-minute window, the position-derived rates are (+0.0536072, -0.1243080) for Q2 and (+0.0509650, -0.1253880) for Q45, while the corresponding mean rates are (+0.0380670, -0.1308440) for Q3 and (+0.0381030, -0.1308320) for Q46.
+
+### Cross-season comparison and interpretation
+
+The July Q45/46 residual (~0.01396 arcsec/hour) is close to the previously measured December Q45/46 residual (~0.01481 arcsec/hour). In contrast, the July Q2/3 residual (~0.01686) is much larger than the December Q2/3 residual (~0.00142). This is a significant distinction: the seasonal variation is prominent in the Q2/3 pair, but not comparably prominent in Q45/46. The earlier broad suggestion that both pairs show a similar seasonal residual change should therefore be narrowed.
+
+In July, the four-minute Q2-versus-Q45 position-derived rates differ by about (+0.002642, +0.001080) arcsec/hour, whereas the Q3 and Q46 rate columns themselves are nearly equal at the displayed precision. In the December comparison, the corresponding difference between Q2- and Q45-derived position rates was substantially larger (about (+0.01226, +0.00540) arcsec/hour). This points to a date-dependent difference in how the coordinate series and rate series relate, but does not identify its cause.
+
+The time derivative of the IAU76/80 true-equator/equinox-of-date frame, including nutation and the held-constant EOP prediction treatment, remains a plausible avenue to test. The local nutation-rate diagnostic previously recorded has the right order of magnitude for part of the seasonal change, but the full rotation-matrix derivative has not been computed. No Horizons defect is established. The seven-decimal quantity 31 output remains too coarsely rounded to independently establish a one-minute station instant. No production code was changed; one-minute station-time accuracy remains not yet achieved / not independently validated.
+
+### Next decisive calculation
+
+Reconstruct the full IAU76/80 precession-nutation matrix and its time derivative at both July and December epochs, applying the EOP treatment indicated in each Horizons header. Predict the date-frame angular-rate term and compare it with the observed Q2-versus-Q45 position-series derivative. This will test whether the frame's instantaneous angular velocity explains the strong seasonal change in Q2/3 residuals.
