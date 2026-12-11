@@ -1,0 +1,45 @@
+{
+  "run_id": 48743752692,
+  "job_id": 149842135974,
+  "commit": "534d1749d94e10714cb0833067a5792962770fa9",
+  "conclusion": "success",
+  "days": [
+    [
+      "2026-12-11",
+      10,
+      4
+    ],
+    [
+      "2026-12-31",
+      13,
+      5
+    ],
+    [
+      "2027-01-01",
+      7,
+      5
+    ],
+    [
+      "2027-07-09",
+      10,
+      5
+    ],
+    [
+      "2027-12-15",
+      8,
+      2
+    ]
+  ],
+  "blocks": 48,
+  "events": 21,
+  "category_scores": 2304,
+  "sign_advice_groups": 576,
+  "artifact_id": 16499303945,
+  "artifact_sha256": "3904c5841ff95233f8646ca917ccf720215f8538fba78a23c80c68dfe9c6e90f",
+  "limitations": [
+    "synthetic orb crossing only; real boundary accuracy not independently verified",
+    "relevance weights provisional",
+    "daily clipped windows",
+    "no browser or prose evaluation"
+  ]
+}
