@@ -71,7 +71,7 @@ for ev in ae["events"]:
    fd15=next(row["velocity_fd_au_per_day"] for row in swiss_state["finite_difference_convergence"] if row["step_minutes"]==15)
    dv=[ae_state["velocity_au_per_day"][i]-swiss_state["velocity_au_per_day"][i] for i in range(3)]
    moshier_fd15=next(row["velocity_fd_au_per_day"] for row in moshier_state["finite_difference_convergence"] if row["step_minutes"]==15)
-   rows.append({"utc":s["utc"],"branch":label,"swiss":swiss_state,"moshier":moshier_state,
+   rows.append({"utc":s["utc"],"branch":label,"ae_position_au":[ae_state[k] for k in ("x","y","z")],"ae_velocity_au_per_day":ae_state["velocity_au_per_day"],"swiss":swiss_state,"moshier":moshier_state,
     "ae_minus_moshier_position_angle_arcsec":angle_arcsec([ae_state[k] for k in ("x","y","z")],moshier_state["position_au"]),
     "ae_minus_moshier_tangent_position_arcsec":project_tangent_delta(moshier_state["position_au"],dpm),
     "swieph_minus_moshier_position_angle_arcsec":angle_arcsec(swiss_state["position_au"],moshier_state["position_au"]),
