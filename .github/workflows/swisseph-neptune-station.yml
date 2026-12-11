@@ -57,7 +57,9 @@ jobs:
           python validation/compare-root-neighborhood.py | tee validation-results/root-neighborhood-comparison.json
           python validation/swiss-convention-flag-matrix.py | tee validation-results/swiss-convention-flag-matrix.json
           node validation/ae-eqj-vector-samples.js | tee validation-results/ae-eqj-vector-samples.json
-          python validation/compare-eqj-vectors.py | tee validation-results/eqj-vector-comparison.json\n          node validation/ae-ecliptic-rotation-grid.js | tee validation-results/ae-ecliptic-rotation-grid.json\n          python validation/swiss-with-ae-ecliptic-transform.py | tee validation-results/swiss-with-ae-ecliptic-transform.json
+          python validation/compare-eqj-vectors.py | tee validation-results/eqj-vector-comparison.json
+          node validation/ae-ecliptic-rotation-grid.js | tee validation-results/ae-ecliptic-rotation-grid.json
+          python validation/swiss-with-ae-ecliptic-transform.py | tee validation-results/swiss-with-ae-ecliptic-transform.json
 
       - name: Upload comparison result
         uses: actions/upload-artifact@v4
