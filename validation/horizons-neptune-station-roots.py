@@ -120,10 +120,20 @@ def root_for_event(ev):
  for k,(iso,stamp) in roots.items():
   root_summaries[k]={"root_utc":iso,"offset_from_horizons_seconds":round(stamp-base,6)}
  # Speed differences at each common epoch; maxima and RMS over shared interior samples.
+ def speed_at(curve,stamp):
+  for a,b in zip(curve,curve[1:]):
+   ta=parse_dt(a["utc"]).timestamp(); tb=parse_dt(b["utc"]).timestamp()
+   if ta<=stamp<=tb:
+    f=(stamp-ta)/(tb-ta)
+    return a["speed_arcsec_per_hour"]*(1-f)+b["speed_arcsec_per_hour"]*f
+  raise ValueError("Requested speed epoch is outside common curve")
+ hroot=roots["Horizons_LT+S"][1]
+ hspeed=speed_at(speeds["Horizons_LT+S"],hroot)
  diffs={}
  for k in ("Swiss_SWIEPH","Astronomy_Engine"):
   ds=[speeds[k][i]["speed_arcsec_per_hour"]-speeds["Horizons_LT+S"][i]["speed_arcsec_per_hour"] for i in range(len(speeds[k]))]
-  diffs[k]={"minus_horizons_speed_arcsec_per_hour_at_horizons_root":round(min(ds,key=lambda x:abs(speeds["Horizons_LT+S"][i]["speed_arcsec_per_hour"]) if False else abs(x)),9) if False else None,
+  diffs[k]={"minus_horizons_speed_arcsec_per_hour_at_horizons_root":round(speed_at(speeds[k],hroot)-hspeed,10),
+            "horizons_speed_arcsec_per_hour_at_root":round(hspeed,10),
             "rms_speed_difference_arcsec_per_hour":math.sqrt(sum(x*x for x in ds)/len(ds)),
             "max_abs_speed_difference_arcsec_per_hour":max(abs(x) for x in ds)}
  # Report selected samples around each root at 2-minute increments for easy visual inspection.
