@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Compare AE EQJ apparent vectors with Swiss DE441 vectors in J2000 equatorial frame."""
+import json,os,subprocess,math
+from pathlib import Path
+import swisseph as swe
+swe.set_ephe_path(os.environ["SWEPH_PATH"])
+ae=json.loads(subprocess.check_output(["node","validation/ae-eqj-vector-samples.js"],text=True))
+def jd(s):
+ from datetime import datetime
+ d=datetime.fromisoformat(s.replace("Z","+00:00"))
+ return swe.utc_to_jd(d.year,d.month,d.day,d.hour,d.minute,d.second+d.microsecond/1e6,swe.GREG_CAL)[0]
+def unit_sph(ra,dec,r):
+ a=math.radians(ra);d=math.radians(dec)
+ return [r*math.cos(d)*math.cos(a),r*math.cos(d)*math.sin(a),r*math.sin(d)]
+def vel_sph(ra,dec,r,ra_d,dec_d,r_d):
+ a=math.radians(ra);d=math.radians(dec);ad=math.radians(ra_d);dd=math.radians(dec_d)
+ return [
+  r_d*math.cos(d)*math.cos(a)-r*math.sin(d)*dd*math.cos(a)-r*math.cos(d)*math.sin(a)*ad,
+  r_d*math.cos(d)*math.sin(a)-r*math.sin(d)*dd*math.sin(a)+r*math.cos(d)*math.cos(a)*ad,
+  r_d*math.sin(d)+r*math.cos(d)*math.cos(a)*dd
+ ]
+def swiss(j,extra):
+ flags=swe.FLG_SWIEPH|swe.FLG_SPEED|swe.FLG_EQUATORIAL|swe.FLG_J2000|swe.FLG_NOGDEFL|extra
+ x,ret=swe.calc(j,swe.NEPTUNE,flags)
+ if (ret&7)!=swe.FLG_SWIEPH: raise RuntimeError(f"fallback flags {ret}")
+ p=unit_sph(x[0],x[1],x[2])
+ v=vel_sph(*x)
+ return {"position_au":p,"velocity_au_per_day":v,"returned_flags":ret,"ra_deg":x[0],"dec_deg":x[1],"distance_au":x[2]}
+def dot(a,b):return sum(x*y for x,y in zip(a,b))
+def norm(a):return math.sqrt(dot(a,a))
+def angle_arcsec(a,b):
+ c=max(-1,min(1,dot(a,b)/(norm(a)*norm(b))))
+ return math.degrees(math.acos(c))*3600
+def project_tangent_delta(base,delta):
+ u=[x/norm(base) for x in base]
+ radial=dot(delta,u)
+ tang=[delta[i]-radial*u[i] for i in range(3)]
+ return norm(tang)/norm(base)*206264.806
+out={"purpose":"Same-time apparent EQJ vector comparison. Swiss calculations use SWIEPH DE441-derived file, equatorial J2000 frame, no gravitational deflection to match AE (which does not model it); compare with/without annual aberration. AE GeoVector always includes light-time backdating.","frame_caveat":"Swiss J2000 equatorial output is a practical frame comparison, but exact EQJ/ICRS frame-bias conventions still need confirmation. Values are diagnostics, not yet a station-time validation.","events":[]}
+for ev in ae["events"]:
+ rows=[]
+ for s in ev["samples"]:
+  j=jd(s["utc"])
+  for label,extra,key in [("AE_aberration_true",0,"aberration_true"),("AE_aberration_false",swe.FLG_NOABERR,"aberration_false")]:
+   ae_state=s[key]
+   # Match the AE aberration setting, and also compare Swiss noaberr for false branch.
+   swiss_state=swiss(j,extra)
+   dp=[ae_state[k]-swiss_state["position_au"][i] for i,k in enumerate(("x","y","z"))]
+   dv=[ae_state["velocity_au_per_day"][i]-swiss_state["velocity_au_per_day"][i] for i in range(3)]
+   rows.append({"utc":s["utc"],"branch":label,"swiss":swiss_state,
+    "position_angle_difference_arcsec":angle_arcsec([ae_state[k] for k in ("x","y","z")],swiss_state["position_au"]),
+    "tangent_position_difference_arcsec":project_tangent_delta(swiss_state["position_au"],dp),
+    "velocity_difference_au_per_day":dv,
+    "tangent_velocity_difference_arcsec_per_hour":project_tangent_delta(swiss_state["position_au"],dv)*24})
+ out["events"].append({"name":ev["name"],"samples":rows})
+print(json.dumps(out,indent=2))
+swe.close()
