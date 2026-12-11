@@ -1,0 +1,435 @@
+{
+  "ingresses": {
+    "sun": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "moon": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "mercury": {
+      "extrema_count": 6,
+      "nearest": {
+        "utc": "2027-07-04T19:39:22.364Z",
+        "distance_arcsec": 9110.850589174606
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "venus": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "mars barycenter": {
+      "extrema_count": 2,
+      "nearest": {
+        "utc": "2027-04-01T14:08:16.462Z",
+        "distance_arcsec": 32664.214223766805
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "jupiter barycenter": {
+      "extrema_count": 1,
+      "nearest": {
+        "utc": "2027-04-13T02:11:21.761Z",
+        "distance_arcsec": 46816.350400649404
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "saturn barycenter": {
+      "extrema_count": 2,
+      "nearest": {
+        "utc": "2027-08-09T18:06:11.121Z",
+        "distance_arcsec": 7630.512562138791
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "uranus barycenter": {
+      "extrema_count": 2,
+      "nearest": {
+        "utc": "2027-02-08T12:29:30.254Z",
+        "distance_arcsec": 6057.442246224502
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "neptune barycenter": {
+      "extrema_count": 2,
+      "nearest": {
+        "utc": "2027-12-15T09:07:09.142Z",
+        "distance_arcsec": 13869.39732464233
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "pluto barycenter": {
+      "extrema_count": 2,
+      "nearest": {
+        "utc": "2027-10-18T03:50:11.859Z",
+        "distance_arcsec": 17093.723633769652
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    }
+  },
+  "aspects": {
+    "sun / moon": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "sun / mercury": {
+      "extrema_count": 6,
+      "nearest": {
+        "utc": "2027-02-03T05:11:49.218Z",
+        "distance_arcsec": 65921.3454894842
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "sun / venus": {
+      "extrema_count": 1,
+      "nearest": {
+        "utc": "2027-01-03T18:22:15.032Z",
+        "distance_arcsec": 47316.76599464506
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "sun / mars barycenter": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "sun / jupiter barycenter": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "sun / saturn barycenter": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "sun / uranus barycenter": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "sun / neptune barycenter": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "sun / pluto barycenter": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "moon / mercury": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "moon / venus": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "moon / mars barycenter": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "moon / jupiter barycenter": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "moon / saturn barycenter": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "moon / uranus barycenter": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "moon / neptune barycenter": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "moon / pluto barycenter": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "mercury / venus": {
+      "extrema_count": 6,
+      "nearest": {
+        "utc": "2027-02-02T01:27:18.295Z",
+        "distance_arcsec": 10654.667482223907
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "mercury / mars barycenter": {
+      "extrema_count": 6,
+      "nearest": {
+        "utc": "2027-07-11T11:24:19.212Z",
+        "distance_arcsec": 5263.044094076372
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "mercury / jupiter barycenter": {
+      "extrema_count": 6,
+      "nearest": {
+        "utc": "2027-03-02T11:45:46.957Z",
+        "distance_arcsec": 5058.408417393707
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "mercury / saturn barycenter": {
+      "extrema_count": 6,
+      "nearest": {
+        "utc": "2027-07-05T12:41:57.293Z",
+        "distance_arcsec": 2376.201016523555
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "mercury / uranus barycenter": {
+      "extrema_count": 6,
+      "nearest": {
+        "utc": "2027-02-09T17:27:33.139Z",
+        "distance_arcsec": 15472.751989754397
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "mercury / neptune barycenter": {
+      "extrema_count": 6,
+      "nearest": {
+        "utc": "2027-06-10T13:15:28.626Z",
+        "distance_arcsec": 234.78282972464513
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "mercury / pluto barycenter": {
+      "extrema_count": 6,
+      "nearest": {
+        "utc": "2027-10-07T15:35:44.421Z",
+        "distance_arcsec": 552.3791434951818
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "venus / mars barycenter": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "venus / jupiter barycenter": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "venus / saturn barycenter": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "venus / uranus barycenter": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "venus / neptune barycenter": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "venus / pluto barycenter": {
+      "extrema_count": 0,
+      "nearest": null,
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "mars barycenter / jupiter barycenter": {
+      "extrema_count": 2,
+      "nearest": {
+        "utc": "2027-03-28T17:28:27.991Z",
+        "distance_arcsec": 13142.997408217843
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "mars barycenter / saturn barycenter": {
+      "extrema_count": 2,
+      "nearest": {
+        "utc": "2027-04-12T14:59:13.335Z",
+        "distance_arcsec": 12075.092671960261
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "mars barycenter / uranus barycenter": {
+      "extrema_count": 2,
+      "nearest": {
+        "utc": "2027-01-12T07:30:45.979Z",
+        "distance_arcsec": 30271.661074150437
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "mars barycenter / neptune barycenter": {
+      "extrema_count": 2,
+      "nearest": {
+        "utc": "2027-04-04T16:43:50.544Z",
+        "distance_arcsec": 59384.00117306008
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "mars barycenter / pluto barycenter": {
+      "extrema_count": 2,
+      "nearest": {
+        "utc": "2027-04-02T21:51:57.213Z",
+        "distance_arcsec": 50579.47657977606
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "jupiter barycenter / saturn barycenter": {
+      "extrema_count": 1,
+      "nearest": {
+        "utc": "2027-05-22T00:38:52.422Z",
+        "distance_arcsec": 13613.665645988589
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "jupiter barycenter / uranus barycenter": {
+      "extrema_count": 1,
+      "nearest": {
+        "utc": "2027-05-01T06:13:10.568Z",
+        "distance_arcsec": 47625.92303809904
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "jupiter barycenter / neptune barycenter": {
+      "extrema_count": 1,
+      "nearest": {
+        "utc": "2027-04-24T05:28:17.772Z",
+        "distance_arcsec": 43176.48260173112
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "jupiter barycenter / pluto barycenter": {
+      "extrema_count": 1,
+      "nearest": {
+        "utc": "2027-04-16T08:41:59.719Z",
+        "distance_arcsec": 35810.54270261757
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "saturn barycenter / uranus barycenter": {
+      "extrema_count": 2,
+      "nearest": {
+        "utc": "2027-11-30T01:26:37.728Z",
+        "distance_arcsec": 48945.743350592464
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "saturn barycenter / neptune barycenter": {
+      "extrema_count": 2,
+      "nearest": {
+        "utc": "2027-12-28T01:23:12.476Z",
+        "distance_arcsec": 61690.64122994421
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "saturn barycenter / pluto barycenter": {
+      "extrema_count": 1,
+      "nearest": {
+        "utc": "2027-08-21T23:25:40.297Z",
+        "distance_arcsec": 27625.483319417344
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "uranus barycenter / neptune barycenter": {
+      "extrema_count": 2,
+      "nearest": {
+        "utc": "2027-03-27T06:38:44.058Z",
+        "distance_arcsec": 5612.515602452197
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "uranus barycenter / pluto barycenter": {
+      "extrema_count": 2,
+      "nearest": {
+        "utc": "2027-03-09T13:01:34.809Z",
+        "distance_arcsec": 15588.19430341357
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    },
+    "neptune barycenter / pluto barycenter": {
+      "extrema_count": 2,
+      "nearest": {
+        "utc": "2027-08-22T19:10:29.382Z",
+        "distance_arcsec": 2756.5854881881933
+      },
+      "near_contacts": [],
+      "missed_crossings": []
+    }
+  },
+  "synthetic_tests": "passed",
+  "limitations": [
+    "extrema candidates inferred from 15-minute samples; not a mathematical completeness proof",
+    "near contact threshold 0.001 arcsec is diagnostic, not an event tolerance",
+    "synthetic tests check mathematical cases, not production detector"
+  ]
+}
