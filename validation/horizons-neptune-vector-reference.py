@@ -25,7 +25,7 @@ def fetch_horizons(times, correction):
         "CENTER": "'500@399'",
         "TIME_TYPE": "'UT'",
         "TLIST_TYPE": "'CAL'",
-        "TLIST": "'" + "\n".join(times) + "'",
+        "TLIST": " ".join("'" + t + "'" for t in times),
         "REF_PLANE": "'FRAME'",
         "REF_SYSTEM": "'ICRF'",
         "OUT_UNITS": "'AU-D'",
