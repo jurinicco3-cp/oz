@@ -4,6 +4,7 @@ name: Swiss Ephemeris Neptune station comparison
 # Matched-frame flag matrix uses a +/-12-hour search window for large convention shifts.
 # Rerun after expanding the flag-matrix search interval.
 # Rotation interpolation now rejects any request outside the sampled grid.
+# Root search margins leave room for the full +/-30-minute derivative stencil.
 
 on:
   workflow_dispatch:
