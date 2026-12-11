@@ -30,7 +30,7 @@ def matrix_at(rows,dt):
  return [[rows[lo]["matrix"][i][j]*(1-f)+rows[hi]["matrix"][i][j]*f for j in range(3)] for i in range(3)]
 def transformed(rows,dt):
  v=swiss_vec(dt);m=matrix_at(rows,dt)
- return [sum(m[i][j]*v[j] for j in range(3)) for i in range(3)]
+ # Astronomy Engine RotateVector applies rot as a column-vector transform (transpose of stored row layout).\n return [sum(m[j][i]*v[j] for j in range(3)) for i in range(3)]
 def lon(rows,dt):
  x,y,z=transformed(rows,dt);return math.atan2(y,x)
 def speed(rows,dt):
