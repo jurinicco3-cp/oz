@@ -1,6 +1,6 @@
 # DEVELOPMENT PROGRESS
 
-最終更新: 2026-12-09
+最終更新: 2026-12-11
 
 ## 全体状況
 既存の12星座占いアプリと複数の計算・解釈モジュールがリポジトリに存在する。アプリの中心体験は「今日のポイント」と「時間ごとの運勢」からなる時間帯別予報である。天体位置の基礎検証は実施済みだが、逆行・順行の切り替わり時刻、とくに外惑星の高精度検証は継続中。アプリ全体の統合・完成には未完了作業がある。
@@ -112,3 +112,5 @@
 
 
 - 2026-12-09追加：Horizonsの将来日時EOP処理について、JPL Horizonsマニュアルの説明（EOP予測期間外では最後の予測値を定数として使用）を次回検証の前提として整理。JPL EOP2公開アーカイブを確認し、2026-12-08公開候補 `261208_190003-marge_eop2.long` を発見。ただし、Horizonsヘッダーの内部ファイル名 `eop.261208.p270306` と公開EOP2ファイルが同一形式・同一内容であることは未確認。ファイル名の日付が一致することだけで同一性を断定しない。Swiss EphemerisのJPLHORA/JPLHOR関連機能とIERS EOPデータも、Horizonsとの比較に使える候補として調査対象に追加したが、実環境での動作・必要ファイル・フラグの効果は未検証。次回は公式仕様とデータ形式を確認し、JPL EOP2とIERSデータを区別して必要な補正量を抽出できるか調べる。本番コード変更なし。
+
+- 2026-12-11: Swiss Ephemeris公式ソース（aloistr/swisseph commit e28c265）を確認。真正のSEFLG_JPLHOR再現にはJPLバイナリ暦に加え、IERS EOP C04 IAU1980を`eop_1962_today.txt`、USNO finals.allを`eop_finals.txt`としてephemeris pathに置く必要がある。EOP補正がない場合やJPLバイナリ暦でない場合、JPLHORは近似モードへフォールバックする。ローカルpyswisseph 2.10.03でJPLHORを要求した試行は戻り値flags 524548（Moshier + JPLHOR_APPROX）となり、DE441/JPLHOR結果ではないことを確認。公式Swiss Ephemeris README（2026-04-14更新）は圧縮`.se1`惑星ファイルがDE441から再構築されたと説明。これを使ったSWIEPH対Moshier比較を別ブランチ`validation/swisseph-de441-station`に準備。検証スクリプトと手動実行GitHub Actions workflowを追加したが、workflowは未実行であり数値結果は未取得。JPLHORとDE441由来圧縮SWIEPHを混同しない。詳細はvalidation/swisseph-jplhor-eop-requirements-2026-12-11.md。main・本番コードは変更なし。
