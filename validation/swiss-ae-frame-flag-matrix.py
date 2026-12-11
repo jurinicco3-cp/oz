@@ -27,7 +27,6 @@ VARIANTS = [
     ("no_aberration", swe.FLG_NOABERR),
     ("no_nutation", swe.FLG_NONUT),
     ("true_geometric_position", swe.FLG_TRUEPOS),
-    ("with_gravitational_deflection", 0), # evaluated separately below
     ("ICRS_frame", swe.FLG_ICRS),
 ]
 STEPS = [0.5, 1, 2, 5, 10, 15]
