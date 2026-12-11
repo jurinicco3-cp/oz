@@ -149,7 +149,10 @@
     </footer>
   </main>
 
+  <script src="engine/ephemeris-store.js"></script>
   <script>
+    const ephemeris = EphemerisStore.create();
+    let selection = 0;
     const signs = [
       ["aries", "♈", "おひつじ座"],
       ["taurus", "♉", "おうし座"],
@@ -183,7 +186,8 @@
       button.innerHTML =
         '<span class="symbol">' + sign[1] + '</span>' + sign[2];
 
-      button.addEventListener("click", () => {
+      button.addEventListener("click", async () => {
+        const token = ++selection;
         document.querySelectorAll(".sign-button").forEach(item => {
           item.classList.remove("selected");
         });
@@ -192,7 +196,25 @@
 
         selectedArea.innerHTML =
           "<h2>" + sign[1] + " " + sign[2] + "</h2>" +
-          "<p>この星座の運勢を表示する準備ができました。</p>";
+          "<p>天文データを読み込んでいます…</p>";
+        try {
+          const now = new Date();
+          const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          const end = new Date(now.getFullYear(), now.getMonth(), now.getDate()+1);
+          await ephemeris.prepare(start,end);
+          const positions = ephemeris.calculatePositions(now);
+          const events = ephemeris.events(start,end);
+          const voc = ephemeris.voc(start,end);
+          if(token !== selection) return;
+          selectedArea.querySelector("p").textContent =
+            "天文データ取得済み（月：" + signs[positions.planets.moon.sign_index][2] +
+            "、今日の天文イベント：" + events.length + "件、VOC期間：" + voc.length +
+            "件）。運勢の解釈は実装中です。";
+        } catch(error) {
+          if(token === selection) selectedArea.querySelector("p").textContent =
+            "天文データを取得できませんでした。対象期間または通信状況をご確認ください。";
+          console.error(error);
+        }
       });
 
       grid.appendChild(button);
