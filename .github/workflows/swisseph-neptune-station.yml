@@ -65,6 +65,7 @@ jobs:
           python validation/compare-eqj-vectors.py | tee validation-results/eqj-vector-comparison.json
           python validation/horizons-neptune-vector-reference.py | tee validation-results/horizons-neptune-vector-reference.json
           node validation/ae-ecliptic-rotation-grid.js | tee validation-results/ae-ecliptic-rotation-grid.json
+          node validation/ae-dense-vector-samples.js | tee validation-results/ae-dense-vector-samples.json
           python validation/horizons-neptune-station-roots.py | tee validation-results/horizons-neptune-station-roots.json
           python validation/swiss-with-ae-ecliptic-transform.py | tee validation-results/swiss-with-ae-ecliptic-transform.json
           node validation/ae-ecliptic-transform-self-check.js | tee validation-results/ae-ecliptic-transform-self-check.json
