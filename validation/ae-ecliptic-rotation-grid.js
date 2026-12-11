@@ -14,7 +14,8 @@ for(const ev of events){
   const date=new Date(c+sec*1000),time=A.MakeTime(date);
   const rot=A.Rotation_EQJ_ECT(time);
   const v=A.GeoVector(A.Body.Neptune,date,true);
-  rows.push({event:ev.name,utc:date.toISOString(),matrix:rot.rot,ae_vector_eqj:[v.x,v.y,v.z]});
+  const vn=A.GeoVector(A.Body.Neptune,date,false);
+  rows.push({event:ev.name,utc:date.toISOString(),matrix:rot.rot,ae_vector_eqj:[v.x,v.y,v.z],ae_vector_eqj_no_aberration:[vn.x,vn.y,vn.z]});
  }
 }
 console.log(JSON.stringify({
