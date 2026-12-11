@@ -20,53 +20,69 @@ def csv_block(payload):
     return csv.reader(io.StringIO(result.split("$$SOE", 1)[1].split("$$EOE", 1)[0]))
 
 def request_horizons(times, ephem_type):
-    common = {
-        "format": "json", "COMMAND": "'899'", "OBJ_DATA": "'NO'",
-        "MAKE_EPHEM": "'YES'", "CENTER": "'500@399'",
-        "TIME_TYPE": "'UT'", "TLIST_TYPE": "'CAL'",
-        "TLIST": " ".join("'" + t.replace("T", " ").replace("Z", "") + "'" for t in times),
-        "CSV_FORMAT": "'YES'", "EXTRA_PREC": "'YES'"
-    }
-    if ephem_type == "vectors":
-        common.update({
-            "EPHEM_TYPE": "'VECTORS'", "REF_PLANE": "'FRAME'",
-            "REF_SYSTEM": "'ICRF'", "OUT_UNITS": "'AU-D'",
-            "VEC_TABLE": "'2'", "VEC_CORR": "'LT+S'",
-            "VEC_LABELS": "'NO'", "TIME_DIGITS": "'FRACSEC'"
-        })
-    else:
-        common.update({
-            "EPHEM_TYPE": "'OBSERVER'", "QUANTITIES": "'31'",
-            "ANG_FORMAT": "'DEG'"
-        })
-    url = API + "?" + urllib.parse.urlencode(common)
-    req = urllib.request.Request(url, headers={"User-Agent": "oz-validation/1.0"})
-    with urllib.request.urlopen(req, timeout=120) as response:
-        payload = json.loads(response.read().decode("utf-8"))
+    # Keep Horizons TLIST requests small: long lists can intermittently return HTTP 502.
     rows = []
-    for fields in csv_block(payload):
-        fields = [x.strip() for x in fields]
+    for offset in range(0, len(times), 12):
+        batch = times[offset:offset+12]
+        common = {
+            "format": "json", "COMMAND": "'899'", "OBJ_DATA": "'NO'",
+            "MAKE_EPHEM": "'YES'", "CENTER": "'500@399'",
+            "TIME_TYPE": "'UT'", "TLIST_TYPE": "'CAL'",
+            "TLIST": " ".join("'" + t.replace("T", " ").replace("Z", "") + "'" for t in batch),
+            "CSV_FORMAT": "'YES'", "EXTRA_PREC": "'YES'"
+        }
         if ephem_type == "vectors":
-            if len(fields) < 8:
-                continue
-            try:
-                vals = [float(x.replace("D", "E")) for x in fields[2:8]]
-            except ValueError:
-                continue
-            rows.append({"position": vals[:3], "velocity": vals[3:]})
+            common.update({
+                "EPHEM_TYPE": "'VECTORS'", "REF_PLANE": "'FRAME'",
+                "REF_SYSTEM": "'ICRF'", "OUT_UNITS": "'AU-D'",
+                "VEC_TABLE": "'2'", "VEC_CORR": "'LT+S'",
+                "VEC_LABELS": "'NO'", "TIME_DIGITS": "'FRACSEC'"
+            })
         else:
-            nums = []
-            for value in reversed(fields):
+            common.update({
+                "EPHEM_TYPE": "'OBSERVER'", "QUANTITIES": "'31'",
+                "ANG_FORMAT": "'DEG'"
+            })
+        url = API + "?" + urllib.parse.urlencode(common)
+        req = urllib.request.Request(url, headers={"User-Agent": "oz-validation/1.0"})
+        last_error = None
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(req, timeout=120) as response:
+                    payload = json.loads(response.read().decode("utf-8"))
+                break
+            except Exception as error:
+                last_error = error
+                if attempt == 3:
+                    raise
+                import time
+                time.sleep(2 ** attempt)
+        batch_rows = []
+        for fields in csv_block(payload):
+            fields = [x.strip() for x in fields]
+            if ephem_type == "vectors":
+                if len(fields) < 8:
+                    continue
                 try:
-                    nums.append(float(value.replace("D", "E")))
+                    vals = [float(x.replace("D", "E")) for x in fields[2:8]]
                 except ValueError:
-                    if nums:
-                        break
-            if len(nums) < 2:
-                continue
-            rows.append({"longitude_deg": nums[1], "latitude_deg": nums[0]})
-    if len(rows) != len(times):
-        raise RuntimeError(f"Horizons {ephem_type} returned {len(rows)} rows for {len(times)} epochs")
+                    continue
+                batch_rows.append({"position": vals[:3], "velocity": vals[3:]})
+            else:
+                # Quantity 31 emits ecliptic longitude and latitude as the first
+                # two numeric angle fields after the calendar timestamp.
+                numeric = []
+                for value in fields[2:]:
+                    try:
+                        numeric.append(float(value.replace("D", "E")))
+                    except ValueError:
+                        continue
+                if len(numeric) < 2:
+                    continue
+                batch_rows.append({"longitude_deg": numeric[0], "latitude_deg": numeric[1]})
+        if len(batch_rows) != len(batch):
+            raise RuntimeError(f"Horizons {ephem_type} returned {len(batch_rows)} rows for {len(batch)} epochs")
+        rows.extend(batch_rows)
     return rows
 
 def matrix_at(rows, stamps, stamp):
