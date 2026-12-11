@@ -72,5 +72,8 @@ for i,n in enumerate(names):
 for i,k in a[2]: out['aspects'][names[i]+' / '+names[k]]=compare(a[2][i,k],b[2][i,k])
 out['voc_start']=compare([(s,) for s,e in a[3]],[(s,) for s,e in b[3]])
 out['voc_end']=compare([(e,) for s,e in a[3]],[(e,) for s,e in b[3]])
-Path('event-validation.json').write_text(json.dumps(out,indent=2))
-print(json.dumps({k:({n:{q:v for q,v in z.items() if q!='events'} for n,z in val.items()} if k in ['ingresses','aspects'] else {q:v for q,v in val.items() if q!='events'} if k.startswith('voc_') else val) for k,val in out.items()},indent=2))
+def json_default(v):
+    if isinstance(v,np.generic): return v.item()
+    raise TypeError(type(v).__name__)
+Path('event-validation.json').write_text(json.dumps(out,indent=2,default=json_default))
+print(json.dumps({k:({n:{q:v for q,v in z.items() if q!='events'} for n,z in val.items()} if k in ['ingresses','aspects'] else {q:v for q,v in val.items() if q!='events'} if k.startswith('voc_') else val) for k,val in out.items()},indent=2,default=json_default))
