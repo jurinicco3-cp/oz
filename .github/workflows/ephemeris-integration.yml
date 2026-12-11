@@ -1,0 +1,33 @@
+name: Ephemeris integration
+on:
+  push:
+    branches: [validation/precomputed-skyfield]
+    paths: ['.github/workflows/ephemeris-integration.yml','engine/ephemeris-store.js','scripts/test-ephemeris-store.cjs','index.html']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install skyfield==1.53 numpy==2.2.6 scipy==1.15.3 jplephem==2.23 sgp4==2.24
+      - run: curl --fail --location --retry 3 -o de440s.bsp https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de440s.bsp
+      - run: |
+          for year in 2026 2027; do
+            python scripts/generate_ephemeris.py --year "$year" --kernel de440s.bsp --output "data/ephemeris/$year"
+          done
+      - run: node scripts/test-ephemeris-store.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integration-preview
+          path: |
+            index.html
+            engine/ephemeris-store.js
+            data/ephemeris/
