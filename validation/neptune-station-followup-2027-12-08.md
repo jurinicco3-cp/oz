@@ -658,3 +658,21 @@ A separate position-frame check was added and completed in Actions run 487062866
 The independently transformed Horizons vectors agree with Horizons quantity 31 to within about 0.073 arcsec in longitude and 0.005 arcsec in latitude across both windows. The small, nearly constant longitude offset is larger than the quantity-31 printed-angle quantization alone, so it should not be described as pure rounding; likely frame-realization/apparent-place convention differences remain to be isolated. Nevertheless, this is orders of magnitude smaller than the AE-vector residuals. AE's own apparent geocentric vectors transformed through the same matrix differ from Horizons quantity 31 by roughly 11.1–11.3 arcsec in longitude and 9.1–9.3 arcsec in latitude (combined angular separation around 14.4–14.6 arcsec).
 
 **Interpretation:** the AE EQJ-to-ECT matrix convention and time dependence are independently supported by the Horizons-vector control. The large AE-vs-Horizons residual is therefore not explained by a gross error in the shared ECT rotation matrix; attention should shift to the AE underlying apparent planetary vector pipeline, frame realization, or remaining apparent-place convention differences. This is a position comparison only and does not independently validate the derivative of the rotation matrix or station-time accuracy. The one-minute station-time target remains unproven. Horizons q31 angles are printed to 7 decimal degrees (~0.00036 arcsec per coordinate), and ICRF vs AE EQJ frame-bias and apparent-place conventions remain caveats. No production code or `main` changes.
+
+
+## 2026-12-11 — XYZ component comparison (Actions run 119)
+
+The validation-only script `validation/neptune-vector-component-comparison.py` completed successfully in GitHub Actions run 119 (ID 48709382637). The uploaded artifact is `swisseph-neptune-station-comparison`; its result file is `neptune-vector-component-comparison.json`. Each event contains 121 shared epochs at 10-second spacing.
+
+| Event | Engine vs Horizons | X residual RMS (AU) | Y residual RMS (AU) | Z residual RMS (AU) | Tangent-position RMS |
+|---|---|---:|---:|---:|---:|
+| July 2027 | Swiss SWIEPH | 1.84e-6 | 2.37e-6 | 3.20e-6 | 0.03048 arcsec |
+| July 2027 | Astronomy Engine | 0.003287 | 0.002007 | 0.001250 | 28.15 arcsec |
+| December 2027 | Swiss SWIEPH | 1.90e-6 | 2.45e-6 | 3.07e-6 | 0.03036 arcsec |
+| December 2027 | Astronomy Engine | 0.002504 | 0.001428 | 0.001376 | 22.20 arcsec |
+
+AE-minus-Horizons X changes sign between the two seasons (+0.003287 AU in July, -0.002504 AU in December); Y and Z residuals remain positive. At the selected center epochs, AE-minus-Swiss is (+0.0032888,+0.0020043,+0.0012537) AU in July and (-0.0025021,+0.0014251,+0.0013791) AU in December. This is consistent with a non-constant, season-dependent vector discrepancy and rules out a single fixed XYZ offset as an adequate explanation.
+
+The five-point position-derived velocity residuals (AE vs Horizons, component RMS) are X/Y/Z = (1.140e-5, 2.140e-6, 1.636e-7) AU/day in July and (1.097e-5, 1.318e-6, 4.057e-7) AU/day in December. Swiss velocity-component residual vector RMS is ~5.31e-7 AU/day (July) and ~5.31e-7 AU/day (December). These are Cartesian component diagnostics, not directly the apparent ecliptic longitude-rate residual; projection onto the tangent direction is required before drawing station-time conclusions.
+
+**Frame caveat requiring correction:** Horizons was queried with `REF_SYSTEM=ICRF`, while Swiss and AE vectors are EQJ. The current diagnostic applies the AE EQJ-to-ECT rotation matrix directly to all three, without an explicit ICRF-to-EQJ frame-bias conversion for Horizons. Thus the very small Swiss/Horizons residual is encouraging but must not yet be presented as a fully frame-consistent sub-arcsecond validation. Horizons `TIME_TYPE=UT` vs UTC/EOP is also a remaining time convention caveat. Next step: implement and independently test the ICRF-to-EQJ frame-bias conversion (and time convention), rerun the component comparison, then project position/velocity residuals onto tangent/ecliptic longitude-rate directions. No production code or `main` changes; the one-minute station-time target remains unproven.
