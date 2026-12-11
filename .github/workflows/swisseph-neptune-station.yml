@@ -1,0 +1,51 @@
+name: Swiss Ephemeris Neptune station comparison
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - validation/swisseph-de441-station
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out validation branch
+        uses: actions/checkout@v4
+        with:
+          ref: validation/swisseph-de441-station
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Swiss Ephemeris Python binding
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyswisseph==2.10.03
+
+      - name: Download official compressed planetary ephemeris
+        run: |
+          mkdir -p ephe
+          curl --fail --location --retry 3 \
+            https://raw.githubusercontent.com/aloistr/swisseph/master/ephe/sepl_18.se1 \
+            --output ephe/sepl_18.se1
+          sha256sum ephe/sepl_18.se1
+
+      - name: Run station comparison
+        env:
+          SWEPH_PATH: ${{ github.workspace }}/ephe
+        run: |
+          mkdir -p validation-results
+          python validation/swisseph-de441-station.py | tee validation-results/neptune-station.json
+
+      - name: Upload comparison result
+        uses: actions/upload-artifact@v4
+        with:
+          name: swisseph-neptune-station-comparison
+          path: validation-results/neptune-station.json
+          if-no-files-found: error
