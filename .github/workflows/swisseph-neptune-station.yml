@@ -53,6 +53,8 @@ jobs:
           node validation/astronomy-engine-root-neighborhood.js | tee validation-results/astronomy-engine-root-neighborhood.json
           python validation/compare-root-neighborhood.py | tee validation-results/root-neighborhood-comparison.json
           python validation/swiss-convention-flag-matrix.py | tee validation-results/swiss-convention-flag-matrix.json
+          node validation/ae-eqj-vector-samples.js | tee validation-results/ae-eqj-vector-samples.json
+          python validation/compare-eqj-vectors.py | tee validation-results/eqj-vector-comparison.json
 
       - name: Upload comparison result
         uses: actions/upload-artifact@v4
