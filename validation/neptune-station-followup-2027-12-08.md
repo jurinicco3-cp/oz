@@ -489,3 +489,25 @@ This is evidence that the time-dependent ecliptic/frame transformation materiall
 Important diagnostic caveats: the Swiss EQJ position call currently uses `FLG_EQUATORIAL | FLG_J2000 | FLG_NOGDEFL` without explicitly setting `FLG_SPEED`, since this experiment differentiates positions numerically. The 10-second AE matrix grid is linearly interpolated; a finer grid and direct AE self-consistency check should be used to confirm sub-minute root stability, especially because the July residual is only slightly above the target threshold. The earlier EQJ velocity convergence experiment found the 1–60 minute Swiss finite differences stable to roughly 1e-7 arcsec/hour in the tangent residual, while the analytic-vs-FD offset itself remained around 0.0007–0.00085 arcsec/hour in July and 0.00018–0.00023 in December; thus the finite-difference sequence converges, but the Swiss analytic speed convention remains a separate issue.
 
 No production code was changed. The one-minute target is not yet met for both events, and this is still only Neptune / two 2027 station events. The next step is to compute AE's own EQJ vectors through the exact same exported ECT matrix and identical numerical derivative, then compare AE-vs-Swiss in the transformed frame at the same instants. Also refine the matrix grid (e.g. 1 second) to establish the stability of the transformed roots before attributing the residual.
+
+
+## Matched-frame AE / Swiss rerun — 2026-12-11 (GitHub Actions run 48697121476)
+
+The corrected matched-frame experiment was executed successfully on the validation branch at head commit `28578692daa0098d5f1a1e9c7ca412685fff4b35` (workflow run 55, job conclusion: success). The workflow artifact contains the JSON outputs for all diagnostic scripts.
+
+The corrected pipeline now uses Swiss UTC-to-TT conversion via `swe.utc_to_jd(...)[0]` (not UT1), applies the same exported time-dependent Astronomy Engine `Rotation_EQJ_ECT(time)` transform to both engines' geocentric Neptune EQJ vectors, and uses the same five-point numerical longitude derivative. The AE rotation grid is sampled every 1 second. The AE self-check comparing the transformed AE vector with AE's own `Ecliptic(GeoVector(...))` result is at floating-point roundoff (longitude/latitude differences around 1e-11 arcsec or smaller in the sampled rows), confirming the matrix orientation and transform reproduction.
+
+### Matched transformed-frame roots
+
+| Event | AE transformed-vector root | Swiss DE441-derived transformed-vector root (5-min derivative) | Swiss − AE |
+|---|---:|---:|---:|
+| 2027-07-09 retrograde | 22:49:58.348 UTC | 22:47:45.363 UTC | -132.985 s |
+| 2027-12-15 direct | 09:42:40.690 UTC | 09:36:38.507 UTC | -362.183 s |
+
+Across the tested 0.5, 1, 2, 5, 10 and 15-minute derivative steps, the Swiss-minus-AE root difference stayed approximately -132.4 to -133.1 seconds in July and -362.1 to -362.3 seconds in December. Thus the residual is not explained by the previous 10-second matrix interpolation or by using different finite-difference stencils. The corrected run supersedes the earlier 64.288-second / 292.365-second comparison: that earlier result used UT1 in the Swiss calculation and did not pass AE's own EQJ vector through the same pipeline.
+
+### Interpretation and limits
+
+The exact AE self-check strongly validates the exported matrix convention and the one-second interpolation for reproducing AE's own ecliptic coordinates. It does **not** validate AE's physical ephemeris as the correct answer. Swiss uses DE441-derived compressed planetary files with Swiss Ephemeris' default apparent-place convention; the comparison is not Horizons JPLHOR and the two engines may still differ in apparent-place corrections, observer/light-time treatment, frame bias, or vector theory. The remaining 2m13s / 6m02s is therefore a real inter-engine residual under this matched transformation, not proof that either engine is correct.
+
+The one-minute station-time goal remains **not achieved / not independently validated**. No production code or `main` branch was changed. Next: isolate apparent-place and frame conventions one at a time (including aberration, gravitational deflection, light-time/observer treatment and EQJ/ICRS bias), compare both position and tangent velocity at identical instants, then validate the chosen convention against an independently specified Horizons reference. Do not apply a fixed time correction.
