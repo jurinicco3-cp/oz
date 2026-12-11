@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Matched-frame Swiss convention sensitivity matrix using the AE EQJ->ECT transform.
+"""Matched-frame AE/Swiss convention sensitivity matrix using the AE EQJ->ECT transform.
 
-Every Swiss vector is calculated in geocentric apparent EQJ, passed through the
-same one-second AE ECT rotation grid, and differentiated with the same five-point
-stencil. Only the Swiss apparent-place flags vary between rows.
+Swiss apparent-place flags and AE aberration on/off vectors are compared after
+the same one-second AE ECT rotation grid and identical five-point differentiation.
+Interpolation outside the sampled grid is rejected.
 """
 import json, os, math, subprocess
 from datetime import datetime, timedelta
