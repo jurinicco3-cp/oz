@@ -1,3 +1,5 @@
+import os
+YEAR=int(os.environ.get('EPHEMERIS_YEAR','2027'))
 import json, runpy
 from pathlib import Path
 from datetime import datetime
@@ -5,6 +7,7 @@ v=runpy.run_path('validation/skyfield-event-validation.py')
 ts=v['ts']; start=v['start']; end=v['end']
 _,ing,asp,voc=v['b']
 names=[n.replace(' barycenter','') for n in v['names']]
+assert all(max(z['max_lon_arcsec'],z['max_lat_arcsec'])<=60 for z in v['out']['positions'].values())
 data=json.loads(Path('candidate/events.json').read_text())
 def utc(t): return ts.tt_jd(t).utc_iso(places=6)
 def dt(s): return datetime.fromisoformat(s.replace('Z','+00:00')).replace(tzinfo=None)
@@ -29,7 +32,7 @@ report['aspect']=compare(actual,expected)
 for key,ix in [('start_utc',0),('end_utc',1)]:
     report['voc_'+key]=compare([(x[key],()) for x in data['voc'] if utc(start)<=x[key]<utc(end)],[(utc(x[ix]),()) for x in voc if start<=x[ix]<end])
 ref=json.loads(Path('validation/results/spice-stations-comparison.json').read_text())
-report['station']=compare([(x['utc'],(x['body'],x['retrograde'])) for x in events if x['type']=='station'],[(x['spice_utc'],(x['target'].replace(' barycenter',''),x['retrograde'])) for x in ref['events'] if x['utc'].startswith('2027-')])
+report['station']=compare([(x['utc'],(x['body'],x['retrograde'])) for x in events if x['type']=='station'],[(x['spice_utc'],(x['target'].replace(' barycenter',''),x['retrograde'])) for x in ref['events'] if x['utc'].startswith(f'{YEAR}-')])
 # Check VOC provenance against serialized lunar aspects where covered.
 for x in data['voc']:
     a=x['last_aspect']
