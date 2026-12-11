@@ -19,13 +19,21 @@ def vel_sph(ra,dec,r,ra_d,dec_d,r_d):
   r_d*math.cos(d)*math.sin(a)-r*math.sin(d)*dd*math.sin(a)+r*math.cos(d)*math.cos(a)*ad,
   r_d*math.sin(d)+r*math.cos(d)*math.cos(a)*dd
  ]
-def swiss(j,extra):
- flags=swe.FLG_SWIEPH|swe.FLG_SPEED|swe.FLG_EQUATORIAL|swe.FLG_J2000|swe.FLG_NOGDEFL|extra
+def swiss_position(j,extra):
+ flags=swe.FLG_SWIEPH|swe.FLG_EQUATORIAL|swe.FLG_J2000|swe.FLG_NOGDEFL|extra
  x,ret=swe.calc(j,swe.NEPTUNE,flags)
  if (ret&7)!=swe.FLG_SWIEPH: raise RuntimeError(f"fallback flags {ret}")
- p=unit_sph(x[0],x[1],x[2])
- v=vel_sph(*x)
- return {"position_au":p,"velocity_au_per_day":v,"returned_flags":ret,"ra_deg":x[0],"dec_deg":x[1],"distance_au":x[2]}
+ return unit_sph(x[0],x[1],x[2]),x,ret
+def swiss(j,extra):
+ p,x,ret=swiss_position(j,extra)
+ v_analytic=vel_sph(*x)
+ h=15/1440
+ pm2=swiss_position(j-2*h,extra)[0]
+ pm1=swiss_position(j-h,extra)[0]
+ pp1=swiss_position(j+h,extra)[0]
+ pp2=swiss_position(j+2*h,extra)[0]
+ v_fd=[(pm2[i]-8*pm1[i]+8*pp1[i]-pp2[i])/(12*h) for i in range(3)]
+ return {"position_au":p,"velocity_au_per_day":v_analytic,"velocity_fd_au_per_day":v_fd,"analytic_minus_fd_au_per_day":[v_analytic[i]-v_fd[i] for i in range(3)],"returned_flags":ret,"ra_deg":x[0],"dec_deg":x[1],"distance_au":x[2]}
 def dot(a,b):return sum(x*y for x,y in zip(a,b))
 def norm(a):return math.sqrt(dot(a,a))
 def angle_arcsec(a,b):
@@ -51,7 +59,10 @@ for ev in ae["events"]:
     "position_angle_difference_arcsec":angle_arcsec([ae_state[k] for k in ("x","y","z")],swiss_state["position_au"]),
     "tangent_position_difference_arcsec":project_tangent_delta(swiss_state["position_au"],dp),
     "velocity_difference_au_per_day":dv,
-    "tangent_velocity_difference_arcsec_per_hour":project_tangent_delta(swiss_state["position_au"],dv)*24})
+    "velocity_difference_vs_swiss_FD_au_per_day":[ae_state["velocity_au_per_day"][i]-swiss_state["velocity_fd_au_per_day"][i] for i in range(3)],
+    "swiss_analytic_minus_fd_au_per_day":swiss_state["analytic_minus_fd_au_per_day"],
+    "tangent_velocity_difference_arcsec_per_hour":project_tangent_delta(swiss_state["position_au"],dv)*24,
+    "tangent_velocity_difference_vs_swiss_FD_arcsec_per_hour":project_tangent_delta(swiss_state["position_au"],[ae_state["velocity_au_per_day"][i]-swiss_state["velocity_fd_au_per_day"][i] for i in range(3)])*24})
  out["events"].append({"name":ev["name"],"samples":rows})
 print(json.dumps(out,indent=2))
 swe.close()
