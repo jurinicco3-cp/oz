@@ -1,0 +1,27 @@
+name: Skyfield DE441 kernel comparison
+on:
+  push:
+    branches: [validation/precomputed-skyfield]
+    paths: ['validation/skyfield-de441-compare.py', '.github/workflows/skyfield-de441.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install skyfield==1.53 scipy==1.15.3
+      - run: |
+          df -h .
+          curl --fail --location --retry 3 --connect-timeout 30 --max-time 1200 -o de441_part-2.bsp https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de441_part-2.bsp
+          ls -lh de441_part-2.bsp
+      - run: python validation/skyfield-de441-compare.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: de441-comparison
+          path: de441-comparison.json
