@@ -442,3 +442,28 @@ Across all five samples in each 12-hour window:
 - Compute the local slope of longitude speed around each root for all three engines, then predict and verify the root-time shift from the measured speed differences.
 - Compare the slow variation of the AE–Swiss longitude/latitude offsets with the previously reconstructed IAU76/80 frame terms; only then attribute the positional offset to frame conventions.
 - Continue to keep JPLHOR/EOP validation separate from the standard SWIEPH comparison.
+
+
+## EQJ vector / velocity comparison correction — 2026-12-11
+
+GitHub Actions run 29 (run ID 48689834759, commit e75395d4d638afa185ad4b473ae1301d0883310a) completed successfully, but review of its artifact found a diagnostic-script defect: the Swiss EQJ vector comparison called `swe.calc` without `FLG_SPEED`. Swiss analytic velocity components were therefore zero, making the reported analytic-versus-finite-difference velocity residuals invalid. This was corrected by adding `FLG_SPEED` to the Swiss calculation flags. The corrected workflow run 48690191076 completed successfully (commit 4da1423dc3dd63f7e4b1484a01c75af0f838204f); artifact `swisseph-neptune-station-comparison` contains the corrected `eqj-vector-comparison.json`.
+
+### Corrected same-instant EQJ comparison
+
+At five samples spanning each station neighborhood (-6h, -1h, root, +1h, +6h), AE apparent geocentric EQJ vectors were compared with DE441-derived SWIEPH vectors in the J2000 equatorial frame. Swiss used `FLG_SWIEPH | FLG_SPEED | FLG_EQUATORIAL | FLG_J2000 | FLG_NOGDEFL`; gravitational deflection was disabled because AE does not model it. AE `GeoVector` includes light-time backdating, and the AE aberration-enabled branch was compared with Swiss's default aberration branch. Frame-bias conventions are not yet proven identical.
+
+At the central sample (AE root):
+
+| Diagnostic | July 2027 | December 2027 |
+|---|---:|---:|
+| Angular position difference | 14.558951 arcsec | 14.361240 arcsec |
+| Tangent-plane position difference | 14.560652 arcsec | 14.360062 arcsec |
+| Tangent velocity difference, AE minus Swiss analytic | +0.000764054 arcsec/hour | +0.000339544 arcsec/hour |
+| Tangent velocity difference, AE minus Swiss 15-minute finite difference | +0.000156321 arcsec/hour | +0.000180655 arcsec/hour |
+| Swiss analytic velocity minus its 15-minute finite difference (tangent) | +0.000766219 arcsec/hour | +0.000197476 arcsec/hour |
+
+Across the sampled 12-hour windows, the position offset is nearly constant and the AE-minus-Swiss-FD tangent velocity residual remains small (about 0.000154–0.000159 arcsec/hour in July and 0.000178–0.000183 arcsec/hour in December). The corrected diagnostic therefore does **not** support attributing the entire station-time discrepancy to a large difference in the raw EQJ vector's short-term motion. The remaining ~14 arcsec positional offset is mostly slowly varying over these windows; its exact frame-bias / apparent-place origin is unresolved.
+
+An important caveat: the 15-minute finite difference has not yet been shown to have converged to Swiss's analytic velocity. The analytic-versus-FD residual is of the same order as AE-versus-Swiss-analytic in July. Before drawing a physical conclusion, repeat the Swiss vector derivative with several symmetric step sizes (for example 1, 2, 5, 10, 15, 30, and 60 minutes), verify convergence, and then apply the exact same time-dependent AE ecliptic transformation to the Swiss vectors. The latter experiment is still outstanding; this run compared raw EQJ vectors and did not yet swap the coordinate transform.
+
+The prior run-29 EQJ analytic-velocity residuals must be disregarded because of the missing `FLG_SPEED` flag. Corrected run 30 is the valid artifact. No production code was changed. The one-minute station-time accuracy goal remains not yet achieved / independently validated.
