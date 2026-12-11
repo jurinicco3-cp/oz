@@ -65,12 +65,13 @@ for ev in ae["events"]:
    # Match the AE aberration setting, and also compare Swiss noaberr for false branch.
    swiss_state=swiss(j,extra)
    dp=[ae_state[k]-swiss_state["position_au"][i] for i,k in enumerate(("x","y","z"))]
+   fd15=next(row["velocity_fd_au_per_day"] for row in swiss_state["finite_difference_convergence"] if row["step_minutes"]==15)
    dv=[ae_state["velocity_au_per_day"][i]-swiss_state["velocity_au_per_day"][i] for i in range(3)]
    rows.append({"utc":s["utc"],"branch":label,"swiss":swiss_state,
     "position_angle_difference_arcsec":angle_arcsec([ae_state[k] for k in ("x","y","z")],swiss_state["position_au"]),
     "tangent_position_difference_arcsec":project_tangent_delta(swiss_state["position_au"],dp),
     "velocity_difference_au_per_day":dv,
-    "velocity_difference_vs_swiss_FD_au_per_day":[ae_state["velocity_au_per_day"][i]-swiss_state["velocity_fd_au_per_day"][i] for i in range(3)],
+    "velocity_difference_vs_swiss_FD_au_per_day":[ae_state["velocity_au_per_day"][i]-fd15[i] for i in range(3)],
     "swiss_finite_difference_convergence":swiss_state["finite_difference_convergence"],
     "tangent_velocity_difference_arcsec_per_hour":project_tangent_delta(swiss_state["position_au"],dv)/24,
     "tangent_velocity_difference_vs_swiss_FD_arcsec_per_hour":project_tangent_delta(swiss_state["position_au"],[ae_state["velocity_au_per_day"][i]-swiss_state["velocity_fd_au_per_day"][i] for i in range(3)])/24})
