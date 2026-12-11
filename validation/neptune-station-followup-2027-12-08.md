@@ -368,3 +368,38 @@ Swiss Ephemeris JPLHORA/JPLHOR-related functionality and IERS Earth-orientation 
 5. Once the actual terminal EOP corrections and conventions are known, add them to the date-dependent IAU76/80 and ecliptic-of-date transformation, then re-evaluate the quantity 31 longitude-rate zero crossings for both station events.
 
 No production code was changed. The one-minute station-time target remains unvalidated.
+
+## Swiss Ephemeris DE441-derived compressed-file comparison — 2026-12-11
+
+A GitHub Actions run completed successfully on branch `validation/swisseph-de441-station` (run 2; commit `bffae65705b89286c825c17cd2be5767b9303dfa`). The workflow installed pyswisseph 2.10.3.2 and downloaded the official `aloistr/swisseph` repository file `sepl_18.se1`.
+
+The script verified that the requested SWIEPH calculation returned SWIEPH flags (258 including speed) and that the active planetary file was `sepl_18.se1`. Swiss Ephemeris reported DE number 441 and file coverage JD 2378496.5–2597651.3591467496. The official repository README describes the compressed planetary files as rebuilt from JPL DE441. This is a DE441-derived Swiss compressed ephemeris calculation, **not** the Swiss `SEFLG_JPLHOR` mode and not a direct Horizons calculation.
+
+### Results
+
+All times UTC; roots solve the zero of Swiss Ephemeris geocentric apparent tropical ecliptic longitude speed.
+
+| Event | SWIEPH using DE441-derived `.se1` | Moshier | SWIEPH − Moshier |
+|---|---:|---:|---:|
+| 2027-07-09 retrograde station | 22:41:13.792 | 22:41:01.685 | +12.107 s |
+| 2027-12-15 direct station | 09:06:20.320 | 09:06:20.298 | +0.022 s |
+
+Compared with the Astrodienst reference instants previously recorded (2027-07-09 22:41:15 UTC; 2027-12-15 09:06:21 UTC), the SWIEPH roots are respectively 1.208 s and 0.680 s earlier.
+
+The result artifact is attached to GitHub Actions run 2 as `swisseph-neptune-station-comparison`. The workflow and artifact are validation-only; no production code was changed.
+
+### Interpretation and limitations
+
+1. This is the first successful SWIEPH calculation in this repository that loaded the DE441-derived compressed planetary file; the earlier JPLHOR attempt fell back to Moshier and must remain distinguished from this result.
+2. The July SWIEPH/Moshier difference is about 12.1 seconds, while the December difference is only 0.022 seconds. The seasonal difference is notable and should be independently reproduced before interpretation.
+3. The SWIEPH roots are close to the Astrodienst reference, but this alone does not prove Astrodienst used the same DE441 file, flags, target center, or apparent-place conventions.
+4. The script uses Swiss Ephemeris' default geocentric apparent tropical-ecliptic longitude speed. It does not include the Horizons-specific EOP/JPLHOR transformation. A same-target/same-frame comparison against Horizons is still required.
+5. The script records returned flags and the library-reported DE number; neither the DE number alone nor repository provenance is a substitute for a full Horizons equivalence test.
+6. The one-minute station-time goal remains **not yet independently validated**. No production ephemeris or station-detection code was changed.
+
+### Next checks
+
+- Re-run the workflow and confirm deterministic results / artifact provenance.
+- Compare same-instant longitude and longitude speed from SWIEPH-DE441, Moshier, and the existing Astronomy Engine around both station windows.
+- Verify target-center conventions and apparent-place corrections before comparing against Horizons quantity 31.
+- Continue the separate true JPLHOR investigation only after supplying the required JPL binary ephemeris and both EOP files.
