@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import os
 import swisseph as swe
+swe.set_ephe_path(os.environ["SWEPH_PATH"])
 
 API="https://ssd.jpl.nasa.gov/api/horizons.api"
 GRID=json.loads(Path("validation-results/ae-ecliptic-rotation-grid.json").read_text())["events"]
