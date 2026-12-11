@@ -615,3 +615,32 @@ Successful workflow: https://github.com/jurinicco3-cp/oz/actions/runs/4870213399
 The Horizons root is estimated by linear interpolation of a five-point derivative sampled at approximately 10-second intervals (121 samples over a 20-minute window). Therefore the millisecond digits are numerical interpolation output, not a claim of millisecond ephemeris accuracy. The July root is closer to AE, while the December root is closer to Swiss; the independent root comparison does not support a single uniform correction or a blanket conclusion that one implementation is always closer. This is a significant qualification to the earlier same-instant vector comparison: excellent SWIEPH agreement in position at selected epochs does not by itself establish agreement in the time derivative or station instant.
 
 Horizons vector requests used UT, which the API documentation identifies as an allowed vector-table time type; future UT is represented as UTC in the Horizons system. The remaining time-scale/EOP distinction is sub-second, smaller than the observed 29–439 second root offsets, but should be made explicit in any final precision claim. The station-time goal of one minute is **not yet demonstrated for both events**. Further work should compare Horizons and Swiss/AE longitude-rate curves on a common dense time grid, verify frame-matrix time dependence and derivative conventions, and repeat at additional dates/planets. Validation branch only; no production code or `main` changes.
+
+
+## Common-grid dense longitude-rate comparison — 2026-12-11
+
+The dense station experiment was upgraded so that Horizons, Swiss SWIEPH, and Astronomy Engine are compared at the **same 121 epochs**, spaced by approximately 10 seconds, rather than comparing independently calculated station roots only. At each epoch:
+- Horizons supplies geocentric Neptune 899 ICRF LT+S vectors (`CENTER=500@399`, `REF_PLANE=FRAME`, `REF_SYSTEM=ICRF`, `TIME_TYPE=UT`).
+- Astronomy Engine supplies its exact apparent geocentric EQJ vector at that epoch.
+- Swiss SWIEPH supplies its apparent geocentric EQJ position, with TT derived from the same displayed UTC epoch and the DE441-derived ephemeris file explicitly required.
+- All three vectors are transformed with the same AE EQJ-to-ECT rotation matrix interpolation and differentiated with the same five-point central-difference stencil on the same 10-second grid.
+
+Successful run: https://github.com/jurinicco3-cp/oz/actions/runs/48703772287 (artifact `swisseph-neptune-station-comparison`).
+
+| Event | Horizons LT+S root UTC | Swiss SWIEPH root UTC | AE root UTC | Swiss − Horizons | AE − Horizons |
+|---|---:|---:|---:|---:|---:|
+| 2027-07-09 | 22:49:28.914 | 22:47:46.722 | 22:49:58.366 | -102.193 s | +29.452 s |
+| 2027-12-15 | 09:35:22.084 | 09:36:38.561 | 09:42:40.574 | +76.477 s | +438.490 s |
+
+The full-window RMS difference of each engine's longitude-rate curve relative to Horizons (20-minute window, 117 shared derivative epochs) is:
+
+| Event | Swiss SWIEPH RMS | Astronomy Engine RMS | Closer curve |
+|---|---:|---:|---|
+| July 2027 | 0.00009769 arcsec/hour | 0.00002793 arcsec/hour | AE |
+| December 2027 | 0.00007548 arcsec/hour | 0.00043279 arcsec/hour | Swiss |
+
+At the interpolated Horizons station epoch, the signed speed residuals (engine minus Horizons) are -0.0000978521 / +0.0000277685 arcsec/hour for Swiss / AE in July, and -0.0000755448 / -0.0004326748 arcsec/hour in December. The result confirms a seasonal reversal: AE's rate curve is closer in July, whereas Swiss SWIEPH is closer in December. This is not consistent with a single constant time correction or a blanket claim that either engine is uniformly closer.
+
+The common-grid finite-difference roots are stable against the earlier dense-root experiment: AE changes by only hundredths/tenths of a second and Swiss by about 1.4 s in July / 0.05 s in December, consistent with differences in exact epoch grids and derivative implementation. The root offsets remain far above one minute for at least one engine/event pair, so the one-minute station-time goal is still **not demonstrated**. This experiment shares the AE time-dependent ECT transformation across all engines; it isolates their transformed apparent-vector curves but does not independently validate AE's ECT matrix as the exact Horizons date-ecliptic frame. Horizons vector tables permit UT; JPL documents that after 1962 its UT output is UTC for its system, while Swiss receives TT derived from the displayed UTC epochs. Future EOP/leap-second representation remains a sub-second caveat. API documentation: https://ssd-api.jpl.nasa.gov/doc/horizons.html and https://ssd.jpl.nasa.gov/horizons/manual.html.
+
+A transient CI failure during development was caused by the new Swiss sampling helper not setting `SWEPH_PATH`; this was corrected before the successful run. No production code or `main` changes.
