@@ -599,3 +599,19 @@ At the July and December AE station sample instants, tangent-plane position resi
 This is strong independent evidence: Swiss SWIEPH agrees with JPL Horizons to roughly 0.03 arcsec at these samples, whereas AE differs by roughly 14.5 arcsec. Moshier is also substantially closer to Horizons than AE, but is about 0.4 arcsec away. The same pattern holds with stellar aberration enabled and disabled. The remaining discrepancy is therefore very likely in the Astronomy Engine planetary-vector theory or its vector pipeline, not in the DE441-derived Swiss planetary file.
 
 Horizons was queried with `TIME_TYPE=UT` using the same UTC calendar labels; UT-vs-UTC and Earth-orientation offsets remain a sub-second limitation. The next experiment is to solve the station roots directly from dense Horizons vector samples, applying the same AE EQJ-to-ECT transform and numerical derivative. No production code or `main` branch was changed.
+
+
+## Dense JPL Horizons station-root cross-check — 2026-12-11
+
+A validation-only workflow now requests dense geocentric Neptune (physical center 899) ICRF state vectors from JPL Horizons around each candidate station. The vectors use `VEC_CORR=LT+S` (light-time plus stellar aberration), `REF_SYSTEM=ICRF`, `REF_PLANE=FRAME`, and `TIME_TYPE=UT`. Each sample is transformed with the same 1-second Astronomy Engine EQJ-to-ECT rotation grid, then differentiated using the same five-point central-difference longitude-rate method. Horizons documents LT+S as the astrometric state corrected for stellar aberration and permits UT for vector tables. <https://ssd-api.jpl.nasa.gov/doc/horizons.html>
+
+Successful workflow: https://github.com/jurinicco3-cp/oz/actions/runs/48702133998 (artifact `swisseph-neptune-station-comparison`).
+
+| Event | Horizons LT+S root (UTC) | Swiss matched-frame root (UTC) | AE root (UTC) | Horizons − Swiss | Horizons − AE |
+|---|---:|---:|---:|---:|---:|
+| 2027-07-09 | 22:49:28.915 | 22:47:45.363 | 22:49:58.352 | +103.552 s | -29.437 s |
+| 2027-12-15 | 09:35:22.085 | 09:36:38.506 | 09:42:40.690 | -76.421 s | -438.604 s |
+
+The Horizons root is estimated by linear interpolation of a five-point derivative sampled at approximately 10-second intervals (121 samples over a 20-minute window). Therefore the millisecond digits are numerical interpolation output, not a claim of millisecond ephemeris accuracy. The July root is closer to AE, while the December root is closer to Swiss; the independent root comparison does not support a single uniform correction or a blanket conclusion that one implementation is always closer. This is a significant qualification to the earlier same-instant vector comparison: excellent SWIEPH agreement in position at selected epochs does not by itself establish agreement in the time derivative or station instant.
+
+Horizons vector requests used UT, which the API documentation identifies as an allowed vector-table time type; future UT is represented as UTC in the Horizons system. The remaining time-scale/EOP distinction is sub-second, smaller than the observed 29–439 second root offsets, but should be made explicit in any final precision claim. The station-time goal of one minute is **not yet demonstrated for both events**. Further work should compare Horizons and Swiss/AE longitude-rate curves on a common dense time grid, verify frame-matrix time dependence and derivative conventions, and repeat at additional dates/planets. Validation branch only; no production code or `main` changes.
