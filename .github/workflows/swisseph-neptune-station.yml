@@ -26,7 +26,7 @@ jobs:
       - name: Install Swiss Ephemeris Python binding
         run: |
           python -m pip install --upgrade pip
-          python -m pip install pyswisseph==2.10.03
+          python -m pip install pyswisseph==2.10.3.2
 
       - name: Download official compressed planetary ephemeris
         run: |
