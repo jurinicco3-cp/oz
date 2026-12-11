@@ -1,0 +1,415 @@
+{
+  "status": "partial_convention_match",
+  "period": "2027 UTC",
+  "grid_hours": 3,
+  "limitations": [
+    "SPICE CN+S omits gravitational deflection",
+    "three-hour scan may miss paired crossings near stations; grid convergence pending",
+    "VOC uses all ten bodies and major aspects; no-aspect sign interval starts VOC at ingress; specification confirmation pending"
+  ],
+  "versions": {
+    "skyfield": "1.53",
+    "spiceypy": "6.0.3",
+    "pyerfa": "2.0.1.5",
+    "astropy": "7.1.0",
+    "scipy": "1.15.3"
+  },
+  "positions": {
+    "sun": {
+      "samples": 2969,
+      "max_lon_arcsec": 0.0000209388986149861,
+      "max_lat_arcsec": 3.4390443559313005e-7
+    },
+    "moon": {
+      "samples": 2969,
+      "max_lon_arcsec": 0.0005335453806765145,
+      "max_lat_arcsec": 0.00009563915739363438
+    },
+    "mercury": {
+      "samples": 2969,
+      "max_lon_arcsec": 0.2120936413120944,
+      "max_lat_arcsec": 0.3643238786069203
+    },
+    "venus": {
+      "samples": 2969,
+      "max_lon_arcsec": 0.0825048632805192,
+      "max_lat_arcsec": 0.1534225684896029
+    },
+    "mars barycenter": {
+      "samples": 2969,
+      "max_lon_arcsec": 0.015583343588332355,
+      "max_lat_arcsec": 0.0009987159739210938
+    },
+    "jupiter barycenter": {
+      "samples": 2969,
+      "max_lon_arcsec": 0.21173203585931333,
+      "max_lat_arcsec": 0.4221944972754521
+    },
+    "saturn barycenter": {
+      "samples": 2969,
+      "max_lon_arcsec": 0.09442510307735574,
+      "max_lat_arcsec": 0.18855574459717417
+    },
+    "uranus barycenter": {
+      "samples": 2969,
+      "max_lon_arcsec": 2.0448737847459597,
+      "max_lat_arcsec": 4.07056130964275
+    },
+    "neptune barycenter": {
+      "samples": 2969,
+      "max_lon_arcsec": 0.16798924184513453,
+      "max_lat_arcsec": 0.3357934364623283
+    },
+    "pluto barycenter": {
+      "samples": 2969,
+      "max_lon_arcsec": 0.05410883077274775,
+      "max_lat_arcsec": 0.10773739369440705
+    }
+  },
+  "ingresses": {
+    "sun": {
+      "candidate_count": 12,
+      "reference_count": 12,
+      "matched_count": 12,
+      "max_abs_seconds": 0.0004425644874572754
+    },
+    "moon": {
+      "candidate_count": 160,
+      "reference_count": 160,
+      "matched_count": 160,
+      "max_abs_seconds": 0.0010460615158081055
+    },
+    "mercury": {
+      "candidate_count": 18,
+      "reference_count": 18,
+      "matched_count": 18,
+      "max_abs_seconds": 0.508667528629303
+    },
+    "venus": {
+      "candidate_count": 15,
+      "reference_count": 15,
+      "matched_count": 15,
+      "max_abs_seconds": 1.1578693985939026
+    },
+    "mars barycenter": {
+      "candidate_count": 6,
+      "reference_count": 6,
+      "matched_count": 6,
+      "max_abs_seconds": 0.30311644077301025
+    },
+    "jupiter barycenter": {
+      "candidate_count": 1,
+      "reference_count": 1,
+      "matched_count": 1,
+      "max_abs_seconds": 1.5995487570762634
+    },
+    "saturn barycenter": {
+      "candidate_count": 0,
+      "reference_count": 0,
+      "matched_count": 0,
+      "max_abs_seconds": 0
+    },
+    "uranus barycenter": {
+      "candidate_count": 0,
+      "reference_count": 0,
+      "matched_count": 0,
+      "max_abs_seconds": 0
+    },
+    "neptune barycenter": {
+      "candidate_count": 0,
+      "reference_count": 0,
+      "matched_count": 0,
+      "max_abs_seconds": 0
+    },
+    "pluto barycenter": {
+      "candidate_count": 0,
+      "reference_count": 0,
+      "matched_count": 0,
+      "max_abs_seconds": 0
+    }
+  },
+  "aspects": {
+    "sun / moon": {
+      "candidate_count": 98,
+      "reference_count": 98,
+      "matched_count": 98,
+      "max_abs_seconds": 0.0010460615158081055
+    },
+    "sun / mercury": {
+      "candidate_count": 7,
+      "reference_count": 7,
+      "matched_count": 7,
+      "max_abs_seconds": 0.00004023313522338867
+    },
+    "sun / venus": {
+      "candidate_count": 1,
+      "reference_count": 1,
+      "matched_count": 1,
+      "max_abs_seconds": 0
+    },
+    "sun / mars barycenter": {
+      "candidate_count": 4,
+      "reference_count": 4,
+      "matched_count": 4,
+      "max_abs_seconds": 0.22594928741455078
+    },
+    "sun / jupiter barycenter": {
+      "candidate_count": 7,
+      "reference_count": 7,
+      "matched_count": 7,
+      "max_abs_seconds": 0.16081184148788452
+    },
+    "sun / saturn barycenter": {
+      "candidate_count": 7,
+      "reference_count": 7,
+      "matched_count": 7,
+      "max_abs_seconds": 0.15996694564819336
+    },
+    "sun / uranus barycenter": {
+      "candidate_count": 8,
+      "reference_count": 8,
+      "matched_count": 8,
+      "max_abs_seconds": 0.1609325408935547
+    },
+    "sun / neptune barycenter": {
+      "candidate_count": 8,
+      "reference_count": 8,
+      "matched_count": 8,
+      "max_abs_seconds": 0.1608923077583313
+    },
+    "sun / pluto barycenter": {
+      "candidate_count": 8,
+      "reference_count": 8,
+      "matched_count": 8,
+      "max_abs_seconds": 0.1583576202392578
+    },
+    "moon / mercury": {
+      "candidate_count": 98,
+      "reference_count": 98,
+      "matched_count": 98,
+      "max_abs_seconds": 0.16032904386520386
+    },
+    "moon / venus": {
+      "candidate_count": 97,
+      "reference_count": 97,
+      "matched_count": 97,
+      "max_abs_seconds": 0.16069114208221436
+    },
+    "moon / mars barycenter": {
+      "candidate_count": 104,
+      "reference_count": 104,
+      "matched_count": 104,
+      "max_abs_seconds": 0.03150254487991333
+    },
+    "moon / jupiter barycenter": {
+      "candidate_count": 107,
+      "reference_count": 107,
+      "matched_count": 107,
+      "max_abs_seconds": 0.21327584981918335
+    },
+    "moon / saturn barycenter": {
+      "candidate_count": 107,
+      "reference_count": 107,
+      "matched_count": 107,
+      "max_abs_seconds": 0.15155822038650513
+    },
+    "moon / uranus barycenter": {
+      "candidate_count": 106,
+      "reference_count": 106,
+      "matched_count": 106,
+      "max_abs_seconds": 0.7860347628593445
+    },
+    "moon / neptune barycenter": {
+      "candidate_count": 107,
+      "reference_count": 107,
+      "matched_count": 107,
+      "max_abs_seconds": 0.29462724924087524
+    },
+    "moon / pluto barycenter": {
+      "candidate_count": 107,
+      "reference_count": 107,
+      "matched_count": 107,
+      "max_abs_seconds": 0.10174959897994995
+    },
+    "mercury / venus": {
+      "candidate_count": 5,
+      "reference_count": 5,
+      "matched_count": 5,
+      "max_abs_seconds": 0.5184441804885864
+    },
+    "mercury / mars barycenter": {
+      "candidate_count": 6,
+      "reference_count": 6,
+      "matched_count": 6,
+      "max_abs_seconds": 0.6050258874893188
+    },
+    "mercury / jupiter barycenter": {
+      "candidate_count": 7,
+      "reference_count": 7,
+      "matched_count": 7,
+      "max_abs_seconds": 0.7783502340316772
+    },
+    "mercury / saturn barycenter": {
+      "candidate_count": 10,
+      "reference_count": 10,
+      "matched_count": 10,
+      "max_abs_seconds": 0.6198719143867493
+    },
+    "mercury / uranus barycenter": {
+      "candidate_count": 10,
+      "reference_count": 10,
+      "matched_count": 10,
+      "max_abs_seconds": 0.5277380347251892
+    },
+    "mercury / neptune barycenter": {
+      "candidate_count": 8,
+      "reference_count": 8,
+      "matched_count": 8,
+      "max_abs_seconds": 0.44513940811157227
+    },
+    "mercury / pluto barycenter": {
+      "candidate_count": 10,
+      "reference_count": 10,
+      "matched_count": 10,
+      "max_abs_seconds": 1.3589546084403992
+    },
+    "venus / mars barycenter": {
+      "candidate_count": 7,
+      "reference_count": 7,
+      "matched_count": 7,
+      "max_abs_seconds": 3.30800861120224
+    },
+    "venus / jupiter barycenter": {
+      "candidate_count": 10,
+      "reference_count": 10,
+      "matched_count": 10,
+      "max_abs_seconds": 1.2042984366416931
+    },
+    "venus / saturn barycenter": {
+      "candidate_count": 10,
+      "reference_count": 10,
+      "matched_count": 10,
+      "max_abs_seconds": 1.3195261359214783
+    },
+    "venus / uranus barycenter": {
+      "candidate_count": 10,
+      "reference_count": 10,
+      "matched_count": 10,
+      "max_abs_seconds": 1.2779653072357178
+    },
+    "venus / neptune barycenter": {
+      "candidate_count": 11,
+      "reference_count": 11,
+      "matched_count": 11,
+      "max_abs_seconds": 1.1044800281524658
+    },
+    "venus / pluto barycenter": {
+      "candidate_count": 10,
+      "reference_count": 10,
+      "matched_count": 10,
+      "max_abs_seconds": 1.1065319180488586
+    },
+    "mars barycenter / jupiter barycenter": {
+      "candidate_count": 3,
+      "reference_count": 3,
+      "matched_count": 3,
+      "max_abs_seconds": 1.5855073928833008
+    },
+    "mars barycenter / saturn barycenter": {
+      "candidate_count": 3,
+      "reference_count": 3,
+      "matched_count": 3,
+      "max_abs_seconds": 0.3172382712364197
+    },
+    "mars barycenter / uranus barycenter": {
+      "candidate_count": 4,
+      "reference_count": 4,
+      "matched_count": 4,
+      "max_abs_seconds": 16.824008524417877
+    },
+    "mars barycenter / neptune barycenter": {
+      "candidate_count": 3,
+      "reference_count": 3,
+      "matched_count": 3,
+      "max_abs_seconds": 0.23327171802520752
+    },
+    "mars barycenter / pluto barycenter": {
+      "candidate_count": 3,
+      "reference_count": 3,
+      "matched_count": 3,
+      "max_abs_seconds": 0.12556761503219604
+    },
+    "jupiter barycenter / saturn barycenter": {
+      "candidate_count": 2,
+      "reference_count": 2,
+      "matched_count": 2,
+      "max_abs_seconds": 12.656700611114502
+    },
+    "jupiter barycenter / uranus barycenter": {
+      "candidate_count": 1,
+      "reference_count": 1,
+      "matched_count": 1,
+      "max_abs_seconds": 5.153703689575195
+    },
+    "jupiter barycenter / neptune barycenter": {
+      "candidate_count": 0,
+      "reference_count": 0,
+      "matched_count": 0,
+      "max_abs_seconds": 0
+    },
+    "jupiter barycenter / pluto barycenter": {
+      "candidate_count": 0,
+      "reference_count": 0,
+      "matched_count": 0,
+      "max_abs_seconds": 0
+    },
+    "saturn barycenter / uranus barycenter": {
+      "candidate_count": 0,
+      "reference_count": 0,
+      "matched_count": 0,
+      "max_abs_seconds": 0
+    },
+    "saturn barycenter / neptune barycenter": {
+      "candidate_count": 0,
+      "reference_count": 0,
+      "matched_count": 0,
+      "max_abs_seconds": 0
+    },
+    "saturn barycenter / pluto barycenter": {
+      "candidate_count": 0,
+      "reference_count": 0,
+      "matched_count": 0,
+      "max_abs_seconds": 0
+    },
+    "uranus barycenter / neptune barycenter": {
+      "candidate_count": 2,
+      "reference_count": 2,
+      "matched_count": 2,
+      "max_abs_seconds": 25.13870894908905
+    },
+    "uranus barycenter / pluto barycenter": {
+      "candidate_count": 1,
+      "reference_count": 1,
+      "matched_count": 1,
+      "max_abs_seconds": 7.624903321266174
+    },
+    "neptune barycenter / pluto barycenter": {
+      "candidate_count": 2,
+      "reference_count": 2,
+      "matched_count": 2,
+      "max_abs_seconds": 2.3559316992759705
+    }
+  },
+  "voc_start": {
+    "candidate_count": 161,
+    "reference_count": 161,
+    "matched_count": 161,
+    "max_abs_seconds": 0.11289417743682861
+  },
+  "voc_end": {
+    "candidate_count": 160,
+    "reference_count": 160,
+    "matched_count": 160,
+    "max_abs_seconds": 0.0010460615158081055
+  }
+}
