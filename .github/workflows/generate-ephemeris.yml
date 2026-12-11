@@ -1,0 +1,31 @@
+name: Generate candidate ephemeris
+on:
+  push:
+    branches: [validation/precomputed-skyfield]
+    paths: ['scripts/generate_ephemeris.py', '.github/workflows/generate-ephemeris.yml']
+  workflow_dispatch:
+    inputs:
+      year:
+        description: UTC year
+        default: '2027'
+        required: true
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install skyfield==1.53 numpy==2.2.6 scipy==1.15.3 jplephem==2.23 sgp4==2.24
+      - run: curl --fail --location --retry 3 -o de440s.bsp https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de440s.bsp
+      - run: python scripts/generate_ephemeris.py --year "$YEAR" --kernel de440s.bsp --output candidate
+        env:
+          YEAR: ${{ inputs.year || '2027' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-ephemeris
+          path: candidate/
