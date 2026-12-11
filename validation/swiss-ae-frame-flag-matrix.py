@@ -72,9 +72,14 @@ def matrix_at(rows,t):
     return [[rows[lo]["matrix"][i][j]*(1-f)+rows[hi]["matrix"][i][j]*f
              for j in range(3)] for i in range(3)]
 
-def longitude(rows,dt,extra):
+def longitude(rows,dt,extra,engine="SWIEPH"):
     t=dt.timestamp()
-    v=swiss_vector(dt,extra)
+    if engine == "AE_ABERRATION_ON":
+        v=interpolate(rows,t,"ae_vector_eqj")
+    elif engine == "AE_ABERRATION_OFF":
+        v=interpolate(rows,t,"ae_vector_eqj_no_aberration")
+    else:
+        v=swiss_vector(dt,extra)
     m=matrix_at(rows,t)
     q=[sum(m[j][i]*v[j] for j in range(3)) for i in range(3)]
     return math.atan2(q[1],q[0])
@@ -82,24 +87,24 @@ def longitude(rows,dt,extra):
 def delta(a,b):
     return math.atan2(math.sin(a-b),math.cos(a-b))
 
-def speed(rows,dt,extra,minutes):
+def speed(rows,dt,extra,minutes,engine="SWIEPH"):
     h=timedelta(minutes=minutes)
-    c=longitude(rows,dt,extra)
-    v=[delta(longitude(rows,dt+k*h,extra),c) for k in (-2,-1,1,2)]
+    c=longitude(rows,dt,extra,engine)
+    v=[delta(longitude(rows,dt+k*h,extra,engine),c) for k in (-2,-1,1,2)]
     return (v[0]-8*v[1]+8*v[2]-v[3])/(12*(minutes/1440))
 
-def solve(rows,center,extra,minutes):
+def solve(rows,center,extra,minutes,engine="SWIEPH"):
     lo,hi=center-timedelta(hours=12),center+timedelta(hours=12)
     step=timedelta(minutes=5)
-    left=lo; fl=speed(rows,left,extra,minutes); bracket=None
+    left=lo; fl=speed(rows,left,extra,minutes,engine); bracket=None
     while left<hi:
-        right=min(left+step,hi); fr=speed(rows,right,extra,minutes)
+        right=min(left+step,hi); fr=speed(rows,right,extra,minutes,engine)
         if fl*fr<=0: bracket=(left,right); break
         left,fl=right,fr
     if bracket is None: return None
-    lo,hi=bracket; flo=speed(rows,lo,extra,minutes)
+    lo,hi=bracket; flo=speed(rows,lo,extra,minutes,engine)
     while (hi-lo).total_seconds()>0.01:
-        mid=lo+(hi-lo)/2; fm=speed(rows,mid,extra,minutes)
+        mid=lo+(hi-lo)/2; fm=speed(rows,mid,extra,minutes,engine)
         if flo*fm<=0: hi=mid
         else: lo,flo=mid,fm
     root=lo+(hi-lo)/2
@@ -110,13 +115,21 @@ out={
  "base_flags":"FLG_SWIEPH | FLG_EQUATORIAL | FLG_J2000 | FLG_NOGDEFL",
  "transform":"Same AE Rotation_EQJ_ECT one-second grid for every Swiss variant; matrix interpolation is linear.",
  "time_scale":"UTC converted to TT with swe.utc_to_jd(...)[0].",
- "derivative_steps_minutes":STEPS,"events":[]
+ "derivative_steps_minutes":STEPS,"ae_aberration_control": "AE GeoVector(..., true) and GeoVector(..., false) are both evaluated on the same one-second time grid; both are transformed with the same AE EQJ-to-ECT matrix and five-point derivative. Light-time remains enabled in both AE branches.", "events":[]
 }
 for name,rows in groups.items():
     rows.sort(key=lambda r:r["utc"])
     for row in rows: row["_ts"]=ts(row["utc"])
     center=parse_utc(EVENT_CENTERS[name])
-    ev={"name":name,"roots":[]}
+    ev={"name":name,"roots":[],"astronomy_engine_controls":[]}
+    for engine in ("AE_ABERRATION_ON","AE_ABERRATION_OFF"):
+        rows_out=[]
+        for minutes in STEPS:
+            root=solve(rows,center,0,minutes,engine)
+            rows_out.append({"step_minutes":minutes,
+                "root_utc":root.isoformat(timespec="milliseconds") if root else None,
+                "offset_from_AE_aberration_on_root_seconds":(root-center).total_seconds() if root else None})
+        ev["astronomy_engine_controls"].append({"variant":engine,"by_step":rows_out})
     for label,extra in VARIANTS:
         steps=[]
         for minutes in STEPS:
