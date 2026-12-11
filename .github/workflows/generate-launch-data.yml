@@ -2,7 +2,7 @@ name: Launch ephemeris candidates
 on:
   push:
     branches: [validation/precomputed-skyfield]
-    paths: ['.github/workflows/generate-launch-data.yml', 'scripts/check_launch_data.py']
+    paths: ['.github/workflows/generate-launch-data.yml', 'scripts/check_launch_data.py', 'scripts/generate_ephemeris.py']
   workflow_dispatch:
 permissions:
   contents: read
