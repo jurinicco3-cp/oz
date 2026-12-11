@@ -1,4 +1,5 @@
 name: Swiss Ephemeris Neptune station comparison
+# Rerun after correcting per-day to per-hour velocity conversion in EQJ diagnostic.
 # Validation workflow includes EQJ vector position and matched-velocity diagnostics.
 
 on:
