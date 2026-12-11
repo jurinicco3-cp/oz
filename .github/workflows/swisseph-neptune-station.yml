@@ -53,5 +53,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: swisseph-neptune-station-comparison
-          path: validation-results/neptune-station.json
+          path: validation-results/*.json
           if-no-files-found: error
