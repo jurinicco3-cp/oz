@@ -32,7 +32,7 @@ for ev in ae["events"]:
    h=float(n)/1440
    sm2=wrap(swiss_lon(j-2*h),swlon); sm1=wrap(swiss_lon(j-h),swlon)
    sp1=wrap(swiss_lon(j+h),swlon); sp2=wrap(swiss_lon(j+2*h),swlon)
-   sw_fd=(sm2-8*sm1+8*sp1-sp2)/(12*(h/24))*150
+   sw_fd=(sm2-8*sm1+8*sp1-sp2)/(12*h)*150
    row["speed_arcsec_per_hour"][n]={"AE_five_point":ae_speed,"SWIEPH_five_point":sw_fd,"AE_minus_SWIEPH_five_point":ae_speed-sw_fd,"SWIEPH_analytic":swiss_speed(j),"SWIEPH_five_point_minus_analytic":sw_fd-swiss_speed(j)}
   rows.append(row)
  out["events"].append({"name":ev["name"],"ae_root_utc":ev["ae_root_utc"],"samples":rows})
