@@ -42,3 +42,4 @@
 注: 既存実装の正確なコミット日時・変更単位を完全には再構成していないため、上記は機能の概要であり、網羅的なコミット履歴ではない。正確な変更日時・差分はGitのコミット履歴を参照する。
 
 - 2026-12-08: 高精度Horizons quantity 45/46の位置・速度整合性を追加監査。2027-12-15の151行について、quantity 45位置の30分差分とquantity 46速度に約0.01481秒角/時の系統差を確認。年周光行差の時間変化と整合する診断結果だが、公式マニュアルの説明との不一致は未解決。quantity 47はquantity 46と整合。quantity 31の最小表示値は08:51–09:21 UTCで平坦。製品コード変更なし。
+- 2026-12-11: Added validation-only `swiss-ae-frame-flag-matrix.py` and wired it into the Neptune Actions workflow. Swiss EQJ apparent vectors are transformed through the same AE EQJ-to-ECT matrix grid and differentiated with the same five-point stencil across flag variants. Initial CI run reproduced baseline residuals (-132.98 s July, -362.18 s December); enabling gravitational deflection shifted roots by only about +2.4 s / -2.5 s. No-aberration and true-geometric roots fell outside the initial +/-3 h search, so the search was widened to +/-12 h; follow-up result remains unverified. Validation-only; no production/main changes.
