@@ -99,9 +99,14 @@ def main() -> None:
     swe.set_ephe_path(str(EPHE_DIR))
     # Trigger a SWIEPH calculation first, then inspect the actual file used.
     probe_dt = EVENTS[0]["center_utc"]
-    _probe = state(probe_dt, swe.FLG_SWIEPH)
+    _probe_speed, _probe_lon, probe_flags = state(probe_dt, swe.FLG_SWIEPH)
     file_path, file_start, file_end, denum = swe.get_current_file_data(0)
 
+    if (probe_flags & 0x7) != swe.FLG_SWIEPH:
+        raise RuntimeError(
+            f"SWIEPH request did not use compressed Swiss ephemeris data; "
+            f"returned flags={probe_flags}"
+        )
     if Path(file_path).name != PLANET_FILE.name:
         raise RuntimeError(f"Unexpected planetary ephemeris file: {file_path}")
     # The Python binding's get_current_file_data() may report its legacy
@@ -130,6 +135,10 @@ def main() -> None:
 
     for event in EVENTS:
         swieph = find_station(event["center_utc"], swe.FLG_SWIEPH)
+        if (swieph["returned_flags"] & 0x7) != swe.FLG_SWIEPH:
+            raise RuntimeError(
+                f"SWIEPH fell back during station solve: {swieph['returned_flags']}"
+            )
         moshier = find_station(event["center_utc"], swe.FLG_MOSEPH)
         root_s = datetime.fromisoformat(swieph["root_utc"].replace("Z", "+00:00"))
         moshier_s = datetime.fromisoformat(moshier["root_utc"].replace("Z", "+00:00"))
