@@ -581,3 +581,21 @@ Next: use JPL Horizons as an independent reference, with target Neptune, geocent
 ## JPL Horizons independent reference — pending
 
 Added `validation/horizons-neptune-vector-reference.py` and wired it into the validation workflow. It requests geocentric Neptune state vectors from JPL Horizons (`COMMAND=899`, `CENTER=500@399`) in the ICRF frame (`REF_PLANE=FRAME`, `REF_SYSTEM=ICRF`), with `LT+S` for aberration-on comparisons and `LT` for aberration-off comparisons. The first CI attempt found a Horizons API input issue: TLIST calendar entries must be individually quote-wrapped, rather than wrapped as one newline-separated quoted string. The script has been corrected to quote each time separately. The corrected GitHub Actions run is still in progress; no independent Horizons result is claimed until its artifact is available and inspected.
+
+
+## Independent JPL Horizons vector check — 2026-12-11
+
+The corrected Horizons API request completed successfully in [GitHub Actions run 48701744789](https://github.com/jurinicco3-cp/oz/actions/runs/48701744789). The request used Neptune center (ID 899), Earth geocenter (500@399), ICRF frame (`REF_PLANE=FRAME`, `REF_SYSTEM=ICRF`), AU/AU-day state vectors, and separate `LT+S` and `LT` correction branches. The official API documentation defines `LT+S` as light-time corrected vectors with stellar aberration and `LT` as light-time corrected vectors without the stellar-aberration correction. <Cite ref="turn514963search0"/>
+
+At the July and December AE station sample instants, tangent-plane position residuals against Horizons were:
+
+| Event / correction | AE | Swiss SWIEPH DE441-derived | Swiss Moshier |
+|---|---:|---:|---:|
+| July, LT+S | 14.5600 arcsec | 0.0287 arcsec | 0.4361 arcsec |
+| December, LT+S | 14.3600 arcsec | 0.0281 arcsec | 0.4199 arcsec |
+| July, LT | 14.5858 arcsec | 0.0287 arcsec | 0.4321 arcsec |
+| December, LT | 14.3413 arcsec | 0.0281 arcsec | 0.4150 arcsec |
+
+This is strong independent evidence: Swiss SWIEPH agrees with JPL Horizons to roughly 0.03 arcsec at these samples, whereas AE differs by roughly 14.5 arcsec. Moshier is also substantially closer to Horizons than AE, but is about 0.4 arcsec away. The same pattern holds with stellar aberration enabled and disabled. The remaining discrepancy is therefore very likely in the Astronomy Engine planetary-vector theory or its vector pipeline, not in the DE441-derived Swiss planetary file.
+
+Horizons was queried with `TIME_TYPE=UT` using the same UTC calendar labels; UT-vs-UTC and Earth-orientation offsets remain a sub-second limitation. The next experiment is to solve the station roots directly from dense Horizons vector samples, applying the same AE EQJ-to-ECT transform and numerical derivative. No production code or `main` branch was changed.
