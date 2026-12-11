@@ -44,5 +44,6 @@ assert.equal(Date.parse(s.blocks[0].startTime),a);assert.equal(Date.parse(s.bloc
  assert.equal(Object.keys(x.fortuneData.signAdvice).length,12);
  assert.equal(x.fortuneData.events.length,x.events.filter(e=>e.type==="aspect").length);
  }
+ console.log("DAILY_POINT_REVIEW "+JSON.stringify({day,points:s.dailyPoints}));
  console.log(day,s.blocks.length,"blocks",s.events.length,"events, 12 daily points: passed");
 }
