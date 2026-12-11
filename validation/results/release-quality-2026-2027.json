@@ -1,0 +1,81 @@
+{
+  "run_id": 48733917294,
+  "commit": "a5241dfe6d64d8445509816ae71cb35a8f6b27c7",
+  "status": "success",
+  "years": {
+    "2026": {
+      "job": 149809576726,
+      "artifact": 16496490203,
+      "zip_sha256": "62111a7fe994c4a05326208202202d879122eb885651ee4fdc5a4e295af51b92",
+      "counts": [
+        209,
+        1119,
+        18,
+        160,
+        160
+      ],
+      "max_seconds": [
+        7.756345,
+        19.48193,
+        2.147063,
+        0.261274,
+        0.001046
+      ],
+      "position_max_arcsec": [
+        1.3425758175344527,
+        2.68196042795934
+      ],
+      "interpolation_max_arcsec": [
+        0.39790742487184616,
+        0.2801570461667069
+      ]
+    },
+    "2027": {
+      "job": 149809576367,
+      "artifact": 16495497641,
+      "zip_sha256": "fc22a8f73b487a373a0dad51452f2e44260e4b55584f7787da6ecb763c2e0788",
+      "counts": [
+        212,
+        1119,
+        17,
+        161,
+        160
+      ],
+      "max_seconds": [
+        1.599549,
+        25.138709,
+        2.152316,
+        0.112934,
+        0.001046
+      ],
+      "position_max_arcsec": [
+        2.0448737847459597,
+        4.07056130964275
+      ],
+      "interpolation_max_arcsec": [
+        0.3668831107461301,
+        0.2625396929328616
+      ]
+    }
+  },
+  "event_order": [
+    "ingress",
+    "aspect",
+    "station",
+    "voc_start",
+    "voc_end"
+  ],
+  "position_order": [
+    "longitude",
+    "latitude"
+  ],
+  "limitations": [
+    "SPICE CN+S omits gravitational deflection; shared DE440s kernel",
+    "position reference sampled at 3h; interpolation checked at quarter hours against Skyfield",
+    "station reference local roots; 2026 fine-grid completeness not independently audited",
+    "VOC synthetic exact equality not numerical simultaneity proof",
+    "rate interpolation unvalidated"
+  ],
+  "production_voc_synthetic": "passed",
+  "release_status": "integration approved for tested scope; deployment pending"
+}
