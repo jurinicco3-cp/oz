@@ -10,7 +10,7 @@ const events=[
 const rows=[];
 for(const ev of events){
  const c=Date.parse(ev.center);
- for(let sec=-11000;sec<=11000;sec+=1){
+ for(let sec=-22000;sec<=22000;sec+=1){
   const date=new Date(c+sec*1000),time=A.MakeTime(date);
   const rot=A.Rotation_EQJ_ECT(time);
   const v=A.GeoVector(A.Body.Neptune,date,true);
