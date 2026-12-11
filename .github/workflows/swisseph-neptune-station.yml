@@ -52,6 +52,7 @@ jobs:
           python validation/compare-station-roots.py | tee validation-results/station-root-comparison.json
           node validation/astronomy-engine-root-neighborhood.js | tee validation-results/astronomy-engine-root-neighborhood.json
           python validation/compare-root-neighborhood.py | tee validation-results/root-neighborhood-comparison.json
+          python validation/swiss-convention-flag-matrix.py | tee validation-results/swiss-convention-flag-matrix.json
 
       - name: Upload comparison result
         uses: actions/upload-artifact@v4
