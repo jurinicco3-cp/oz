@@ -1,0 +1,33 @@
+{
+  "year": 2027,
+  "run_id": 48726331323,
+  "artifact_id": 16491884189,
+  "status": "passed",
+  "total": 1669,
+  "tolerance_seconds": 60,
+  "ingress": {
+    "count": 212,
+    "max_seconds": 1.599549
+  },
+  "aspect": {
+    "count": 1119,
+    "max_seconds": 25.138709
+  },
+  "station": {
+    "count": 17,
+    "max_seconds": 2.152316
+  },
+  "voc_start": {
+    "count": 161,
+    "max_seconds": 0.112934
+  },
+  "voc_end": {
+    "count": 160,
+    "max_seconds": 0.001046
+  },
+  "limitations": [
+    "SPICE CN+S omits gravitational deflection; partial convention match",
+    "2027 only; station reference uses candidate-neighborhood search",
+    "VOC endpoint comparison and serialized provenance checks, not independent proof of all edge cases"
+  ]
+}
