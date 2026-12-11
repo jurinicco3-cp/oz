@@ -1,4 +1,4 @@
-import {buildDailyPoints} from "./daily-point.js";
+import {buildTimetableBlock} from "./timetable-fortune.js";
 import {annotateEvents,aspectWindows,signRelevance} from "./event-priority.js";
 import {buildFortuneData} from "./fortune-engine.js";
 import {buildTimeBlocks} from "./time-block-builder.js";
@@ -38,5 +38,5 @@ export async function buildJsonSchedule(store,start,end,configs){
   const records=local.filter(e=>e.type==="aspect").map(e=>({planetA:e.bodies[0],planetB:e.bodies[1],aspectType:configs.aspects.aspects.find(x=>x.angle===e.angle).id,exactTime:e.utc,orb:0}));
   return {...block,positions:p,aspects,events:local,activeInfluences:windows.filter(w=>ms(w.startTime)<=t&&t<ms(w.endTime)).map(w=>({...w,signRelevance:signRelevance(w.bodies,p,configs.scoringRules)})),retrograde:Object.fromEntries(Object.keys(p.planets).slice(2).map(n=>[n,store.retrograde(n,t)])),vocActive:voc.some(v=>ms(v.start_utc)<=t&&t<ms(v.end_utc)),fortuneData:buildFortuneData(aspects,p,configs,records)};
  })};
- return {...schedule,dailyPoints:buildDailyPoints(schedule,configs)};
+ return {...schedule,blocks:schedule.blocks.map(block=>({...block,timetable:buildTimetableBlock(block,configs)}))};
 }
