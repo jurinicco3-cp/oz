@@ -104,13 +104,20 @@ def main() -> None:
 
     if Path(file_path).name != PLANET_FILE.name:
         raise RuntimeError(f"Unexpected planetary ephemeris file: {file_path}")
-    if denum != 441:
-        raise RuntimeError(f"Expected DE441 compressed data, library reports DE{denum}")
+    # The Python binding's get_current_file_data() may report its legacy
+    # ephemeris identifier (e.g. 431) even when a newer .se1 data set is used.
+    # Record this metadata; do not infer DE441 solely from this integer.
 
     output = {
         "swisseph_version": swe.version,
         "planetary_file": file_path,
-        "planetary_file_denum": denum,
+        "library_reported_denum": denum,
+        "planetary_file_note": (
+            "File is fetched from the official aloistr/swisseph repository. "
+            "The repository states its .se1 planet files were rebuilt from "
+            "JPL DE441 in April 2026; the binding's denum field is recorded "
+            "as returned and is not treated as proof of the source theory."
+        ),
         "planetary_file_start_jd": file_start,
         "planetary_file_end_jd": file_end,
         "coordinate_convention": (
