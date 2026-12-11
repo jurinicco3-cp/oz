@@ -1,0 +1,487 @@
+{
+  "status": "independent_implementation_partial_convention_match",
+  "limitations": [
+    "CN+S omits gravitational deflection",
+    "ERFA IAU2006/2000A may differ from Skyfield precession/nutation",
+    "candidate-neighborhood search does not prove event completeness"
+  ],
+  "versions": {
+    "spiceypy": "6.0.3",
+    "pyerfa": "2.0.1.5",
+    "astropy": "7.1.0",
+    "scipy": "1.15.3"
+  },
+  "count": 52,
+  "within_60": 52,
+  "max_abs_seconds": 2.228968720612299,
+  "events": [
+    {
+      "target": "mercury",
+      "utc": "2026-02-26T06:48:09.925Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2026-02-26T06:48:09.908",
+      "skyfield_minus_spice_seconds": 0.01703836332633285,
+      "step_sensitivity_seconds_spice": 0.0000798098791024041
+    },
+    {
+      "target": "mercury",
+      "utc": "2026-03-20T19:32:50.185Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2026-03-20T19:32:50.114",
+      "skyfield_minus_spice_seconds": 0.07086642132129259,
+      "step_sensitivity_seconds_spice": 0.0000072699650063689635
+    },
+    {
+      "target": "mercury",
+      "utc": "2026-06-29T17:35:55.164Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2026-06-29T17:35:55.116",
+      "skyfield_minus_spice_seconds": 0.04838885460339043,
+      "step_sensitivity_seconds_spice": 0.00004999077751357989
+    },
+    {
+      "target": "mercury",
+      "utc": "2026-07-23T22:57:51.451Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2026-07-23T22:57:51.400",
+      "skyfield_minus_spice_seconds": 0.05126934878391311,
+      "step_sensitivity_seconds_spice": 0.0000609505890544537
+    },
+    {
+      "target": "mercury",
+      "utc": "2026-10-24T07:12:42.398Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2026-10-24T07:12:42.352",
+      "skyfield_minus_spice_seconds": 0.04618833283575185,
+      "step_sensitivity_seconds_spice": 0.00007684843558974073
+    },
+    {
+      "target": "mercury",
+      "utc": "2026-11-13T15:53:52.369Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2026-11-13T15:53:52.328",
+      "skyfield_minus_spice_seconds": 0.04064486737739959,
+      "step_sensitivity_seconds_spice": 0.00007363784782882685
+    },
+    {
+      "target": "mercury",
+      "utc": "2027-02-09T17:36:05.023Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2027-02-09T17:36:05.043",
+      "skyfield_minus_spice_seconds": -0.020420964578930362,
+      "step_sensitivity_seconds_spice": 0.000027324875439942243
+    },
+    {
+      "target": "mercury",
+      "utc": "2027-03-03T12:32:01.251Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2027-03-03T12:32:01.189",
+      "skyfield_minus_spice_seconds": 0.06207619266354594,
+      "step_sensitivity_seconds_spice": 0.00005900814486125362
+    },
+    {
+      "target": "mercury",
+      "utc": "2027-06-10T18:15:13.948Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2027-06-10T18:15:13.911",
+      "skyfield_minus_spice_seconds": 0.036510476703918084,
+      "step_sensitivity_seconds_spice": 0.000168926095069434
+    },
+    {
+      "target": "mercury",
+      "utc": "2027-07-04T19:39:22.422Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2027-07-04T19:39:22.344",
+      "skyfield_minus_spice_seconds": 0.07793496375911997,
+      "step_sensitivity_seconds_spice": 0.000029944142837874907
+    },
+    {
+      "target": "mercury",
+      "utc": "2027-10-07T14:37:03.918Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2027-10-07T14:37:03.862",
+      "skyfield_minus_spice_seconds": 0.05621978009746747,
+      "step_sensitivity_seconds_spice": 0.00008270844510606506
+    },
+    {
+      "target": "mercury",
+      "utc": "2027-10-28T14:10:37.809Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2027-10-28T14:10:37.778",
+      "skyfield_minus_spice_seconds": 0.030631486262444076,
+      "step_sensitivity_seconds_spice": 0.000026957049876851157
+    },
+    {
+      "target": "mercury",
+      "utc": "2028-01-24T11:02:25.941Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2028-01-24T11:02:25.845",
+      "skyfield_minus_spice_seconds": 0.09578726671663478,
+      "step_sensitivity_seconds_spice": 0.000022539125703544276
+    },
+    {
+      "target": "mercury",
+      "utc": "2028-02-14T12:37:47.785Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2028-02-14T12:37:47.676",
+      "skyfield_minus_spice_seconds": 0.10886778929304354,
+      "step_sensitivity_seconds_spice": 0.00003438542588816504
+    },
+    {
+      "target": "mercury",
+      "utc": "2028-05-21T08:42:59.436Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2028-05-21T08:42:59.374",
+      "skyfield_minus_spice_seconds": 0.062221036654365305,
+      "step_sensitivity_seconds_spice": 0.0001285326990915995
+    },
+    {
+      "target": "mercury",
+      "utc": "2028-06-14T06:05:58.965Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2028-06-14T06:05:58.886",
+      "skyfield_minus_spice_seconds": 0.07878295659524691,
+      "step_sensitivity_seconds_spice": 0.00004300213248283245
+    },
+    {
+      "target": "mercury",
+      "utc": "2028-09-19T16:33:48.612Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2028-09-19T16:33:48.625",
+      "skyfield_minus_spice_seconds": -0.012816206105640928,
+      "step_sensitivity_seconds_spice": 0.00011406066319933254
+    },
+    {
+      "target": "mercury",
+      "utc": "2028-10-11T10:27:30.880Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2028-10-11T10:27:30.826",
+      "skyfield_minus_spice_seconds": 0.053574134694610205,
+      "step_sensitivity_seconds_spice": 0.00007384647473337589
+    },
+    {
+      "target": "venus",
+      "utc": "2026-10-03T07:15:54.658Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2026-10-03T07:15:54.598",
+      "skyfield_minus_spice_seconds": 0.06003095288953822,
+      "step_sensitivity_seconds_spice": 0.000517053236564629
+    },
+    {
+      "target": "venus",
+      "utc": "2026-11-14T00:27:27.631Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2026-11-14T00:27:27.525",
+      "skyfield_minus_spice_seconds": 0.10551380150012236,
+      "step_sensitivity_seconds_spice": 0.0005081201935897997
+    },
+    {
+      "target": "venus",
+      "utc": "2028-05-10T23:02:46.521Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2028-05-10T23:02:46.528",
+      "skyfield_minus_spice_seconds": -0.007221696789152058,
+      "step_sensitivity_seconds_spice": 0.000022983902216528344
+    },
+    {
+      "target": "venus",
+      "utc": "2028-06-22T22:12:39.775Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2028-06-22T22:12:39.652",
+      "skyfield_minus_spice_seconds": 0.12267522281209034,
+      "step_sensitivity_seconds_spice": 0.000009162028346454176
+    },
+    {
+      "target": "mars barycenter",
+      "utc": "2027-01-10T12:59:11.244Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2027-01-10T12:59:11.204",
+      "skyfield_minus_spice_seconds": 0.040450764386333375,
+      "step_sensitivity_seconds_spice": 0.0004565670034344427
+    },
+    {
+      "target": "mars barycenter",
+      "utc": "2027-04-01T14:08:16.521Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2027-04-01T14:08:16.496",
+      "skyfield_minus_spice_seconds": 0.02474049758253126,
+      "step_sensitivity_seconds_spice": 0.00034189040497580167
+    },
+    {
+      "target": "jupiter barycenter",
+      "utc": "2026-03-11T03:29:53.161Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2026-03-11T03:29:53.323",
+      "skyfield_minus_spice_seconds": -0.16186600863606165,
+      "step_sensitivity_seconds_spice": 0.0002194865599906849
+    },
+    {
+      "target": "jupiter barycenter",
+      "utc": "2026-12-13T00:56:35.824Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2026-12-13T00:56:35.525",
+      "skyfield_minus_spice_seconds": 0.2991099075347436,
+      "step_sensitivity_seconds_spice": 0.00014950951103000323
+    },
+    {
+      "target": "jupiter barycenter",
+      "utc": "2027-04-13T02:11:21.850Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2027-04-13T02:11:21.981",
+      "skyfield_minus_spice_seconds": -0.13128903880649645,
+      "step_sensitivity_seconds_spice": 0.000015025685160635312
+    },
+    {
+      "target": "jupiter barycenter",
+      "utc": "2028-01-12T08:53:27.206Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2028-01-12T08:53:26.899",
+      "skyfield_minus_spice_seconds": 0.306790250481347,
+      "step_sensitivity_seconds_spice": 0.00033117573884136056
+    },
+    {
+      "target": "jupiter barycenter",
+      "utc": "2028-05-13T20:00:14.872Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2028-05-13T20:00:14.985",
+      "skyfield_minus_spice_seconds": -0.1127781665683624,
+      "step_sensitivity_seconds_spice": 0.0001805481796674226
+    },
+    {
+      "target": "saturn barycenter",
+      "utc": "2026-07-26T19:56:14.376Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2026-07-26T19:56:13.914",
+      "skyfield_minus_spice_seconds": 0.4615026966721527,
+      "step_sensitivity_seconds_spice": 0.000028291170338479274
+    },
+    {
+      "target": "saturn barycenter",
+      "utc": "2026-12-10T23:31:10.681Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2026-12-10T23:31:11.032",
+      "skyfield_minus_spice_seconds": -0.35146588580398447,
+      "step_sensitivity_seconds_spice": 0.00014522372626748516
+    },
+    {
+      "target": "saturn barycenter",
+      "utc": "2027-08-09T18:06:11.204Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2027-08-09T18:06:10.669",
+      "skyfield_minus_spice_seconds": 0.5349973784241855,
+      "step_sensitivity_seconds_spice": 0.00008097902457189856
+    },
+    {
+      "target": "saturn barycenter",
+      "utc": "2027-12-24T02:46:29.210Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2027-12-24T02:46:29.639",
+      "skyfield_minus_spice_seconds": -0.4289870373547888,
+      "step_sensitivity_seconds_spice": 0.00011217451922555365
+    },
+    {
+      "target": "saturn barycenter",
+      "utc": "2028-08-22T22:17:10.419Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2028-08-22T22:17:09.950",
+      "skyfield_minus_spice_seconds": 0.4693965733694049,
+      "step_sensitivity_seconds_spice": 0.00006203018619062978
+    },
+    {
+      "target": "uranus barycenter",
+      "utc": "2026-02-04T02:33:11.881Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2026-02-04T02:33:12.947",
+      "skyfield_minus_spice_seconds": -1.0660686407679845,
+      "step_sensitivity_seconds_spice": 0.000230646545325969
+    },
+    {
+      "target": "uranus barycenter",
+      "utc": "2026-09-10T18:27:09.016Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2026-09-10T18:27:07.925",
+      "skyfield_minus_spice_seconds": 1.0906593325578942,
+      "step_sensitivity_seconds_spice": 0.00005103073157972202
+    },
+    {
+      "target": "uranus barycenter",
+      "utc": "2027-02-08T12:29:30.364Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2027-02-08T12:29:31.344",
+      "skyfield_minus_spice_seconds": -0.9798997630409756,
+      "step_sensitivity_seconds_spice": 0.00009344089183859839
+    },
+    {
+      "target": "uranus barycenter",
+      "utc": "2027-09-15T09:09:08.558Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2027-09-15T09:09:07.456",
+      "skyfield_minus_spice_seconds": 1.1023990591917117,
+      "step_sensitivity_seconds_spice": 0.00012140490567130974
+    },
+    {
+      "target": "uranus barycenter",
+      "utc": "2028-02-12T23:49:28.313Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2028-02-12T23:49:29.316",
+      "skyfield_minus_spice_seconds": -1.0034969247277679,
+      "step_sensitivity_seconds_spice": 0.0000363397356678021
+    },
+    {
+      "target": "uranus barycenter",
+      "utc": "2028-09-19T00:01:21.554Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2028-09-19T00:01:20.455",
+      "skyfield_minus_spice_seconds": 1.0986243159285853,
+      "step_sensitivity_seconds_spice": 0.0002730101799149076
+    },
+    {
+      "target": "neptune barycenter",
+      "utc": "2026-07-07T10:54:57.214Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2026-07-07T10:54:55.365",
+      "skyfield_minus_spice_seconds": 1.8489217083569531,
+      "step_sensitivity_seconds_spice": 0.0003921228396640405
+    },
+    {
+      "target": "neptune barycenter",
+      "utc": "2026-12-12T22:18:08.150Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2026-12-12T22:18:09.949",
+      "skyfield_minus_spice_seconds": -1.7989171884578843,
+      "step_sensitivity_seconds_spice": 0.00006798338963973126
+    },
+    {
+      "target": "neptune barycenter",
+      "utc": "2027-07-09T22:41:22.084Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2027-07-09T22:41:20.268",
+      "skyfield_minus_spice_seconds": 1.8161332688124627,
+      "step_sensitivity_seconds_spice": 0.00029118178260579327
+    },
+    {
+      "target": "neptune barycenter",
+      "utc": "2027-12-15T09:07:09.228Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2027-12-15T09:07:10.987",
+      "skyfield_minus_spice_seconds": -1.7586824020670642,
+      "step_sensitivity_seconds_spice": 0.00010897556887357789
+    },
+    {
+      "target": "neptune barycenter",
+      "utc": "2028-07-11T13:03:57.724Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2028-07-11T13:03:56.019",
+      "skyfield_minus_spice_seconds": 1.705332993918334,
+      "step_sensitivity_seconds_spice": 0.0000747749850997753
+    },
+    {
+      "target": "neptune barycenter",
+      "utc": "2028-12-16T20:43:45.584Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2028-12-16T20:43:47.347",
+      "skyfield_minus_spice_seconds": -1.762858248513455,
+      "step_sensitivity_seconds_spice": 0.00015347167101266608
+    },
+    {
+      "target": "pluto barycenter",
+      "utc": "2026-05-06T15:34:17.267Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2026-05-06T15:34:15.112",
+      "skyfield_minus_spice_seconds": 2.15464381101784,
+      "step_sensitivity_seconds_spice": 0.00048030123306776586
+    },
+    {
+      "target": "pluto barycenter",
+      "utc": "2026-10-16T02:39:43.169Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2026-10-16T02:39:45.292",
+      "skyfield_minus_spice_seconds": -2.1229821606372212,
+      "step_sensitivity_seconds_spice": 0.0005813023852682545
+    },
+    {
+      "target": "pluto barycenter",
+      "utc": "2027-05-08T12:56:11.910Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2027-05-08T12:56:09.752",
+      "skyfield_minus_spice_seconds": 2.1582929981588683,
+      "step_sensitivity_seconds_spice": 0.0008594549214683395
+    },
+    {
+      "target": "pluto barycenter",
+      "utc": "2027-10-18T03:50:11.973Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2027-10-18T03:50:13.982",
+      "skyfield_minus_spice_seconds": -2.0091142765664824,
+      "step_sensitivity_seconds_spice": 0.00044535622336944625
+    },
+    {
+      "target": "pluto barycenter",
+      "utc": "2028-05-09T09:33:01.854Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2028-05-09T09:32:59.625",
+      "skyfield_minus_spice_seconds": 2.228968720612299,
+      "step_sensitivity_seconds_spice": 0.0000266659091624228
+    },
+    {
+      "target": "pluto barycenter",
+      "utc": "2028-10-19T03:42:23.123Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "spice_utc": "2028-10-19T03:42:25.202",
+      "skyfield_minus_spice_seconds": -2.0794466639493243,
+      "step_sensitivity_seconds_spice": 0.000691693295396575
+    }
+  ]
+}
