@@ -22,7 +22,9 @@ def crossings(grid,values,fn,angles,tangent=False):
         sign=1 if d[k-1]<0 else -1
         opt=minimize_scalar(lambda x:sign*f(x),bounds=(0,b-a),method='bounded',options={'xatol':1e-9})
         if not opt.success: raise RuntimeError('extremum search failed')
-        extrema.append((a+opt.x,f(opt.x)))
+        t=a+opt.x
+        if abs(t-grid[k])<=1e-8: continue
+        extrema.append((t,f(opt.x)))
     g=np.concatenate([grid,np.array([t for t,v in extrema])])
     v=np.concatenate([u,np.array([v for t,v in extrema])])
     order=np.argsort(g);g=g[order];v=v[order]
@@ -33,11 +35,15 @@ def crossings(grid,values,fn,angles,tangent=False):
             a,b=g[k:k+2]
             t=a+brentq(lambda x:float(wrap(fn(a+x)-angle)),0,b-a,xtol=1e-9)
             out.append((float(t),int(angle),1 if delta[k+1]>delta[k] else -1))
-        for k in np.where(delta==0)[0]:
-            if 0<k<len(g)-1:
-                left,right=delta[k-1],delta[k+1]
-                if left*right<0: out.append((float(g[k]),int(angle),1 if right>left else -1))
-                elif tangent and left*right>0: out.append((float(g[k]),int(angle),0))
+        zeros=np.flatnonzero(delta==0)
+        for run in np.split(zeros,np.where(np.diff(zeros)>1)[0]+1):
+            if not len(run): continue
+            first,last=int(run[0]),int(run[-1])
+            if first>0 and last<len(g)-1:
+                left,right=delta[first-1],delta[last+1]
+                t=float(g[first+(last-first)//2])
+                if left*right<0: out.append((t,int(angle),1 if right>left else -1))
+                elif tangent and left*right>0: out.append((t,int(angle),0))
     return sorted(set(out))
 
 def generate(year,kernel,output):
