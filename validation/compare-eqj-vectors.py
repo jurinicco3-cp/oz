@@ -60,9 +60,9 @@ for ev in ae["events"]:
     "tangent_position_difference_arcsec":project_tangent_delta(swiss_state["position_au"],dp),
     "velocity_difference_au_per_day":dv,
     "velocity_difference_vs_swiss_FD_au_per_day":[ae_state["velocity_au_per_day"][i]-swiss_state["velocity_fd_au_per_day"][i] for i in range(3)],
-    "swiss_analytic_minus_fd_au_per_day":swiss_state["analytic_minus_fd_au_per_day"],
-    "tangent_velocity_difference_arcsec_per_hour":project_tangent_delta(swiss_state["position_au"],dv)*24,
-    "tangent_velocity_difference_vs_swiss_FD_arcsec_per_hour":project_tangent_delta(swiss_state["position_au"],[ae_state["velocity_au_per_day"][i]-swiss_state["velocity_fd_au_per_day"][i] for i in range(3)])*24})
+    "swiss_analytic_minus_fd_au_per_day":swiss_state["analytic_minus_fd_au_per_day"],\n    "swiss_analytic_minus_fd_tangent_arcsec_per_hour":project_tangent_delta(swiss_state["position_au"],swiss_state["analytic_minus_fd_au_per_day"])/24,
+    "tangent_velocity_difference_arcsec_per_hour":project_tangent_delta(swiss_state["position_au"],dv)/24,
+    "tangent_velocity_difference_vs_swiss_FD_arcsec_per_hour":project_tangent_delta(swiss_state["position_au"],[ae_state["velocity_au_per_day"][i]-swiss_state["velocity_fd_au_per_day"][i] for i in range(3)])/24})
  out["events"].append({"name":ev["name"],"samples":rows})
 print(json.dumps(out,indent=2))
 swe.close()
