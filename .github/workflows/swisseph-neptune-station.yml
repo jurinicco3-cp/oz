@@ -47,6 +47,7 @@ jobs:
         env:
           SWEPH_PATH: ${{ github.workspace }}/ephe
         run: |
+          set -euo pipefail
           mkdir -p validation-results
           python validation/swisseph-de441-station.py | tee validation-results/neptune-station.json
           python validation/three-way-neptune-comparison.py | tee validation-results/three-way-neptune-comparison.json
