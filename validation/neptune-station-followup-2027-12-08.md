@@ -522,3 +522,32 @@ The first CI execution completed successfully. Its baseline reproduced the prior
 The initial implementation searched only +/-3 hours around the AE root. The no-aberration and true-geometric variants did not produce a root inside that window; this is a search-window limitation, not evidence that those variants have no station. The validation script was then widened to +/-12 hours. That follow-up execution has not yet been verified, so no numerical result is claimed for those two variants. The `FLG_NONUT` test is run in J2000 output coordinates, where removing nutation is expected to have little or no effect; it is a control rather than a decisive test of date-dependent nutation.
 
 Interpretation: the matched-frame deflection test shows a seconds-scale effect, far below the 133 s / 362 s baseline differences. Aberration and geometric/apparent-position choices remain high-priority variables, but their matched-frame root shifts must be measured with the widened search before drawing conclusions. No production code, `main`, or application behavior was changed.
+
+
+## Bounded matched-frame aberration and light-time controls — 2026-12-11
+
+The expanded validation run completed successfully (GitHub Actions run [48700617100](https://github.com/jurinicco3-cp/oz/actions/runs/48700617100), branch `validation/swisseph-de441-station`). The AE `Rotation_EQJ_ECT` one-second grid now covers +/-22,000 seconds around each AE station root. Both vector interpolation and rotation-matrix interpolation explicitly reject requests outside the sampled grid. The station search is bounded to +/-5 h 30 min, leaving the full +/-30-minute five-point derivative stencil inside the grid. This fixes a flaw in the preceding +/-12-hour experiment: the original grid covered only +/-11,000 seconds, so roots outside that grid had been computed using matrix extrapolation. Those earlier out-of-grid roots are invalid and are superseded by this run.
+
+### Matched AE aberration toggle
+
+The grid now contains both AE `GeoVector(Neptune, time, true)` and `GeoVector(Neptune, time, false)` vectors. Both branches use the same AE EQJ-to-ECT rotation and the same five-point derivative. At the 5-minute derivative step:
+
+| Event | AE aberration on | AE aberration off | Change |
+|---|---:|---:|---:|
+| July 2027 | 22:49:58.352 UTC | 18:43:33.025 UTC | -14,785.327 s |
+| December 2027 | 09:42:40.690 UTC | 05:32:45.387 UTC | -14,995.303 s |
+
+### Matched Swiss flag controls
+
+| Event | Swiss baseline | Swiss no aberration | Swiss TRUEPOS | Swiss − AE (both aberration off) |
+|---|---:|---:|---:|---:|
+| July 2027 | 22:47:45.363 | 18:41:27.497 | 18:41:28.147 | -125.528 s |
+| December 2027 | 09:36:38.507 | 05:26:37.766 | 05:26:38.361 | -367.621 s |
+
+The important result is that turning aberration off moves both engines' station roots by roughly 4.1 hours, but the shift itself agrees closely: the AE-vs-Swiss difference in aberration-induced shift is about 7.46 seconds in July and 5.44 seconds in December. More importantly, after disabling aberration in both engines, a residual remains: Swiss is about 125.5 seconds earlier in July and 367.6 seconds earlier in December. Therefore aberration is not the cause of the multi-minute inter-engine residual.
+
+Swiss `FLG_TRUEPOS` versus `FLG_NOABERR` differs by only about 0.65 seconds (July) and 0.60 seconds (December) at the 5-minute stencil. Given that the baseline already disables gravitational deflection, this is consistent with the isolated light-time contribution to these station roots being sub-second in this setup. Enabling gravitational deflection moves the baseline roots by +2.38 seconds (July) and -2.55 seconds (December), again far below the residual. `FLG_NONUT` and `FLG_ICRS` remain effectively unchanged in this J2000 vector setup; this does not test nutation in a date-ecliptic output frame.
+
+### Interpretation
+
+The tested toggles (aberration, light-time via TRUEPOS-vs-NOABERR, gravitational deflection, and the tested J2000/ICRS controls) do not explain the remaining 2m06s / 6m08s residual. The next priority is to compare the actual EQJ position and tangent-velocity vectors at identical TT instants under matched aberration settings, then inspect frame bias / precession-nutation handling and the underlying planetary theory. No fixed time correction is justified. No production code or `main` branch was changed; all work remains validation-only.
