@@ -156,3 +156,6 @@ This is validation-only. No production code or `main` branch was changed. The on
 
 
 - 2026-12-11: Extended EQJ vector diagnostics to include Swiss Moshier alongside SWIEPH DE441-derived vectors; Actions run 48701283619 succeeded. At matched instants near the July/December AE stations, SWIEPH-vs-Moshier tangent-position differences are ~0.463 / ~0.446 arcsec, while AE-vs-SWIEPH are ~14.56 / ~14.36 arcsec and AE-vs-Moshier are ~14.72 / ~14.51 arcsec. Both Swiss ephemeris modes therefore cluster closely, with the much larger residual consistently between AE and Swiss. This points toward Astronomy Engine's underlying planetary vector theory or a remaining vector/frame pipeline convention, rather than the DE441-derived file itself. Next compare with JPL Horizons vectors using explicitly matched target, observer, time scale, reference frame and aberration correction. No production/main changes.
+
+
+- 2026-12-11: Independent Horizons vector reference workflow added; it requests Neptune geocentric ICRF state vectors from NASA/JPL Horizons for the exact sample instants, with LT+S and LT correction branches. First CI attempt exposed a TLIST quoting error (Horizons requires each calendar entry individually quote-wrapped); fixed by encoding each entry separately. The corrected run is still in progress and no Horizons comparison result is claimed yet.
