@@ -2,7 +2,7 @@ name: Ephemeris integration
 on:
   push:
     branches: [validation/precomputed-skyfield]
-    paths: ['.github/workflows/ephemeris-integration.yml','engine/ephemeris-store.js','scripts/test-ephemeris-store.cjs','index.html']
+    paths: ['.github/workflows/ephemeris-integration.yml','engine/ephemeris-store.js','scripts/test-ephemeris-store.cjs','index.html','engine/json-schedule-engine.js','scripts/test-json-schedule.mjs']
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,10 +24,12 @@ jobs:
             python scripts/generate_ephemeris.py --year "$year" --kernel de440s.bsp --output "data/ephemeris/$year"
           done
       - run: node scripts/test-ephemeris-store.cjs
+      - run: node --experimental-default-type=module scripts/test-json-schedule.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: integration-preview
           path: |
             index.html
-            engine/ephemeris-store.js
+            engine/*.js
+            config/
             data/ephemeris/
