@@ -467,3 +467,25 @@ Across the sampled 12-hour windows, the position offset is nearly constant and t
 An important caveat: the 15-minute finite difference has not yet been shown to have converged to Swiss's analytic velocity. The analytic-versus-FD residual is of the same order as AE-versus-Swiss-analytic in July. Before drawing a physical conclusion, repeat the Swiss vector derivative with several symmetric step sizes (for example 1, 2, 5, 10, 15, 30, and 60 minutes), verify convergence, and then apply the exact same time-dependent AE ecliptic transformation to the Swiss vectors. The latter experiment is still outstanding; this run compared raw EQJ vectors and did not yet swap the coordinate transform.
 
 The prior run-29 EQJ analytic-velocity residuals must be disregarded because of the missing `FLG_SPEED` flag. Corrected run 30 is the valid artifact. No production code was changed. The one-minute station-time accuracy goal remains not yet achieved / independently validated.
+
+
+## Swiss EQJ vectors through Astronomy Engine ECT transform — 2026-12-11
+
+GitHub Actions run 48692576309 completed successfully (commit 1bd09372427c9390625d51d89ecb8602440fc653). It exported Astronomy Engine `Rotation_EQJ_ECT(time)` matrices and applied that same time-dependent transform to Swiss Ephemeris DE441-derived geocentric apparent Neptune vectors in the J2000 equatorial frame. Swiss calculations used TT (not UT) and SWIEPH, with gravitational deflection disabled. AE's internal `RotateVector` convention was checked in the vendored bundle; the exported matrix must be applied as a column-vector transform (transpose of the stored matrix layout).
+
+### Transformed Swiss station roots
+
+| Event | Swiss default ECT root | Swiss EQJ vector + AE ECT transform | AE ECT root | Difference from AE |
+|---|---:|---:|---:|---:|
+| 2027-07-09 retrograde | 22:41:13.792 | 22:48:54.060 | 22:49:58.348 | -64.288 s |
+| 2027-12-15 direct | 09:06:20.320 | 09:37:48.321 | 09:42:40.686 | -292.365 s |
+
+All times UTC. The transformed roots were found by applying the AE time-dependent `Rotation_EQJ_ECT(time)` to Swiss EQJ position vectors and solving the transformed longitude-rate zero. The matrix grid is sampled every 10 seconds, linearly interpolated, and the transformed longitude derivative uses a five-point 1-minute stencil. Reported root residuals are near zero. This is a diagnostic experiment, not a direct Horizons validation.
+
+### Interpretation
+
+This is evidence that the time-dependent ecliptic/frame transformation materially contributes to the station-time discrepancy: applying AE's ECT transform to the same Swiss EQJ vectors shifts the roots by about +7m40s (July) and +31m28s (December) relative to Swiss's own default apparent ecliptic roots, bringing them much closer to AE's roots. However, it does not fully reproduce AE: residuals remain about 64 seconds in July and 4m52s in December. Therefore the coordinate transform is a significant contributor but not yet the complete explanation. Remaining differences may arise from apparent-place conventions, aberration/light-time handling, EQJ/ICRS frame bias, or the underlying ephemeris/vector model. Further controlled comparisons are required.
+
+Important diagnostic caveats: the Swiss EQJ position call currently uses `FLG_EQUATORIAL | FLG_J2000 | FLG_NOGDEFL` without explicitly setting `FLG_SPEED`, since this experiment differentiates positions numerically. The 10-second AE matrix grid is linearly interpolated; a finer grid and direct AE self-consistency check should be used to confirm sub-minute root stability, especially because the July residual is only slightly above the target threshold. The earlier EQJ velocity convergence experiment found the 1–60 minute Swiss finite differences stable to roughly 1e-7 arcsec/hour in the tangent residual, while the analytic-vs-FD offset itself remained around 0.0007–0.00085 arcsec/hour in July and 0.00018–0.00023 in December; thus the finite-difference sequence converges, but the Swiss analytic speed convention remains a separate issue.
+
+No production code was changed. The one-minute target is not yet met for both events, and this is still only Neptune / two 2027 station events. The next step is to compute AE's own EQJ vectors through the exact same exported ECT matrix and identical numerical derivative, then compare AE-vs-Swiss in the transformed frame at the same instants. Also refine the matrix grid (e.g. 1 second) to establish the stability of the transformed roots before attributing the residual.
