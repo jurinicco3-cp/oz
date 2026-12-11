@@ -46,6 +46,15 @@ def crossings(grid,values,fn,angles,tangent=False):
                 elif tangent and left*right>0: out.append((t,int(angle),0))
     return sorted(set(out))
 
+def build_voc(ingresses,lunar,start,end,utc):
+    voc=[]
+    for a,b in zip(ingresses,ingresses[1:]):
+        hits=[(t,row) for t,row in lunar if a[0]<=t<b[0]]
+        s,row=max(hits,key=lambda x:x[0]) if hits else (a[0],None)
+        if s<end and b[0]>start:
+            voc.append(dict(start_utc=utc(s),end_utc=utc(b[0]),last_aspect=row))
+    return voc
+
 def generate(year,kernel,output):
     if hashlib.sha256(kernel.read_bytes()).hexdigest()!=HASH: raise ValueError('unexpected kernel hash')
     ts=load.timescale(builtin=True);eph=load_file(str(kernel))
@@ -82,12 +91,7 @@ def generate(year,kernel,output):
             a,b=g[k:k+2]
             t=a+brentq(lambda x:float(rate(a+x,i)),0,b-a,xtol=1e-9)
             if inside(t): events.append(dict(type='station',utc=utc(t),body=NAMES[i],retrograde=bool(v[k+1]<0)))
-    voc=[]
-    for a,b in zip(ing[1],ing[1][1:]):
-        hits=[(t,row) for t,row in lunar if a[0]<=t<b[0]]
-        s,row=max(hits,key=lambda x:x[0]) if hits else (a[0],None)
-        if s<end and b[0]>start:
-            voc.append(dict(start_utc=utc(s),end_utc=utc(b[0]),last_aspect=row))
+    voc=build_voc(ing[1],lunar,start,end,utc)
     assert all(x['start_utc']<x['end_utc'] for x in voc)
     assert all(x['end_utc']<=y['start_utc'] for x,y in zip(voc,voc[1:]))
     events.sort(key=lambda x:(x['utc'],x['type'],str(x.get('body',x.get('bodies')))))
