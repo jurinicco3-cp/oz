@@ -576,3 +576,8 @@ At the AE station instants, the tangent-plane position differences are approxima
 The aberration-off branch gives the same pattern: AE remains about 14.34–14.74 arcsec from the Swiss vectors, while SWIEPH and Moshier remain within about 0.44–0.46 arcsec of one another. This makes the DE441-derived file itself an unlikely explanation for the approximately 14.5-arcsecond position mismatch. The larger discrepancy is consistently between Astronomy Engine and the two Swiss calculation modes, pointing toward AE's underlying planetary vector theory or a remaining vector/frame pipeline convention.
 
 Next: use JPL Horizons as an independent reference, with target Neptune, geocentric observer, TT/TDB handling, ICRF/J2000 frame, and aberration/light-time correction explicitly matched. The Horizons comparison must be based on vectors and not just displayed ecliptic longitude. No production code or `main` branch was changed.
+
+
+## JPL Horizons independent reference — pending
+
+Added `validation/horizons-neptune-vector-reference.py` and wired it into the validation workflow. It requests geocentric Neptune state vectors from JPL Horizons (`COMMAND=899`, `CENTER=500@399`) in the ICRF frame (`REF_PLANE=FRAME`, `REF_SYSTEM=ICRF`), with `LT+S` for aberration-on comparisons and `LT` for aberration-off comparisons. The first CI attempt found a Horizons API input issue: TLIST calendar entries must be individually quote-wrapped, rather than wrapped as one newline-separated quoted string. The script has been corrected to quote each time separately. The corrected GitHub Actions run is still in progress; no independent Horizons result is claimed until its artifact is available and inspected.
