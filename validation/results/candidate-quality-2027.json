@@ -1,0 +1,59 @@
+{
+  "counts": {
+    "ingress": 212,
+    "aspect": 1119,
+    "station": 17
+  },
+  "voc_intervals": 161,
+  "position_samples": 87610,
+  "interpolation": {
+    "sun": {
+      "longitude_arcsec": 0.0005138600840837171,
+      "latitude_arcsec": 0.000007484203167363451
+    },
+    "moon": {
+      "longitude_arcsec": 0.3668831107461301,
+      "latitude_arcsec": 0.2625396929328616
+    },
+    "mercury": {
+      "longitude_arcsec": 0.14950834452065465,
+      "latitude_arcsec": 0.030619949104249145
+    },
+    "venus": {
+      "longitude_arcsec": 0.005838360425514111,
+      "latitude_arcsec": 0.0022103734394818275
+    },
+    "mars": {
+      "longitude_arcsec": 0.01037748339740574,
+      "latitude_arcsec": 0.0014015736379491273
+    },
+    "jupiter": {
+      "longitude_arcsec": 0.002491538521098846,
+      "latitude_arcsec": 0.00009944862933153331
+    },
+    "saturn": {
+      "longitude_arcsec": 0.0014620433375966968,
+      "latitude_arcsec": 0.00008155837605272609
+    },
+    "uranus": {
+      "longitude_arcsec": 0.0888989678287544,
+      "latitude_arcsec": 0.11440960291433377
+    },
+    "neptune": {
+      "longitude_arcsec": 0.000467050961105997,
+      "latitude_arcsec": 0.00006343441132372618
+    },
+    "pluto": {
+      "longitude_arcsec": 0.00038560028770007193,
+      "latitude_arcsec": 0.000031688654900108304
+    }
+  },
+  "station_max_seconds": 0.116782,
+  "run_id": 48725785115,
+  "artifact_id": 16492830418,
+  "limitations": [
+    "Interpolation compared to same Skyfield implementation at quarter-hour samples",
+    "Ingress/aspect/VOC counts only; individual event time regression pending",
+    "Station comparison to archived Skyfield roots, not absolute error"
+  ]
+}
