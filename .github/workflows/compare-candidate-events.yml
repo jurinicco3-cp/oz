@@ -1,0 +1,25 @@
+name: Candidate event regression
+on:
+  push:
+    branches: [validation/precomputed-skyfield]
+    paths: ['scripts/compare_candidate_events.py', '.github/workflows/compare-candidate-events.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install skyfield==1.53 numpy==2.2.6 scipy==1.15.3 jplephem==2.23 sgp4==2.24 spiceypy==6.0.3 astropy==7.1.0 pyerfa==2.0.1.5
+      - run: curl --fail --location --retry 3 -o de440s.bsp https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de440s.bsp
+      - run: python scripts/generate_ephemeris.py --year 2027 --kernel de440s.bsp --output candidate
+      - run: python scripts/compare_candidate_events.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-event-comparison
+          path: candidate-event-comparison.json
