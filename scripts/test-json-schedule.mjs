@@ -1,4 +1,4 @@
-import {buildDailyPoints} from "../engine/daily-point.js";
+import {buildTimetableBlock} from "../engine/timetable-fortune.js";
 import {buildFortuneData} from "../engine/fortune-engine.js";
 import {eventPriority,aspectWindows} from "../engine/event-priority.js";
 import assert from "node:assert/strict";
@@ -21,21 +21,25 @@ const right=aspectWindows(fake,1800000,3600000,{aspects:{aspects:[{id:"conjuncti
 assert.equal(left[0].endTime,right[0].startTime);assert.ok(left[0].clippedEnd&&right[0].clippedStart);
 assert.ok(Math.abs(Date.parse(synthetic[0].startTime)-900000)<=1);
 assert.ok(Math.abs(Date.parse(synthetic[0].endTime)-2700000)<=1);
-for(const day of ["2026-12-11","2026-12-31","2027-01-01","2027-07-09","2027-12-15"]){
+for(const day of ["2026-12-11","2026-12-31","2027-01-01","2027-07-09","2027-07-10","2027-12-15"]){
  const a=Date.parse(day+"T00:00:00+09:00"),b=a+86400000;
  const s=await buildJsonSchedule(store,a,b,configs);
- assert.equal(s.dailyPoints.length,12);
-assert.deepEqual(s.dailyPoints,buildDailyPoints(s,configs));
-const changed=structuredClone(s);for(const block of changed.blocks)for(const score of block.fortuneData.scores)for(const cat of Object.values(score.categories))cat.favorability=100-cat.favorability;
-assert.deepEqual(buildDailyPoints(changed,configs),s.dailyPoints);
-for(const point of s.dailyPoints){assert.ok(point.todayPoint&&point.summary&&point.actionHints.length);if(point.evidence){assert.ok(point.evidence.durationFraction>0&&point.evidence.durationFraction<=1.00000001);assert.ok(point.evidence.windows.length);}}
-const empty={...s,blocks:s.blocks.map(x=>({...x,activeInfluences:[]}))};assert.ok(buildDailyPoints(empty,configs).every(x=>x.evidence===null));
-assert.equal(Date.parse(s.blocks[0].startTime),a);assert.equal(Date.parse(s.blocks.at(-1).endTime),b);
+ assert.ok(!("dailyPoints" in s));
+ if(day==="2027-07-10")assert.ok(s.events.some(e=>e.type==="station"&&e.body==="neptune"));
+ assert.equal(Date.parse(s.blocks[0].startTime),a);assert.equal(Date.parse(s.blocks.at(-1).endTime),b);
  assert.deepEqual(s.blocks.flatMap(x=>x.events),s.events);
  for(const e of s.events){assert.ok(e.priority>0);assert.equal(e.signRelevance.length,12);}
  for(const w of s.windows){assert.ok(Date.parse(w.startTime)>=a&&Date.parse(w.endTime)<=b&&Date.parse(w.startTime)<Date.parse(w.endTime));}
  for(let i=0;i<s.blocks.length;i++){
  const x=s.blocks[i];assert.ok(x.durationMinutes>0);if(i)assert.equal(x.startTime,s.blocks[i-1].endTime);
+ assert.equal(x.timetable.length,12);
+ assert.deepEqual(x.timetable,buildTimetableBlock(x,configs));
+ for(const p of x.timetable){
+  assert.equal(p.startTime,x.startTime);assert.equal(p.endTime,x.endTime);
+  assert.ok(p.influences.length&&p.guidance.length&&p.cautions.length&&p.actions.length);
+  assert.equal(p.influences.some(z=>z.type==="voc"),x.vocActive);
+  for(const z of p.influences){assert.ok(z.title&&z.meaning&&z.guidance&&z.caution&&z.action&&z.evidence);if(z.type==="aspect")assert.ok(x.activeInfluences.some(w=>w.aspectType===z.evidence.aspectType&&w.bodies.join()===z.evidence.bodies.join()));}
+ }
  assert.equal(x.fortuneData.scores.length,12);
  const modified=x.aspects.map(z=>({...z,priority:999}));
  assert.deepEqual(buildFortuneData(modified,x.positions,configs,[]).scores,x.fortuneData.scores);
@@ -44,6 +48,6 @@ assert.equal(Date.parse(s.blocks[0].startTime),a);assert.equal(Date.parse(s.bloc
  assert.equal(Object.keys(x.fortuneData.signAdvice).length,12);
  assert.equal(x.fortuneData.events.length,x.events.filter(e=>e.type==="aspect").length);
  }
- console.log("DAILY_POINT_REVIEW "+JSON.stringify({day,points:s.dailyPoints}));
- console.log(day,s.blocks.length,"blocks",s.events.length,"events, 12 daily points: passed");
+ console.log("TIMETABLE_REVIEW "+JSON.stringify({day,blocks:s.blocks.map(x=>({startTime:x.startTime,endTime:x.endTime,sign:x.timetable[0]}))}));
+ console.log(day,s.blocks.length,"blocks",s.events.length,"events, 12 timetable fortunes per block: passed");
 }
