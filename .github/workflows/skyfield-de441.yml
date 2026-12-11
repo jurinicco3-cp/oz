@@ -18,7 +18,7 @@ jobs:
       - run: pip install skyfield==1.53 scipy==1.15.3
       - run: |
           df -h .
-          curl --fail --location --retry 3 --connect-timeout 30 --max-time 1200 -o de441_part-2.bsp https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de441_part-2.bsp
+          curl --fail --location --retry 3 --connect-timeout 30 --max-time 1200 -o de441_part-2.bsp https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de441_part-2.bsp
           ls -lh de441_part-2.bsp
       - run: python validation/skyfield-de441-compare.py
       - uses: actions/upload-artifact@v4
