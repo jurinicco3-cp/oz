@@ -98,7 +98,7 @@ def speed(rows,dt,extra,minutes,engine="SWIEPH"):
     return (v[0]-8*v[1]+8*v[2]-v[3])/(12*(minutes/1440))
 
 def solve(rows,center,extra,minutes,engine="SWIEPH"):
-    lo,hi=center-timedelta(hours=6),center+timedelta(hours=6)
+    lo,hi=center-timedelta(hours=5,minutes=30),center+timedelta(hours=5,minutes=30)
     step=timedelta(minutes=5)
     left=lo; fl=speed(rows,left,extra,minutes,engine); bracket=None
     while left<hi:
