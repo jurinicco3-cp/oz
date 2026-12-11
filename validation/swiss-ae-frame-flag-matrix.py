@@ -90,7 +90,7 @@ def speed(rows,dt,extra,minutes):
     return (v[0]-8*v[1]+8*v[2]-v[3])/(12*(minutes/1440))
 
 def solve(rows,center,extra,minutes):
-    lo,hi=center-timedelta(hours=3),center+timedelta(hours=3)
+    lo,hi=center-timedelta(hours=12),center+timedelta(hours=12)
     step=timedelta(minutes=5)
     left=lo; fl=speed(rows,left,extra,minutes); bracket=None
     while left<hi:
