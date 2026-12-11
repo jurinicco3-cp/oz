@@ -48,6 +48,8 @@ jobs:
           mkdir -p validation-results
           python validation/swisseph-de441-station.py | tee validation-results/neptune-station.json
           python validation/three-way-neptune-comparison.py | tee validation-results/three-way-neptune-comparison.json
+          node validation/astronomy-engine-station-roots.js | tee validation-results/astronomy-engine-station-roots.json
+          python validation/compare-station-roots.py | tee validation-results/station-root-comparison.json
 
       - name: Upload comparison result
         uses: actions/upload-artifact@v4
