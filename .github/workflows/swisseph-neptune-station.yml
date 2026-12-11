@@ -2,6 +2,9 @@ name: Swiss Ephemeris Neptune station comparison
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - validation/swisseph-de441-station
 
 permissions:
   contents: read
