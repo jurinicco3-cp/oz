@@ -20,7 +20,7 @@ def vel_sph(ra,dec,r,ra_d,dec_d,r_d):
   r_d*math.sin(d)+r*math.cos(d)*math.cos(a)*dd
  ]
 def swiss_position(j,extra):
- flags=swe.FLG_SWIEPH|swe.FLG_EQUATORIAL|swe.FLG_J2000|swe.FLG_NOGDEFL|extra
+ flags=swe.FLG_SWIEPH|swe.FLG_SPEED|swe.FLG_EQUATORIAL|swe.FLG_J2000|swe.FLG_NOGDEFL|extra
  x,ret=swe.calc(j,swe.NEPTUNE,flags)
  if (ret&7)!=swe.FLG_SWIEPH: raise RuntimeError(f"fallback flags {ret}")
  return unit_sph(x[0],x[1],x[2]),x,ret
