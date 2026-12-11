@@ -10,10 +10,10 @@ const events=[
 const rows=[];
 for(const ev of events){
  const c=Date.parse(ev.center);
- for(let m=-480;m<=480;m++){
-  const date=new Date(c+m*60000),time=A.MakeTime(date);
+ for(let sec=-11000;sec<=11000;sec+=10){
+  const date=new Date(c+sec*1000),time=A.MakeTime(date);
   const rot=A.Rotation_EQJ_ECT(time);
   rows.push({event:ev.name,utc:date.toISOString(),matrix:rot.rot});
  }
 }
-console.log(JSON.stringify({purpose:"AE Rotation_EQJ_ECT matrices at one-minute grid for applying the identical time-dependent ecliptic transformation to Swiss EQJ vectors.",step_minutes:1,events:rows}));
+console.log(JSON.stringify({purpose:"AE Rotation_EQJ_ECT matrices at ten-second grid for applying the identical time-dependent ecliptic transformation to Swiss EQJ vectors.",step_seconds:10,events:rows}));
