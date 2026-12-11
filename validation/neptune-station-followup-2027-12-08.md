@@ -560,3 +560,19 @@ The successful bounded run's `eqj-vector-comparison.json` was also inspected. At
 When both vector derivatives are compared using the same finite-difference stencil, the tangent-velocity differences are much smaller, approximately 0.000156 arcsec/hour in July and 0.000181 arcsec/hour in December at the AE roots. The Swiss analytic speed should not be mixed into that matched comparison: the Swiss analytic-vs-finite-difference tangent-velocity discrepancy is itself larger (roughly 0.000766 arcsec/hour in July and 0.000197 arcsec/hour in December in the sampled rows). The station-root comparison therefore continues to rely on the same numerical derivative for both engines.
 
 The remaining position mismatch points toward the underlying planetary vector theory or a subtle vector/frame pipeline difference rather than the tested apparent-place toggles. Next: compare Swiss SWIEPH and Moshier EQJ vectors with AE at identical TT instants, then test frame-bias and vector-theory differences separately. No production code or `main` branch was changed.
+
+
+## Swiss Moshier vs SWIEPH vs Astronomy Engine EQJ vectors — 2026-12-11
+
+The EQJ vector comparison was extended to calculate Swiss Moshier as well as the SWIEPH DE441-derived ephemeris, using the same TT instants, geocentric apparent vector convention, J2000 equatorial output, disabled gravitational deflection, and matched aberration-on/off branches. GitHub Actions run [48701283619](https://github.com/jurinicco3-cp/oz/actions/runs/48701283619) completed successfully.
+
+At the AE station instants, the tangent-plane position differences are approximately:
+
+| Event | AE − Swiss SWIEPH | AE − Swiss Moshier | Swiss SWIEPH − Moshier |
+|---|---:|---:|---:|
+| July 2027 | 14.56 arcsec | 14.72 arcsec | 0.463 arcsec |
+| December 2027 | 14.36 arcsec | 14.51 arcsec | 0.446 arcsec |
+
+The aberration-off branch gives the same pattern: AE remains about 14.34–14.74 arcsec from the Swiss vectors, while SWIEPH and Moshier remain within about 0.44–0.46 arcsec of one another. This makes the DE441-derived file itself an unlikely explanation for the approximately 14.5-arcsecond position mismatch. The larger discrepancy is consistently between Astronomy Engine and the two Swiss calculation modes, pointing toward AE's underlying planetary vector theory or a remaining vector/frame pipeline convention.
+
+Next: use JPL Horizons as an independent reference, with target Neptune, geocentric observer, TT/TDB handling, ICRF/J2000 frame, and aberration/light-time correction explicitly matched. The Horizons comparison must be based on vectors and not just displayed ecliptic longitude. No production code or `main` branch was changed.
