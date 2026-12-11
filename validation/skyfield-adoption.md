@@ -1,6 +1,6 @@
 # Skyfield adoption decision — 2026-12-11
 
-Engine selected for implementation, not yet deployed. Existing SPECIFICATIONS.md remains the current production specification until integration.
+Engine selected for implementation, not yet deployed. SPECIFICATIONS.md now records the adopted architecture on this branch; main remains unchanged.
 
 ## Calculation specification
 - Skyfield 1.53, JPL DE440s, SHA256 c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2.
@@ -9,9 +9,9 @@ Engine selected for implementation, not yet deployed. Existing SPECIFICATIONS.md
 - Sun 10, Moon 301, Mercury 199, Venus 299, Mars through Pluto system barycenters 4–9; Earth 399. Barycenters are not planet centers.
 - Sign intervals [0,30), etc.; normalize longitude to [0,360). Ingress requires actual sign change; tangent alone is not ingress.
 - Stations: eight planets, actual velocity sign reversal. Major aspects 0,60,90,120,180 degrees, both orientations where distinct. Exact event separate from orb/interpretation duration. Tangent exact aspect policy proposed: one event if exact equality is established, not merely near contact.
-- VOC: Moon with other nine bodies, last exact major aspect in current sign interval until next ingress; half-open intervals. Proposed no-aspect policy: VOC starts at ingress. Exact simultaneous ingress/aspect assigned to new sign. These edge policies require owner confirmation and production tests.
+- VOC: Moon with other nine bodies, last exact major aspect in current sign interval until next ingress; half-open intervals. Proposed no-aspect policy: VOC starts at ingress. Exact simultaneous ingress/aspect assigned to new sign. Policies adopted for integration; synthetic production VOC tests passed; numerical simultaneity remains a limitation.
 - Whole Sign Solar Houses unchanged.
-- Initial generation period to be chosen; annual regression required, include padding across year boundaries, no extrapolation outside generated coverage.
+- Initial generation period 2026–2027 UTC; annual regression required, include padding across year boundaries, no extrapolation outside generated coverage.
 - Production generator must validate event order, uniqueness, coverage, interval integrity, local-date assignment, and missing-data behavior. Pin dependencies and record hashes, time-scale inputs and schema version.
 
 ## Evidence
@@ -27,3 +27,6 @@ Engine selected for implementation, not yet deployed. Existing SPECIFICATIONS.md
 - Dependency version/license inventory and third-party notices for production generator remain release gates; no blanket license applied to project. Audit existing assets separately.
 - GitHub Pages commercial hosting restrictions: https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features and https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies . Development hosting retained; commercial hosting and ad network approval to be reviewed before monetization.
 - No legal guarantee; no production changes in this decision.
+
+## Final regression
+Run 48733917294 passed both years; see results/release-quality-2026-2027.json. Deployment pending.
