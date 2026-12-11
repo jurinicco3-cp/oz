@@ -53,6 +53,8 @@ def swiss_vector(dt, extra):
     return [r*math.cos(d)*math.cos(a), r*math.cos(d)*math.sin(a), r*math.sin(d)]
 
 def interpolate(rows, t, field):
+    if t < rows[0]["_ts"] or t > rows[-1]["_ts"]:
+        raise ValueError("Interpolation outside AE grid; extrapolation is forbidden")
     lo, hi = 0, len(rows)-1
     while hi-lo > 1:
         mid=(lo+hi)//2
@@ -63,6 +65,8 @@ def interpolate(rows, t, field):
     return [a[i]*(1-f)+b[i]*f for i in range(len(a))]
 
 def matrix_at(rows,t):
+    if t < rows[0]["_ts"] or t > rows[-1]["_ts"]:
+        raise ValueError("Rotation matrix extrapolation is forbidden")
     lo,hi=0,len(rows)-1
     while hi-lo>1:
         mid=(lo+hi)//2
@@ -94,7 +98,7 @@ def speed(rows,dt,extra,minutes,engine="SWIEPH"):
     return (v[0]-8*v[1]+8*v[2]-v[3])/(12*(minutes/1440))
 
 def solve(rows,center,extra,minutes,engine="SWIEPH"):
-    lo,hi=center-timedelta(hours=12),center+timedelta(hours=12)
+    lo,hi=center-timedelta(hours=6),center+timedelta(hours=6)
     step=timedelta(minutes=5)
     left=lo; fl=speed(rows,left,extra,minutes,engine); bracket=None
     while left<hi:
@@ -113,7 +117,7 @@ def solve(rows,center,extra,minutes,engine="SWIEPH"):
 out={
  "purpose":"One-at-a-time Swiss apparent-place flag sensitivity after identical AE EQJ-to-ECT time-dependent rotation; all roots use same five-point derivative.",
  "base_flags":"FLG_SWIEPH | FLG_EQUATORIAL | FLG_J2000 | FLG_NOGDEFL",
- "transform":"Same AE Rotation_EQJ_ECT one-second grid for every Swiss variant; matrix interpolation is linear.",
+ "transform":"Same AE Rotation_EQJ_ECT one-second grid for every Swiss variant; matrix interpolation is linear. Grid bounds are checked; extrapolation is forbidden.",
  "time_scale":"UTC converted to TT with swe.utc_to_jd(...)[0].",
  "derivative_steps_minutes":STEPS,"ae_aberration_control": "AE GeoVector(..., true) and GeoVector(..., false) are both evaluated on the same one-second time grid; both are transformed with the same AE EQJ-to-ECT matrix and five-point derivative. Light-time remains enabled in both AE branches.", "events":[]
 }
