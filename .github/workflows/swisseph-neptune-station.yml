@@ -3,6 +3,7 @@ name: Swiss Ephemeris Neptune station comparison
 # Validation workflow includes EQJ vector position and matched-velocity diagnostics.
 # Matched-frame flag matrix uses a +/-12-hour search window for large convention shifts.
 # Rerun after expanding the flag-matrix search interval.
+# Rotation interpolation now rejects any request outside the sampled grid.
 
 on:
   workflow_dispatch:
