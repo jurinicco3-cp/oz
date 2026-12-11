@@ -69,6 +69,7 @@ jobs:
           python validation/horizons-neptune-station-roots.py | tee validation-results/horizons-neptune-station-roots.json
           python validation/swiss-with-ae-ecliptic-transform.py | tee validation-results/swiss-with-ae-ecliptic-transform.json
           node validation/ae-ecliptic-transform-self-check.js | tee validation-results/ae-ecliptic-transform-self-check.json
+          python validation/ae-ecliptic-transform-horizons-check.py | tee validation-results/ae-ecliptic-transform-horizons-check.json
 
       - name: Upload comparison result
         uses: actions/upload-artifact@v4
