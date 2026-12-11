@@ -1,0 +1,23 @@
+name: Skyfield candidate stations
+on:
+  push:
+    branches: [validation/precomputed-skyfield]
+    paths: ['validation/skyfield-stations.py', '.github/workflows/skyfield-stations.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install skyfield==1.53
+      - run: python validation/skyfield-stations.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skyfield-stations
+          path: skyfield-stations.json
