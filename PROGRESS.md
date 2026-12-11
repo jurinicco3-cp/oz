@@ -124,3 +124,20 @@
 
 
 - 2026-12-11追加：Swiss DE441 EQJベクトルにAEの時変`Rotation_EQJ_ECT(time)`を適用する検証を追加。Run 48692576309成功。Swiss計算はUTCではなくTTを使用。AEの`RotateVector`実装を確認し、行列の転置を使う列ベクトル規約で変換。Swiss変換後の留は7/9 22:48:54.060 UTC、12/15 09:37:48.321 UTC。AE留（22:49:58.348 / 09:42:40.686）との差はそれぞれ-64.288秒、-292.365秒。Swiss標準黄道留からは+7分40秒、+31分28秒移動しており、時変黄道変換が大きく寄与する証拠。ただし残差があるため単独原因ではない。行列は10秒間隔で補間、黄経速度は1分5点差分。行列補間の根精度とAE自身の同一変換自己比較は未確認。main・本番コード変更なし。詳細はvalidationレポート。
+
+
+## Matched-frame AE / Swiss comparison preparation — 2026-12-11
+
+A follow-up validation experiment was prepared on this branch. The previous Swiss-with-AE-ECT script was reviewed and a time-scale defect was found: `swe.utc_to_jd(...)` returns `(JD_ET, JD_UT1)`, but the script passed element `[1]` (UT1) to `swe.calc` while its comments claimed TT. The revised script now passes element `[0]` (TT/ET). This correction is important because Swiss planetary calculations expect ET/TT.
+
+The AE rotation-grid exporter was also extended to emit Astronomy Engine's own apparent geocentric Neptune EQJ vector at every one-second sample, alongside the corresponding `Rotation_EQJ_ECT` matrix. The revised comparison script is designed to:
+
+- transform both AE and Swiss DE441-derived EQJ vectors with the identical time-dependent AE ECT matrix;
+- evaluate Swiss vectors at TT instants;
+- use the same five-point numerical longitude derivative for both engines;
+- test derivative steps of 0.5, 1, 2, 5, 10, and 15 minutes;
+- report the root for each engine and the Swiss-minus-AE root-time difference.
+
+The code changes were committed on `validation/swisseph-de441-station` (commits `2ec644666fe2adaa9e78c6d05cedc2fcf3721d41` and `3e06b1d4de68d00124c942b7bbca44ab16a76711`). **The workflow has not yet been confirmed to have run, and no numerical result from this revised experiment is available yet.** Do not treat the earlier 64-second / 292-second residuals as final: the earlier comparison used the wrong Swiss time-scale element and did not run AE's own vector through the exact same numerical pipeline.
+
+This is validation-only. No production code or `main` branch was changed. The one-minute station-time target remains unvalidated.
