@@ -1,0 +1,425 @@
+{
+  "reference": "Swiss Ephemeris Moshier; apparent geocentric tropical longitude; planet centers may differ from Skyfield barycenters; not definitive accuracy certification",
+  "version": "2.10.3.2",
+  "events": [
+    {
+      "target": "pluto barycenter",
+      "utc": "2028-10-19T03:42:23.123Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2028-10-19T03:45:46.756254+00:00",
+      "skyfield_minus_moshier_seconds": -203.63327215916317
+    },
+    {
+      "target": "pluto barycenter",
+      "utc": "2028-05-09T09:33:01.854Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2028-05-09T09:29:47.970748+00:00",
+      "skyfield_minus_moshier_seconds": 193.88325205765383
+    },
+    {
+      "target": "pluto barycenter",
+      "utc": "2027-10-18T03:50:11.973Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2027-10-18T03:52:23.664944+00:00",
+      "skyfield_minus_moshier_seconds": -131.69196132599026
+    },
+    {
+      "target": "pluto barycenter",
+      "utc": "2027-05-08T12:56:11.910Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2027-05-08T12:54:09.979717+00:00",
+      "skyfield_minus_moshier_seconds": 121.93031543024496
+    },
+    {
+      "target": "saturn barycenter",
+      "utc": "2027-12-24T02:46:29.210Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2027-12-24T02:47:22.437784+00:00",
+      "skyfield_minus_moshier_seconds": -53.227813385008666
+    },
+    {
+      "target": "neptune barycenter",
+      "utc": "2027-12-15T09:07:09.228Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2027-12-15T09:06:20.752109+00:00",
+      "skyfield_minus_moshier_seconds": 48.47591513945418
+    },
+    {
+      "target": "neptune barycenter",
+      "utc": "2028-12-16T20:43:45.584Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2028-12-16T20:42:58.202042+00:00",
+      "skyfield_minus_moshier_seconds": 47.381939954459305
+    },
+    {
+      "target": "neptune barycenter",
+      "utc": "2026-12-12T22:18:08.150Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2026-12-12T22:17:21.920547+00:00",
+      "skyfield_minus_moshier_seconds": 46.22945734227898
+    },
+    {
+      "target": "pluto barycenter",
+      "utc": "2026-10-16T02:39:43.169Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2026-10-16T02:40:16.616879+00:00",
+      "skyfield_minus_moshier_seconds": -33.44791423808624
+    },
+    {
+      "target": "saturn barycenter",
+      "utc": "2026-07-26T19:56:14.376Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2026-07-26T19:56:47.288687+00:00",
+      "skyfield_minus_moshier_seconds": -32.91269524263261
+    },
+    {
+      "target": "saturn barycenter",
+      "utc": "2028-08-22T22:17:10.419Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2028-08-22T22:16:38.584190+00:00",
+      "skyfield_minus_moshier_seconds": 31.83477301595493
+    },
+    {
+      "target": "uranus barycenter",
+      "utc": "2027-09-15T09:09:08.558Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2027-09-15T09:09:33.344909+00:00",
+      "skyfield_minus_moshier_seconds": -24.786928620250002
+    },
+    {
+      "target": "uranus barycenter",
+      "utc": "2028-02-12T23:49:28.313Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2028-02-12T23:49:50.711010+00:00",
+      "skyfield_minus_moshier_seconds": -22.398044362260304
+    },
+    {
+      "target": "jupiter barycenter",
+      "utc": "2028-01-12T08:53:27.206Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2028-01-12T08:53:48.295679+00:00",
+      "skyfield_minus_moshier_seconds": -21.089672167215003
+    },
+    {
+      "target": "neptune barycenter",
+      "utc": "2027-07-09T22:41:22.084Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2027-07-09T22:41:02.192264+00:00",
+      "skyfield_minus_moshier_seconds": 19.891729023370903
+    },
+    {
+      "target": "neptune barycenter",
+      "utc": "2026-07-07T10:54:57.214Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2026-07-07T10:54:38.569691+00:00",
+      "skyfield_minus_moshier_seconds": 18.644334143212227
+    },
+    {
+      "target": "mars barycenter",
+      "utc": "2027-01-10T12:59:11.244Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2027-01-10T12:59:27.660673+00:00",
+      "skyfield_minus_moshier_seconds": -16.416669046623117
+    },
+    {
+      "target": "saturn barycenter",
+      "utc": "2027-08-09T18:06:11.204Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2027-08-09T18:05:56.146449+00:00",
+      "skyfield_minus_moshier_seconds": 15.05751901624713
+    },
+    {
+      "target": "jupiter barycenter",
+      "utc": "2026-03-11T03:29:53.161Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2026-03-11T03:30:08.193733+00:00",
+      "skyfield_minus_moshier_seconds": -15.032734388907596
+    },
+    {
+      "target": "uranus barycenter",
+      "utc": "2026-02-04T02:33:11.881Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2026-02-04T02:33:23.558971+00:00",
+      "skyfield_minus_moshier_seconds": -11.677969633001094
+    },
+    {
+      "target": "uranus barycenter",
+      "utc": "2026-09-10T18:27:09.016Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2026-09-10T18:27:19.921662+00:00",
+      "skyfield_minus_moshier_seconds": -10.905657968272031
+    },
+    {
+      "target": "jupiter barycenter",
+      "utc": "2028-05-13T20:00:14.872Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2028-05-13T20:00:23.383310+00:00",
+      "skyfield_minus_moshier_seconds": -8.511303421222884
+    },
+    {
+      "target": "saturn barycenter",
+      "utc": "2026-12-10T23:31:10.681Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2026-12-10T23:31:02.424915+00:00",
+      "skyfield_minus_moshier_seconds": 8.256066649870089
+    },
+    {
+      "target": "neptune barycenter",
+      "utc": "2028-07-11T13:03:57.724Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2028-07-11T13:04:05.749086+00:00",
+      "skyfield_minus_moshier_seconds": -8.025084198171012
+    },
+    {
+      "target": "uranus barycenter",
+      "utc": "2028-09-19T00:01:21.554Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2028-09-19T00:01:14.255200+00:00",
+      "skyfield_minus_moshier_seconds": 7.298830445185457
+    },
+    {
+      "target": "mercury",
+      "utc": "2027-10-28T14:10:37.809Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2027-10-28T14:10:43.430078+00:00",
+      "skyfield_minus_moshier_seconds": -5.621107607018569
+    },
+    {
+      "target": "jupiter barycenter",
+      "utc": "2027-04-13T02:11:21.850Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2027-04-13T02:11:16.257741+00:00",
+      "skyfield_minus_moshier_seconds": 5.592228261361651
+    },
+    {
+      "target": "mercury",
+      "utc": "2028-05-21T08:42:59.436Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2028-05-21T08:43:04.967566+00:00",
+      "skyfield_minus_moshier_seconds": -5.531555070555553
+    },
+    {
+      "target": "mercury",
+      "utc": "2028-06-14T06:05:58.965Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2028-06-14T06:06:04.473501+00:00",
+      "skyfield_minus_moshier_seconds": -5.508504929699734
+    },
+    {
+      "target": "mercury",
+      "utc": "2026-10-24T07:12:42.398Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2026-10-24T07:12:47.874438+00:00",
+      "skyfield_minus_moshier_seconds": -5.476473843640931
+    },
+    {
+      "target": "mercury",
+      "utc": "2027-06-10T18:15:13.948Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2027-06-10T18:15:19.077775+00:00",
+      "skyfield_minus_moshier_seconds": -5.129779623982118
+    },
+    {
+      "target": "mercury",
+      "utc": "2027-07-04T19:39:22.422Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2027-07-04T19:39:27.496861+00:00",
+      "skyfield_minus_moshier_seconds": -5.074827832740274
+    },
+    {
+      "target": "venus",
+      "utc": "2028-05-10T23:02:46.521Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2028-05-10T23:02:41.686483+00:00",
+      "skyfield_minus_moshier_seconds": 4.83451784931606
+    },
+    {
+      "target": "mercury",
+      "utc": "2027-10-07T14:37:03.918Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2027-10-07T14:37:08.749944+00:00",
+      "skyfield_minus_moshier_seconds": -4.83193946808323
+    },
+    {
+      "target": "mercury",
+      "utc": "2027-03-03T12:32:01.251Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2027-03-03T12:32:05.852036+00:00",
+      "skyfield_minus_moshier_seconds": -4.601034787460177
+    },
+    {
+      "target": "mercury",
+      "utc": "2026-11-13T15:53:52.369Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2026-11-13T15:53:56.931910+00:00",
+      "skyfield_minus_moshier_seconds": -4.562936962377903
+    },
+    {
+      "target": "mercury",
+      "utc": "2028-10-11T10:27:30.880Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2028-10-11T10:27:35.347516+00:00",
+      "skyfield_minus_moshier_seconds": -4.467507888688777
+    },
+    {
+      "target": "mercury",
+      "utc": "2027-02-09T17:36:05.023Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2027-02-09T17:36:09.420715+00:00",
+      "skyfield_minus_moshier_seconds": -4.3977386961432305
+    },
+    {
+      "target": "mercury",
+      "utc": "2028-01-24T11:02:25.941Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2028-01-24T11:02:30.308995+00:00",
+      "skyfield_minus_moshier_seconds": -4.36797151965589
+    },
+    {
+      "target": "mercury",
+      "utc": "2026-06-29T17:35:55.164Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2026-06-29T17:35:59.387456+00:00",
+      "skyfield_minus_moshier_seconds": -4.223455626731812
+    },
+    {
+      "target": "mercury",
+      "utc": "2026-03-20T19:32:50.185Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2026-03-20T19:32:54.287970+00:00",
+      "skyfield_minus_moshier_seconds": -4.1029605546543575
+    },
+    {
+      "target": "mercury",
+      "utc": "2028-09-19T16:33:48.612Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2028-09-19T16:33:52.553355+00:00",
+      "skyfield_minus_moshier_seconds": -3.9413464816050374
+    },
+    {
+      "target": "mercury",
+      "utc": "2026-07-23T22:57:51.451Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2026-07-23T22:57:55.371037+00:00",
+      "skyfield_minus_moshier_seconds": -3.920019143617188
+    },
+    {
+      "target": "venus",
+      "utc": "2026-10-03T07:15:54.658Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2026-10-03T07:15:50.906999+00:00",
+      "skyfield_minus_moshier_seconds": 3.7509961187937315
+    },
+    {
+      "target": "mercury",
+      "utc": "2028-02-14T12:37:47.785Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2028-02-14T12:37:51.499609+00:00",
+      "skyfield_minus_moshier_seconds": -3.7146228712793663
+    },
+    {
+      "target": "mercury",
+      "utc": "2026-02-26T06:48:09.925Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2026-02-26T06:48:13.629004+00:00",
+      "skyfield_minus_moshier_seconds": -3.7040070319098737
+    },
+    {
+      "target": "venus",
+      "utc": "2026-11-14T00:27:27.631Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2026-11-14T00:27:30.418286+00:00",
+      "skyfield_minus_moshier_seconds": -2.787290824181835
+    },
+    {
+      "target": "uranus barycenter",
+      "utc": "2027-02-08T12:29:30.364Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2027-02-08T12:29:27.773594+00:00",
+      "skyfield_minus_moshier_seconds": 2.5904238626412335
+    },
+    {
+      "target": "pluto barycenter",
+      "utc": "2026-05-06T15:34:17.267Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2026-05-06T15:34:19.544934+00:00",
+      "skyfield_minus_moshier_seconds": -2.2779365860806413
+    },
+    {
+      "target": "mars barycenter",
+      "utc": "2027-04-01T14:08:16.521Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2027-04-01T14:08:18.565565+00:00",
+      "skyfield_minus_moshier_seconds": -2.0445531560434027
+    },
+    {
+      "target": "venus",
+      "utc": "2028-06-22T22:12:39.775Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2028-06-22T22:12:38.476742+00:00",
+      "skyfield_minus_moshier_seconds": 1.2982245726545294
+    },
+    {
+      "target": "jupiter barycenter",
+      "utc": "2026-12-13T00:56:35.824Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0,
+      "moshier_utc": "2026-12-13T00:56:36.345770+00:00",
+      "skyfield_minus_moshier_seconds": -0.521764135546081
+    }
+  ],
+  "count": 52,
+  "within_60": 48,
+  "max_abs_seconds": 203.63327215916317
+}
