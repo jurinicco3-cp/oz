@@ -1,0 +1,320 @@
+{
+  "status": "candidate_only_not_independently_validated",
+  "skyfield": "1.53",
+  "kernel_sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+  "frame": "Skyfield apparent geocentric true ecliptic of date; outer planet barycenters",
+  "events": [
+    {
+      "target": "mercury",
+      "utc": "2026-02-26T06:48:09.925Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "mercury",
+      "utc": "2026-03-20T19:32:50.185Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "mercury",
+      "utc": "2026-06-29T17:35:55.164Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "mercury",
+      "utc": "2026-07-23T22:57:51.451Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "mercury",
+      "utc": "2026-10-24T07:12:42.398Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "mercury",
+      "utc": "2026-11-13T15:53:52.369Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "mercury",
+      "utc": "2027-02-09T17:36:05.023Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "mercury",
+      "utc": "2027-03-03T12:32:01.251Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "mercury",
+      "utc": "2027-06-10T18:15:13.948Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "mercury",
+      "utc": "2027-07-04T19:39:22.422Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "mercury",
+      "utc": "2027-10-07T14:37:03.918Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "mercury",
+      "utc": "2027-10-28T14:10:37.809Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "mercury",
+      "utc": "2028-01-24T11:02:25.941Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "mercury",
+      "utc": "2028-02-14T12:37:47.785Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "mercury",
+      "utc": "2028-05-21T08:42:59.436Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "mercury",
+      "utc": "2028-06-14T06:05:58.965Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "mercury",
+      "utc": "2028-09-19T16:33:48.612Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "mercury",
+      "utc": "2028-10-11T10:27:30.880Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "venus",
+      "utc": "2026-10-03T07:15:54.658Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "venus",
+      "utc": "2026-11-14T00:27:27.631Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "venus",
+      "utc": "2028-05-10T23:02:46.521Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "venus",
+      "utc": "2028-06-22T22:12:39.775Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "mars barycenter",
+      "utc": "2027-01-10T12:59:11.244Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "mars barycenter",
+      "utc": "2027-04-01T14:08:16.521Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "jupiter barycenter",
+      "utc": "2026-03-11T03:29:53.161Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "jupiter barycenter",
+      "utc": "2026-12-13T00:56:35.824Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "jupiter barycenter",
+      "utc": "2027-04-13T02:11:21.850Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "jupiter barycenter",
+      "utc": "2028-01-12T08:53:27.206Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "jupiter barycenter",
+      "utc": "2028-05-13T20:00:14.872Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "saturn barycenter",
+      "utc": "2026-07-26T19:56:14.376Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "saturn barycenter",
+      "utc": "2026-12-10T23:31:10.681Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "saturn barycenter",
+      "utc": "2027-08-09T18:06:11.204Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "saturn barycenter",
+      "utc": "2027-12-24T02:46:29.210Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "saturn barycenter",
+      "utc": "2028-08-22T22:17:10.419Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "uranus barycenter",
+      "utc": "2026-02-04T02:33:11.881Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "uranus barycenter",
+      "utc": "2026-09-10T18:27:09.016Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "uranus barycenter",
+      "utc": "2027-02-08T12:29:30.364Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "uranus barycenter",
+      "utc": "2027-09-15T09:09:08.558Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "uranus barycenter",
+      "utc": "2028-02-12T23:49:28.313Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "uranus barycenter",
+      "utc": "2028-09-19T00:01:21.554Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "neptune barycenter",
+      "utc": "2026-07-07T10:54:57.214Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "neptune barycenter",
+      "utc": "2026-12-12T22:18:08.150Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "neptune barycenter",
+      "utc": "2027-07-09T22:41:22.084Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "neptune barycenter",
+      "utc": "2027-12-15T09:07:09.228Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "neptune barycenter",
+      "utc": "2028-07-11T13:03:57.724Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "neptune barycenter",
+      "utc": "2028-12-16T20:43:45.584Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "pluto barycenter",
+      "utc": "2026-05-06T15:34:17.267Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "pluto barycenter",
+      "utc": "2026-10-16T02:39:43.169Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "pluto barycenter",
+      "utc": "2027-05-08T12:56:11.910Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "pluto barycenter",
+      "utc": "2027-10-18T03:50:11.973Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "pluto barycenter",
+      "utc": "2028-05-09T09:33:01.854Z",
+      "retrograde": true,
+      "step_sensitivity_seconds": 0
+    },
+    {
+      "target": "pluto barycenter",
+      "utc": "2028-10-19T03:42:23.123Z",
+      "retrograde": false,
+      "step_sensitivity_seconds": 0
+    }
+  ]
+}
