@@ -551,3 +551,12 @@ Swiss `FLG_TRUEPOS` versus `FLG_NOABERR` differs by only about 0.65 seconds (Jul
 ### Interpretation
 
 The tested toggles (aberration, light-time via TRUEPOS-vs-NOABERR, gravitational deflection, and the tested J2000/ICRS controls) do not explain the remaining 2m06s / 6m08s residual. The next priority is to compare the actual EQJ position and tangent-velocity vectors at identical TT instants under matched aberration settings, then inspect frame bias / precession-nutation handling and the underlying planetary theory. No fixed time correction is justified. No production code or `main` branch was changed; all work remains validation-only.
+
+
+## EQJ position and tangent-velocity residuals — 2026-12-11
+
+The successful bounded run's `eqj-vector-comparison.json` was also inspected. At the AE station instants, the Swiss DE441-derived and AE apparent geocentric EQJ vectors differ by approximately 14.56 arcseconds in total angular separation in July and 14.36 arcseconds in December. Their tangent-plane position differences are approximately 14.56 and 14.36 arcseconds, respectively. The values remain nearly unchanged when both calculations disable aberration, consistent with the station-root experiment: aberration is not the source of the multi-minute residual.
+
+When both vector derivatives are compared using the same finite-difference stencil, the tangent-velocity differences are much smaller, approximately 0.000156 arcsec/hour in July and 0.000181 arcsec/hour in December at the AE roots. The Swiss analytic speed should not be mixed into that matched comparison: the Swiss analytic-vs-finite-difference tangent-velocity discrepancy is itself larger (roughly 0.000766 arcsec/hour in July and 0.000197 arcsec/hour in December in the sampled rows). The station-root comparison therefore continues to rely on the same numerical derivative for both engines.
+
+The remaining position mismatch points toward the underlying planetary vector theory or a subtle vector/frame pipeline difference rather than the tested apparent-place toggles. Next: compare Swiss SWIEPH and Moshier EQJ vectors with AE at identical TT instants, then test frame-bias and vector-theory differences separately. No production code or `main` branch was changed.
