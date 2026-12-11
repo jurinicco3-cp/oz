@@ -17,7 +17,7 @@ def swiss_vec(dt):
  a=math.radians(x[0]);d=math.radians(x[1]);r=x[2]
  return [r*math.cos(d)*math.cos(a),r*math.cos(d)*math.sin(a),r*math.sin(d)]
 def matrix_at(rows,dt):
- # Linear interpolation of the AE rotation matrix between one-minute grid points.
+ # Linear interpolation of the AE rotation matrix between one-second grid points.
  t=dt.timestamp()
  lo=0;hi=len(rows)-1
  while hi-lo>1:
@@ -51,7 +51,7 @@ def bisect(rows,a,b):
   if fa*fm<=0:b=m;fb=fm
   else:a=m;fa=fm
  return a+(b-a)/2
-out={"purpose":"Swiss DE441 EQJ apparent vectors transformed with AE Rotation_EQJ_ECT(time); root of transformed ecliptic longitude speed. Rotation matrices linearly interpolated from 1-minute grid; speed via 1-minute five-point derivative.","events":[]}
+out={"purpose":"Swiss DE441 EQJ apparent vectors transformed with AE Rotation_EQJ_ECT(time); root of transformed ecliptic longitude speed. Rotation matrices linearly interpolated from 1-second grid; speed via 1-minute five-point derivative.","events":[]}
 for name,rows in groups.items():
  rows.sort(key=lambda r:r["utc"])
  center=datetime.fromisoformat(rows[len(rows)//2]["utc"].replace("Z","+00:00"))
@@ -64,6 +64,6 @@ for name,rows in groups.items():
   prev=t;fp=ft
  if not br: raise RuntimeError("No station root found")
  root=bisect(rows,*br)
- out["events"].append({"name":name,"root_utc":root.isoformat(),"speed_arcsec_per_hour":speed(rows,root)*180/math.pi*3600/24,"bracket_start_utc":br[0].isoformat(),"bracket_end_utc":br[1].isoformat(),"matrix_grid_step_minutes":1})
+ out["events"].append({"name":name,"root_utc":root.isoformat(),"speed_arcsec_per_hour":speed(rows,root)*180/math.pi*3600/24,"bracket_start_utc":br[0].isoformat(),"bracket_end_utc":br[1].isoformat(),"matrix_grid_step_seconds":1})
 print(json.dumps(out,indent=2))
 swe.close()
