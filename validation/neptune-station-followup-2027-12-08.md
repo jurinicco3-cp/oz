@@ -403,3 +403,42 @@ The result artifact is attached to GitHub Actions run 2 as `swisseph-neptune-sta
 - Compare same-instant longitude and longitude speed from SWIEPH-DE441, Moshier, and the existing Astronomy Engine around both station windows.
 - Verify target-center conventions and apparent-place corrections before comparing against Horizons quantity 31.
 - Continue the separate true JPLHOR investigation only after supplying the required JPL binary ephemeris and both EOP files.
+
+
+## Three-way same-instant comparison — 2026-12-11
+
+GitHub Actions run 8 completed successfully (run ID `48684834135`, commit `f040710aff3d15786720af9f2ce2bba3b198eee0`). The artifact contains both `neptune-station.json` and `three-way-neptune-comparison.json`.
+
+Five UTC samples were compared around each DE441-derived SWIEPH station root: -6h, -1h, root, +1h, +6h. All positions are geocentric ecliptic longitude/latitude. Swiss results use standard SWIEPH with `sepl_18.se1`; Moshier uses built-in Moshier; Astronomy Engine uses the repository's existing `PositionCalculator.getEclipticCoordinates` and a five-point finite-difference longitude speed.
+
+### At the DE441-derived SWIEPH station instants
+
+| Quantity | 2027-07-09 22:41:13.792 UTC | 2027-12-15 09:06:20.320 UTC |
+|---|---:|---:|
+| SWIEPH longitude | 6.6595510393° | 3.8526102704° |
+| Moshier longitude | 6.6594409096° | 3.8525044486° |
+| SWIEPH − Moshier longitude | +0.396467″ | +0.380959″ |
+| Astronomy Engine − SWIEPH longitude | +11.230124″ | +11.079527″ |
+| SWIEPH − Moshier longitude speed | +0.000011613″/h | −0.0000000786″/h |
+| Astronomy Engine − SWIEPH longitude speed | +0.000495055″/h | −0.002151183″/h |
+
+Across all five samples in each 12-hour window:
+- SWIEPH minus Moshier longitude is nearly constant: July +0.396371″ to +0.396560″; December +0.380933″ to +0.380986″.
+- SWIEPH minus Astronomy Engine longitude is also nearly constant: July −11.232315″ to −11.226534″; December −11.092667″ to −11.067309″.
+- SWIEPH minus Astronomy Engine latitude averages −9.3143″ in July and −9.1679″ in December.
+- The Astronomy Engine vs Swiss position offset is therefore predominantly a slowly varying positional/frame/convention offset over these windows. This is not yet proof of a particular frame cause.
+
+### Interpretation
+
+1. The 12.107-second July SWIEPH–Moshier station-time difference is **not explained by their ~0.396″ longitude offset alone**. A nearly constant longitude offset does not move the zero of longitude speed. The relevant diagnostic is their tiny speed difference near the root, about +0.0000116 arcsec/hour at the SWIEPH root, combined with the very shallow slope of longitude speed near a station. This is consistent with a seconds-scale root shift.
+2. In December, SWIEPH and Moshier speeds are almost identical near the root (difference about -0.000000079 arcsec/hour), consistent with the 0.022-second root-time difference.
+3. Astronomy Engine's speed differs from SWIEPH by about -0.000495 arcsec/hour at the July SWIEPH root and +0.002151 arcsec/hour at the December SWIEPH root. This is a more important clue for its different station times than the nearly constant ~11″ position offset. Exact Astronomy Engine roots should be recomputed directly with an unrounded high-precision derivative and compared using identical time sampling.
+4. The current comparison is diagnostic only: Swiss and Astronomy Engine do not yet have a proven identical apparent-place / ecliptic-frame convention. It is not a direct Horizons JPLHOR comparison.
+5. No production code was changed.
+
+### Next validation
+
+- Add direct Astronomy Engine station-root solving to the validation script using an explicitly unrounded longitude and a controlled derivative step; record convergence under several step sizes.
+- Compute the local slope of longitude speed around each root for all three engines, then predict and verify the root-time shift from the measured speed differences.
+- Compare the slow variation of the AE–Swiss longitude/latitude offsets with the previously reconstructed IAU76/80 frame terms; only then attribute the positional offset to frame conventions.
+- Continue to keep JPLHOR/EOP validation separate from the standard SWIEPH comparison.
