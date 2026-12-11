@@ -8,7 +8,7 @@ grid=json.loads(subprocess.check_output(["node","validation/ae-ecliptic-rotation
 groups={}
 for row in grid: groups.setdefault(row["event"],[]).append(row)
 def jd(dt):
- return swe.utc_to_jd(dt.year,dt.month,dt.day,dt.hour,dt.minute,dt.second+dt.microsecond/1e6,swe.GREG_CAL)[0]
+ return swe.utc_to_jd(dt.year,dt.month,dt.day,dt.hour,dt.minute,dt.second+dt.microsecond/1e6,swe.GREG_CAL)[1] # calc() requires TT/ET, not UT
 def swiss_vec(dt):
  j=jd(dt)
  flags=swe.FLG_SWIEPH|swe.FLG_EQUATORIAL|swe.FLG_J2000|swe.FLG_NOGDEFL
