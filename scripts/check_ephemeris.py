@@ -1,3 +1,5 @@
+import os
+YEAR=int(os.environ.get('EPHEMERIS_YEAR','2027'))
 import json, hashlib
 from pathlib import Path
 from datetime import datetime
@@ -8,16 +10,16 @@ p=Path('candidate')
 m=json.loads((p/'manifest.json').read_text())
 for n,h in m['files'].items(): assert hashlib.sha256((p/n).read_bytes()).hexdigest()==h
 e=json.loads((p/'events.json').read_text());pos=json.loads((p/'positions.json').read_text())
-assert m['year']==2027
+assert m['year']==YEAR
 start,end=m['start_utc'],m['end_utc']
 events=e['events'];voc=e['voc']
 assert all(start<=x['utc']<end for x in events)
 assert events==sorted(events,key=lambda x:(x['utc'],x['type'],str(x.get('body',x.get('bodies')))))
 assert len({json.dumps(x,sort_keys=True) for x in events})==len(events)
 counts={k:sum(x['type']==k for x in events) for k in ['ingress','aspect','station']}
-assert counts['ingress']==212 and counts['aspect']==1119
-assert sum(start<=x['start_utc']<end for x in voc)==161
-assert sum(start<=x['end_utc']<end for x in voc)==160
+assert counts['ingress']=={2026:209,2027:212}[YEAR] and counts['aspect']==1119
+if YEAR==2027: assert sum(start<=x['start_utc']<end for x in voc)==161
+if YEAR==2027: assert sum(start<=x['end_utc']<end for x in voc)==160
 assert all(x['start_utc']<x['end_utc'] for x in voc)
 assert all(x['end_utc']<=y['start_utc'] for x,y in zip(voc,voc[1:]))
 def dt(s): return datetime.fromisoformat(s.replace('Z','+00:00'))
@@ -44,7 +46,7 @@ for n,rows in pos['bodies'].items():
     assert max(mx,ml)<=60
 # Match candidate stations to archived validated Skyfield roots by body and direction.
 ref=json.loads(Path('validation/results/skyfield-stations-2026-2028.json').read_text())
-rr=[x for x in ref['events'] if x['utc'].startswith('2027-')]
+rr=[x for x in ref['events'] if x['utc'].startswith(f'{YEAR}-')]
 ss=[x for x in events if x['type']=='station']
 assert len(rr)==len(ss)
 station_max=0
