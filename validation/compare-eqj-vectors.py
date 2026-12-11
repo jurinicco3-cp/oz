@@ -74,7 +74,7 @@ for ev in ae["events"]:
     "velocity_difference_vs_swiss_FD_au_per_day":[ae_state["velocity_au_per_day"][i]-fd15[i] for i in range(3)],
     "swiss_finite_difference_convergence":swiss_state["finite_difference_convergence"],
     "tangent_velocity_difference_arcsec_per_hour":project_tangent_delta(swiss_state["position_au"],dv)/24,
-    "tangent_velocity_difference_vs_swiss_FD_arcsec_per_hour":project_tangent_delta(swiss_state["position_au"],[ae_state["velocity_au_per_day"][i]-swiss_state["velocity_fd_au_per_day"][i] for i in range(3)])/24})
+    "tangent_velocity_difference_vs_swiss_FD_arcsec_per_hour":project_tangent_delta(swiss_state["position_au"],[ae_state["velocity_au_per_day"][i]-fd15[i] for i in range(3)])/24})
  out["events"].append({"name":ev["name"],"samples":rows})
 print(json.dumps(out,indent=2))
 swe.close()
