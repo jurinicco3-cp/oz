@@ -1,4 +1,5 @@
 name: Swiss Ephemeris Neptune station comparison
+# Validation workflow includes EQJ vector position and matched-velocity diagnostics.
 
 on:
   workflow_dispatch:
