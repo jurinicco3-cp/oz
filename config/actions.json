@@ -1,0 +1,864 @@
+{
+  "schema_version": 1,
+  "category_mapping_status": "provisional",
+  "policy": {
+    "selection": "星の意味、ヒント、時間帯に合う行動を選ぶ。具体例や心構えはヒントで扱う。",
+    "financial": "星の配置だけで投資・売買・契約等の判断を促さない。必要な支払い・返済・手続きを遅らせない。",
+    "gambling": "くじ・ギャンブルはおすすめ行動に含めない。",
+    "review": "実際の運勢生成結果を確認して定義・分類・行動名を調整する。"
+  },
+  "actions": [
+    {
+      "id": "hobby",
+      "label": "趣味",
+      "definition": "好きな活動を楽しむ",
+      "categories": [
+        "overall"
+      ]
+    },
+    {
+      "id": "creation",
+      "label": "創作",
+      "definition": "作品や表現を生み出す",
+      "categories": [
+        "overall",
+        "work"
+      ]
+    },
+    {
+      "id": "reading",
+      "label": "読書",
+      "definition": "本などを読む",
+      "categories": [
+        "overall"
+      ]
+    },
+    {
+      "id": "outing",
+      "label": "外出",
+      "definition": "外に出て過ごす",
+      "categories": [
+        "overall",
+        "love"
+      ]
+    },
+    {
+      "id": "travel",
+      "label": "旅行",
+      "definition": "日常の場所を離れて旅をする",
+      "categories": [
+        "overall",
+        "love"
+      ]
+    },
+    {
+      "id": "walk",
+      "label": "散歩",
+      "definition": "気軽に歩く",
+      "categories": [
+        "overall"
+      ]
+    },
+    {
+      "id": "study",
+      "label": "勉強",
+      "definition": "資格勉強を含む知識の習得",
+      "categories": [
+        "overall",
+        "money",
+        "work"
+      ]
+    },
+    {
+      "id": "review",
+      "label": "復習",
+      "definition": "学んだ内容を確認する",
+      "categories": [
+        "overall",
+        "work"
+      ]
+    },
+    {
+      "id": "research",
+      "label": "情報収集",
+      "definition": "必要な情報を集める",
+      "categories": [
+        "overall",
+        "love",
+        "money",
+        "work"
+      ]
+    },
+    {
+      "id": "skill",
+      "label": "スキルアップ",
+      "definition": "実践や練習で技術を高める",
+      "categories": [
+        "overall",
+        "work"
+      ]
+    },
+    {
+      "id": "training",
+      "label": "研修",
+      "definition": "仕事に必要な知識や技術を学ぶ",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "housework",
+      "label": "家事",
+      "definition": "日常生活に必要な作業をする",
+      "categories": [
+        "overall"
+      ]
+    },
+    {
+      "id": "cleaning",
+      "label": "掃除",
+      "definition": "汚れを取り除く",
+      "categories": [
+        "overall"
+      ]
+    },
+    {
+      "id": "tidying",
+      "label": "片付け",
+      "definition": "物を整理する",
+      "categories": [
+        "overall"
+      ]
+    },
+    {
+      "id": "cooking",
+      "label": "料理",
+      "definition": "食事や菓子などを作る",
+      "categories": [
+        "overall",
+        "love"
+      ]
+    },
+    {
+      "id": "redecorating",
+      "label": "模様替え",
+      "definition": "生活空間の配置を変える",
+      "categories": [
+        "overall"
+      ]
+    },
+    {
+      "id": "decluttering",
+      "label": "断捨離",
+      "definition": "不要な物を手放す",
+      "categories": [
+        "overall",
+        "money"
+      ]
+    },
+    {
+      "id": "beauty",
+      "label": "美容",
+      "definition": "外見を整えるケアをする",
+      "categories": [
+        "overall",
+        "love"
+      ]
+    },
+    {
+      "id": "fashion",
+      "label": "ファッション",
+      "definition": "服装や装いを楽しむ",
+      "categories": [
+        "overall",
+        "love"
+      ]
+    },
+    {
+      "id": "self_improvement",
+      "label": "自分磨き",
+      "definition": "自分の魅力や能力を高める活動",
+      "categories": [
+        "overall",
+        "love"
+      ]
+    },
+    {
+      "id": "exercise",
+      "label": "運動",
+      "definition": "体を動かす",
+      "categories": [
+        "overall"
+      ]
+    },
+    {
+      "id": "stretch",
+      "label": "ストレッチ",
+      "definition": "体を伸ばす",
+      "categories": [
+        "overall"
+      ]
+    },
+    {
+      "id": "break",
+      "label": "休憩",
+      "definition": "主に体を休め疲れを軽減する",
+      "categories": [
+        "overall",
+        "work"
+      ]
+    },
+    {
+      "id": "sleep",
+      "label": "睡眠",
+      "definition": "眠ることで心身を休める",
+      "categories": [
+        "overall"
+      ]
+    },
+    {
+      "id": "bath",
+      "label": "入浴",
+      "definition": "風呂に入る",
+      "categories": [
+        "overall"
+      ]
+    },
+    {
+      "id": "relaxation",
+      "label": "リラクゼーション",
+      "definition": "心の緊張をほぐし気持ちを落ち着かせる",
+      "categories": [
+        "overall"
+      ]
+    },
+    {
+      "id": "self_care",
+      "label": "セルフケア",
+      "definition": "自分の心身の状態を整える",
+      "categories": [
+        "overall"
+      ]
+    },
+    {
+      "id": "self_analysis",
+      "label": "自己分析",
+      "definition": "自分の強みや適性、価値観を考える",
+      "categories": [
+        "overall",
+        "love",
+        "work"
+      ]
+    },
+    {
+      "id": "reflection",
+      "label": "振り返り",
+      "definition": "経験や行動を見直す",
+      "categories": [
+        "overall",
+        "love",
+        "money",
+        "work"
+      ]
+    },
+    {
+      "id": "self_expression",
+      "label": "自己表現",
+      "definition": "自分の気持ちや考えを表現する",
+      "categories": [
+        "overall",
+        "love"
+      ]
+    },
+    {
+      "id": "ideation",
+      "label": "アイデア考案",
+      "definition": "新しい発想やアイデアを生み出す",
+      "categories": [
+        "overall",
+        "work"
+      ]
+    },
+    {
+      "id": "planning_concept",
+      "label": "企画",
+      "definition": "アイデアを具体的な内容にまとめる",
+      "categories": [
+        "overall",
+        "work"
+      ]
+    },
+    {
+      "id": "planning",
+      "label": "計画",
+      "definition": "実現するための手順や予定を考える",
+      "categories": [
+        "overall",
+        "love",
+        "money",
+        "work"
+      ]
+    },
+    {
+      "id": "preparation",
+      "label": "準備",
+      "definition": "実行に必要なものを整える",
+      "categories": [
+        "overall",
+        "love",
+        "money",
+        "work"
+      ]
+    },
+    {
+      "id": "goal_setting",
+      "label": "目標設定",
+      "definition": "目指す内容を決める",
+      "categories": [
+        "overall",
+        "work"
+      ]
+    },
+    {
+      "id": "challenge",
+      "label": "挑戦",
+      "definition": "新しいことや難しいことに取り組む",
+      "categories": [
+        "overall",
+        "work"
+      ]
+    },
+    {
+      "id": "decision",
+      "label": "決断",
+      "definition": "選択肢から方針を決める",
+      "categories": [
+        "overall",
+        "love",
+        "money",
+        "work"
+      ]
+    },
+    {
+      "id": "application",
+      "label": "応募",
+      "definition": "募集に対して応募する",
+      "categories": [
+        "overall",
+        "work"
+      ]
+    },
+    {
+      "id": "registration",
+      "label": "申し込み",
+      "definition": "サービスや催しなどに申し込む",
+      "categories": [
+        "overall",
+        "love",
+        "money",
+        "work"
+      ]
+    },
+    {
+      "id": "dating_search",
+      "label": "恋活",
+      "definition": "恋愛相手との出会いを探す",
+      "categories": [
+        "love"
+      ]
+    },
+    {
+      "id": "marriage_search",
+      "label": "婚活",
+      "definition": "結婚相手との出会いを探す",
+      "categories": [
+        "love"
+      ]
+    },
+    {
+      "id": "approach",
+      "label": "アプローチ",
+      "definition": "気になる相手との距離を縮めるために働きかける",
+      "categories": [
+        "love"
+      ]
+    },
+    {
+      "id": "confession",
+      "label": "告白",
+      "definition": "恋愛の気持ちを相手に伝える",
+      "categories": [
+        "love"
+      ]
+    },
+    {
+      "id": "date",
+      "label": "デート",
+      "definition": "相手と一緒に時間を過ごす",
+      "categories": [
+        "love"
+      ]
+    },
+    {
+      "id": "affection",
+      "label": "愛情表現",
+      "definition": "愛情を相手に表す",
+      "categories": [
+        "love"
+      ]
+    },
+    {
+      "id": "physical_affection",
+      "label": "スキンシップ",
+      "definition": "互いの同意のもと心地よい触れ合いをする",
+      "categories": [
+        "love"
+      ]
+    },
+    {
+      "id": "gift",
+      "label": "プレゼント",
+      "definition": "贈り物を選ぶ、渡す",
+      "categories": [
+        "overall",
+        "love",
+        "money"
+      ]
+    },
+    {
+      "id": "phone",
+      "label": "電話",
+      "definition": "電話で話す",
+      "categories": [
+        "overall",
+        "love",
+        "work"
+      ]
+    },
+    {
+      "id": "line",
+      "label": "LINE",
+      "definition": "LINEなどのメッセージで連絡する",
+      "categories": [
+        "overall",
+        "love",
+        "work"
+      ]
+    },
+    {
+      "id": "meal",
+      "label": "食事",
+      "definition": "食事を楽しむ",
+      "categories": [
+        "overall",
+        "love"
+      ]
+    },
+    {
+      "id": "socializing",
+      "label": "交流",
+      "definition": "人と関わり親交を深める",
+      "categories": [
+        "overall",
+        "love",
+        "work"
+      ]
+    },
+    {
+      "id": "consultation",
+      "label": "相談",
+      "definition": "人に相談する",
+      "categories": [
+        "overall",
+        "love",
+        "money",
+        "work"
+      ]
+    },
+    {
+      "id": "discussion",
+      "label": "話し合い",
+      "definition": "互いの考えや気持ちを話す",
+      "categories": [
+        "overall",
+        "love",
+        "work"
+      ]
+    },
+    {
+      "id": "reconciliation",
+      "label": "仲直り",
+      "definition": "関係の修復に向けて働きかける",
+      "categories": [
+        "love"
+      ]
+    },
+    {
+      "id": "meeting",
+      "label": "会議",
+      "definition": "複数人で方針や課題を検討する",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "coordination",
+      "label": "打ち合わせ",
+      "definition": "仕事の進め方や内容をすり合わせる",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "business_talk",
+      "label": "商談",
+      "definition": "取引やビジネスの条件を話し合う",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "negotiation",
+      "label": "交渉",
+      "definition": "互いの希望や条件を調整する",
+      "categories": [
+        "money",
+        "work"
+      ]
+    },
+    {
+      "id": "individual_meeting",
+      "label": "面談",
+      "definition": "個別に状況や考えを確認する",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "presentation",
+      "label": "プレゼン",
+      "definition": "考えや内容を人に説明する",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "proposal",
+      "label": "提案",
+      "definition": "案を相手に示す",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "sales",
+      "label": "営業",
+      "definition": "顧客や取引先に働きかける",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "report",
+      "label": "報告",
+      "definition": "状況や結果を伝える",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "task",
+      "label": "作業",
+      "definition": "具体的な仕事や課題に取り組む",
+      "categories": [
+        "overall",
+        "work"
+      ]
+    },
+    {
+      "id": "materials",
+      "label": "資料作成",
+      "definition": "説明や共有のための資料を作る",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "documents",
+      "label": "書類作成",
+      "definition": "手続きや記録に必要な書類を作る",
+      "categories": [
+        "money",
+        "work"
+      ]
+    },
+    {
+      "id": "administration",
+      "label": "事務作業",
+      "definition": "事務に関する処理を行う",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "checking",
+      "label": "確認作業",
+      "definition": "内容や進捗を確認する",
+      "categories": [
+        "money",
+        "work"
+      ]
+    },
+    {
+      "id": "process_improvement",
+      "label": "業務改善",
+      "definition": "仕事の進め方や効率を見直す",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "collaboration",
+      "label": "共同作業",
+      "definition": "他の人と協力して作業する",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "instruction",
+      "label": "指導",
+      "definition": "知識や技術を人に教える",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "handover",
+      "label": "引き継ぎ",
+      "definition": "仕事や情報を他の人に引き継ぐ",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "networking",
+      "label": "人脈づくり",
+      "definition": "仕事につながる人間関係を広げる",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "job_change",
+      "label": "転職活動",
+      "definition": "転職に向けた活動をする",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "job_search",
+      "label": "就職活動",
+      "definition": "就職に向けた活動をする",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "interview",
+      "label": "面接",
+      "definition": "採用などの面接に臨む",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "career_planning",
+      "label": "キャリア設計",
+      "definition": "今後の働き方を考える",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "shopping",
+      "label": "買い物",
+      "definition": "日常的な商品を購入する",
+      "categories": [
+        "overall",
+        "money"
+      ]
+    },
+    {
+      "id": "major_purchase",
+      "label": "大きな買い物",
+      "definition": "高額な商品の購入を検討する",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "saving",
+      "label": "貯金",
+      "definition": "お金を蓄える",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "regular_saving",
+      "label": "積立",
+      "definition": "定期的な積立を検討・管理する",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "asset_operation",
+      "label": "資産運用",
+      "definition": "投資を含む資産の運用方法を検討・管理する",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "asset_management",
+      "label": "資産管理",
+      "definition": "預貯金や保有資産の状況を把握する",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "household_finance",
+      "label": "家計管理",
+      "definition": "日常生活のお金を管理する",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "household_ledger",
+      "label": "家計簿",
+      "definition": "収入や支出を記録する",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "budget",
+      "label": "予算作成",
+      "definition": "使う金額の予定を立てる",
+      "categories": [
+        "money",
+        "work"
+      ]
+    },
+    {
+      "id": "cashflow_review",
+      "label": "収支の見直し",
+      "definition": "収入と支出のバランスを確認する",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "fixed_cost_review",
+      "label": "固定費の見直し",
+      "definition": "継続的な支出を確認する",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "price_comparison",
+      "label": "価格比較",
+      "definition": "価格や条件を比較する",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "insurance_review",
+      "label": "保険の見直し",
+      "definition": "保険の内容や費用を確認する",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "financial_planning",
+      "label": "資金計画",
+      "definition": "将来必要なお金と準備方法を考える",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "contract",
+      "label": "契約",
+      "definition": "契約内容を確認し必要な手続きをする",
+      "categories": [
+        "money",
+        "work"
+      ]
+    },
+    {
+      "id": "payment",
+      "label": "支払い",
+      "definition": "必要な代金を支払う",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "repayment",
+      "label": "返済",
+      "definition": "借りているお金を返す",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "cancellation",
+      "label": "解約",
+      "definition": "不要なサービスや契約の終了手続きをする",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "selling",
+      "label": "売却",
+      "definition": "持っているものを売ってお金に換える",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "listing",
+      "label": "出品",
+      "definition": "商品を売りに出す",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "appraisal",
+      "label": "査定",
+      "definition": "持っているものの価値を調べる",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "sweepstakes",
+      "label": "懸賞応募",
+      "definition": "無料の懸賞などに応募する",
+      "categories": [
+        "money"
+      ]
+    }
+  ]
+}
