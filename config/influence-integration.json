@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "status": "pilot_not_integrated",
+  "vocabulary_source": "aspect-interpretations.json",
+  "policy": {
+    "require_semantic_and_domain_compatibility": true,
+    "shared_body_alone_sufficient": false,
+    "unmatched": "keep_separate",
+    "action_candidates": "conditional_not_automatic",
+    "favorability_used": false
+  },
+  "rules": [
+    {
+      "directions": [
+        "review",
+        "initiate"
+      ],
+      "mode": "complement",
+      "result_directions": [
+        "review",
+        "improve"
+      ],
+      "action_candidates": [
+        "reflection",
+        "process_improvement",
+        "preparation"
+      ]
+    },
+    {
+      "directions": [
+        "focus",
+        "plan"
+      ],
+      "mode": "reinforce",
+      "result_directions": [
+        "focus",
+        "plan"
+      ],
+      "action_candidates": [
+        "study",
+        "materials",
+        "planning"
+      ]
+    },
+    {
+      "directions": [
+        "express",
+        "connect"
+      ],
+      "mode": "complement",
+      "result_directions": [
+        "express",
+        "connect"
+      ],
+      "action_candidates": [
+        "self_expression",
+        "socializing",
+        "affection"
+      ]
+    },
+    {
+      "directions": [
+        "initiate",
+        "verify"
+      ],
+      "mode": "adjust",
+      "result_directions": [
+        "initiate",
+        "verify"
+      ],
+      "action_candidates": [
+        "research",
+        "preparation",
+        "checking"
+      ]
+    },
+    {
+      "directions": [
+        "initiate",
+        "adjust"
+      ],
+      "mode": "adjust",
+      "result_directions": [
+        "initiate",
+        "adjust"
+      ],
+      "action_candidates": [
+        "planning",
+        "preparation",
+        "task"
+      ]
+    },
+    {
+      "directions": [
+        "focus",
+        "rest"
+      ],
+      "mode": "adjust",
+      "result_directions": [
+        "focus",
+        "rest"
+      ],
+      "action_candidates": [
+        "task",
+        "break",
+        "self_care"
+      ]
+    },
+    {
+      "directions": [
+        "review",
+        "focus"
+      ],
+      "mode": "complement",
+      "result_directions": [
+        "review",
+        "focus"
+      ],
+      "action_candidates": [
+        "review",
+        "checking",
+        "process_improvement"
+      ]
+    }
+  ]
+}
