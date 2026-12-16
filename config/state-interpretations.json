@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "status": "pilot_not_integrated",
+  "vocabulary_source": "aspect-interpretations.json",
+  "entries": [
+    {
+      "id": "retrograde:saturn",
+      "match": {
+        "kind": "retrograde",
+        "body": "saturn"
+      },
+      "theme_ids": [
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "review",
+        "improve",
+        "plan"
+      ],
+      "meaning": "責任や努力を象徴する土星が逆行しています。占星術では、これまでの取り組みを見直す時期とされます。",
+      "guidance": "これまで続けてきたことの進め方や、引き受けている役割に目を向けたい時期です。",
+      "hint": "時間や手間がかかっていることがあれば、今の生活に合う方法を考えてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "planning",
+        "process_improvement",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "planning"
+      ]
+    },
+    {
+      "id": "station:saturn:retrograde",
+      "match": {
+        "kind": "station",
+        "body": "saturn",
+        "retrograde": true
+      },
+      "theme_ids": [
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "review",
+        "adjust"
+      ],
+      "meaning": "責任や努力を象徴する土星が逆行に切り替わります。",
+      "guidance": "これまでの取り組みや目標を見直す節目と考えられます。",
+      "hint": "続けてきた仕事や習慣の中で、負担が大きいものや改善できることに目を向けてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "planning",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "planning"
+      ]
+    },
+    {
+      "id": "station:saturn:direct",
+      "match": {
+        "kind": "station",
+        "body": "saturn",
+        "retrograde": false
+      },
+      "theme_ids": [
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "plan",
+        "initiate"
+      ],
+      "meaning": "責任や努力を象徴する土星が順行に切り替わります。",
+      "guidance": "これまで見直してきたことを、少しずつ形にしていく節目と考えられます。",
+      "hint": "変更したいことがあれば、実際に取り組める手順や予定を考えてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "planning",
+        "preparation",
+        "task",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:moon:taurus",
+      "match": {
+        "kind": "residence",
+        "body": "moon",
+        "sign": "taurus"
+      },
+      "theme_ids": [
+        "emotion",
+        "wellbeing",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "routine",
+        "rest"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、安定や心地よさを大切にする牡牛座に滞在しています。",
+      "guidance": "慣れた環境や自分のペースを大切にしたい時間です。",
+      "hint": "食事や趣味など、身近な楽しみをゆっくり味わってみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "meal",
+        "hobby",
+        "housework",
+        "relaxation"
+      ],
+      "quiet_action_ids": [
+        "relaxation",
+        "hobby"
+      ]
+    },
+    {
+      "id": "ingress:moon:taurus",
+      "match": {
+        "kind": "ingress",
+        "body": "moon",
+        "sign": "taurus"
+      },
+      "theme_ids": [
+        "emotion",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "adjust",
+        "routine",
+        "enjoy"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が牡牛座に入ります。",
+      "guidance": "落ち着きや心地よさを大切にする流れへの切り替わりと考えられます。",
+      "hint": "予定に余裕を持たせ、慣れていることや心地よく過ごせることを選んでみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "hobby",
+        "meal",
+        "housework",
+        "relaxation"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "relaxation"
+      ]
+    },
+    {
+      "id": "voc",
+      "match": {
+        "kind": "voc"
+      },
+      "theme_ids": [
+        "emotion",
+        "communication",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "verify",
+        "routine",
+        "rest"
+      ],
+      "meaning": "占星術では、月のボイドタイムは月の働きが弱まる時間帯とされています。",
+      "guidance": "判断やコミュニケーションでは、思い込みや確認不足に気をつけたい時間帯です。",
+      "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースで取り組めることにも向いています。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "checking",
+        "task",
+        "housework",
+        "self_care",
+        "break"
+      ],
+      "quiet_action_ids": [
+        "self_care",
+        "break"
+      ]
+    },
+    {
+      "id": "voc_end",
+      "match": {
+        "kind": "voc_end"
+      },
+      "theme_ids": [
+        "emotion",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "adjust",
+        "plan"
+      ],
+      "meaning": "月が次の星座に入り、ボイドタイムが終了します。",
+      "guidance": "気持ちや予定を切り替えるきっかけにしてみましょう。",
+      "hint": "これから取り組むことや、予定の変更が必要かを確認してみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "planning",
+        "preparation",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "preparation"
+      ]
+    }
+  ]
+}
