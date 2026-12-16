@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "status": "pilot_not_integrated",
+  "theme_ids": [
+    "identity",
+    "emotion",
+    "communication",
+    "relationships",
+    "creativity",
+    "learning",
+    "daily_life",
+    "career",
+    "resources",
+    "change",
+    "responsibility",
+    "wellbeing"
+  ],
+  "direction_ids": [
+    "review",
+    "improve",
+    "focus",
+    "plan",
+    "express",
+    "enjoy",
+    "initiate",
+    "adjust",
+    "verify",
+    "routine",
+    "rest",
+    "connect",
+    "explore"
+  ],
+  "entries": [
+    {
+      "id": "sun_moon:conjunction",
+      "bodies": [
+        "sun",
+        "moon"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "identity",
+        "emotion"
+      ],
+      "direction_ids": [
+        "express",
+        "plan",
+        "initiate"
+      ],
+      "guidance": "自分のやりたいことと気持ちが一致しやすく、素直な気持ちで物事に取り組めそうです。",
+      "hint": "周りの意見や期待よりも、自分が何をしたいのかを大切にしてみましょう。新しいことを始めたり、これからの予定を考えたりするのにも向いている時間帯です。",
+      "action_ids": [
+        "self_analysis",
+        "goal_setting",
+        "planning",
+        "challenge",
+        "self_expression"
+      ],
+      "quiet_action_ids": [
+        "self_analysis",
+        "planning"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "自分らしさを象徴する太陽と、気持ちを象徴する月が重なる配置です。"
+    },
+    {
+      "id": "sun_moon:sextile",
+      "bodies": [
+        "sun",
+        "moon"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "identity",
+        "emotion",
+        "creativity"
+      ],
+      "direction_ids": [
+        "initiate",
+        "enjoy",
+        "explore"
+      ],
+      "guidance": "気持ちが前向きになり、自分のやりたいことに自然と取り組めそうです。気になっていたことにも、気軽に一歩踏み出せる時間帯です。",
+      "hint": "興味がありながらも、なかなか始められなかったことに取り組んでみましょう。自分が楽しいと感じることを選ぶと、充実した時間を過ごせそうです。",
+      "action_ids": [
+        "hobby",
+        "creation",
+        "study",
+        "challenge",
+        "outing"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "study"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "自分らしさを象徴する太陽と、気持ちを象徴する月が調和する配置です。"
+    },
+    {
+      "id": "sun_moon:square",
+      "bodies": [
+        "sun",
+        "moon"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "identity",
+        "emotion",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "adjust",
+        "routine",
+        "rest"
+      ],
+      "guidance": "やりたいことがあっても、気持ちがついてこないことがあるかもしれません。そんなときは、無理に頑張らず、できることから少しずつ進めていきましょう。",
+      "hint": "いつも通りの家事や慣れている仕事など、自分のペースで進められることに取り組んでみましょう。予定を詰め込みすぎず、気分転換や休憩の時間も大切にしましょう。",
+      "action_ids": [
+        "housework",
+        "administration",
+        "walk",
+        "break",
+        "self_care"
+      ],
+      "quiet_action_ids": [
+        "break",
+        "self_care"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "自分らしさを象徴する太陽と、気持ちを象徴する月がぶつかり合う配置です。"
+    },
+    {
+      "id": "sun_moon:trine",
+      "bodies": [
+        "sun",
+        "moon"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "identity",
+        "emotion",
+        "creativity"
+      ],
+      "direction_ids": [
+        "focus",
+        "enjoy",
+        "connect"
+      ],
+      "guidance": "心に余裕が生まれ、自分らしく過ごせそうです。やりたいことにも落ち着いて取り組める時間帯です。",
+      "hint": "自分の得意なことや興味のあることに、じっくり取り組んでみましょう。勉強や仕事に集中するのにも、大切な人と穏やかな時間を過ごすのにも向いています。",
+      "action_ids": [
+        "hobby",
+        "creation",
+        "study",
+        "review",
+        "reading",
+        "task",
+        "self_expression",
+        "meal",
+        "socializing"
+      ],
+      "quiet_action_ids": [
+        "reading",
+        "hobby",
+        "review"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "自分らしさを象徴する太陽と、気持ちを象徴する月が調和する配置です。"
+    },
+    {
+      "id": "sun_moon:opposition",
+      "bodies": [
+        "sun",
+        "moon"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "identity",
+        "emotion"
+      ],
+      "direction_ids": [
+        "adjust",
+        "review",
+        "rest",
+        "connect"
+      ],
+      "guidance": "やりたいことと本当の気持ちの間で迷いが生まれるかもしれません。気持ちと行動のバランスを大切にしたい時間帯です。",
+      "hint": "迷いが生じたら予定通りに進めることにこだわらず、今の自分の気持ちに合わせて予定を見直してみましょう。信頼できる人に話を聞いてもらったり、体を動かしたりして気分を切り替えるのもおすすめです。",
+      "action_ids": [
+        "planning",
+        "reflection",
+        "consultation",
+        "walk",
+        "exercise",
+        "stretch",
+        "break"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "stretch",
+        "break"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "自分らしさを象徴する太陽と、気持ちを象徴する月が向かい合う配置です。"
+    }
+  ]
+}
