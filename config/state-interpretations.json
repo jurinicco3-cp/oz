@@ -1,8 +1,388 @@
 {
   "schema_version": 1,
-  "status": "pilot_not_integrated",
+  "status": "draft_not_integrated",
   "vocabulary_source": "aspect-interpretations.json",
   "entries": [
+    {
+      "id": "retrograde:mercury",
+      "match": {
+        "kind": "retrograde",
+        "body": "mercury"
+      },
+      "theme_ids": [
+        "communication",
+        "learning",
+        "career"
+      ],
+      "direction_ids": [
+        "review",
+        "verify"
+      ],
+      "meaning": "考えや会話を象徴する水星が逆行しています。占星術では、これまでの取り組みを見直す時期とされます。",
+      "guidance": "伝えたことや受け取った情報を、改めて確認することに意識を向けたい時期です。",
+      "hint": "書類や連絡を読み返したり、以前学んだことを復習したりしてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "checking",
+        "documents",
+        "review",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "documents",
+        "review"
+      ]
+    },
+    {
+      "id": "station:mercury:retrograde",
+      "match": {
+        "kind": "station",
+        "body": "mercury",
+        "retrograde": true
+      },
+      "theme_ids": [
+        "communication",
+        "learning",
+        "career"
+      ],
+      "direction_ids": [
+        "review",
+        "adjust"
+      ],
+      "meaning": "考えや会話を象徴する水星が逆行に切り替わります。",
+      "guidance": "普段の連絡や情報の扱い方を見直す節目と考えられます。",
+      "hint": "気になっていた伝達方法や作業手順を一つ選び、直せるところを探してみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "checking",
+        "process_improvement",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "checking",
+        "process_improvement"
+      ]
+    },
+    {
+      "id": "station:mercury:direct",
+      "match": {
+        "kind": "station",
+        "body": "mercury",
+        "retrograde": false
+      },
+      "theme_ids": [
+        "communication",
+        "learning",
+        "career"
+      ],
+      "direction_ids": [
+        "initiate",
+        "verify"
+      ],
+      "meaning": "考えや会話を象徴する水星が順行に切り替わります。",
+      "guidance": "見直した情報や手順を、実際の活動に活かしていく節目と考えられます。",
+      "hint": "必要な確認を続けながら、まとめた内容を資料や計画に反映してみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "materials",
+        "checking",
+        "preparation",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "materials",
+        "checking",
+        "preparation"
+      ]
+    },
+    {
+      "id": "retrograde:venus",
+      "match": {
+        "kind": "retrograde",
+        "body": "venus"
+      },
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "creativity"
+      ],
+      "direction_ids": [
+        "review",
+        "adjust"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が逆行しています。占星術では、これまでの取り組みを見直す時期とされます。",
+      "guidance": "人との関わり方や、自分がお金と時間を使って大切にしたいことを見つめ直したい時期です。",
+      "hint": "最近の楽しみや持ち物、相手との過ごし方を振り返り、自分が心地よいものを考えてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "self_analysis",
+        "household_ledger",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "self_analysis",
+        "household_ledger"
+      ]
+    },
+    {
+      "id": "station:venus:retrograde",
+      "match": {
+        "kind": "station",
+        "body": "venus",
+        "retrograde": true
+      },
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "creativity"
+      ],
+      "direction_ids": [
+        "review",
+        "adjust"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が逆行に切り替わります。",
+      "guidance": "自分の好みや人との関係を振り返る節目と考えられます。",
+      "hint": "気になっていた約束や持ち物を見直し、今の自分が大切にしたいものを考えてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "tidying",
+        "planning",
+        "self_analysis"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "tidying",
+        "planning"
+      ]
+    },
+    {
+      "id": "station:venus:direct",
+      "match": {
+        "kind": "station",
+        "body": "venus",
+        "retrograde": false
+      },
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "creativity"
+      ],
+      "direction_ids": [
+        "initiate",
+        "enjoy"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が順行に切り替わります。",
+      "guidance": "見直してきた好みや価値観を、楽しみ方や人との関わりに取り入れる節目と考えられます。",
+      "hint": "自分に合う過ごし方や表現を選び、無理のない形で楽しんでみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "hobby",
+        "creation",
+        "planning",
+        "self_expression"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "creation",
+        "planning"
+      ]
+    },
+    {
+      "id": "retrograde:mars",
+      "match": {
+        "kind": "retrograde",
+        "body": "mars"
+      },
+      "theme_ids": [
+        "career",
+        "change",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "review",
+        "improve"
+      ],
+      "meaning": "行動力を象徴する火星が逆行しています。占星術では、これまでの取り組みを見直す時期とされます。",
+      "guidance": "力を使う先や普段の進め方を見直したい時期です。",
+      "hint": "作業の途中で困っていることや、練習の方法を確かめ、取り組みやすい手順に整えてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "planning",
+        "checking",
+        "process_improvement",
+        "training"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking",
+        "process_improvement"
+      ]
+    },
+    {
+      "id": "station:mars:retrograde",
+      "match": {
+        "kind": "station",
+        "body": "mars",
+        "retrograde": true
+      },
+      "theme_ids": [
+        "career",
+        "change",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "review",
+        "adjust"
+      ],
+      "meaning": "行動力を象徴する火星が逆行に切り替わります。",
+      "guidance": "やり方や力の配分を振り返る節目と考えられます。",
+      "hint": "いくつも進めていることがあれば、順番と必要な準備を確認してみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "planning",
+        "preparation",
+        "checking",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "preparation",
+        "checking"
+      ]
+    },
+    {
+      "id": "station:mars:direct",
+      "match": {
+        "kind": "station",
+        "body": "mars",
+        "retrograde": false
+      },
+      "theme_ids": [
+        "career",
+        "change",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "initiate",
+        "focus"
+      ],
+      "meaning": "行動力を象徴する火星が順行に切り替わります。",
+      "guidance": "見直した方法を少しずつ実際に試す節目と考えられます。",
+      "hint": "無理に取り戻そうとせず、準備できた課題から取りかかってみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "preparation",
+        "task",
+        "skill",
+        "stretch"
+      ],
+      "quiet_action_ids": [
+        "preparation",
+        "skill",
+        "stretch"
+      ]
+    },
+    {
+      "id": "retrograde:jupiter",
+      "match": {
+        "kind": "retrograde",
+        "body": "jupiter"
+      },
+      "theme_ids": [
+        "learning",
+        "career",
+        "identity"
+      ],
+      "direction_ids": [
+        "review",
+        "explore"
+      ],
+      "meaning": "成長や可能性を象徴する木星が逆行しています。占星術では、これまでの取り組みを見直す時期とされます。",
+      "guidance": "広げてきた経験や知識を振り返り、自分に合うものを深めたい時期です。",
+      "hint": "学んだことを復習したり、今の目標に役立つ情報を選び直したりしてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "review",
+        "study",
+        "research",
+        "self_analysis"
+      ],
+      "quiet_action_ids": [
+        "review",
+        "study",
+        "research"
+      ]
+    },
+    {
+      "id": "station:jupiter:retrograde",
+      "match": {
+        "kind": "station",
+        "body": "jupiter",
+        "retrograde": true
+      },
+      "theme_ids": [
+        "learning",
+        "career",
+        "identity"
+      ],
+      "direction_ids": [
+        "review",
+        "plan"
+      ],
+      "meaning": "成長や可能性を象徴する木星が逆行に切り替わります。",
+      "guidance": "これから広げたいことや、学びの方向を確認する節目と考えられます。",
+      "hint": "興味のあることが増えているなら、特に深めたいテーマを選んでみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "self_analysis",
+        "planning",
+        "reading",
+        "goal_setting"
+      ],
+      "quiet_action_ids": [
+        "self_analysis",
+        "planning",
+        "reading"
+      ]
+    },
+    {
+      "id": "station:jupiter:direct",
+      "match": {
+        "kind": "station",
+        "body": "jupiter",
+        "retrograde": false
+      },
+      "theme_ids": [
+        "learning",
+        "career",
+        "identity"
+      ],
+      "direction_ids": [
+        "initiate",
+        "explore"
+      ],
+      "meaning": "成長や可能性を象徴する木星が順行に切り替わります。",
+      "guidance": "これまで振り返ってきた学びを次の経験につなげる節目と考えられます。",
+      "hint": "準備してきたことから、練習や情報収集など小さな一歩を選んでみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "study",
+        "preparation",
+        "research",
+        "skill"
+      ],
+      "quiet_action_ids": [
+        "study",
+        "preparation",
+        "research"
+      ]
+    },
     {
       "id": "retrograde:saturn",
       "match": {
@@ -93,6 +473,1104 @@
       ]
     },
     {
+      "id": "retrograde:uranus",
+      "match": {
+        "kind": "retrograde",
+        "body": "uranus"
+      },
+      "theme_ids": [
+        "change",
+        "career",
+        "creativity"
+      ],
+      "direction_ids": [
+        "review",
+        "improve"
+      ],
+      "meaning": "変化や自由を象徴する天王星が逆行しています。占星術では、これまでの取り組みを見直す時期とされます。",
+      "guidance": "取り入れてきた新しい方法や、自分に合った自由な過ごし方を見直したい時期です。",
+      "hint": "変えたことが実際に役立っているか確認し、使いにくいところを調整してみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "checking",
+        "process_improvement",
+        "reflection",
+        "ideation"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "process_improvement",
+        "reflection"
+      ]
+    },
+    {
+      "id": "station:uranus:retrograde",
+      "match": {
+        "kind": "station",
+        "body": "uranus",
+        "retrograde": true
+      },
+      "theme_ids": [
+        "change",
+        "career",
+        "creativity"
+      ],
+      "direction_ids": [
+        "review",
+        "explore"
+      ],
+      "meaning": "変化や自由を象徴する天王星が逆行に切り替わります。",
+      "guidance": "これまでの工夫や変化を振り返る節目と考えられます。",
+      "hint": "今のやり方で不便に感じることを挙げ、改善の案を考えてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "self_analysis",
+        "research",
+        "ideation",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "self_analysis",
+        "research",
+        "ideation"
+      ]
+    },
+    {
+      "id": "station:uranus:direct",
+      "match": {
+        "kind": "station",
+        "body": "uranus",
+        "retrograde": false
+      },
+      "theme_ids": [
+        "change",
+        "career",
+        "creativity"
+      ],
+      "direction_ids": [
+        "initiate",
+        "improve"
+      ],
+      "meaning": "変化や自由を象徴する天王星が順行に切り替わります。",
+      "guidance": "見直してきた方法から、身近な工夫を試していく節目と考えられます。",
+      "hint": "気になっていた案を小さく試して、使いやすさを確かめてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "skill",
+        "ideation",
+        "process_improvement",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "skill",
+        "ideation",
+        "process_improvement"
+      ]
+    },
+    {
+      "id": "retrograde:neptune",
+      "match": {
+        "kind": "retrograde",
+        "body": "neptune"
+      },
+      "theme_ids": [
+        "creativity",
+        "wellbeing",
+        "identity"
+      ],
+      "direction_ids": [
+        "review",
+        "verify"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が逆行しています。占星術では、これまでの取り組みを見直す時期とされます。",
+      "guidance": "思い描いてきた理想や感じていることを、ゆっくり見つめ直したい時期です。",
+      "hint": "こうしたいという思いを残しながら、実際の条件やできることも確かめてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "self_analysis",
+        "checking",
+        "creation"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "self_analysis",
+        "checking"
+      ]
+    },
+    {
+      "id": "station:neptune:retrograde",
+      "match": {
+        "kind": "station",
+        "body": "neptune",
+        "retrograde": true
+      },
+      "theme_ids": [
+        "creativity",
+        "wellbeing",
+        "identity"
+      ],
+      "direction_ids": [
+        "review",
+        "adjust"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が逆行に切り替わります。",
+      "guidance": "思い描いていることと、今の状況に目を向ける節目と考えられます。",
+      "hint": "気になっているイメージや希望を書き留め、まだわからないことを分けてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "planning",
+        "research",
+        "self_analysis"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "planning",
+        "research"
+      ]
+    },
+    {
+      "id": "station:neptune:direct",
+      "match": {
+        "kind": "station",
+        "body": "neptune",
+        "retrograde": false
+      },
+      "theme_ids": [
+        "creativity",
+        "wellbeing",
+        "identity"
+      ],
+      "direction_ids": [
+        "plan",
+        "express"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が順行に切り替わります。",
+      "guidance": "見つめ直してきた希望や発想を、創作や小さな計画に取り入れる節目と考えられます。",
+      "hint": "必要な準備を確かめながら、具体的な形にできそうなことを選びましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "creation",
+        "preparation",
+        "planning_concept",
+        "ideation"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "preparation",
+        "planning_concept"
+      ]
+    },
+    {
+      "id": "retrograde:pluto",
+      "match": {
+        "kind": "retrograde",
+        "body": "pluto"
+      },
+      "theme_ids": [
+        "change",
+        "identity",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "review",
+        "explore"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が逆行しています。占星術では、これまでの取り組みを見直す時期とされます。",
+      "guidance": "続けてきた仕組みや大切にしてきた考えを、根本から見直したい時期です。",
+      "hint": "繰り返し困っていることの原因や、今も役立っているものを確かめてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "research",
+        "reflection",
+        "checking",
+        "self_analysis"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "reflection",
+        "checking"
+      ]
+    },
+    {
+      "id": "station:pluto:retrograde",
+      "match": {
+        "kind": "station",
+        "body": "pluto",
+        "retrograde": true
+      },
+      "theme_ids": [
+        "change",
+        "identity",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "review",
+        "adjust"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が逆行に切り替わります。",
+      "guidance": "長く続けてきた方法や習慣を振り返る節目と考えられます。",
+      "hint": "変えたいことと残したいことを分け、まず身近なところから考えてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "planning",
+        "self_analysis",
+        "tidying"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "planning",
+        "self_analysis"
+      ]
+    },
+    {
+      "id": "station:pluto:direct",
+      "match": {
+        "kind": "station",
+        "body": "pluto",
+        "retrograde": false
+      },
+      "theme_ids": [
+        "change",
+        "identity",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "improve",
+        "initiate"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が順行に切り替わります。",
+      "guidance": "見直したことを、続けられる仕組みや習慣に整える節目と考えられます。",
+      "hint": "いきなり全部を変えず、自分で取り組める改善から試してみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "process_improvement",
+        "preparation",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "process_improvement",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:sun:aries",
+      "match": {
+        "kind": "residence",
+        "body": "sun",
+        "sign": "aries"
+      },
+      "theme_ids": [
+        "identity",
+        "change",
+        "career"
+      ],
+      "direction_ids": [
+        "initiate",
+        "explore"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、自分から動くことを大切にする牡羊座に滞在しています。",
+      "guidance": "やってみたいという気持ちを、自分から行動する力につなげたい時期です。",
+      "hint": "興味を持ったことは、小さな準備や試しやすい課題から始めてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "preparation",
+        "challenge",
+        "planning",
+        "skill"
+      ],
+      "quiet_action_ids": [
+        "preparation",
+        "planning",
+        "skill"
+      ]
+    },
+    {
+      "id": "ingress:sun:aries",
+      "match": {
+        "kind": "ingress",
+        "body": "sun",
+        "sign": "aries"
+      },
+      "theme_ids": [
+        "identity",
+        "change",
+        "career"
+      ],
+      "direction_ids": [
+        "plan",
+        "initiate"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、自分から動くことを大切にする牡羊座に入ります。",
+      "guidance": "自分から動くことに目を向ける節目です。",
+      "hint": "気になっていたことの中から、最初に取り組みたいものを選んでみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "goal_setting",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "goal_setting",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:sun:taurus",
+      "match": {
+        "kind": "residence",
+        "body": "sun",
+        "sign": "taurus"
+      },
+      "theme_ids": [
+        "identity",
+        "resources",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "routine"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、安定や心地よさを大切にする牡牛座に滞在しています。",
+      "guidance": "自分が心地よく続けられることや、大切にしたいものに目を向けたい時期です。",
+      "hint": "慣れた作業や趣味をじっくり楽しみ、使いやすい環境を整えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "hobby",
+        "tidying",
+        "task",
+        "household_finance"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "tidying",
+        "household_finance"
+      ]
+    },
+    {
+      "id": "ingress:sun:taurus",
+      "match": {
+        "kind": "ingress",
+        "body": "sun",
+        "sign": "taurus"
+      },
+      "theme_ids": [
+        "identity",
+        "resources",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "plan",
+        "routine"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、安定や心地よさを大切にする牡牛座に入ります。",
+      "guidance": "自分に合うペースや環境を考える節目です。",
+      "hint": "続けたい活動に使える時間や場所を確かめてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "tidying",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "tidying",
+        "reflection"
+      ]
+    },
+    {
+      "id": "residence:sun:gemini",
+      "match": {
+        "kind": "residence",
+        "body": "sun",
+        "sign": "gemini"
+      },
+      "theme_ids": [
+        "identity",
+        "communication",
+        "learning"
+      ],
+      "direction_ids": [
+        "explore",
+        "express"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、好奇心や会話を大切にする双子座に滞在しています。",
+      "guidance": "新しい知識や人の考えに触れ、自分の関心を広げたい時期です。",
+      "hint": "知りたいことを調べたり、学んだことを自分の言葉でまとめたりしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "study",
+        "reading",
+        "self_expression"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "study",
+        "reading"
+      ]
+    },
+    {
+      "id": "ingress:sun:gemini",
+      "match": {
+        "kind": "ingress",
+        "body": "sun",
+        "sign": "gemini"
+      },
+      "theme_ids": [
+        "identity",
+        "communication",
+        "learning"
+      ],
+      "direction_ids": [
+        "explore",
+        "plan"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、好奇心や会話を大切にする双子座に入ります。",
+      "guidance": "興味の幅を広げることに目を向ける節目です。",
+      "hint": "最近気になった話題から、調べたいことを選んでみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "reading",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "reading",
+        "planning"
+      ]
+    },
+    {
+      "id": "residence:sun:cancer",
+      "match": {
+        "kind": "residence",
+        "body": "sun",
+        "sign": "cancer"
+      },
+      "theme_ids": [
+        "identity",
+        "emotion",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "connect"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、安心できる居場所を大切にする蟹座に滞在しています。",
+      "guidance": "安心できる生活や身近な人との関係を、自分らしく整えたい時期です。",
+      "hint": "家で過ごす時間や、気を使わずに楽しめることを大切にしましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "housework",
+        "cooking",
+        "hobby",
+        "affection"
+      ],
+      "quiet_action_ids": [
+        "hobby"
+      ]
+    },
+    {
+      "id": "ingress:sun:cancer",
+      "match": {
+        "kind": "ingress",
+        "body": "sun",
+        "sign": "cancer"
+      },
+      "theme_ids": [
+        "identity",
+        "emotion",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "plan",
+        "adjust"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、安心できる居場所を大切にする蟹座に入ります。",
+      "guidance": "身近な生活や居場所に目を向ける節目です。",
+      "hint": "落ち着ける場所や過ごし方を考え、身の回りを整えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "tidying",
+        "self_care"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "tidying",
+        "self_care"
+      ]
+    },
+    {
+      "id": "residence:sun:leo",
+      "match": {
+        "kind": "residence",
+        "body": "sun",
+        "sign": "leo"
+      },
+      "theme_ids": [
+        "identity",
+        "creativity",
+        "relationships"
+      ],
+      "direction_ids": [
+        "express",
+        "enjoy"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、自分らしい表現を大切にする獅子座に滞在しています。",
+      "guidance": "自分の好きなことや得意なことを、表現する楽しみにつなげたい時期です。",
+      "hint": "作品を作ったり、自分の工夫を言葉にしたりする時間を楽しみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "creation",
+        "hobby",
+        "self_expression",
+        "presentation"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "hobby",
+        "self_expression"
+      ]
+    },
+    {
+      "id": "ingress:sun:leo",
+      "match": {
+        "kind": "ingress",
+        "body": "sun",
+        "sign": "leo"
+      },
+      "theme_ids": [
+        "identity",
+        "creativity",
+        "relationships"
+      ],
+      "direction_ids": [
+        "express",
+        "initiate"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、自分らしい表現を大切にする獅子座に入ります。",
+      "guidance": "自分らしい表現に目を向ける節目です。",
+      "hint": "形にしてみたいアイデアを選び、できるところから準備してみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "ideation",
+        "creation",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "creation",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:sun:virgo",
+      "match": {
+        "kind": "residence",
+        "body": "sun",
+        "sign": "virgo"
+      },
+      "theme_ids": [
+        "identity",
+        "daily_life",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "review",
+        "improve"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、整理や細かな工夫を大切にする乙女座に滞在しています。",
+      "guidance": "普段の作業や生活の細かな部分を、自分に合う形に整えたい時期です。",
+      "hint": "使いにくい手順や気になっている場所を一つずつ見直してみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "checking",
+        "tidying",
+        "process_improvement",
+        "task"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "tidying",
+        "process_improvement"
+      ]
+    },
+    {
+      "id": "ingress:sun:virgo",
+      "match": {
+        "kind": "ingress",
+        "body": "sun",
+        "sign": "virgo"
+      },
+      "theme_ids": [
+        "identity",
+        "daily_life",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "plan",
+        "review"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、整理や細かな工夫を大切にする乙女座に入ります。",
+      "guidance": "日常の進め方を整えることに目を向ける節目です。",
+      "hint": "見直したい習慣や作業を書き留め、取り組む順番を考えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "reflection",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "reflection",
+        "checking"
+      ]
+    },
+    {
+      "id": "residence:sun:libra",
+      "match": {
+        "kind": "residence",
+        "body": "sun",
+        "sign": "libra"
+      },
+      "theme_ids": [
+        "identity",
+        "relationships",
+        "communication"
+      ],
+      "direction_ids": [
+        "connect",
+        "adjust"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、人との調和や公平さを大切にする天秤座に滞在しています。",
+      "guidance": "自分の考えを大切にしながら、人と心地よく関わる方法を探したい時期です。",
+      "hint": "相手の希望にも耳を傾け、お互いに納得できる過ごし方や進め方を考えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "discussion",
+        "coordination",
+        "reflection",
+        "socializing"
+      ],
+      "quiet_action_ids": [
+        "reflection"
+      ]
+    },
+    {
+      "id": "ingress:sun:libra",
+      "match": {
+        "kind": "ingress",
+        "body": "sun",
+        "sign": "libra"
+      },
+      "theme_ids": [
+        "identity",
+        "relationships",
+        "communication"
+      ],
+      "direction_ids": [
+        "plan",
+        "connect"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、人との調和や公平さを大切にする天秤座に入ります。",
+      "guidance": "自分と周りの人との関係に目を向ける節目です。",
+      "hint": "一緒に進めることがあれば、希望や予定を整理しておきましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "reflection",
+        "coordination"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "reflection"
+      ]
+    },
+    {
+      "id": "residence:sun:scorpio",
+      "match": {
+        "kind": "residence",
+        "body": "sun",
+        "sign": "scorpio"
+      },
+      "theme_ids": [
+        "identity",
+        "change",
+        "learning"
+      ],
+      "direction_ids": [
+        "focus",
+        "review"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、物事を深く知ることを大切にする蠍座に滞在しています。",
+      "guidance": "自分が長く関心を持っていることや、大切にしている考えを深めたい時期です。",
+      "hint": "気になっていたテーマを調べたり、今も必要なものを整理したりしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "reading",
+        "self_analysis",
+        "decluttering"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "reading",
+        "self_analysis"
+      ]
+    },
+    {
+      "id": "ingress:sun:scorpio",
+      "match": {
+        "kind": "ingress",
+        "body": "sun",
+        "sign": "scorpio"
+      },
+      "theme_ids": [
+        "identity",
+        "change",
+        "learning"
+      ],
+      "direction_ids": [
+        "review",
+        "plan"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、物事を深く知ることを大切にする蠍座に入ります。",
+      "guidance": "深く向き合いたいものを選ぶ節目です。",
+      "hint": "前から気になっていた課題の中から、時間を使いたいものを考えてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "planning",
+        "research"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "planning",
+        "research"
+      ]
+    },
+    {
+      "id": "residence:sun:sagittarius",
+      "match": {
+        "kind": "residence",
+        "body": "sun",
+        "sign": "sagittarius"
+      },
+      "theme_ids": [
+        "identity",
+        "learning",
+        "change"
+      ],
+      "direction_ids": [
+        "explore",
+        "enjoy"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、学びや新しい経験を大切にする射手座に滞在しています。",
+      "guidance": "普段の自分の視点を広げ、新しい知識や経験に触れたくなりそうです。",
+      "hint": "興味のある分野を学んだり、行ってみたい場所を調べたりしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "study",
+        "research",
+        "travel",
+        "reading"
+      ],
+      "quiet_action_ids": [
+        "study",
+        "research",
+        "reading"
+      ]
+    },
+    {
+      "id": "ingress:sun:sagittarius",
+      "match": {
+        "kind": "ingress",
+        "body": "sun",
+        "sign": "sagittarius"
+      },
+      "theme_ids": [
+        "identity",
+        "learning",
+        "change"
+      ],
+      "direction_ids": [
+        "explore",
+        "initiate"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、学びや新しい経験を大切にする射手座に入ります。",
+      "guidance": "新しい学びや経験に目を向ける節目です。",
+      "hint": "これから知りたいことや体験したいことを考え、調べることから始めてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "planning",
+        "study"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "planning",
+        "study"
+      ]
+    },
+    {
+      "id": "residence:sun:capricorn",
+      "match": {
+        "kind": "residence",
+        "body": "sun",
+        "sign": "capricorn"
+      },
+      "theme_ids": [
+        "identity",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "plan",
+        "focus"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、目標や着実な努力を大切にする山羊座に滞在しています。",
+      "guidance": "自分の目標や引き受けている役割を、着実に形にしたい時期です。",
+      "hint": "無理なく続けられる手順を考え、一つずつ進めてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "task",
+        "study",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "study",
+        "checking"
+      ]
+    },
+    {
+      "id": "ingress:sun:capricorn",
+      "match": {
+        "kind": "ingress",
+        "body": "sun",
+        "sign": "capricorn"
+      },
+      "theme_ids": [
+        "identity",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "plan",
+        "initiate"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、目標や着実な努力を大切にする山羊座に入ります。",
+      "guidance": "目標と日々の取り組みを結びつける節目です。",
+      "hint": "必要な準備を確かめ、今できる作業を選んでみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "preparation",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "preparation",
+        "checking"
+      ]
+    },
+    {
+      "id": "residence:sun:aquarius",
+      "match": {
+        "kind": "residence",
+        "body": "sun",
+        "sign": "aquarius"
+      },
+      "theme_ids": [
+        "identity",
+        "change",
+        "relationships"
+      ],
+      "direction_ids": [
+        "explore",
+        "improve"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、自由な発想や個性を大切にする水瓶座に滞在しています。",
+      "guidance": "いつもの考え方にとらわれず、自分らしい工夫を楽しみたい時期です。",
+      "hint": "慣れた作業に違う方法を試したり、人の発想からヒントを得たりしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "ideation",
+        "process_improvement",
+        "research",
+        "creation"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "process_improvement",
+        "research"
+      ]
+    },
+    {
+      "id": "ingress:sun:aquarius",
+      "match": {
+        "kind": "ingress",
+        "body": "sun",
+        "sign": "aquarius"
+      },
+      "theme_ids": [
+        "identity",
+        "change",
+        "relationships"
+      ],
+      "direction_ids": [
+        "explore",
+        "plan"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、自由な発想や個性を大切にする水瓶座に入ります。",
+      "guidance": "新しい視点や自分らしいやり方に目を向ける節目です。",
+      "hint": "試してみたい方法をメモし、小さく変えられるところを探しましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "ideation",
+        "planning",
+        "research"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "planning",
+        "research"
+      ]
+    },
+    {
+      "id": "residence:sun:pisces",
+      "match": {
+        "kind": "residence",
+        "body": "sun",
+        "sign": "pisces"
+      },
+      "theme_ids": [
+        "identity",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "express",
+        "enjoy"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、共感や想像力を大切にする魚座に滞在しています。",
+      "guidance": "想像力や自分が感じることを大切にし、心地よい表現につなげたい時期です。",
+      "hint": "好きな作品に触れたり、思いついたものを創作に取り入れたりしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "creation",
+        "hobby",
+        "reading",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "hobby",
+        "reading"
+      ]
+    },
+    {
+      "id": "ingress:sun:pisces",
+      "match": {
+        "kind": "ingress",
+        "body": "sun",
+        "sign": "pisces"
+      },
+      "theme_ids": [
+        "identity",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "express",
+        "explore"
+      ],
+      "meaning": "自分らしさを象徴する太陽が、共感や想像力を大切にする魚座に入ります。",
+      "guidance": "自分の感覚や想像力に目を向ける節目です。",
+      "hint": "心に残った言葉やイメージを残し、楽しめる形を考えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "reflection",
+        "ideation",
+        "creation"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "ideation",
+        "creation"
+      ]
+    },
+    {
+      "id": "residence:moon:aries",
+      "match": {
+        "kind": "residence",
+        "body": "moon",
+        "sign": "aries"
+      },
+      "theme_ids": [
+        "emotion",
+        "daily_life",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "initiate",
+        "adjust"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、自分から動くことを大切にする牡羊座に滞在しています。",
+      "guidance": "思いついたことに気持ちが向きやすく、身近なことから動きたくなりそうです。",
+      "hint": "短い時間でできる作業や軽い運動など、気持ちに合うことを選んでみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "task",
+        "tidying",
+        "exercise",
+        "stretch"
+      ],
+      "quiet_action_ids": [
+        "tidying",
+        "stretch"
+      ]
+    },
+    {
+      "id": "ingress:moon:aries",
+      "match": {
+        "kind": "ingress",
+        "body": "moon",
+        "sign": "aries"
+      },
+      "theme_ids": [
+        "emotion",
+        "daily_life",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "initiate",
+        "plan"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、自分から動くことを大切にする牡羊座に入ります。",
+      "guidance": "気持ちを行動に移すことに目を向ける切り替わりです。",
+      "hint": "今から取り組みやすいことを一つ選び、無理なく始めてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "preparation",
+        "stretch"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "preparation",
+        "stretch"
+      ]
+    },
+    {
       "id": "residence:moon:taurus",
       "match": {
         "kind": "residence",
@@ -153,6 +1631,6658 @@
       "quiet_action_ids": [
         "hobby",
         "relaxation"
+      ]
+    },
+    {
+      "id": "residence:moon:gemini",
+      "match": {
+        "kind": "residence",
+        "body": "moon",
+        "sign": "gemini"
+      },
+      "theme_ids": [
+        "emotion",
+        "communication",
+        "learning"
+      ],
+      "direction_ids": [
+        "explore",
+        "connect"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、好奇心や会話を大切にする双子座に滞在しています。",
+      "guidance": "身近な話題や情報に気持ちが向き、気分を変えるきっかけを探しやすくなりそうです。",
+      "hint": "短い読み物や会話など、興味を持てることに触れてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "reading",
+        "research",
+        "line",
+        "socializing"
+      ],
+      "quiet_action_ids": [
+        "reading",
+        "research"
+      ]
+    },
+    {
+      "id": "ingress:moon:gemini",
+      "match": {
+        "kind": "ingress",
+        "body": "moon",
+        "sign": "gemini"
+      },
+      "theme_ids": [
+        "emotion",
+        "communication",
+        "learning"
+      ],
+      "direction_ids": [
+        "explore",
+        "express"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、好奇心や会話を大切にする双子座に入ります。",
+      "guidance": "好奇心や言葉に気持ちを向ける切り替わりです。",
+      "hint": "気になっていることを軽く調べたり、考えをメモしたりしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "reflection",
+        "reading"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "reflection",
+        "reading"
+      ]
+    },
+    {
+      "id": "residence:moon:cancer",
+      "match": {
+        "kind": "residence",
+        "body": "moon",
+        "sign": "cancer"
+      },
+      "theme_ids": [
+        "emotion",
+        "wellbeing",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "rest",
+        "routine"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、安心できる居場所を大切にする蟹座に滞在しています。",
+      "guidance": "安心できる場所や、身近な人との時間を大切にしたくなりそうです。",
+      "hint": "慣れた家事や自分が落ち着けることを選んで、気持ちにゆとりを持ちましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "housework",
+        "cooking",
+        "self_care",
+        "relaxation"
+      ],
+      "quiet_action_ids": [
+        "self_care",
+        "relaxation"
+      ]
+    },
+    {
+      "id": "ingress:moon:cancer",
+      "match": {
+        "kind": "ingress",
+        "body": "moon",
+        "sign": "cancer"
+      },
+      "theme_ids": [
+        "emotion",
+        "wellbeing",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "adjust",
+        "plan"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、安心できる居場所を大切にする蟹座に入ります。",
+      "guidance": "安心できる過ごし方に気持ちを向ける切り替わりです。",
+      "hint": "使う場所を整えたり、ほっとできる時間を予定に入れたりしてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "tidying",
+        "planning",
+        "relaxation"
+      ],
+      "quiet_action_ids": [
+        "tidying",
+        "planning",
+        "relaxation"
+      ]
+    },
+    {
+      "id": "residence:moon:leo",
+      "match": {
+        "kind": "residence",
+        "body": "moon",
+        "sign": "leo"
+      },
+      "theme_ids": [
+        "emotion",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "express"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、自分らしい表現を大切にする獅子座に滞在しています。",
+      "guidance": "好きなものを楽しんだり、自分の気持ちを表現したくなりそうです。",
+      "hint": "楽しみながら作れることや、自分の好きな表現に時間を使ってみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "hobby",
+        "creation",
+        "self_expression",
+        "date"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "creation",
+        "self_expression"
+      ]
+    },
+    {
+      "id": "ingress:moon:leo",
+      "match": {
+        "kind": "ingress",
+        "body": "moon",
+        "sign": "leo"
+      },
+      "theme_ids": [
+        "emotion",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "initiate"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、自分らしい表現を大切にする獅子座に入ります。",
+      "guidance": "楽しみや自己表現に気持ちを向ける切り替わりです。",
+      "hint": "自分が楽しめることを一つ選んで、自由に取り組んでみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "hobby",
+        "creation",
+        "ideation"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "creation",
+        "ideation"
+      ]
+    },
+    {
+      "id": "residence:moon:virgo",
+      "match": {
+        "kind": "residence",
+        "body": "moon",
+        "sign": "virgo"
+      },
+      "theme_ids": [
+        "emotion",
+        "daily_life",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "routine",
+        "verify"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、整理や細かな工夫を大切にする乙女座に滞在しています。",
+      "guidance": "細かなところに目が向き、身の回りを整えることで落ち着きやすくなりそうです。",
+      "hint": "片づけや確認など、区切りをつけやすい作業から進めてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "tidying",
+        "checking",
+        "administration",
+        "review"
+      ],
+      "quiet_action_ids": [
+        "tidying",
+        "checking",
+        "review"
+      ]
+    },
+    {
+      "id": "ingress:moon:virgo",
+      "match": {
+        "kind": "ingress",
+        "body": "moon",
+        "sign": "virgo"
+      },
+      "theme_ids": [
+        "emotion",
+        "daily_life",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "adjust",
+        "plan"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、整理や細かな工夫を大切にする乙女座に入ります。",
+      "guidance": "気持ちと日常の作業を整える切り替わりです。",
+      "hint": "やりかけのことを確認し、すぐにできることから順番に取り組みましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "checking",
+        "planning",
+        "tidying"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "planning",
+        "tidying"
+      ]
+    },
+    {
+      "id": "residence:moon:libra",
+      "match": {
+        "kind": "residence",
+        "body": "moon",
+        "sign": "libra"
+      },
+      "theme_ids": [
+        "emotion",
+        "relationships",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "adjust",
+        "connect"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、人との調和や公平さを大切にする天秤座に滞在しています。",
+      "guidance": "人との距離や自分の心地よさに気持ちが向きそうです。",
+      "hint": "相手に合わせすぎず、自分も穏やかに楽しめる時間を選びましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "socializing",
+        "hobby",
+        "relaxation"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "hobby",
+        "relaxation"
+      ]
+    },
+    {
+      "id": "ingress:moon:libra",
+      "match": {
+        "kind": "ingress",
+        "body": "moon",
+        "sign": "libra"
+      },
+      "theme_ids": [
+        "emotion",
+        "relationships",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "adjust",
+        "plan"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、人との調和や公平さを大切にする天秤座に入ります。",
+      "guidance": "自分と周りとのバランスに目を向ける切り替わりです。",
+      "hint": "予定を確認し、一人で過ごす時間と人と関わる時間を考えてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "planning",
+        "reflection",
+        "self_care"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "reflection",
+        "self_care"
+      ]
+    },
+    {
+      "id": "residence:moon:scorpio",
+      "match": {
+        "kind": "residence",
+        "body": "moon",
+        "sign": "scorpio"
+      },
+      "theme_ids": [
+        "emotion",
+        "change",
+        "learning"
+      ],
+      "direction_ids": [
+        "focus",
+        "review"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、物事を深く知ることを大切にする蠍座に滞在しています。",
+      "guidance": "気になっていることに深く気持ちが向き、一つのことに集中したくなりそうです。",
+      "hint": "心に残ることを振り返ったり、興味のあることにじっくり触れたりしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "reflection",
+        "reading",
+        "research",
+        "creation"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "reading",
+        "research"
+      ]
+    },
+    {
+      "id": "ingress:moon:scorpio",
+      "match": {
+        "kind": "ingress",
+        "body": "moon",
+        "sign": "scorpio"
+      },
+      "theme_ids": [
+        "emotion",
+        "change",
+        "learning"
+      ],
+      "direction_ids": [
+        "review",
+        "focus"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、物事を深く知ることを大切にする蠍座に入ります。",
+      "guidance": "気持ちを落ち着いて見つめる切り替わりです。",
+      "hint": "何が気になっているのかを書き留め、取り組みたいことを選びましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "self_analysis",
+        "reading"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "self_analysis",
+        "reading"
+      ]
+    },
+    {
+      "id": "residence:moon:sagittarius",
+      "match": {
+        "kind": "residence",
+        "body": "moon",
+        "sign": "sagittarius"
+      },
+      "theme_ids": [
+        "emotion",
+        "learning",
+        "change"
+      ],
+      "direction_ids": [
+        "explore",
+        "enjoy"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、学びや新しい経験を大切にする射手座に滞在しています。",
+      "guidance": "いつもと違う楽しみや、新しい知識に気持ちが向きそうです。",
+      "hint": "普段は選ばない読み物や趣味など、手軽に楽しめるものを試してみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "reading",
+        "hobby",
+        "research",
+        "outing"
+      ],
+      "quiet_action_ids": [
+        "reading",
+        "hobby",
+        "research"
+      ]
+    },
+    {
+      "id": "ingress:moon:sagittarius",
+      "match": {
+        "kind": "ingress",
+        "body": "moon",
+        "sign": "sagittarius"
+      },
+      "theme_ids": [
+        "emotion",
+        "learning",
+        "change"
+      ],
+      "direction_ids": [
+        "explore",
+        "plan"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、学びや新しい経験を大切にする射手座に入ります。",
+      "guidance": "気分を変える新しいきっかけに目を向ける切り替わりです。",
+      "hint": "興味のある話題や場所を調べ、楽しみ方を考えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "reading",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "reading",
+        "planning"
+      ]
+    },
+    {
+      "id": "residence:moon:capricorn",
+      "match": {
+        "kind": "residence",
+        "body": "moon",
+        "sign": "capricorn"
+      },
+      "theme_ids": [
+        "emotion",
+        "responsibility",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "focus",
+        "routine"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、目標や着実な努力を大切にする山羊座に滞在しています。",
+      "guidance": "やるべきことに意識が向き、目の前の作業を進めたくなりそうです。",
+      "hint": "何から取り組むかを決め、疲れたら区切りをつけながら進めましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "task",
+        "housework",
+        "break"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "break"
+      ]
+    },
+    {
+      "id": "ingress:moon:capricorn",
+      "match": {
+        "kind": "ingress",
+        "body": "moon",
+        "sign": "capricorn"
+      },
+      "theme_ids": [
+        "emotion",
+        "responsibility",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "plan",
+        "adjust"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、目標や着実な努力を大切にする山羊座に入ります。",
+      "guidance": "予定や役割を確認することに気持ちを向ける切り替わりです。",
+      "hint": "必要なことを分け、今のペースでできる作業を選びましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "checking",
+        "review"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking",
+        "review"
+      ]
+    },
+    {
+      "id": "residence:moon:aquarius",
+      "match": {
+        "kind": "residence",
+        "body": "moon",
+        "sign": "aquarius"
+      },
+      "theme_ids": [
+        "emotion",
+        "change",
+        "relationships"
+      ],
+      "direction_ids": [
+        "explore",
+        "improve"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、自由な発想や個性を大切にする水瓶座に滞在しています。",
+      "guidance": "気分を変えたい気持ちや、自由に過ごしたい気持ちが出てきそうです。",
+      "hint": "慣れた趣味や作業に小さな変化を取り入れてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "hobby",
+        "ideation",
+        "redecorating",
+        "creation"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "ideation",
+        "creation"
+      ]
+    },
+    {
+      "id": "ingress:moon:aquarius",
+      "match": {
+        "kind": "ingress",
+        "body": "moon",
+        "sign": "aquarius"
+      },
+      "theme_ids": [
+        "emotion",
+        "change",
+        "relationships"
+      ],
+      "direction_ids": [
+        "explore",
+        "adjust"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、自由な発想や個性を大切にする水瓶座に入ります。",
+      "guidance": "いつもと違う過ごし方に目を向ける切り替わりです。",
+      "hint": "今の予定に取り入れられる、気軽な工夫を考えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "ideation",
+        "planning",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "planning",
+        "hobby"
+      ]
+    },
+    {
+      "id": "residence:moon:pisces",
+      "match": {
+        "kind": "residence",
+        "body": "moon",
+        "sign": "pisces"
+      },
+      "theme_ids": [
+        "emotion",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "rest"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、共感や想像力を大切にする魚座に滞在しています。",
+      "guidance": "周りの雰囲気や好きな作品から、さまざまな気持ちを感じ取りやすくなりそうです。",
+      "hint": "心地よいものに触れ、静かに気持ちを整える時間を作ってみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "reading",
+        "creation",
+        "relaxation",
+        "self_care"
+      ],
+      "quiet_action_ids": [
+        "reading",
+        "creation",
+        "relaxation"
+      ]
+    },
+    {
+      "id": "ingress:moon:pisces",
+      "match": {
+        "kind": "ingress",
+        "body": "moon",
+        "sign": "pisces"
+      },
+      "theme_ids": [
+        "emotion",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "adjust",
+        "enjoy"
+      ],
+      "meaning": "気持ちや安心感を象徴する月が、共感や想像力を大切にする魚座に入ります。",
+      "guidance": "感覚や心のゆとりを大切にする切り替わりです。",
+      "hint": "気分に合う作品や落ち着く過ごし方を選んでみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "hobby",
+        "reading",
+        "relaxation"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "reading",
+        "relaxation"
+      ]
+    },
+    {
+      "id": "residence:mercury:aries",
+      "match": {
+        "kind": "residence",
+        "body": "mercury",
+        "sign": "aries"
+      },
+      "theme_ids": [
+        "communication",
+        "learning",
+        "career"
+      ],
+      "direction_ids": [
+        "express",
+        "initiate"
+      ],
+      "meaning": "考えや会話を象徴する水星が、自分から動くことを大切にする牡羊座に滞在しています。",
+      "guidance": "考えたことをすぐに言葉や行動につなげたくなりそうです。",
+      "hint": "思いついた案をメモし、必要な確認をしながら作業に取り入れてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "ideation",
+        "checking",
+        "preparation",
+        "task"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "checking",
+        "preparation"
+      ]
+    },
+    {
+      "id": "ingress:mercury:aries",
+      "match": {
+        "kind": "ingress",
+        "body": "mercury",
+        "sign": "aries"
+      },
+      "theme_ids": [
+        "communication",
+        "learning",
+        "career"
+      ],
+      "direction_ids": [
+        "plan",
+        "express"
+      ],
+      "meaning": "考えや会話を象徴する水星が、自分から動くことを大切にする牡羊座に入ります。",
+      "guidance": "考えを行動につなげることに目を向ける節目です。",
+      "hint": "最初に調べることや伝えたいことを短くまとめてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "reflection",
+        "planning",
+        "materials"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "planning",
+        "materials"
+      ]
+    },
+    {
+      "id": "residence:mercury:taurus",
+      "match": {
+        "kind": "residence",
+        "body": "mercury",
+        "sign": "taurus"
+      },
+      "theme_ids": [
+        "communication",
+        "resources",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "focus",
+        "verify"
+      ],
+      "meaning": "考えや会話を象徴する水星が、安定や心地よさを大切にする牡牛座に滞在しています。",
+      "guidance": "身近なことについて、時間をかけて考えをまとめたい時期です。",
+      "hint": "数字や資料を丁寧に確認し、納得できるまで調べてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "checking",
+        "documents",
+        "household_ledger",
+        "research"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "documents",
+        "household_ledger"
+      ]
+    },
+    {
+      "id": "ingress:mercury:taurus",
+      "match": {
+        "kind": "ingress",
+        "body": "mercury",
+        "sign": "taurus"
+      },
+      "theme_ids": [
+        "communication",
+        "resources",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "plan",
+        "verify"
+      ],
+      "meaning": "考えや会話を象徴する水星が、安定や心地よさを大切にする牡牛座に入ります。",
+      "guidance": "情報を落ち着いて整理することに目を向ける節目です。",
+      "hint": "確認したい資料や条件を選び、順番に見直してみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "checking",
+        "review"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking",
+        "review"
+      ]
+    },
+    {
+      "id": "residence:mercury:gemini",
+      "match": {
+        "kind": "residence",
+        "body": "mercury",
+        "sign": "gemini"
+      },
+      "theme_ids": [
+        "communication",
+        "learning",
+        "relationships"
+      ],
+      "direction_ids": [
+        "explore",
+        "express"
+      ],
+      "meaning": "考えや会話を象徴する水星が、好奇心や会話を大切にする双子座に滞在しています。",
+      "guidance": "さまざまな話題に関心が向き、新しい知識や人の意見に触れたくなりそうです。",
+      "hint": "興味を持ったことを調べたり、学んだ内容を言葉にしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "study",
+        "reading",
+        "discussion"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "study",
+        "reading"
+      ]
+    },
+    {
+      "id": "ingress:mercury:gemini",
+      "match": {
+        "kind": "ingress",
+        "body": "mercury",
+        "sign": "gemini"
+      },
+      "theme_ids": [
+        "communication",
+        "learning",
+        "relationships"
+      ],
+      "direction_ids": [
+        "explore",
+        "initiate"
+      ],
+      "meaning": "考えや会話を象徴する水星が、好奇心や会話を大切にする双子座に入ります。",
+      "guidance": "新しい情報や会話に目を向ける節目です。",
+      "hint": "気になる話題を選び、情報を集めるところから始めてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "reading",
+        "ideation"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "reading",
+        "ideation"
+      ]
+    },
+    {
+      "id": "residence:mercury:cancer",
+      "match": {
+        "kind": "residence",
+        "body": "mercury",
+        "sign": "cancer"
+      },
+      "theme_ids": [
+        "communication",
+        "emotion",
+        "relationships"
+      ],
+      "direction_ids": [
+        "express",
+        "connect"
+      ],
+      "meaning": "考えや会話を象徴する水星が、安心できる居場所を大切にする蟹座に滞在しています。",
+      "guidance": "相手の気持ちや自分の経験を意識しながら、言葉を選びたくなりそうです。",
+      "hint": "伝えたい思いを穏やかな言葉にまとめ、相手の考えも確かめてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "reflection",
+        "self_expression",
+        "line",
+        "consultation"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "self_expression"
+      ]
+    },
+    {
+      "id": "ingress:mercury:cancer",
+      "match": {
+        "kind": "ingress",
+        "body": "mercury",
+        "sign": "cancer"
+      },
+      "theme_ids": [
+        "communication",
+        "emotion",
+        "relationships"
+      ],
+      "direction_ids": [
+        "review",
+        "express"
+      ],
+      "meaning": "考えや会話を象徴する水星が、安心できる居場所を大切にする蟹座に入ります。",
+      "guidance": "気持ちを言葉にすることに目を向ける節目です。",
+      "hint": "伝えたいことがあれば、何を大切にしたいのか整理してみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "self_expression",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "self_expression",
+        "planning"
+      ]
+    },
+    {
+      "id": "residence:mercury:leo",
+      "match": {
+        "kind": "residence",
+        "body": "mercury",
+        "sign": "leo"
+      },
+      "theme_ids": [
+        "communication",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "express",
+        "enjoy"
+      ],
+      "meaning": "考えや会話を象徴する水星が、自分らしい表現を大切にする獅子座に滞在しています。",
+      "guidance": "自分の意見や発想を、わかりやすく伝えることを楽しみたい時期です。",
+      "hint": "好きなテーマを自分なりの言葉で説明したり、資料や作品にしたりしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "creation",
+        "materials",
+        "self_expression",
+        "presentation"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "materials",
+        "self_expression"
+      ]
+    },
+    {
+      "id": "ingress:mercury:leo",
+      "match": {
+        "kind": "ingress",
+        "body": "mercury",
+        "sign": "leo"
+      },
+      "theme_ids": [
+        "communication",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "express",
+        "plan"
+      ],
+      "meaning": "考えや会話を象徴する水星が、自分らしい表現を大切にする獅子座に入ります。",
+      "guidance": "発想を自分らしく表現することに目を向ける節目です。",
+      "hint": "話したいことや見せたいものを選び、形にする準備をしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "ideation",
+        "materials",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "materials",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:mercury:virgo",
+      "match": {
+        "kind": "residence",
+        "body": "mercury",
+        "sign": "virgo"
+      },
+      "theme_ids": [
+        "communication",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "verify",
+        "focus"
+      ],
+      "meaning": "考えや会話を象徴する水星が、整理や細かな工夫を大切にする乙女座に滞在しています。",
+      "guidance": "情報の細かな部分に目が向き、順序立てて考えやすくなりそうです。",
+      "hint": "書類や作業手順の確認、復習など、正確さを大切にすることに取り組みましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "documents",
+        "checking",
+        "review",
+        "study"
+      ],
+      "quiet_action_ids": [
+        "documents",
+        "checking",
+        "review"
+      ]
+    },
+    {
+      "id": "ingress:mercury:virgo",
+      "match": {
+        "kind": "ingress",
+        "body": "mercury",
+        "sign": "virgo"
+      },
+      "theme_ids": [
+        "communication",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "plan",
+        "verify"
+      ],
+      "meaning": "考えや会話を象徴する水星が、整理や細かな工夫を大切にする乙女座に入ります。",
+      "guidance": "情報や手順を整理することに目を向ける節目です。",
+      "hint": "確認が必要なものを分け、取り組む順番を決めてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "checking",
+        "documents"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking",
+        "documents"
+      ]
+    },
+    {
+      "id": "residence:mercury:libra",
+      "match": {
+        "kind": "residence",
+        "body": "mercury",
+        "sign": "libra"
+      },
+      "theme_ids": [
+        "communication",
+        "relationships",
+        "resources"
+      ],
+      "direction_ids": [
+        "adjust",
+        "verify"
+      ],
+      "meaning": "考えや会話を象徴する水星が、人との調和や公平さを大切にする天秤座に滞在しています。",
+      "guidance": "いくつかの考えや選択肢を比べ、納得できる方法を探したい時期です。",
+      "hint": "相手の条件や自分の希望を確認し、違いをわかりやすく整理してみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "discussion",
+        "coordination",
+        "price_comparison",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "price_comparison",
+        "checking"
+      ]
+    },
+    {
+      "id": "ingress:mercury:libra",
+      "match": {
+        "kind": "ingress",
+        "body": "mercury",
+        "sign": "libra"
+      },
+      "theme_ids": [
+        "communication",
+        "relationships",
+        "resources"
+      ],
+      "direction_ids": [
+        "plan",
+        "adjust"
+      ],
+      "meaning": "考えや会話を象徴する水星が、人との調和や公平さを大切にする天秤座に入ります。",
+      "guidance": "意見や条件を比べることに目を向ける節目です。",
+      "hint": "話し合いや選択のために、比べたいことをまとめておきましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "materials",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "materials",
+        "checking"
+      ]
+    },
+    {
+      "id": "residence:mercury:scorpio",
+      "match": {
+        "kind": "residence",
+        "body": "mercury",
+        "sign": "scorpio"
+      },
+      "theme_ids": [
+        "communication",
+        "learning",
+        "change"
+      ],
+      "direction_ids": [
+        "focus",
+        "explore"
+      ],
+      "meaning": "考えや会話を象徴する水星が、物事を深く知ることを大切にする蠍座に滞在しています。",
+      "guidance": "目に見える情報だけでなく、その理由や背景まで知りたくなりそうです。",
+      "hint": "一つの疑問に絞って調べたり、記録を見直して原因を考えたりしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "study",
+        "checking",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "study",
+        "checking"
+      ]
+    },
+    {
+      "id": "ingress:mercury:scorpio",
+      "match": {
+        "kind": "ingress",
+        "body": "mercury",
+        "sign": "scorpio"
+      },
+      "theme_ids": [
+        "communication",
+        "learning",
+        "change"
+      ],
+      "direction_ids": [
+        "explore",
+        "verify"
+      ],
+      "meaning": "考えや会話を象徴する水星が、物事を深く知ることを大切にする蠍座に入ります。",
+      "guidance": "物事の理由を深く知ることに目を向ける節目です。",
+      "hint": "以前から疑問に思っていたことを選び、必要な情報を確かめましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "checking",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "checking",
+        "planning"
+      ]
+    },
+    {
+      "id": "residence:mercury:sagittarius",
+      "match": {
+        "kind": "residence",
+        "body": "mercury",
+        "sign": "sagittarius"
+      },
+      "theme_ids": [
+        "communication",
+        "learning",
+        "identity"
+      ],
+      "direction_ids": [
+        "explore",
+        "review"
+      ],
+      "meaning": "考えや会話を象徴する水星が、学びや新しい経験を大切にする射手座に滞在しています。",
+      "guidance": "広い視点から考え、新しい分野の知識に関心が向きそうです。",
+      "hint": "普段は触れない分野を学んだり、情報の違いを調べたりしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "reading",
+        "study",
+        "research",
+        "review"
+      ],
+      "quiet_action_ids": [
+        "reading",
+        "study",
+        "research"
+      ]
+    },
+    {
+      "id": "ingress:mercury:sagittarius",
+      "match": {
+        "kind": "ingress",
+        "body": "mercury",
+        "sign": "sagittarius"
+      },
+      "theme_ids": [
+        "communication",
+        "learning",
+        "identity"
+      ],
+      "direction_ids": [
+        "explore",
+        "plan"
+      ],
+      "meaning": "考えや会話を象徴する水星が、学びや新しい経験を大切にする射手座に入ります。",
+      "guidance": "学びや考え方の幅を広げる節目です。",
+      "hint": "これから知りたい分野を選び、調べる範囲を考えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "reading",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "reading",
+        "planning"
+      ]
+    },
+    {
+      "id": "residence:mercury:capricorn",
+      "match": {
+        "kind": "residence",
+        "body": "mercury",
+        "sign": "capricorn"
+      },
+      "theme_ids": [
+        "communication",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "plan",
+        "verify"
+      ],
+      "meaning": "考えや会話を象徴する水星が、目標や着実な努力を大切にする山羊座に滞在しています。",
+      "guidance": "考えを実際に使える計画や手順にまとめたい時期です。",
+      "hint": "必要な情報を確かめ、資料や予定を具体的な形にしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "materials",
+        "documents",
+        "planning",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "materials",
+        "documents",
+        "planning"
+      ]
+    },
+    {
+      "id": "ingress:mercury:capricorn",
+      "match": {
+        "kind": "ingress",
+        "body": "mercury",
+        "sign": "capricorn"
+      },
+      "theme_ids": [
+        "communication",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "plan",
+        "focus"
+      ],
+      "meaning": "考えや会話を象徴する水星が、目標や着実な努力を大切にする山羊座に入ります。",
+      "guidance": "考えを具体的な手順にすることに目を向ける節目です。",
+      "hint": "進めたいことの目的や条件をまとめてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "checking",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:mercury:aquarius",
+      "match": {
+        "kind": "residence",
+        "body": "mercury",
+        "sign": "aquarius"
+      },
+      "theme_ids": [
+        "communication",
+        "change",
+        "creativity"
+      ],
+      "direction_ids": [
+        "explore",
+        "improve"
+      ],
+      "meaning": "考えや会話を象徴する水星が、自由な発想や個性を大切にする水瓶座に滞在しています。",
+      "guidance": "新しい仕組みや違う見方に興味が向き、自分なりの発想を広げたくなりそうです。",
+      "hint": "使ったことのない方法を調べたり、作業を簡単にする案を考えたりしましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "ideation",
+        "skill",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "ideation",
+        "skill"
+      ]
+    },
+    {
+      "id": "ingress:mercury:aquarius",
+      "match": {
+        "kind": "ingress",
+        "body": "mercury",
+        "sign": "aquarius"
+      },
+      "theme_ids": [
+        "communication",
+        "change",
+        "creativity"
+      ],
+      "direction_ids": [
+        "explore",
+        "initiate"
+      ],
+      "meaning": "考えや会話を象徴する水星が、自由な発想や個性を大切にする水瓶座に入ります。",
+      "guidance": "新しい発想に目を向ける節目です。",
+      "hint": "思いついた工夫を残し、小さく試せる方法を選びましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "ideation",
+        "research",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "research",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:mercury:pisces",
+      "match": {
+        "kind": "residence",
+        "body": "mercury",
+        "sign": "pisces"
+      },
+      "theme_ids": [
+        "communication",
+        "creativity",
+        "emotion"
+      ],
+      "direction_ids": [
+        "express",
+        "verify"
+      ],
+      "meaning": "考えや会話を象徴する水星が、共感や想像力を大切にする魚座に滞在しています。",
+      "guidance": "言葉からイメージが広がり、思い浮かんだことを表現したくなりそうです。",
+      "hint": "文章や創作に感覚を活かし、大切な情報は事実も確かめておきましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "creation",
+        "self_expression",
+        "reading",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "self_expression",
+        "reading"
+      ]
+    },
+    {
+      "id": "ingress:mercury:pisces",
+      "match": {
+        "kind": "ingress",
+        "body": "mercury",
+        "sign": "pisces"
+      },
+      "theme_ids": [
+        "communication",
+        "creativity",
+        "emotion"
+      ],
+      "direction_ids": [
+        "express",
+        "plan"
+      ],
+      "meaning": "考えや会話を象徴する水星が、共感や想像力を大切にする魚座に入ります。",
+      "guidance": "イメージや感じたことを言葉にする節目です。",
+      "hint": "浮かんだ案をメモし、表現したい内容を考えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "ideation",
+        "reflection",
+        "creation"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "reflection",
+        "creation"
+      ]
+    },
+    {
+      "id": "residence:venus:aries",
+      "match": {
+        "kind": "residence",
+        "body": "venus",
+        "sign": "aries"
+      },
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "express"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、自分から動くことを大切にする牡羊座に滞在しています。",
+      "guidance": "自分の好きなことや人に、素直な気持ちで関わりたくなりそうです。",
+      "hint": "興味のある趣味や表現を楽しみ、人と関わるときは相手の気持ちも大切にしましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "hobby",
+        "creation",
+        "self_expression",
+        "approach"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "creation",
+        "self_expression"
+      ]
+    },
+    {
+      "id": "ingress:venus:aries",
+      "match": {
+        "kind": "ingress",
+        "body": "venus",
+        "sign": "aries"
+      },
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "express",
+        "plan"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、自分から動くことを大切にする牡羊座に入ります。",
+      "guidance": "好きなものへの気持ちを表現する節目です。",
+      "hint": "自分が楽しみたいことや伝えたい思いを考えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "reflection",
+        "planning",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "planning",
+        "hobby"
+      ]
+    },
+    {
+      "id": "residence:venus:taurus",
+      "match": {
+        "kind": "residence",
+        "body": "venus",
+        "sign": "taurus"
+      },
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "routine"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、安定や心地よさを大切にする牡牛座に滞在しています。",
+      "guidance": "身近な楽しみや、長く大事にできるものに気持ちが向きそうです。",
+      "hint": "好きな食事や趣味をじっくり味わい、身の回りのものを丁寧に扱ってみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "meal",
+        "cooking",
+        "hobby",
+        "tidying"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "tidying"
+      ]
+    },
+    {
+      "id": "ingress:venus:taurus",
+      "match": {
+        "kind": "ingress",
+        "body": "venus",
+        "sign": "taurus"
+      },
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "review"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、安定や心地よさを大切にする牡牛座に入ります。",
+      "guidance": "心地よさや大切にしたいものに目を向ける節目です。",
+      "hint": "今あるものの中から、ゆっくり楽しみたいことを選びましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "hobby",
+        "reading",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "reading",
+        "reflection"
+      ]
+    },
+    {
+      "id": "residence:venus:gemini",
+      "match": {
+        "kind": "residence",
+        "body": "venus",
+        "sign": "gemini"
+      },
+      "theme_ids": [
+        "relationships",
+        "communication",
+        "creativity"
+      ],
+      "direction_ids": [
+        "explore",
+        "connect"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、好奇心や会話を大切にする双子座に滞在しています。",
+      "guidance": "会話や新しい話題から楽しみを見つけたくなりそうです。",
+      "hint": "好きなものの情報を集めたり、気の合う人と興味のあることを分かち合ったりしましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "hobby",
+        "socializing",
+        "line"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "hobby"
+      ]
+    },
+    {
+      "id": "ingress:venus:gemini",
+      "match": {
+        "kind": "ingress",
+        "body": "venus",
+        "sign": "gemini"
+      },
+      "theme_ids": [
+        "relationships",
+        "communication",
+        "creativity"
+      ],
+      "direction_ids": [
+        "explore",
+        "plan"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、好奇心や会話を大切にする双子座に入ります。",
+      "guidance": "会話や新しい楽しみに目を向ける節目です。",
+      "hint": "興味のある活動を調べ、交流のきっかけを考えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "hobby",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "hobby",
+        "planning"
+      ]
+    },
+    {
+      "id": "residence:venus:cancer",
+      "match": {
+        "kind": "residence",
+        "body": "venus",
+        "sign": "cancer"
+      },
+      "theme_ids": [
+        "relationships",
+        "emotion",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "connect"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、安心できる居場所を大切にする蟹座に滞在しています。",
+      "guidance": "親しみのある人や、安心できる居場所に喜びを感じやすくなりそうです。",
+      "hint": "気持ちを込めて料理をしたり、身近な人に感謝を伝えたりしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "cooking",
+        "meal",
+        "affection",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "hobby"
+      ]
+    },
+    {
+      "id": "ingress:venus:cancer",
+      "match": {
+        "kind": "ingress",
+        "body": "venus",
+        "sign": "cancer"
+      },
+      "theme_ids": [
+        "relationships",
+        "emotion",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "plan",
+        "connect"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、安心できる居場所を大切にする蟹座に入ります。",
+      "guidance": "身近な人や居場所の心地よさに目を向ける節目です。",
+      "hint": "大切な人とどんな時間を過ごしたいか、自分の楽しみも含めて考えましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "reflection",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "reflection",
+        "hobby"
+      ]
+    },
+    {
+      "id": "residence:venus:leo",
+      "match": {
+        "kind": "residence",
+        "body": "venus",
+        "sign": "leo"
+      },
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "express",
+        "enjoy"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、自分らしい表現を大切にする獅子座に滞在しています。",
+      "guidance": "自分の好きなものを表現し、思いきり楽しみたい気持ちが高まりそうです。",
+      "hint": "自分に似合うものを選んだり、作品や愛情表現に自分らしさを加えたりしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "fashion",
+        "creation",
+        "hobby",
+        "affection"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "hobby"
+      ]
+    },
+    {
+      "id": "ingress:venus:leo",
+      "match": {
+        "kind": "ingress",
+        "body": "venus",
+        "sign": "leo"
+      },
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "express",
+        "initiate"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、自分らしい表現を大切にする獅子座に入ります。",
+      "guidance": "自分らしい楽しみ方に目を向ける節目です。",
+      "hint": "表現してみたいことや好きな活動を選んでみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "hobby",
+        "creation",
+        "ideation"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "creation",
+        "ideation"
+      ]
+    },
+    {
+      "id": "residence:venus:virgo",
+      "match": {
+        "kind": "residence",
+        "body": "venus",
+        "sign": "virgo"
+      },
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "improve",
+        "connect"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、整理や細かな工夫を大切にする乙女座に滞在しています。",
+      "guidance": "細かな気づかいや、使いやすく心地よいものに目が向きそうです。",
+      "hint": "持ち物を手入れしたり、相手が助かることを無理のない範囲で考えたりしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "tidying",
+        "self_care",
+        "collaboration",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "tidying",
+        "self_care",
+        "reflection"
+      ]
+    },
+    {
+      "id": "ingress:venus:virgo",
+      "match": {
+        "kind": "ingress",
+        "body": "venus",
+        "sign": "virgo"
+      },
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "review",
+        "improve"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、整理や細かな工夫を大切にする乙女座に入ります。",
+      "guidance": "身近な心地よさを整えることに目を向ける節目です。",
+      "hint": "普段使うものや予定の中で、少し工夫できる点を探してみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "checking",
+        "tidying",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "tidying",
+        "planning"
+      ]
+    },
+    {
+      "id": "residence:venus:libra",
+      "match": {
+        "kind": "residence",
+        "body": "venus",
+        "sign": "libra"
+      },
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "resources"
+      ],
+      "direction_ids": [
+        "connect",
+        "enjoy"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、人との調和や公平さを大切にする天秤座に滞在しています。",
+      "guidance": "自分と相手が心地よく過ごせることや、美しいものに関心が向きそうです。",
+      "hint": "お互いの好みを尊重できる楽しみ方や、自分の好きな組み合わせを探してみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "date",
+        "fashion",
+        "creation",
+        "socializing"
+      ],
+      "quiet_action_ids": [
+        "creation"
+      ]
+    },
+    {
+      "id": "ingress:venus:libra",
+      "match": {
+        "kind": "ingress",
+        "body": "venus",
+        "sign": "libra"
+      },
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "resources"
+      ],
+      "direction_ids": [
+        "adjust",
+        "plan"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、人との調和や公平さを大切にする天秤座に入ります。",
+      "guidance": "心地よい関係や自分の好みに目を向ける節目です。",
+      "hint": "自分が好きなことと相手の希望を整理し、楽しめる過ごし方を考えましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "planning",
+        "creation"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "planning",
+        "creation"
+      ]
+    },
+    {
+      "id": "residence:venus:scorpio",
+      "match": {
+        "kind": "residence",
+        "body": "venus",
+        "sign": "scorpio"
+      },
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "change"
+      ],
+      "direction_ids": [
+        "focus",
+        "review"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、物事を深く知ることを大切にする蠍座に滞在しています。",
+      "guidance": "時間をかけて大切にしたい人や、価値を感じるものへの思いが深まりそうです。",
+      "hint": "本当に好きなことに集中したり、長く使いたい持ち物を見直したりしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "hobby",
+        "self_analysis",
+        "tidying",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "self_analysis",
+        "tidying"
+      ]
+    },
+    {
+      "id": "ingress:venus:scorpio",
+      "match": {
+        "kind": "ingress",
+        "body": "venus",
+        "sign": "scorpio"
+      },
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "change"
+      ],
+      "direction_ids": [
+        "review",
+        "plan"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、物事を深く知ることを大切にする蠍座に入ります。",
+      "guidance": "自分が何を大切にしたいかに目を向ける節目です。",
+      "hint": "今までの楽しみや関わり方を振り返り、残したいものを考えましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "self_analysis",
+        "tidying"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "self_analysis",
+        "tidying"
+      ]
+    },
+    {
+      "id": "residence:venus:sagittarius",
+      "match": {
+        "kind": "residence",
+        "body": "venus",
+        "sign": "sagittarius"
+      },
+      "theme_ids": [
+        "relationships",
+        "learning",
+        "creativity"
+      ],
+      "direction_ids": [
+        "explore",
+        "enjoy"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、学びや新しい経験を大切にする射手座に滞在しています。",
+      "guidance": "新しい経験や違う価値観に触れることが、楽しみにつながりそうです。",
+      "hint": "気になっていた趣味や作品、場所について調べてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "hobby",
+        "research",
+        "reading",
+        "travel"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "research",
+        "reading"
+      ]
+    },
+    {
+      "id": "ingress:venus:sagittarius",
+      "match": {
+        "kind": "ingress",
+        "body": "venus",
+        "sign": "sagittarius"
+      },
+      "theme_ids": [
+        "relationships",
+        "learning",
+        "creativity"
+      ],
+      "direction_ids": [
+        "explore",
+        "plan"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、学びや新しい経験を大切にする射手座に入ります。",
+      "guidance": "楽しみの幅を広げることに目を向ける節目です。",
+      "hint": "今まで試したことのない楽しみ方を候補に加えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "planning",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "planning",
+        "hobby"
+      ]
+    },
+    {
+      "id": "residence:venus:capricorn",
+      "match": {
+        "kind": "residence",
+        "body": "venus",
+        "sign": "capricorn"
+      },
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "plan",
+        "routine"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、目標や着実な努力を大切にする山羊座に滞在しています。",
+      "guidance": "長く大切にできるものや、信頼を積み重ねる関わり方に目が向きそうです。",
+      "hint": "使う時間や予算を確かめ、無理なく続けられる楽しみ方を考えましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "budget",
+        "planning",
+        "reflection",
+        "tidying"
+      ],
+      "quiet_action_ids": [
+        "budget",
+        "planning",
+        "reflection"
+      ]
+    },
+    {
+      "id": "ingress:venus:capricorn",
+      "match": {
+        "kind": "ingress",
+        "body": "venus",
+        "sign": "capricorn"
+      },
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "plan",
+        "verify"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、目標や着実な努力を大切にする山羊座に入ります。",
+      "guidance": "価値を感じるものを長く育てることに目を向ける節目です。",
+      "hint": "大切な約束や楽しみのための予定を確認してみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "checking",
+        "budget"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking",
+        "budget"
+      ]
+    },
+    {
+      "id": "residence:venus:aquarius",
+      "match": {
+        "kind": "residence",
+        "body": "venus",
+        "sign": "aquarius"
+      },
+      "theme_ids": [
+        "relationships",
+        "change",
+        "identity"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "explore"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、自由な発想や個性を大切にする水瓶座に滞在しています。",
+      "guidance": "人と違う好みや自由な関わり方も楽しみたくなりそうです。",
+      "hint": "お互いの個性を大切にしながら、新しい趣味や自分らしい表現を楽しみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "hobby",
+        "creation",
+        "fashion",
+        "socializing"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "creation"
+      ]
+    },
+    {
+      "id": "ingress:venus:aquarius",
+      "match": {
+        "kind": "ingress",
+        "body": "venus",
+        "sign": "aquarius"
+      },
+      "theme_ids": [
+        "relationships",
+        "change",
+        "identity"
+      ],
+      "direction_ids": [
+        "explore",
+        "initiate"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、自由な発想や個性を大切にする水瓶座に入ります。",
+      "guidance": "自分らしい好みや人との距離に目を向ける節目です。",
+      "hint": "今までとは違う楽しみ方を考え、できる範囲で試してみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "ideation",
+        "hobby",
+        "creation"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "hobby",
+        "creation"
+      ]
+    },
+    {
+      "id": "residence:venus:pisces",
+      "match": {
+        "kind": "residence",
+        "body": "venus",
+        "sign": "pisces"
+      },
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "express"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、共感や想像力を大切にする魚座に滞在しています。",
+      "guidance": "優しさや美しいものに気持ちが向き、想像力を使うことが楽しみになりそうです。",
+      "hint": "好きな作品に触れたり、自分の感じたことを形にしたりしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "creation",
+        "hobby",
+        "reading",
+        "relaxation"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "hobby",
+        "reading"
+      ]
+    },
+    {
+      "id": "ingress:venus:pisces",
+      "match": {
+        "kind": "ingress",
+        "body": "venus",
+        "sign": "pisces"
+      },
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "express",
+        "explore"
+      ],
+      "meaning": "愛情や喜びを象徴する金星が、共感や想像力を大切にする魚座に入ります。",
+      "guidance": "心に響くものや優しい表現に目を向ける節目です。",
+      "hint": "思い浮かんだイメージを残して、好きなことに取り入れてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "reflection",
+        "ideation",
+        "creation"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "ideation",
+        "creation"
+      ]
+    },
+    {
+      "id": "residence:mars:aries",
+      "match": {
+        "kind": "residence",
+        "body": "mars",
+        "sign": "aries"
+      },
+      "theme_ids": [
+        "career",
+        "change",
+        "identity"
+      ],
+      "direction_ids": [
+        "initiate",
+        "focus"
+      ],
+      "meaning": "行動力を象徴する火星が、自分から動くことを大切にする牡羊座に滞在しています。",
+      "guidance": "自分から動きたい意欲が高まり、取りかかるきっかけをつかみやすくなりそうです。",
+      "hint": "短い作業や練習から始め、集中する時間と休む時間を分けてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "task",
+        "training",
+        "exercise",
+        "stretch"
+      ],
+      "quiet_action_ids": [
+        "stretch"
+      ]
+    },
+    {
+      "id": "ingress:mars:aries",
+      "match": {
+        "kind": "ingress",
+        "body": "mars",
+        "sign": "aries"
+      },
+      "theme_ids": [
+        "career",
+        "change",
+        "identity"
+      ],
+      "direction_ids": [
+        "plan",
+        "initiate"
+      ],
+      "meaning": "行動力を象徴する火星が、自分から動くことを大切にする牡羊座に入ります。",
+      "guidance": "自分から動くことに力を向ける節目です。",
+      "hint": "何に取りかかりたいかを選び、必要な準備を整えましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "preparation",
+        "skill"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "preparation",
+        "skill"
+      ]
+    },
+    {
+      "id": "residence:mars:taurus",
+      "match": {
+        "kind": "residence",
+        "body": "mars",
+        "sign": "taurus"
+      },
+      "theme_ids": [
+        "career",
+        "responsibility",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "focus",
+        "routine"
+      ],
+      "meaning": "行動力を象徴する火星が、安定や心地よさを大切にする牡牛座に滞在しています。",
+      "guidance": "一つのことを続ける力に意識が向き、着実に進めたくなりそうです。",
+      "hint": "作業や練習を無理のない量に分け、自分のペースで取り組みましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "task",
+        "study",
+        "training",
+        "stretch"
+      ],
+      "quiet_action_ids": [
+        "study",
+        "stretch"
+      ]
+    },
+    {
+      "id": "ingress:mars:taurus",
+      "match": {
+        "kind": "ingress",
+        "body": "mars",
+        "sign": "taurus"
+      },
+      "theme_ids": [
+        "career",
+        "responsibility",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "plan",
+        "focus"
+      ],
+      "meaning": "行動力を象徴する火星が、安定や心地よさを大切にする牡牛座に入ります。",
+      "guidance": "力をじっくり使う方向に目を向ける節目です。",
+      "hint": "続けたいことの手順や時間を確認してみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "preparation",
+        "review"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "preparation",
+        "review"
+      ]
+    },
+    {
+      "id": "residence:mars:gemini",
+      "match": {
+        "kind": "residence",
+        "body": "mars",
+        "sign": "gemini"
+      },
+      "theme_ids": [
+        "career",
+        "communication",
+        "learning"
+      ],
+      "direction_ids": [
+        "explore",
+        "initiate"
+      ],
+      "meaning": "行動力を象徴する火星が、好奇心や会話を大切にする双子座に滞在しています。",
+      "guidance": "頭と手を動かしながら、さまざまな方法を試したくなりそうです。",
+      "hint": "一つずつ区切りをつけて調べたり、学んだ手順を実践したりしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "study",
+        "research",
+        "skill",
+        "task"
+      ],
+      "quiet_action_ids": [
+        "study",
+        "research",
+        "skill"
+      ]
+    },
+    {
+      "id": "ingress:mars:gemini",
+      "match": {
+        "kind": "ingress",
+        "body": "mars",
+        "sign": "gemini"
+      },
+      "theme_ids": [
+        "career",
+        "communication",
+        "learning"
+      ],
+      "direction_ids": [
+        "explore",
+        "plan"
+      ],
+      "meaning": "行動力を象徴する火星が、好奇心や会話を大切にする双子座に入ります。",
+      "guidance": "新しい方法を試すことに力を向ける節目です。",
+      "hint": "気になる技術や作業の中から、試すものを選んでみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "ideation",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "ideation",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:mars:cancer",
+      "match": {
+        "kind": "residence",
+        "body": "mars",
+        "sign": "cancer"
+      },
+      "theme_ids": [
+        "career",
+        "emotion",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "routine",
+        "adjust"
+      ],
+      "meaning": "行動力を象徴する火星が、安心できる居場所を大切にする蟹座に滞在しています。",
+      "guidance": "安心できる環境や身近な人のために力を使いたくなりそうです。",
+      "hint": "家事や身の回りの作業を進め、引き受ける範囲にも気を配りましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "housework",
+        "cleaning",
+        "self_care",
+        "tidying"
+      ],
+      "quiet_action_ids": [
+        "self_care",
+        "tidying"
+      ]
+    },
+    {
+      "id": "ingress:mars:cancer",
+      "match": {
+        "kind": "ingress",
+        "body": "mars",
+        "sign": "cancer"
+      },
+      "theme_ids": [
+        "career",
+        "emotion",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "plan",
+        "routine"
+      ],
+      "meaning": "行動力を象徴する火星が、安心できる居場所を大切にする蟹座に入ります。",
+      "guidance": "身近な生活を整えることに力を向ける節目です。",
+      "hint": "必要な家事や自分の時間を確かめ、取り組むことを選びましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "tidying",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "tidying",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:mars:leo",
+      "match": {
+        "kind": "residence",
+        "body": "mars",
+        "sign": "leo"
+      },
+      "theme_ids": [
+        "career",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "express",
+        "focus"
+      ],
+      "meaning": "行動力を象徴する火星が、自分らしい表現を大切にする獅子座に滞在しています。",
+      "guidance": "自分の得意なことや好きな表現に、積極的に力を注ぎたくなりそうです。",
+      "hint": "創作や練習など、形になっていく過程を楽しめることに取り組んでみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "creation",
+        "hobby",
+        "training",
+        "self_expression"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "hobby",
+        "self_expression"
+      ]
+    },
+    {
+      "id": "ingress:mars:leo",
+      "match": {
+        "kind": "ingress",
+        "body": "mars",
+        "sign": "leo"
+      },
+      "theme_ids": [
+        "career",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "express",
+        "initiate"
+      ],
+      "meaning": "行動力を象徴する火星が、自分らしい表現を大切にする獅子座に入ります。",
+      "guidance": "自分らしい表現に行動力を使う節目です。",
+      "hint": "試したい表現を選び、作品や練習の準備をしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "ideation",
+        "creation",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "creation",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:mars:virgo",
+      "match": {
+        "kind": "residence",
+        "body": "mars",
+        "sign": "virgo"
+      },
+      "theme_ids": [
+        "career",
+        "responsibility",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "improve",
+        "verify"
+      ],
+      "meaning": "行動力を象徴する火星が、整理や細かな工夫を大切にする乙女座に滞在しています。",
+      "guidance": "作業の細かな部分や不便な点に目が向き、改善に力を使いたくなりそうです。",
+      "hint": "手順を確かめ、間違いや使いにくいところを一つずつ直してみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "process_improvement",
+        "checking",
+        "task",
+        "tidying"
+      ],
+      "quiet_action_ids": [
+        "process_improvement",
+        "checking",
+        "tidying"
+      ]
+    },
+    {
+      "id": "ingress:mars:virgo",
+      "match": {
+        "kind": "ingress",
+        "body": "mars",
+        "sign": "virgo"
+      },
+      "theme_ids": [
+        "career",
+        "responsibility",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "review",
+        "plan"
+      ],
+      "meaning": "行動力を象徴する火星が、整理や細かな工夫を大切にする乙女座に入ります。",
+      "guidance": "実際の作業を整えることに力を向ける節目です。",
+      "hint": "確認したい手順や直したい部分を整理しましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "checking",
+        "planning",
+        "ideation"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "planning",
+        "ideation"
+      ]
+    },
+    {
+      "id": "residence:mars:libra",
+      "match": {
+        "kind": "residence",
+        "body": "mars",
+        "sign": "libra"
+      },
+      "theme_ids": [
+        "career",
+        "relationships",
+        "communication"
+      ],
+      "direction_ids": [
+        "connect",
+        "adjust"
+      ],
+      "meaning": "行動力を象徴する火星が、人との調和や公平さを大切にする天秤座に滞在しています。",
+      "guidance": "人と一緒に進めることや、条件を調整することに力を使いたくなりそうです。",
+      "hint": "相手の希望と自分の希望を確認し、協力してできることを考えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "coordination",
+        "collaboration",
+        "planning",
+        "discussion"
+      ],
+      "quiet_action_ids": [
+        "planning"
+      ]
+    },
+    {
+      "id": "ingress:mars:libra",
+      "match": {
+        "kind": "ingress",
+        "body": "mars",
+        "sign": "libra"
+      },
+      "theme_ids": [
+        "career",
+        "relationships",
+        "communication"
+      ],
+      "direction_ids": [
+        "plan",
+        "connect"
+      ],
+      "meaning": "行動力を象徴する火星が、人との調和や公平さを大切にする天秤座に入ります。",
+      "guidance": "協力することや役割を合わせることに目を向ける節目です。",
+      "hint": "一緒に進めたい作業の目的や分担を整理しましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "materials",
+        "coordination"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "materials"
+      ]
+    },
+    {
+      "id": "residence:mars:scorpio",
+      "match": {
+        "kind": "residence",
+        "body": "mars",
+        "sign": "scorpio"
+      },
+      "theme_ids": [
+        "career",
+        "change",
+        "learning"
+      ],
+      "direction_ids": [
+        "focus",
+        "explore"
+      ],
+      "meaning": "行動力を象徴する火星が、物事を深く知ることを大切にする蠍座に滞在しています。",
+      "guidance": "難しい課題や気になっている一つのことに、深く力を注ぎたくなりそうです。",
+      "hint": "取り組む範囲を決めて、原因を調べたり作業を進めたりしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "task",
+        "skill",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "skill",
+        "checking"
+      ]
+    },
+    {
+      "id": "ingress:mars:scorpio",
+      "match": {
+        "kind": "ingress",
+        "body": "mars",
+        "sign": "scorpio"
+      },
+      "theme_ids": [
+        "career",
+        "change",
+        "learning"
+      ],
+      "direction_ids": [
+        "plan",
+        "focus"
+      ],
+      "meaning": "行動力を象徴する火星が、物事を深く知ることを大切にする蠍座に入ります。",
+      "guidance": "じっくり向き合う課題を選ぶ節目です。",
+      "hint": "時間を使いたいテーマと必要な手順を確かめてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "research",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "research",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:mars:sagittarius",
+      "match": {
+        "kind": "residence",
+        "body": "mars",
+        "sign": "sagittarius"
+      },
+      "theme_ids": [
+        "career",
+        "learning",
+        "change"
+      ],
+      "direction_ids": [
+        "explore",
+        "initiate"
+      ],
+      "meaning": "行動力を象徴する火星が、学びや新しい経験を大切にする射手座に滞在しています。",
+      "guidance": "新しい経験や少し難しい課題に、力を使いたくなりそうです。",
+      "hint": "学びたいことを小さな練習に分け、興味を行動につなげてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "study",
+        "skill",
+        "training",
+        "challenge"
+      ],
+      "quiet_action_ids": [
+        "study",
+        "skill"
+      ]
+    },
+    {
+      "id": "ingress:mars:sagittarius",
+      "match": {
+        "kind": "ingress",
+        "body": "mars",
+        "sign": "sagittarius"
+      },
+      "theme_ids": [
+        "career",
+        "learning",
+        "change"
+      ],
+      "direction_ids": [
+        "explore",
+        "plan"
+      ],
+      "meaning": "行動力を象徴する火星が、学びや新しい経験を大切にする射手座に入ります。",
+      "guidance": "新しい挑戦に目を向ける節目です。",
+      "hint": "興味のある活動を調べ、無理なく始められる準備を考えましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "preparation",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "preparation",
+        "planning"
+      ]
+    },
+    {
+      "id": "residence:mars:capricorn",
+      "match": {
+        "kind": "residence",
+        "body": "mars",
+        "sign": "capricorn"
+      },
+      "theme_ids": [
+        "career",
+        "responsibility",
+        "identity"
+      ],
+      "direction_ids": [
+        "focus",
+        "verify"
+      ],
+      "meaning": "行動力を象徴する火星が、目標や着実な努力を大切にする山羊座に滞在しています。",
+      "guidance": "目標を形にするため、地道な取り組みに力を使いたくなりそうです。",
+      "hint": "手順や進み具合を確認し、区切りを決めて一つずつ進めましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "task",
+        "checking",
+        "training",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "planning"
+      ]
+    },
+    {
+      "id": "ingress:mars:capricorn",
+      "match": {
+        "kind": "ingress",
+        "body": "mars",
+        "sign": "capricorn"
+      },
+      "theme_ids": [
+        "career",
+        "responsibility",
+        "identity"
+      ],
+      "direction_ids": [
+        "plan",
+        "initiate"
+      ],
+      "meaning": "行動力を象徴する火星が、目標や着実な努力を大切にする山羊座に入ります。",
+      "guidance": "力を具体的な目標に向ける節目です。",
+      "hint": "取り組みたい課題の順番を決め、準備できたところから始めましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "checking",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:mars:aquarius",
+      "match": {
+        "kind": "residence",
+        "body": "mars",
+        "sign": "aquarius"
+      },
+      "theme_ids": [
+        "career",
+        "change",
+        "creativity"
+      ],
+      "direction_ids": [
+        "improve",
+        "initiate"
+      ],
+      "meaning": "行動力を象徴する火星が、自由な発想や個性を大切にする水瓶座に滞在しています。",
+      "guidance": "慣れた作業を違う方法で進めたり、身近な仕組みを変えたりしたくなりそうです。",
+      "hint": "安全に試せる工夫を選び、実際の使いやすさを確かめてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "process_improvement",
+        "skill",
+        "checking",
+        "ideation"
+      ],
+      "quiet_action_ids": [
+        "process_improvement",
+        "skill",
+        "checking"
+      ]
+    },
+    {
+      "id": "ingress:mars:aquarius",
+      "match": {
+        "kind": "ingress",
+        "body": "mars",
+        "sign": "aquarius"
+      },
+      "theme_ids": [
+        "career",
+        "change",
+        "creativity"
+      ],
+      "direction_ids": [
+        "plan",
+        "improve"
+      ],
+      "meaning": "行動力を象徴する火星が、自由な発想や個性を大切にする水瓶座に入ります。",
+      "guidance": "新しいやり方に力を向ける節目です。",
+      "hint": "変えたいところを一つ選び、試す手順を考えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "ideation",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "ideation",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:mars:pisces",
+      "match": {
+        "kind": "residence",
+        "body": "mars",
+        "sign": "pisces"
+      },
+      "theme_ids": [
+        "career",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "express",
+        "adjust"
+      ],
+      "meaning": "行動力を象徴する火星が、共感や想像力を大切にする魚座に滞在しています。",
+      "guidance": "想像したことや人のためにしたいことに、力を注ぎたくなりそうです。",
+      "hint": "作品や身近な手助けなど、目的がはっきりしたことを無理なく進めましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "creation",
+        "preparation",
+        "collaboration",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "preparation",
+        "hobby"
+      ]
+    },
+    {
+      "id": "ingress:mars:pisces",
+      "match": {
+        "kind": "ingress",
+        "body": "mars",
+        "sign": "pisces"
+      },
+      "theme_ids": [
+        "career",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "plan",
+        "express"
+      ],
+      "meaning": "行動力を象徴する火星が、共感や想像力を大切にする魚座に入ります。",
+      "guidance": "感じたことを行動につなげる節目です。",
+      "hint": "思い浮かんだことを、実際にできる小さな作業に分けてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "ideation",
+        "creation",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "creation",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:jupiter:aries",
+      "match": {
+        "kind": "residence",
+        "body": "jupiter",
+        "sign": "aries"
+      },
+      "theme_ids": [
+        "learning",
+        "change",
+        "identity"
+      ],
+      "direction_ids": [
+        "explore",
+        "initiate"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、自分から動くことを大切にする牡羊座に滞在しています。",
+      "guidance": "新しい経験を通じて、自分の可能性を広げることに目を向けたい時期です。",
+      "hint": "興味を持った分野の学びや準備から、できることを少しずつ増やしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "study",
+        "research",
+        "skill",
+        "challenge"
+      ],
+      "quiet_action_ids": [
+        "study",
+        "research",
+        "skill"
+      ]
+    },
+    {
+      "id": "ingress:jupiter:aries",
+      "match": {
+        "kind": "ingress",
+        "body": "jupiter",
+        "sign": "aries"
+      },
+      "theme_ids": [
+        "learning",
+        "change",
+        "identity"
+      ],
+      "direction_ids": [
+        "explore",
+        "plan"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、自分から動くことを大切にする牡羊座に入ります。",
+      "guidance": "自分から新しい経験を探すことに目を向ける節目です。",
+      "hint": "これから試したいことを考え、最初に学ぶ内容を選びましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "research",
+        "study"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "research",
+        "study"
+      ]
+    },
+    {
+      "id": "residence:jupiter:taurus",
+      "match": {
+        "kind": "residence",
+        "body": "jupiter",
+        "sign": "taurus"
+      },
+      "theme_ids": [
+        "learning",
+        "resources",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "focus",
+        "routine"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、安定や心地よさを大切にする牡牛座に滞在しています。",
+      "guidance": "身近なものを大切にしながら、続けられる力や知識を育てたい時期です。",
+      "hint": "長く役立つ学びや生活の工夫に、じっくり時間を使ってみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "study",
+        "skill",
+        "household_finance",
+        "reading"
+      ],
+      "quiet_action_ids": [
+        "study",
+        "skill",
+        "household_finance"
+      ]
+    },
+    {
+      "id": "ingress:jupiter:taurus",
+      "match": {
+        "kind": "ingress",
+        "body": "jupiter",
+        "sign": "taurus"
+      },
+      "theme_ids": [
+        "learning",
+        "resources",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "review",
+        "plan"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、安定や心地よさを大切にする牡牛座に入ります。",
+      "guidance": "すでに持っているものを活かして成長する節目です。",
+      "hint": "自分の得意なことや使える時間を確かめ、続けたい活動を考えましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "self_analysis",
+        "planning",
+        "review"
+      ],
+      "quiet_action_ids": [
+        "self_analysis",
+        "planning",
+        "review"
+      ]
+    },
+    {
+      "id": "residence:jupiter:gemini",
+      "match": {
+        "kind": "residence",
+        "body": "jupiter",
+        "sign": "gemini"
+      },
+      "theme_ids": [
+        "learning",
+        "communication",
+        "relationships"
+      ],
+      "direction_ids": [
+        "explore",
+        "express"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、好奇心や会話を大切にする双子座に滞在しています。",
+      "guidance": "さまざまな情報や人の考えから、関心の幅を広げたい時期です。",
+      "hint": "新しい話題を調べたり、学んだことを誰かに伝えられる形にまとめたりしましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "study",
+        "research",
+        "reading",
+        "materials"
+      ],
+      "quiet_action_ids": [
+        "study",
+        "research",
+        "reading"
+      ]
+    },
+    {
+      "id": "ingress:jupiter:gemini",
+      "match": {
+        "kind": "ingress",
+        "body": "jupiter",
+        "sign": "gemini"
+      },
+      "theme_ids": [
+        "learning",
+        "communication",
+        "relationships"
+      ],
+      "direction_ids": [
+        "explore",
+        "verify"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、好奇心や会話を大切にする双子座に入ります。",
+      "guidance": "知識や交流の幅を広げることに目を向ける節目です。",
+      "hint": "気になるテーマを選び、良い情報源を探してみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "reading",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "reading",
+        "checking"
+      ]
+    },
+    {
+      "id": "residence:jupiter:cancer",
+      "match": {
+        "kind": "residence",
+        "body": "jupiter",
+        "sign": "cancer"
+      },
+      "theme_ids": [
+        "learning",
+        "emotion",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "explore"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、安心できる居場所を大切にする蟹座に滞在しています。",
+      "guidance": "安心できる生活や身近な人との関わりの中に、学びや喜びを見つけたい時期です。",
+      "hint": "家で楽しめることを増やしたり、生活に役立つ知識を学んだりしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "cooking",
+        "hobby",
+        "study",
+        "reading"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "study",
+        "reading"
+      ]
+    },
+    {
+      "id": "ingress:jupiter:cancer",
+      "match": {
+        "kind": "ingress",
+        "body": "jupiter",
+        "sign": "cancer"
+      },
+      "theme_ids": [
+        "learning",
+        "emotion",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "plan",
+        "enjoy"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、安心できる居場所を大切にする蟹座に入ります。",
+      "guidance": "身近な生活を豊かにすることに目を向ける節目です。",
+      "hint": "家で続けたい楽しみや学びを考えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "hobby",
+        "research"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "hobby",
+        "research"
+      ]
+    },
+    {
+      "id": "residence:jupiter:leo",
+      "match": {
+        "kind": "residence",
+        "body": "jupiter",
+        "sign": "leo"
+      },
+      "theme_ids": [
+        "learning",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "express",
+        "explore"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、自分らしい表現を大切にする獅子座に滞在しています。",
+      "guidance": "得意なことや創造力を、さらに広げることに目を向けたい時期です。",
+      "hint": "好きな分野の練習や作品づくりを通じて、自分なりの工夫を増やしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "creation",
+        "skill",
+        "hobby",
+        "study"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "skill",
+        "hobby"
+      ]
+    },
+    {
+      "id": "ingress:jupiter:leo",
+      "match": {
+        "kind": "ingress",
+        "body": "jupiter",
+        "sign": "leo"
+      },
+      "theme_ids": [
+        "learning",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "plan",
+        "explore"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、自分らしい表現を大切にする獅子座に入ります。",
+      "guidance": "得意なことを広げることに目を向ける節目です。",
+      "hint": "今ある力を活かせるテーマや練習方法を考えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "self_analysis",
+        "ideation",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "self_analysis",
+        "ideation",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:jupiter:virgo",
+      "match": {
+        "kind": "residence",
+        "body": "jupiter",
+        "sign": "virgo"
+      },
+      "theme_ids": [
+        "learning",
+        "daily_life",
+        "career"
+      ],
+      "direction_ids": [
+        "improve",
+        "explore"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、整理や細かな工夫を大切にする乙女座に滞在しています。",
+      "guidance": "普段の仕事や生活に役立つ知識を身につけ、使える技術を増やしたい時期です。",
+      "hint": "作業の仕組みを調べたり、学んだことを実際に使える形にまとめたりしましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "study",
+        "skill",
+        "research",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "study",
+        "skill",
+        "research"
+      ]
+    },
+    {
+      "id": "ingress:jupiter:virgo",
+      "match": {
+        "kind": "ingress",
+        "body": "jupiter",
+        "sign": "virgo"
+      },
+      "theme_ids": [
+        "learning",
+        "daily_life",
+        "career"
+      ],
+      "direction_ids": [
+        "review",
+        "explore"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、整理や細かな工夫を大切にする乙女座に入ります。",
+      "guidance": "身近な実務や生活の工夫から学ぶ節目です。",
+      "hint": "改善したいことを選び、必要な知識を調べる準備をしましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "research",
+        "checking",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "checking",
+        "planning"
+      ]
+    },
+    {
+      "id": "residence:jupiter:libra",
+      "match": {
+        "kind": "residence",
+        "body": "jupiter",
+        "sign": "libra"
+      },
+      "theme_ids": [
+        "learning",
+        "relationships",
+        "communication"
+      ],
+      "direction_ids": [
+        "connect",
+        "explore"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、人との調和や公平さを大切にする天秤座に滞在しています。",
+      "guidance": "人との関わりや異なる考え方から、新しい視点を得たい時期です。",
+      "hint": "自分と違う意見にも耳を傾け、協力できることを考えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "discussion",
+        "socializing",
+        "research",
+        "reading"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "reading"
+      ]
+    },
+    {
+      "id": "ingress:jupiter:libra",
+      "match": {
+        "kind": "ingress",
+        "body": "jupiter",
+        "sign": "libra"
+      },
+      "theme_ids": [
+        "learning",
+        "relationships",
+        "communication"
+      ],
+      "direction_ids": [
+        "explore",
+        "plan"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、人との調和や公平さを大切にする天秤座に入ります。",
+      "guidance": "人とのつながりから学ぶことに目を向ける節目です。",
+      "hint": "興味のある活動や共有したい話題を調べてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "planning",
+        "reading"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "planning",
+        "reading"
+      ]
+    },
+    {
+      "id": "residence:jupiter:scorpio",
+      "match": {
+        "kind": "residence",
+        "body": "jupiter",
+        "sign": "scorpio"
+      },
+      "theme_ids": [
+        "learning",
+        "change",
+        "resources"
+      ],
+      "direction_ids": [
+        "focus",
+        "explore"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、物事を深く知ることを大切にする蠍座に滞在しています。",
+      "guidance": "一つの分野を深く学ぶことから、新しい可能性を見つけたい時期です。",
+      "hint": "気になっていた仕組みや専門的な知識を、時間をかけて調べてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "study",
+        "reading",
+        "review"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "study",
+        "reading"
+      ]
+    },
+    {
+      "id": "ingress:jupiter:scorpio",
+      "match": {
+        "kind": "ingress",
+        "body": "jupiter",
+        "sign": "scorpio"
+      },
+      "theme_ids": [
+        "learning",
+        "change",
+        "resources"
+      ],
+      "direction_ids": [
+        "plan",
+        "explore"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、物事を深く知ることを大切にする蠍座に入ります。",
+      "guidance": "知識の深さを大切にする節目です。",
+      "hint": "深めたいテーマと、必要な情報や学習方法を選んでみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "research",
+        "reading"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "research",
+        "reading"
+      ]
+    },
+    {
+      "id": "residence:jupiter:sagittarius",
+      "match": {
+        "kind": "residence",
+        "body": "jupiter",
+        "sign": "sagittarius"
+      },
+      "theme_ids": [
+        "learning",
+        "identity",
+        "change"
+      ],
+      "direction_ids": [
+        "explore",
+        "enjoy"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、学びや新しい経験を大切にする射手座に滞在しています。",
+      "guidance": "今まで知らなかった考え方や経験に触れ、視野を広げたい時期です。",
+      "hint": "興味のある文化や本、学びの機会を探してみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "reading",
+        "study",
+        "research",
+        "travel"
+      ],
+      "quiet_action_ids": [
+        "reading",
+        "study",
+        "research"
+      ]
+    },
+    {
+      "id": "ingress:jupiter:sagittarius",
+      "match": {
+        "kind": "ingress",
+        "body": "jupiter",
+        "sign": "sagittarius"
+      },
+      "theme_ids": [
+        "learning",
+        "identity",
+        "change"
+      ],
+      "direction_ids": [
+        "explore",
+        "plan"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、学びや新しい経験を大切にする射手座に入ります。",
+      "guidance": "新しい世界に関心を向ける節目です。",
+      "hint": "知りたいことや訪れてみたい場所の候補を調べてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "reading",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "reading",
+        "planning"
+      ]
+    },
+    {
+      "id": "residence:jupiter:capricorn",
+      "match": {
+        "kind": "residence",
+        "body": "jupiter",
+        "sign": "capricorn"
+      },
+      "theme_ids": [
+        "learning",
+        "career",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "plan",
+        "focus"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、目標や着実な努力を大切にする山羊座に滞在しています。",
+      "guidance": "学びや経験を、実際に役立つ目標や仕事につなげたい時期です。",
+      "hint": "身につけたい力を選び、続けられる勉強や練習の方法を考えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "career_planning",
+        "study",
+        "skill",
+        "review"
+      ],
+      "quiet_action_ids": [
+        "career_planning",
+        "study",
+        "skill"
+      ]
+    },
+    {
+      "id": "ingress:jupiter:capricorn",
+      "match": {
+        "kind": "ingress",
+        "body": "jupiter",
+        "sign": "capricorn"
+      },
+      "theme_ids": [
+        "learning",
+        "career",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "plan",
+        "verify"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、目標や着実な努力を大切にする山羊座に入ります。",
+      "guidance": "これからの成長を現実的に考える節目です。",
+      "hint": "自分の目標と今使える時間を確かめ、必要な準備を考えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "self_analysis",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "self_analysis",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:jupiter:aquarius",
+      "match": {
+        "kind": "residence",
+        "body": "jupiter",
+        "sign": "aquarius"
+      },
+      "theme_ids": [
+        "learning",
+        "change",
+        "relationships"
+      ],
+      "direction_ids": [
+        "explore",
+        "improve"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、自由な発想や個性を大切にする水瓶座に滞在しています。",
+      "guidance": "新しい仕組みやさまざまな人の発想から、できることを広げたい時期です。",
+      "hint": "技術や道具について調べ、身近な活動への活かし方を考えましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "skill",
+        "ideation",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "skill",
+        "ideation"
+      ]
+    },
+    {
+      "id": "ingress:jupiter:aquarius",
+      "match": {
+        "kind": "ingress",
+        "body": "jupiter",
+        "sign": "aquarius"
+      },
+      "theme_ids": [
+        "learning",
+        "change",
+        "relationships"
+      ],
+      "direction_ids": [
+        "explore",
+        "plan"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、自由な発想や個性を大切にする水瓶座に入ります。",
+      "guidance": "新しい発想や協力の可能性に目を向ける節目です。",
+      "hint": "学びたい技術や試したい工夫を候補にしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "ideation",
+        "research",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "research",
+        "planning"
+      ]
+    },
+    {
+      "id": "residence:jupiter:pisces",
+      "match": {
+        "kind": "residence",
+        "body": "jupiter",
+        "sign": "pisces"
+      },
+      "theme_ids": [
+        "learning",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "explore",
+        "express"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、共感や想像力を大切にする魚座に滞在しています。",
+      "guidance": "想像力や共感から、関心を持つ世界を広げたい時期です。",
+      "hint": "好きな作品や新しい物語に触れ、創作や学びのきっかけにしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "reading",
+        "creation",
+        "hobby",
+        "study"
+      ],
+      "quiet_action_ids": [
+        "reading",
+        "creation",
+        "hobby"
+      ]
+    },
+    {
+      "id": "ingress:jupiter:pisces",
+      "match": {
+        "kind": "ingress",
+        "body": "jupiter",
+        "sign": "pisces"
+      },
+      "theme_ids": [
+        "learning",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "explore",
+        "initiate"
+      ],
+      "meaning": "成長や可能性を象徴する木星が、共感や想像力を大切にする魚座に入ります。",
+      "guidance": "想像や心に響くものを学びにつなげる節目です。",
+      "hint": "興味のある作品やテーマを選び、必要な情報を集めてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "reading",
+        "research",
+        "creation"
+      ],
+      "quiet_action_ids": [
+        "reading",
+        "research",
+        "creation"
+      ]
+    },
+    {
+      "id": "residence:saturn:aries",
+      "match": {
+        "kind": "residence",
+        "body": "saturn",
+        "sign": "aries"
+      },
+      "theme_ids": [
+        "responsibility",
+        "identity",
+        "career"
+      ],
+      "direction_ids": [
+        "plan",
+        "focus"
+      ],
+      "meaning": "責任や努力を象徴する土星が、自分から動くことを大切にする牡羊座に滞在しています。",
+      "guidance": "自分から取り組みたいことを、無理なく続ける方法を考えたい時期です。",
+      "hint": "目標を小さく分け、実際に使える時間を確かめながら進めましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "goal_setting",
+        "task",
+        "study"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "goal_setting",
+        "study"
+      ]
+    },
+    {
+      "id": "ingress:saturn:aries",
+      "match": {
+        "kind": "ingress",
+        "body": "saturn",
+        "sign": "aries"
+      },
+      "theme_ids": [
+        "responsibility",
+        "identity",
+        "career"
+      ],
+      "direction_ids": [
+        "plan",
+        "initiate"
+      ],
+      "meaning": "責任や努力を象徴する土星が、自分から動くことを大切にする牡羊座に入ります。",
+      "guidance": "自分から始めることに計画を持つ節目です。",
+      "hint": "やりたいことと必要な準備を整理してみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "checking",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:saturn:taurus",
+      "match": {
+        "kind": "residence",
+        "body": "saturn",
+        "sign": "taurus"
+      },
+      "theme_ids": [
+        "responsibility",
+        "resources",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "routine",
+        "review"
+      ],
+      "meaning": "責任や努力を象徴する土星が、安定や心地よさを大切にする牡牛座に滞在しています。",
+      "guidance": "安定した生活や長く使うものを、丁寧に整えたい時期です。",
+      "hint": "持ち物の手入れや家計の確認など、生活を支えることを見直してみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "tidying",
+        "household_ledger",
+        "budget",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "tidying",
+        "household_ledger",
+        "budget"
+      ]
+    },
+    {
+      "id": "ingress:saturn:taurus",
+      "match": {
+        "kind": "ingress",
+        "body": "saturn",
+        "sign": "taurus"
+      },
+      "theme_ids": [
+        "responsibility",
+        "resources",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "review",
+        "plan"
+      ],
+      "meaning": "責任や努力を象徴する土星が、安定や心地よさを大切にする牡牛座に入ります。",
+      "guidance": "生活の土台に目を向ける節目です。",
+      "hint": "普段の支出や使っているものを確かめ、整えたい点を選びましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "checking",
+        "budget",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "budget",
+        "planning"
+      ]
+    },
+    {
+      "id": "residence:saturn:gemini",
+      "match": {
+        "kind": "residence",
+        "body": "saturn",
+        "sign": "gemini"
+      },
+      "theme_ids": [
+        "responsibility",
+        "communication",
+        "learning"
+      ],
+      "direction_ids": [
+        "verify",
+        "focus"
+      ],
+      "meaning": "責任や努力を象徴する土星が、好奇心や会話を大切にする双子座に滞在しています。",
+      "guidance": "必要な情報をきちんと理解し、わかりやすく伝える力を育てたい時期です。",
+      "hint": "書類や連絡の内容を確認し、学んだことを自分の言葉で整理してみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "documents",
+        "review",
+        "study",
+        "materials"
+      ],
+      "quiet_action_ids": [
+        "documents",
+        "review",
+        "study"
+      ]
+    },
+    {
+      "id": "ingress:saturn:gemini",
+      "match": {
+        "kind": "ingress",
+        "body": "saturn",
+        "sign": "gemini"
+      },
+      "theme_ids": [
+        "responsibility",
+        "communication",
+        "learning"
+      ],
+      "direction_ids": [
+        "review",
+        "improve"
+      ],
+      "meaning": "責任や努力を象徴する土星が、好奇心や会話を大切にする双子座に入ります。",
+      "guidance": "情報や言葉の扱い方を整える節目です。",
+      "hint": "よく使う資料や連絡手順を見直すところから始めましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "checking",
+        "materials",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "materials",
+        "planning"
+      ]
+    },
+    {
+      "id": "residence:saturn:cancer",
+      "match": {
+        "kind": "residence",
+        "body": "saturn",
+        "sign": "cancer"
+      },
+      "theme_ids": [
+        "responsibility",
+        "emotion",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "review",
+        "adjust"
+      ],
+      "meaning": "責任や努力を象徴する土星が、安心できる居場所を大切にする蟹座に滞在しています。",
+      "guidance": "安心できる生活を続けるために、身近な役割や習慣を整えたい時期です。",
+      "hint": "家事や生活の予定を見直し、負担が偏らないように工夫してみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "planning",
+        "housework",
+        "self_care",
+        "tidying"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "self_care",
+        "tidying"
+      ]
+    },
+    {
+      "id": "ingress:saturn:cancer",
+      "match": {
+        "kind": "ingress",
+        "body": "saturn",
+        "sign": "cancer"
+      },
+      "theme_ids": [
+        "responsibility",
+        "emotion",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "review",
+        "plan"
+      ],
+      "meaning": "責任や努力を象徴する土星が、安心できる居場所を大切にする蟹座に入ります。",
+      "guidance": "居場所や身近な役割を見つめる節目です。",
+      "hint": "続けていくために必要なことと、頼れることを整理してみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "planning",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "planning",
+        "checking"
+      ]
+    },
+    {
+      "id": "residence:saturn:leo",
+      "match": {
+        "kind": "residence",
+        "body": "saturn",
+        "sign": "leo"
+      },
+      "theme_ids": [
+        "responsibility",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "focus",
+        "routine"
+      ],
+      "meaning": "責任や努力を象徴する土星が、自分らしい表現を大切にする獅子座に滞在しています。",
+      "guidance": "自分の得意なことや表現したいことを、練習や経験で育てたい時期です。",
+      "hint": "作品や発表の準備を一つずつ進め、すでにできるようになったことも確かめましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "creation",
+        "review",
+        "preparation",
+        "skill"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "review",
+        "preparation"
+      ]
+    },
+    {
+      "id": "ingress:saturn:leo",
+      "match": {
+        "kind": "ingress",
+        "body": "saturn",
+        "sign": "leo"
+      },
+      "theme_ids": [
+        "responsibility",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "plan",
+        "focus"
+      ],
+      "meaning": "責任や努力を象徴する土星が、自分らしい表現を大切にする獅子座に入ります。",
+      "guidance": "自分らしい表現を育てることに目を向ける節目です。",
+      "hint": "取り組みたい作品や練習を選び、無理なく続けられる予定を考えましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "ideation",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "ideation",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:saturn:virgo",
+      "match": {
+        "kind": "residence",
+        "body": "saturn",
+        "sign": "virgo"
+      },
+      "theme_ids": [
+        "responsibility",
+        "daily_life",
+        "career"
+      ],
+      "direction_ids": [
+        "verify",
+        "improve"
+      ],
+      "meaning": "責任や努力を象徴する土星が、整理や細かな工夫を大切にする乙女座に滞在しています。",
+      "guidance": "日々の仕事や生活の手順を整え、負担を減らすことに目を向けたい時期です。",
+      "hint": "よく使う書類や作業の流れを確認し、繰り返し困る部分を見直しましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "checking",
+        "documents",
+        "process_improvement",
+        "tidying"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "documents",
+        "process_improvement"
+      ]
+    },
+    {
+      "id": "ingress:saturn:virgo",
+      "match": {
+        "kind": "ingress",
+        "body": "saturn",
+        "sign": "virgo"
+      },
+      "theme_ids": [
+        "responsibility",
+        "daily_life",
+        "career"
+      ],
+      "direction_ids": [
+        "review",
+        "plan"
+      ],
+      "meaning": "責任や努力を象徴する土星が、整理や細かな工夫を大切にする乙女座に入ります。",
+      "guidance": "日々の実務や習慣を整える節目です。",
+      "hint": "改善したい手順を選び、必要な確認を始めてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "planning",
+        "checking",
+        "research"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking",
+        "research"
+      ]
+    },
+    {
+      "id": "residence:saturn:libra",
+      "match": {
+        "kind": "residence",
+        "body": "saturn",
+        "sign": "libra"
+      },
+      "theme_ids": [
+        "responsibility",
+        "relationships",
+        "communication"
+      ],
+      "direction_ids": [
+        "adjust",
+        "connect"
+      ],
+      "meaning": "責任や努力を象徴する土星が、人との調和や公平さを大切にする天秤座に滞在しています。",
+      "guidance": "人との約束や役割分担を、長く続けられる形に整えたい時期です。",
+      "hint": "自分だけで抱え込まず、お互いができることや条件を確認しましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "planning",
+        "coordination",
+        "discussion",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "reflection"
+      ]
+    },
+    {
+      "id": "ingress:saturn:libra",
+      "match": {
+        "kind": "ingress",
+        "body": "saturn",
+        "sign": "libra"
+      },
+      "theme_ids": [
+        "responsibility",
+        "relationships",
+        "communication"
+      ],
+      "direction_ids": [
+        "review",
+        "plan"
+      ],
+      "meaning": "責任や努力を象徴する土星が、人との調和や公平さを大切にする天秤座に入ります。",
+      "guidance": "約束や役割のバランスを見直す節目です。",
+      "hint": "一緒に進めていることの分担や予定を確かめてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "checking",
+        "planning",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "planning",
+        "reflection"
+      ]
+    },
+    {
+      "id": "residence:saturn:scorpio",
+      "match": {
+        "kind": "residence",
+        "body": "saturn",
+        "sign": "scorpio"
+      },
+      "theme_ids": [
+        "responsibility",
+        "change",
+        "resources"
+      ],
+      "direction_ids": [
+        "review",
+        "verify"
+      ],
+      "meaning": "責任や努力を象徴する土星が、物事を深く知ることを大切にする蠍座に滞在しています。",
+      "guidance": "深く関わっている課題や、共有しているものを丁寧に確認したい時期です。",
+      "hint": "記録や条件を見直し、少しずつ整えられる部分を見つけましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "checking",
+        "household_finance",
+        "research",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "household_finance",
+        "research"
+      ]
+    },
+    {
+      "id": "ingress:saturn:scorpio",
+      "match": {
+        "kind": "ingress",
+        "body": "saturn",
+        "sign": "scorpio"
+      },
+      "theme_ids": [
+        "responsibility",
+        "change",
+        "resources"
+      ],
+      "direction_ids": [
+        "review",
+        "plan"
+      ],
+      "meaning": "責任や努力を象徴する土星が、物事を深く知ることを大切にする蠍座に入ります。",
+      "guidance": "長く抱えてきたことを見直す節目です。",
+      "hint": "自分で整えられることと、相談や確認が必要なことを分けましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "planning",
+        "checking",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking",
+        "reflection"
+      ]
+    },
+    {
+      "id": "residence:saturn:sagittarius",
+      "match": {
+        "kind": "residence",
+        "body": "saturn",
+        "sign": "sagittarius"
+      },
+      "theme_ids": [
+        "responsibility",
+        "learning",
+        "career"
+      ],
+      "direction_ids": [
+        "plan",
+        "focus"
+      ],
+      "meaning": "責任や努力を象徴する土星が、学びや新しい経験を大切にする射手座に滞在しています。",
+      "guidance": "新しい経験や学びを、続けられる取り組みに結びつけたい時期です。",
+      "hint": "勉強する範囲や時間を決め、こつこつ理解を深めてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "study",
+        "review",
+        "planning",
+        "reading"
+      ],
+      "quiet_action_ids": [
+        "study",
+        "review",
+        "planning"
+      ]
+    },
+    {
+      "id": "ingress:saturn:sagittarius",
+      "match": {
+        "kind": "ingress",
+        "body": "saturn",
+        "sign": "sagittarius"
+      },
+      "theme_ids": [
+        "responsibility",
+        "learning",
+        "career"
+      ],
+      "direction_ids": [
+        "review",
+        "plan"
+      ],
+      "meaning": "責任や努力を象徴する土星が、学びや新しい経験を大切にする射手座に入ります。",
+      "guidance": "学びの目標を具体的に考える節目です。",
+      "hint": "身につけたい知識や必要な教材を見直してみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "research",
+        "planning",
+        "study"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "planning",
+        "study"
+      ]
+    },
+    {
+      "id": "residence:saturn:capricorn",
+      "match": {
+        "kind": "residence",
+        "body": "saturn",
+        "sign": "capricorn"
+      },
+      "theme_ids": [
+        "responsibility",
+        "career",
+        "resources"
+      ],
+      "direction_ids": [
+        "plan",
+        "routine"
+      ],
+      "meaning": "責任や努力を象徴する土星が、目標や着実な努力を大切にする山羊座に滞在しています。",
+      "guidance": "役割や目標を着実に進めるため、計画や土台を整えたい時期です。",
+      "hint": "必要な作業や時間を分け、進み具合を確かめながら進めましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "task",
+        "checking",
+        "career_planning"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking",
+        "career_planning"
+      ]
+    },
+    {
+      "id": "ingress:saturn:capricorn",
+      "match": {
+        "kind": "ingress",
+        "body": "saturn",
+        "sign": "capricorn"
+      },
+      "theme_ids": [
+        "responsibility",
+        "career",
+        "resources"
+      ],
+      "direction_ids": [
+        "plan",
+        "focus"
+      ],
+      "meaning": "責任や努力を象徴する土星が、目標や着実な努力を大切にする山羊座に入ります。",
+      "guidance": "これから続けていく仕事や目標に目を向ける節目です。",
+      "hint": "優先する課題と無理のない手順を考えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "preparation",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "preparation",
+        "checking"
+      ]
+    },
+    {
+      "id": "residence:saturn:aquarius",
+      "match": {
+        "kind": "residence",
+        "body": "saturn",
+        "sign": "aquarius"
+      },
+      "theme_ids": [
+        "responsibility",
+        "change",
+        "relationships"
+      ],
+      "direction_ids": [
+        "improve",
+        "plan"
+      ],
+      "meaning": "責任や努力を象徴する土星が、自由な発想や個性を大切にする水瓶座に滞在しています。",
+      "guidance": "新しい方法や協力の仕組みを、続けられる形にしたい時期です。",
+      "hint": "誰が使ってもわかる手順や、負担が偏らない方法を考えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "process_improvement",
+        "materials",
+        "ideation",
+        "coordination"
+      ],
+      "quiet_action_ids": [
+        "process_improvement",
+        "materials",
+        "ideation"
+      ]
+    },
+    {
+      "id": "ingress:saturn:aquarius",
+      "match": {
+        "kind": "ingress",
+        "body": "saturn",
+        "sign": "aquarius"
+      },
+      "theme_ids": [
+        "responsibility",
+        "change",
+        "relationships"
+      ],
+      "direction_ids": [
+        "review",
+        "improve"
+      ],
+      "meaning": "責任や努力を象徴する土星が、自由な発想や個性を大切にする水瓶座に入ります。",
+      "guidance": "仕組みや協力のあり方を整える節目です。",
+      "hint": "今の方法で困っていることを調べ、試せる改善を選びましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "research",
+        "checking",
+        "ideation"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "checking",
+        "ideation"
+      ]
+    },
+    {
+      "id": "residence:saturn:pisces",
+      "match": {
+        "kind": "residence",
+        "body": "saturn",
+        "sign": "pisces"
+      },
+      "theme_ids": [
+        "responsibility",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "plan",
+        "adjust"
+      ],
+      "meaning": "責任や努力を象徴する土星が、共感や想像力を大切にする魚座に滞在しています。",
+      "guidance": "思い描くことや人への思いやりを、実際にできることに結びつけたい時期です。",
+      "hint": "使える時間や力を確認し、自分にも無理のない形で取り組みましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "preparation",
+        "creation",
+        "self_care"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "preparation",
+        "creation"
+      ]
+    },
+    {
+      "id": "ingress:saturn:pisces",
+      "match": {
+        "kind": "ingress",
+        "body": "saturn",
+        "sign": "pisces"
+      },
+      "theme_ids": [
+        "responsibility",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "plan",
+        "initiate"
+      ],
+      "meaning": "責任や努力を象徴する土星が、共感や想像力を大切にする魚座に入ります。",
+      "guidance": "希望を具体的な手順にすることに目を向ける節目です。",
+      "hint": "やりたいことに必要な準備を、小さな作業に分けてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "preparation",
+        "ideation"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "preparation",
+        "ideation"
+      ]
+    },
+    {
+      "id": "residence:uranus:aries",
+      "match": {
+        "kind": "residence",
+        "body": "uranus",
+        "sign": "aries"
+      },
+      "theme_ids": [
+        "change",
+        "identity",
+        "career"
+      ],
+      "direction_ids": [
+        "explore",
+        "improve"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、自分から動くことを大切にする牡羊座に滞在しています。",
+      "guidance": "自分で選ぶ方法や、新しいことを始める手段に目を向けたい時期です。",
+      "hint": "慣れた作業に小さな工夫を加え、使いやすさを試してみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "ideation",
+        "skill",
+        "process_improvement",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "skill",
+        "process_improvement"
+      ]
+    },
+    {
+      "id": "ingress:uranus:aries",
+      "match": {
+        "kind": "ingress",
+        "body": "uranus",
+        "sign": "aries"
+      },
+      "theme_ids": [
+        "change",
+        "identity",
+        "career"
+      ],
+      "direction_ids": [
+        "plan",
+        "initiate"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、自分から動くことを大切にする牡羊座に入ります。",
+      "guidance": "自分で試す新しい方法に目を向ける節目です。",
+      "hint": "変えてみたいことを考え、試せる範囲を決めましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "ideation",
+        "planning",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "planning",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:uranus:taurus",
+      "match": {
+        "kind": "residence",
+        "body": "uranus",
+        "sign": "taurus"
+      },
+      "theme_ids": [
+        "change",
+        "resources",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "review",
+        "improve"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、安定や心地よさを大切にする牡牛座に滞在しています。",
+      "guidance": "身近な暮らしや持ち物の使い方を、自分に合う形に変えていくことに目を向けたい時期です。",
+      "hint": "普段不便に感じるところを探し、手持ちのものを使って工夫しましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "tidying",
+        "redecorating",
+        "ideation",
+        "household_finance"
+      ],
+      "quiet_action_ids": [
+        "tidying",
+        "ideation",
+        "household_finance"
+      ]
+    },
+    {
+      "id": "ingress:uranus:taurus",
+      "match": {
+        "kind": "ingress",
+        "body": "uranus",
+        "sign": "taurus"
+      },
+      "theme_ids": [
+        "change",
+        "resources",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "review",
+        "plan"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、安定や心地よさを大切にする牡牛座に入ります。",
+      "guidance": "生活の便利さや価値観を見直す節目です。",
+      "hint": "変えたい習慣や道具を選び、必要な条件を確かめましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "checking",
+        "planning",
+        "research"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "planning",
+        "research"
+      ]
+    },
+    {
+      "id": "residence:uranus:gemini",
+      "match": {
+        "kind": "residence",
+        "body": "uranus",
+        "sign": "gemini"
+      },
+      "theme_ids": [
+        "change",
+        "communication",
+        "learning"
+      ],
+      "direction_ids": [
+        "explore",
+        "improve"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、好奇心や会話を大切にする双子座に滞在しています。",
+      "guidance": "知識や情報を扱う新しい方法に関心が向きそうです。",
+      "hint": "新しい機能や学び方を調べ、普段の作業で試せることを考えましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "skill",
+        "study",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "skill",
+        "study"
+      ]
+    },
+    {
+      "id": "ingress:uranus:gemini",
+      "match": {
+        "kind": "ingress",
+        "body": "uranus",
+        "sign": "gemini"
+      },
+      "theme_ids": [
+        "change",
+        "communication",
+        "learning"
+      ],
+      "direction_ids": [
+        "explore",
+        "plan"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、好奇心や会話を大切にする双子座に入ります。",
+      "guidance": "情報や学び方の工夫に目を向ける節目です。",
+      "hint": "使ってみたい道具や調べたいテーマを候補にしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "ideation",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "ideation",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:uranus:cancer",
+      "match": {
+        "kind": "residence",
+        "body": "uranus",
+        "sign": "cancer"
+      },
+      "theme_ids": [
+        "change",
+        "emotion",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "improve",
+        "adjust"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、安心できる居場所を大切にする蟹座に滞在しています。",
+      "guidance": "慣れた生活や居場所を、もっと自由で使いやすい形に整えることに目を向けたい時期です。",
+      "hint": "いつもの安心感も残しながら、身近な環境に小さな工夫を取り入れてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "redecorating",
+        "tidying",
+        "ideation",
+        "self_care"
+      ],
+      "quiet_action_ids": [
+        "tidying",
+        "ideation",
+        "self_care"
+      ]
+    },
+    {
+      "id": "ingress:uranus:cancer",
+      "match": {
+        "kind": "ingress",
+        "body": "uranus",
+        "sign": "cancer"
+      },
+      "theme_ids": [
+        "change",
+        "emotion",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "review",
+        "adjust"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、安心できる居場所を大切にする蟹座に入ります。",
+      "guidance": "身近な生活の形に新しい視点を持つ節目です。",
+      "hint": "安心できる部分と変えてみたい部分を分けて考えましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "planning",
+        "tidying"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "planning",
+        "tidying"
+      ]
+    },
+    {
+      "id": "residence:uranus:leo",
+      "match": {
+        "kind": "residence",
+        "body": "uranus",
+        "sign": "leo"
+      },
+      "theme_ids": [
+        "change",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "express",
+        "explore"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、自分らしい表現を大切にする獅子座に滞在しています。",
+      "guidance": "今までと違う表現や、自分だけの楽しみ方に関心が向きそうです。",
+      "hint": "普段は使わない方法を作品や趣味に取り入れ、自由に試してみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "creation",
+        "hobby",
+        "ideation",
+        "skill"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "hobby",
+        "ideation"
+      ]
+    },
+    {
+      "id": "ingress:uranus:leo",
+      "match": {
+        "kind": "ingress",
+        "body": "uranus",
+        "sign": "leo"
+      },
+      "theme_ids": [
+        "change",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "explore",
+        "express"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、自分らしい表現を大切にする獅子座に入ります。",
+      "guidance": "自分らしい表現を広げる節目です。",
+      "hint": "試してみたい色や素材、作り方を考えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "ideation",
+        "research",
+        "creation"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "research",
+        "creation"
+      ]
+    },
+    {
+      "id": "residence:uranus:virgo",
+      "match": {
+        "kind": "residence",
+        "body": "uranus",
+        "sign": "virgo"
+      },
+      "theme_ids": [
+        "change",
+        "daily_life",
+        "career"
+      ],
+      "direction_ids": [
+        "improve",
+        "verify"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、整理や細かな工夫を大切にする乙女座に滞在しています。",
+      "guidance": "仕事や日常の細かな不便を、新しい工夫で減らすことに目を向けたい時期です。",
+      "hint": "よく使う手順や道具を確認し、簡単にできる改善を試してみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "process_improvement",
+        "checking",
+        "skill",
+        "tidying"
+      ],
+      "quiet_action_ids": [
+        "process_improvement",
+        "checking",
+        "skill"
+      ]
+    },
+    {
+      "id": "ingress:uranus:virgo",
+      "match": {
+        "kind": "ingress",
+        "body": "uranus",
+        "sign": "virgo"
+      },
+      "theme_ids": [
+        "change",
+        "daily_life",
+        "career"
+      ],
+      "direction_ids": [
+        "review",
+        "improve"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、整理や細かな工夫を大切にする乙女座に入ります。",
+      "guidance": "日々の作業方法を見直す節目です。",
+      "hint": "何度も手間がかかっている部分を探し、改善案を考えてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "research",
+        "ideation",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "ideation",
+        "checking"
+      ]
+    },
+    {
+      "id": "residence:uranus:libra",
+      "match": {
+        "kind": "residence",
+        "body": "uranus",
+        "sign": "libra"
+      },
+      "theme_ids": [
+        "change",
+        "relationships",
+        "communication"
+      ],
+      "direction_ids": [
+        "adjust",
+        "connect"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、人との調和や公平さを大切にする天秤座に滞在しています。",
+      "guidance": "これまでとは違う人との関わり方や協力の形に目を向けたい時期です。",
+      "hint": "お互いの自由や希望を大切にしながら、続けやすい分担や連絡方法を考えましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "planning",
+        "coordination",
+        "reflection",
+        "discussion"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "reflection"
+      ]
+    },
+    {
+      "id": "ingress:uranus:libra",
+      "match": {
+        "kind": "ingress",
+        "body": "uranus",
+        "sign": "libra"
+      },
+      "theme_ids": [
+        "change",
+        "relationships",
+        "communication"
+      ],
+      "direction_ids": [
+        "review",
+        "plan"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、人との調和や公平さを大切にする天秤座に入ります。",
+      "guidance": "関係の中に新しい工夫を取り入れる節目です。",
+      "hint": "自分と相手の過ごしやすさを確かめ、変えられることを考えましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "planning",
+        "ideation"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "planning",
+        "ideation"
+      ]
+    },
+    {
+      "id": "residence:uranus:scorpio",
+      "match": {
+        "kind": "residence",
+        "body": "uranus",
+        "sign": "scorpio"
+      },
+      "theme_ids": [
+        "change",
+        "learning",
+        "resources"
+      ],
+      "direction_ids": [
+        "review",
+        "explore"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、物事を深く知ることを大切にする蠍座に滞在しています。",
+      "guidance": "慣れてきた仕組みの奥にある理由や、根本的な改善方法に関心が向きそうです。",
+      "hint": "問題を繰り返しているところを調べ、別の方法でもできるか考えてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "research",
+        "checking",
+        "ideation",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "checking",
+        "ideation"
+      ]
+    },
+    {
+      "id": "ingress:uranus:scorpio",
+      "match": {
+        "kind": "ingress",
+        "body": "uranus",
+        "sign": "scorpio"
+      },
+      "theme_ids": [
+        "change",
+        "learning",
+        "resources"
+      ],
+      "direction_ids": [
+        "review",
+        "verify"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、物事を深く知ることを大切にする蠍座に入ります。",
+      "guidance": "根本から変えられることに目を向ける節目です。",
+      "hint": "長く気になっている課題を一つ選び、原因を確かめてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "research",
+        "reflection",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "reflection",
+        "checking"
+      ]
+    },
+    {
+      "id": "residence:uranus:sagittarius",
+      "match": {
+        "kind": "residence",
+        "body": "uranus",
+        "sign": "sagittarius"
+      },
+      "theme_ids": [
+        "change",
+        "learning",
+        "identity"
+      ],
+      "direction_ids": [
+        "explore",
+        "review"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、学びや新しい経験を大切にする射手座に滞在しています。",
+      "guidance": "普段とは違う考え方や学び方を通じて、視野を広げることに目を向けたい時期です。",
+      "hint": "関心の薄かった分野の情報に触れ、自分の知っていることとの共通点を探しましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "reading",
+        "research",
+        "study",
+        "ideation"
+      ],
+      "quiet_action_ids": [
+        "reading",
+        "research",
+        "study"
+      ]
+    },
+    {
+      "id": "ingress:uranus:sagittarius",
+      "match": {
+        "kind": "ingress",
+        "body": "uranus",
+        "sign": "sagittarius"
+      },
+      "theme_ids": [
+        "change",
+        "learning",
+        "identity"
+      ],
+      "direction_ids": [
+        "explore",
+        "plan"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、学びや新しい経験を大切にする射手座に入ります。",
+      "guidance": "新しい考え方を試す節目です。",
+      "hint": "これから知りたい分野を選び、情報源を探してみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "reading",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "reading",
+        "planning"
+      ]
+    },
+    {
+      "id": "residence:uranus:capricorn",
+      "match": {
+        "kind": "residence",
+        "body": "uranus",
+        "sign": "capricorn"
+      },
+      "theme_ids": [
+        "change",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "improve",
+        "plan"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、目標や着実な努力を大切にする山羊座に滞在しています。",
+      "guidance": "役割や仕事の仕組みを、これからも使いやすい形に変えていきたい時期です。",
+      "hint": "守るべき条件を確かめながら、時間や手間を減らせる工夫を考えましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "process_improvement",
+        "checking",
+        "planning",
+        "materials"
+      ],
+      "quiet_action_ids": [
+        "process_improvement",
+        "checking",
+        "planning"
+      ]
+    },
+    {
+      "id": "ingress:uranus:capricorn",
+      "match": {
+        "kind": "ingress",
+        "body": "uranus",
+        "sign": "capricorn"
+      },
+      "theme_ids": [
+        "change",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "review",
+        "plan"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、目標や着実な努力を大切にする山羊座に入ります。",
+      "guidance": "仕事や役割の仕組みを見直す節目です。",
+      "hint": "残したい手順と変えたい部分を整理してみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "checking",
+        "planning",
+        "ideation"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "planning",
+        "ideation"
+      ]
+    },
+    {
+      "id": "residence:uranus:aquarius",
+      "match": {
+        "kind": "residence",
+        "body": "uranus",
+        "sign": "aquarius"
+      },
+      "theme_ids": [
+        "change",
+        "relationships",
+        "creativity"
+      ],
+      "direction_ids": [
+        "explore",
+        "improve"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、自由な発想や個性を大切にする水瓶座に滞在しています。",
+      "guidance": "新しい発想や、人それぞれの得意なことを活かせる方法に関心が向きそうです。",
+      "hint": "便利な仕組みや自由な発想に触れ、自分の活動にも取り入れてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "ideation",
+        "research",
+        "creation",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "research",
+        "creation"
+      ]
+    },
+    {
+      "id": "ingress:uranus:aquarius",
+      "match": {
+        "kind": "ingress",
+        "body": "uranus",
+        "sign": "aquarius"
+      },
+      "theme_ids": [
+        "change",
+        "relationships",
+        "creativity"
+      ],
+      "direction_ids": [
+        "explore",
+        "initiate"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、自由な発想や個性を大切にする水瓶座に入ります。",
+      "guidance": "新しい仕組みや個性に目を向ける節目です。",
+      "hint": "興味のある方法を調べ、自分でも試せる形を考えましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "ideation",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "ideation",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:uranus:pisces",
+      "match": {
+        "kind": "residence",
+        "body": "uranus",
+        "sign": "pisces"
+      },
+      "theme_ids": [
+        "change",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "express",
+        "explore"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、共感や想像力を大切にする魚座に滞在しています。",
+      "guidance": "慣れた表現にとらわれず、想像したことを新しい形にすることに目を向けたい時期です。",
+      "hint": "心に浮かんだ案を残し、好きな作品や新しい道具と組み合わせてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "creation",
+        "ideation",
+        "hobby",
+        "research"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "ideation",
+        "hobby"
+      ]
+    },
+    {
+      "id": "ingress:uranus:pisces",
+      "match": {
+        "kind": "ingress",
+        "body": "uranus",
+        "sign": "pisces"
+      },
+      "theme_ids": [
+        "change",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "explore",
+        "express"
+      ],
+      "meaning": "変化や自由を象徴する天王星が、共感や想像力を大切にする魚座に入ります。",
+      "guidance": "想像力と新しい方法をつなぐ節目です。",
+      "hint": "気になるイメージを選び、小さな試作品や下書きを考えましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "creation",
+        "ideation",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "ideation",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:neptune:aries",
+      "match": {
+        "kind": "residence",
+        "body": "neptune",
+        "sign": "aries"
+      },
+      "theme_ids": [
+        "creativity",
+        "identity",
+        "change"
+      ],
+      "direction_ids": [
+        "express",
+        "plan"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、自分から動くことを大切にする牡羊座に滞在しています。",
+      "guidance": "思い描くことや、こうしてみたいという気持ちを自分の表現につなげたい時期です。",
+      "hint": "浮かんだイメージを作品や計画にして、実際にできる形を探してみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "creation",
+        "ideation",
+        "planning_concept",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "ideation",
+        "planning_concept"
+      ]
+    },
+    {
+      "id": "ingress:neptune:aries",
+      "match": {
+        "kind": "ingress",
+        "body": "neptune",
+        "sign": "aries"
+      },
+      "theme_ids": [
+        "creativity",
+        "identity",
+        "change"
+      ],
+      "direction_ids": [
+        "express",
+        "verify"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、自分から動くことを大切にする牡羊座に入ります。",
+      "guidance": "想像したことを自分から形にする節目です。",
+      "hint": "やってみたいことをメモし、使える材料や時間を確認しましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "ideation",
+        "checking",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "checking",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:neptune:taurus",
+      "match": {
+        "kind": "residence",
+        "body": "neptune",
+        "sign": "taurus"
+      },
+      "theme_ids": [
+        "creativity",
+        "resources",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "express"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、安定や心地よさを大切にする牡牛座に滞在しています。",
+      "guidance": "身近な美しさや心地よさに、自分の想像力を活かすことに目を向けたい時期です。",
+      "hint": "持っているものや好きな素材を使い、落ち着ける環境や作品を作ってみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "creation",
+        "hobby",
+        "redecorating",
+        "relaxation"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "hobby",
+        "relaxation"
+      ]
+    },
+    {
+      "id": "ingress:neptune:taurus",
+      "match": {
+        "kind": "ingress",
+        "body": "neptune",
+        "sign": "taurus"
+      },
+      "theme_ids": [
+        "creativity",
+        "resources",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "explore",
+        "plan"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、安定や心地よさを大切にする牡牛座に入ります。",
+      "guidance": "身近な心地よさや美しさに目を向ける節目です。",
+      "hint": "好きな素材や色を選び、暮らしに取り入れる方法を考えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "ideation",
+        "creation",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "creation",
+        "planning"
+      ]
+    },
+    {
+      "id": "residence:neptune:gemini",
+      "match": {
+        "kind": "residence",
+        "body": "neptune",
+        "sign": "gemini"
+      },
+      "theme_ids": [
+        "creativity",
+        "communication",
+        "learning"
+      ],
+      "direction_ids": [
+        "express",
+        "verify"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、好奇心や会話を大切にする双子座に滞在しています。",
+      "guidance": "言葉や情報からイメージを広げ、さまざまな表現に触れることに目を向けたい時期です。",
+      "hint": "心に残った言葉を記録し、物語や文章の発想に活かしてみましょう。大切な情報は出どころも確認しましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "reading",
+        "creation",
+        "checking",
+        "self_expression"
+      ],
+      "quiet_action_ids": [
+        "reading",
+        "creation",
+        "checking"
+      ]
+    },
+    {
+      "id": "ingress:neptune:gemini",
+      "match": {
+        "kind": "ingress",
+        "body": "neptune",
+        "sign": "gemini"
+      },
+      "theme_ids": [
+        "creativity",
+        "communication",
+        "learning"
+      ],
+      "direction_ids": [
+        "explore",
+        "express"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、好奇心や会話を大切にする双子座に入ります。",
+      "guidance": "言葉から想像を広げることに目を向ける節目です。",
+      "hint": "気になった表現や話題を集め、形にしたいイメージを考えましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "reading",
+        "ideation",
+        "creation"
+      ],
+      "quiet_action_ids": [
+        "reading",
+        "ideation",
+        "creation"
+      ]
+    },
+    {
+      "id": "residence:neptune:cancer",
+      "match": {
+        "kind": "residence",
+        "body": "neptune",
+        "sign": "cancer"
+      },
+      "theme_ids": [
+        "creativity",
+        "emotion",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "express"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、安心できる居場所を大切にする蟹座に滞在しています。",
+      "guidance": "安心できる場所や思い出から受ける印象を、大切にしたい時期です。",
+      "hint": "ほっとできるものに触れたり、心に残っている出来事を創作に活かしたりしてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "hobby",
+        "creation",
+        "reflection",
+        "relaxation"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "creation",
+        "reflection"
+      ]
+    },
+    {
+      "id": "ingress:neptune:cancer",
+      "match": {
+        "kind": "ingress",
+        "body": "neptune",
+        "sign": "cancer"
+      },
+      "theme_ids": [
+        "creativity",
+        "emotion",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "review",
+        "enjoy"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、安心できる居場所を大切にする蟹座に入ります。",
+      "guidance": "身近な心の居場所や思い出に目を向ける節目です。",
+      "hint": "心地よく過ごせる場所や、残しておきたい記憶を考えてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "tidying",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "tidying",
+        "hobby"
+      ]
+    },
+    {
+      "id": "residence:neptune:leo",
+      "match": {
+        "kind": "residence",
+        "body": "neptune",
+        "sign": "leo"
+      },
+      "theme_ids": [
+        "creativity",
+        "identity",
+        "relationships"
+      ],
+      "direction_ids": [
+        "express",
+        "enjoy"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、自分らしい表現を大切にする獅子座に滞在しています。",
+      "guidance": "自分の想像する世界や優しさを、自由な表現につなげたい時期です。",
+      "hint": "物語や作品など、自分らしい表現を楽しめることに時間を使いましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "creation",
+        "hobby",
+        "self_expression",
+        "reading"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "hobby",
+        "self_expression"
+      ]
+    },
+    {
+      "id": "ingress:neptune:leo",
+      "match": {
+        "kind": "ingress",
+        "body": "neptune",
+        "sign": "leo"
+      },
+      "theme_ids": [
+        "creativity",
+        "identity",
+        "relationships"
+      ],
+      "direction_ids": [
+        "express",
+        "plan"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、自分らしい表現を大切にする獅子座に入ります。",
+      "guidance": "想像力を自分の表現にする節目です。",
+      "hint": "心に浮かんだ作品の案を残し、作ってみたい形を考えましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "ideation",
+        "creation",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "creation",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:neptune:virgo",
+      "match": {
+        "kind": "residence",
+        "body": "neptune",
+        "sign": "virgo"
+      },
+      "theme_ids": [
+        "creativity",
+        "daily_life",
+        "career"
+      ],
+      "direction_ids": [
+        "plan",
+        "improve"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、整理や細かな工夫を大切にする乙女座に滞在しています。",
+      "guidance": "想像したことを身の回りの工夫や、実際の作業に活かすことに目を向けたい時期です。",
+      "hint": "こうしたいと思うことを具体的な手順に分け、使いやすい形を考えましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning_concept",
+        "ideation",
+        "checking",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "planning_concept",
+        "ideation",
+        "checking"
+      ]
+    },
+    {
+      "id": "ingress:neptune:virgo",
+      "match": {
+        "kind": "ingress",
+        "body": "neptune",
+        "sign": "virgo"
+      },
+      "theme_ids": [
+        "creativity",
+        "daily_life",
+        "career"
+      ],
+      "direction_ids": [
+        "plan",
+        "verify"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、整理や細かな工夫を大切にする乙女座に入ります。",
+      "guidance": "イメージを実際の作業につなげる節目です。",
+      "hint": "感じたことと必要な条件を分け、できるところから準備しましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "checking",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:neptune:libra",
+      "match": {
+        "kind": "residence",
+        "body": "neptune",
+        "sign": "libra"
+      },
+      "theme_ids": [
+        "creativity",
+        "relationships",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "connect",
+        "verify"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、人との調和や公平さを大切にする天秤座に滞在しています。",
+      "guidance": "人への思いやりや、美しさを感じるものに気持ちを向けたい時期です。",
+      "hint": "相手の思いを想像するだけでなく、必要なことは言葉で確かめ、お互いが心地よい方法を選びましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "reflection",
+        "discussion",
+        "creation",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "creation",
+        "hobby"
+      ]
+    },
+    {
+      "id": "ingress:neptune:libra",
+      "match": {
+        "kind": "ingress",
+        "body": "neptune",
+        "sign": "libra"
+      },
+      "theme_ids": [
+        "creativity",
+        "relationships",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "review",
+        "adjust"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、人との調和や公平さを大切にする天秤座に入ります。",
+      "guidance": "人との関係や心地よさを思い描く節目です。",
+      "hint": "自分の希望と相手から聞いたことを整理してみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "self_analysis",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "self_analysis",
+        "planning"
+      ]
+    },
+    {
+      "id": "residence:neptune:scorpio",
+      "match": {
+        "kind": "residence",
+        "body": "neptune",
+        "sign": "scorpio"
+      },
+      "theme_ids": [
+        "creativity",
+        "emotion",
+        "change"
+      ],
+      "direction_ids": [
+        "focus",
+        "express"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、物事を深く知ることを大切にする蠍座に滞在しています。",
+      "guidance": "心に残る物語や、深く感じていることに目を向けたい時期です。",
+      "hint": "印象に残った作品をじっくり味わい、自分が何を感じたのか記録してみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "reading",
+        "reflection",
+        "creation",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "reading",
+        "reflection",
+        "creation"
+      ]
+    },
+    {
+      "id": "ingress:neptune:scorpio",
+      "match": {
+        "kind": "ingress",
+        "body": "neptune",
+        "sign": "scorpio"
+      },
+      "theme_ids": [
+        "creativity",
+        "emotion",
+        "change"
+      ],
+      "direction_ids": [
+        "review",
+        "express"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、物事を深く知ることを大切にする蠍座に入ります。",
+      "guidance": "心に残るイメージを深く見つめる節目です。",
+      "hint": "気になっているテーマを選び、創作や読書につなげてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "reading",
+        "creation"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "reading",
+        "creation"
+      ]
+    },
+    {
+      "id": "residence:neptune:sagittarius",
+      "match": {
+        "kind": "residence",
+        "body": "neptune",
+        "sign": "sagittarius"
+      },
+      "theme_ids": [
+        "creativity",
+        "learning",
+        "identity"
+      ],
+      "direction_ids": [
+        "explore",
+        "verify"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、学びや新しい経験を大切にする射手座に滞在しています。",
+      "guidance": "知らない世界への想像や、思い描く理想を学びのきっかけにしたい時期です。",
+      "hint": "興味のある作品や文化を調べ、想像と実際の情報の両方に触れてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "reading",
+        "research",
+        "study",
+        "creation"
+      ],
+      "quiet_action_ids": [
+        "reading",
+        "research",
+        "study"
+      ]
+    },
+    {
+      "id": "ingress:neptune:sagittarius",
+      "match": {
+        "kind": "ingress",
+        "body": "neptune",
+        "sign": "sagittarius"
+      },
+      "theme_ids": [
+        "creativity",
+        "learning",
+        "identity"
+      ],
+      "direction_ids": [
+        "explore",
+        "plan"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、学びや新しい経験を大切にする射手座に入ります。",
+      "guidance": "想像する世界を広げることに目を向ける節目です。",
+      "hint": "興味を持った物語や分野について、どんなことを知りたいか考えましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "reading",
+        "research",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "reading",
+        "research",
+        "planning"
+      ]
+    },
+    {
+      "id": "residence:neptune:capricorn",
+      "match": {
+        "kind": "residence",
+        "body": "neptune",
+        "sign": "capricorn"
+      },
+      "theme_ids": [
+        "creativity",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "plan",
+        "verify"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、目標や着実な努力を大切にする山羊座に滞在しています。",
+      "guidance": "思い描いていることを、無理なく続けられる現実的な形にしたい時期です。",
+      "hint": "準備するものや必要な時間を確かめ、作業の順番を考えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning",
+        "preparation",
+        "checking",
+        "creation"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "preparation",
+        "checking"
+      ]
+    },
+    {
+      "id": "ingress:neptune:capricorn",
+      "match": {
+        "kind": "ingress",
+        "body": "neptune",
+        "sign": "capricorn"
+      },
+      "theme_ids": [
+        "creativity",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "plan",
+        "initiate"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、目標や着実な努力を大切にする山羊座に入ります。",
+      "guidance": "理想を具体的な計画に結びつける節目です。",
+      "hint": "作ってみたいものと実際にできる手順を整理しましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "planning_concept",
+        "preparation",
+        "ideation"
+      ],
+      "quiet_action_ids": [
+        "planning_concept",
+        "preparation",
+        "ideation"
+      ]
+    },
+    {
+      "id": "residence:neptune:aquarius",
+      "match": {
+        "kind": "residence",
+        "body": "neptune",
+        "sign": "aquarius"
+      },
+      "theme_ids": [
+        "creativity",
+        "change",
+        "relationships"
+      ],
+      "direction_ids": [
+        "explore",
+        "improve"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、自由な発想や個性を大切にする水瓶座に滞在しています。",
+      "guidance": "みんなが使いやすい仕組みや新しい表現を、自由に思い描くことに目を向けたい時期です。",
+      "hint": "新しい道具や発想を調べ、身近な困りごとを解決する案を考えてみましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "ideation",
+        "research",
+        "creation",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "research",
+        "creation"
+      ]
+    },
+    {
+      "id": "ingress:neptune:aquarius",
+      "match": {
+        "kind": "ingress",
+        "body": "neptune",
+        "sign": "aquarius"
+      },
+      "theme_ids": [
+        "creativity",
+        "change",
+        "relationships"
+      ],
+      "direction_ids": [
+        "explore",
+        "plan"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、自由な発想や個性を大切にする水瓶座に入ります。",
+      "guidance": "新しい発想で思い描くことに目を向ける節目です。",
+      "hint": "浮かんだ案を残し、実際に試せる方法を探しましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "ideation",
+        "research",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "research",
+        "preparation"
+      ]
+    },
+    {
+      "id": "residence:neptune:pisces",
+      "match": {
+        "kind": "residence",
+        "body": "neptune",
+        "sign": "pisces"
+      },
+      "theme_ids": [
+        "creativity",
+        "emotion",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "rest"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、共感や想像力を大切にする魚座に滞在しています。",
+      "guidance": "想像力や共感する気持ちを、自分が心地よく過ごせることに活かしたい時期です。",
+      "hint": "好きな作品に触れたり、静かな創作を楽しんだりし、自分のための時間も大切にしましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "creation",
+        "reading",
+        "hobby",
+        "relaxation"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "reading",
+        "hobby"
+      ]
+    },
+    {
+      "id": "ingress:neptune:pisces",
+      "match": {
+        "kind": "ingress",
+        "body": "neptune",
+        "sign": "pisces"
+      },
+      "theme_ids": [
+        "creativity",
+        "emotion",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "express"
+      ],
+      "meaning": "夢や想像力を象徴する海王星が、共感や想像力を大切にする魚座に入ります。",
+      "guidance": "感覚や想像力に目を向ける節目です。",
+      "hint": "心に残る言葉やイメージを選び、自由に楽しむ方法を考えましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "reflection",
+        "creation",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "creation",
+        "hobby"
+      ]
+    },
+    {
+      "id": "residence:pluto:aries",
+      "match": {
+        "kind": "residence",
+        "body": "pluto",
+        "sign": "aries"
+      },
+      "theme_ids": [
+        "change",
+        "identity",
+        "career"
+      ],
+      "direction_ids": [
+        "review",
+        "improve"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、自分から動くことを大切にする牡羊座に滞在しています。",
+      "guidance": "自分から始めることや、長く続いてきた行動の仕組みを根本から見つめたい時期です。",
+      "hint": "繰り返しつまずく課題を調べ、続けやすい進め方を考えてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "research",
+        "self_analysis",
+        "process_improvement",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "self_analysis",
+        "process_improvement"
+      ]
+    },
+    {
+      "id": "ingress:pluto:aries",
+      "match": {
+        "kind": "ingress",
+        "body": "pluto",
+        "sign": "aries"
+      },
+      "theme_ids": [
+        "change",
+        "identity",
+        "career"
+      ],
+      "direction_ids": [
+        "review",
+        "plan"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、自分から動くことを大切にする牡羊座に入ります。",
+      "guidance": "自分の取り組み方を深く見直す節目です。",
+      "hint": "変えてみたい習慣や作業を整理し、一つずつ原因を考えましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "planning",
+        "research"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "planning",
+        "research"
+      ]
+    },
+    {
+      "id": "residence:pluto:taurus",
+      "match": {
+        "kind": "residence",
+        "body": "pluto",
+        "sign": "taurus"
+      },
+      "theme_ids": [
+        "change",
+        "resources",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "review",
+        "verify"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、安定や心地よさを大切にする牡牛座に滞在しています。",
+      "guidance": "長く使ってきたものや生活の土台を、自分に合う形に整えることに目を向けたい時期です。",
+      "hint": "必要な持ち物や支出を確かめ、今も役立つものと見直せるものを分けましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "tidying",
+        "household_ledger",
+        "cashflow_review",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "tidying",
+        "household_ledger",
+        "cashflow_review"
+      ]
+    },
+    {
+      "id": "ingress:pluto:taurus",
+      "match": {
+        "kind": "ingress",
+        "body": "pluto",
+        "sign": "taurus"
+      },
+      "theme_ids": [
+        "change",
+        "resources",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "review",
+        "plan"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、安定や心地よさを大切にする牡牛座に入ります。",
+      "guidance": "大切にするものや生活の仕組みを見つめる節目です。",
+      "hint": "持ち物や普段の支出を振り返り、気になる点から確認しましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "checking",
+        "planning",
+        "household_ledger"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "planning",
+        "household_ledger"
+      ]
+    },
+    {
+      "id": "residence:pluto:gemini",
+      "match": {
+        "kind": "residence",
+        "body": "pluto",
+        "sign": "gemini"
+      },
+      "theme_ids": [
+        "change",
+        "communication",
+        "learning"
+      ],
+      "direction_ids": [
+        "review",
+        "explore"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、好奇心や会話を大切にする双子座に滞在しています。",
+      "guidance": "情報の背景や、いつも使っている考え方を深く見直すことに目を向けたい時期です。",
+      "hint": "一つの資料だけでなく、違う説明や記録も調べて理解を深めてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "research",
+        "reading",
+        "checking",
+        "study"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "reading",
+        "checking"
+      ]
+    },
+    {
+      "id": "ingress:pluto:gemini",
+      "match": {
+        "kind": "ingress",
+        "body": "pluto",
+        "sign": "gemini"
+      },
+      "theme_ids": [
+        "change",
+        "communication",
+        "learning"
+      ],
+      "direction_ids": [
+        "review",
+        "verify"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、好奇心や会話を大切にする双子座に入ります。",
+      "guidance": "情報の扱い方や考え方を見つめ直す節目です。",
+      "hint": "前から疑問に思っていることを選び、根拠を調べてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "research",
+        "checking",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "checking",
+        "reflection"
+      ]
+    },
+    {
+      "id": "residence:pluto:cancer",
+      "match": {
+        "kind": "residence",
+        "body": "pluto",
+        "sign": "cancer"
+      },
+      "theme_ids": [
+        "change",
+        "emotion",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "review",
+        "adjust"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、安心できる居場所を大切にする蟹座に滞在しています。",
+      "guidance": "安心できる居場所や、長く続いている生活の習慣を見つめたい時期です。",
+      "hint": "自分が落ち着くことや負担に感じることを振り返り、身近な環境を整えてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "self_analysis",
+        "tidying",
+        "self_care"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "self_analysis",
+        "tidying"
+      ]
+    },
+    {
+      "id": "ingress:pluto:cancer",
+      "match": {
+        "kind": "ingress",
+        "body": "pluto",
+        "sign": "cancer"
+      },
+      "theme_ids": [
+        "change",
+        "emotion",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "review",
+        "plan"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、安心できる居場所を大切にする蟹座に入ります。",
+      "guidance": "居場所や生活の土台を見直す節目です。",
+      "hint": "今の暮らしで大切にしたいことと、変えたいことを分けて考えましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "planning",
+        "tidying"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "planning",
+        "tidying"
+      ]
+    },
+    {
+      "id": "residence:pluto:leo",
+      "match": {
+        "kind": "residence",
+        "body": "pluto",
+        "sign": "leo"
+      },
+      "theme_ids": [
+        "change",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "review",
+        "focus"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、自分らしい表現を大切にする獅子座に滞在しています。",
+      "guidance": "自分の表現や得意なことの中で、本当に大切にしたいものを深めたい時期です。",
+      "hint": "今までの作品や経験を見直し、自分が続けたいテーマを探しましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "creation",
+        "reflection",
+        "self_analysis",
+        "review"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "reflection",
+        "self_analysis"
+      ]
+    },
+    {
+      "id": "ingress:pluto:leo",
+      "match": {
+        "kind": "ingress",
+        "body": "pluto",
+        "sign": "leo"
+      },
+      "theme_ids": [
+        "change",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "review",
+        "plan"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、自分らしい表現を大切にする獅子座に入ります。",
+      "guidance": "自分らしい表現の方向を見つめ直す節目です。",
+      "hint": "続けたい創作や練習から、深めてみたいものを選んでみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "ideation",
+        "creation"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "ideation",
+        "creation"
+      ]
+    },
+    {
+      "id": "residence:pluto:virgo",
+      "match": {
+        "kind": "residence",
+        "body": "pluto",
+        "sign": "virgo"
+      },
+      "theme_ids": [
+        "change",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "review",
+        "improve"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、整理や細かな工夫を大切にする乙女座に滞在しています。",
+      "guidance": "仕事や生活の細かな手順に目を向け、問題が繰り返される原因から整えたい時期です。",
+      "hint": "記録や流れを調べ、同じ困りごとが起きにくい方法を考えてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "checking",
+        "research",
+        "materials",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "research",
+        "materials"
+      ]
+    },
+    {
+      "id": "ingress:pluto:virgo",
+      "match": {
+        "kind": "ingress",
+        "body": "pluto",
+        "sign": "virgo"
+      },
+      "theme_ids": [
+        "change",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "review",
+        "verify"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、整理や細かな工夫を大切にする乙女座に入ります。",
+      "guidance": "日々の仕組みを根本から見直す節目です。",
+      "hint": "困っている作業を選び、原因を確認するところから始めましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "research",
+        "checking",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "checking",
+        "planning"
+      ]
+    },
+    {
+      "id": "residence:pluto:libra",
+      "match": {
+        "kind": "residence",
+        "body": "pluto",
+        "sign": "libra"
+      },
+      "theme_ids": [
+        "change",
+        "relationships",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "review",
+        "adjust"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、人との調和や公平さを大切にする天秤座に滞在しています。",
+      "guidance": "人との関係や役割について、続けられる形を深く考えたい時期です。",
+      "hint": "どちらかだけに負担が偏っていないか確かめ、お互いの希望を大切にしましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "planning",
+        "discussion",
+        "coordination"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "planning"
+      ]
+    },
+    {
+      "id": "ingress:pluto:libra",
+      "match": {
+        "kind": "ingress",
+        "body": "pluto",
+        "sign": "libra"
+      },
+      "theme_ids": [
+        "change",
+        "relationships",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "review",
+        "plan"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、人との調和や公平さを大切にする天秤座に入ります。",
+      "guidance": "関係の中で大切なことを見直す節目です。",
+      "hint": "今の役割や約束を振り返り、必要な調整を考えてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "checking",
+        "planning",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "planning",
+        "reflection"
+      ]
+    },
+    {
+      "id": "residence:pluto:scorpio",
+      "match": {
+        "kind": "residence",
+        "body": "pluto",
+        "sign": "scorpio"
+      },
+      "theme_ids": [
+        "change",
+        "resources",
+        "learning"
+      ],
+      "direction_ids": [
+        "focus",
+        "review"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、物事を深く知ることを大切にする蠍座に滞在しています。",
+      "guidance": "長く気になっていた課題や、大切にしてきた価値観の奥を深く見つめたい時期です。",
+      "hint": "記録や資料から背景を調べ、自分に必要なことをじっくり考えましょう。",
+      "hint_label": "星の力を活かすヒント",
+      "action_ids": [
+        "research",
+        "reading",
+        "reflection",
+        "self_analysis"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "reading",
+        "reflection"
+      ]
+    },
+    {
+      "id": "ingress:pluto:scorpio",
+      "match": {
+        "kind": "ingress",
+        "body": "pluto",
+        "sign": "scorpio"
+      },
+      "theme_ids": [
+        "change",
+        "resources",
+        "learning"
+      ],
+      "direction_ids": [
+        "review",
+        "explore"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、物事を深く知ることを大切にする蠍座に入ります。",
+      "guidance": "物事の根本にあるものを見つめ直す節目です。",
+      "hint": "気になり続けている課題を選び、どこから調べたいか整理しましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "research",
+        "planning",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "planning",
+        "reflection"
+      ]
+    },
+    {
+      "id": "residence:pluto:sagittarius",
+      "match": {
+        "kind": "residence",
+        "body": "pluto",
+        "sign": "sagittarius"
+      },
+      "theme_ids": [
+        "change",
+        "learning",
+        "identity"
+      ],
+      "direction_ids": [
+        "review",
+        "explore"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、学びや新しい経験を大切にする射手座に滞在しています。",
+      "guidance": "自分が信じてきた考え方や、広げてきた学びを見つめ直したい時期です。",
+      "hint": "今まで触れた知識と違う視点を比べ、納得できる理由を探してみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reading",
+        "research",
+        "study",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "reading",
+        "research",
+        "study"
+      ]
+    },
+    {
+      "id": "ingress:pluto:sagittarius",
+      "match": {
+        "kind": "ingress",
+        "body": "pluto",
+        "sign": "sagittarius"
+      },
+      "theme_ids": [
+        "change",
+        "learning",
+        "identity"
+      ],
+      "direction_ids": [
+        "review",
+        "plan"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、学びや新しい経験を大切にする射手座に入ります。",
+      "guidance": "学びや価値観を深めることに目を向ける節目です。",
+      "hint": "考え直してみたいテーマを選び、必要な資料を探しましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "research",
+        "reading",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "reading",
+        "planning"
+      ]
+    },
+    {
+      "id": "residence:pluto:capricorn",
+      "match": {
+        "kind": "residence",
+        "body": "pluto",
+        "sign": "capricorn"
+      },
+      "theme_ids": [
+        "change",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "review",
+        "improve"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、目標や着実な努力を大切にする山羊座に滞在しています。",
+      "guidance": "長く続いている仕組みや役割を、これからも機能する形に整えたい時期です。",
+      "hint": "仕事や生活の手順を確認し、残すことと改善することを整理しましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "process_improvement",
+        "checking",
+        "planning",
+        "materials"
+      ],
+      "quiet_action_ids": [
+        "process_improvement",
+        "checking",
+        "planning"
+      ]
+    },
+    {
+      "id": "ingress:pluto:capricorn",
+      "match": {
+        "kind": "ingress",
+        "body": "pluto",
+        "sign": "capricorn"
+      },
+      "theme_ids": [
+        "change",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "review",
+        "explore"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、目標や着実な努力を大切にする山羊座に入ります。",
+      "guidance": "目標や仕組みの土台を見直す節目です。",
+      "hint": "繰り返し困っていることを一つ選び、変えられる点を調べましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "checking",
+        "research",
+        "ideation"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "research",
+        "ideation"
+      ]
+    },
+    {
+      "id": "residence:pluto:aquarius",
+      "match": {
+        "kind": "residence",
+        "body": "pluto",
+        "sign": "aquarius"
+      },
+      "theme_ids": [
+        "change",
+        "relationships",
+        "career"
+      ],
+      "direction_ids": [
+        "review",
+        "improve"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、自由な発想や個性を大切にする水瓶座に滞在しています。",
+      "guidance": "新しい技術や仕組み、人が協力する方法について深く考えたい時期です。",
+      "hint": "普段の作業の負担や役割の偏りを調べ、より使いやすい方法を探しましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "research",
+        "process_improvement",
+        "ideation",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "process_improvement",
+        "ideation"
+      ]
+    },
+    {
+      "id": "ingress:pluto:aquarius",
+      "match": {
+        "kind": "ingress",
+        "body": "pluto",
+        "sign": "aquarius"
+      },
+      "theme_ids": [
+        "change",
+        "relationships",
+        "career"
+      ],
+      "direction_ids": [
+        "review",
+        "plan"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、自由な発想や個性を大切にする水瓶座に入ります。",
+      "guidance": "共に使う仕組みや新しい方法を見直す節目です。",
+      "hint": "身近な問題を選び、必要な工夫や情報を整理しましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "planning",
+        "ideation",
+        "research"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "ideation",
+        "research"
+      ]
+    },
+    {
+      "id": "residence:pluto:pisces",
+      "match": {
+        "kind": "residence",
+        "body": "pluto",
+        "sign": "pisces"
+      },
+      "theme_ids": [
+        "change",
+        "creativity",
+        "emotion"
+      ],
+      "direction_ids": [
+        "review",
+        "express"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、共感や想像力を大切にする魚座に滞在しています。",
+      "guidance": "心の奥に残っている思いや、長く大切にしてきた理想を見つめたい時期です。",
+      "hint": "好きな作品や記録に触れ、自分が大切にしたいことをゆっくり考えてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "reading",
+        "creation",
+        "self_analysis"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "reading",
+        "creation"
+      ]
+    },
+    {
+      "id": "ingress:pluto:pisces",
+      "match": {
+        "kind": "ingress",
+        "body": "pluto",
+        "sign": "pisces"
+      },
+      "theme_ids": [
+        "change",
+        "creativity",
+        "emotion"
+      ],
+      "direction_ids": [
+        "review",
+        "express"
+      ],
+      "meaning": "大きな変化を象徴する冥王星が、共感や想像力を大切にする魚座に入ります。",
+      "guidance": "心に残る思いや理想を見直す節目です。",
+      "hint": "今も大切にしたいイメージや考えを言葉にしてみましょう。",
+      "hint_label": "星と上手に付き合うヒント",
+      "action_ids": [
+        "reflection",
+        "self_expression",
+        "creation"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "self_expression",
+        "creation"
       ]
     },
     {
