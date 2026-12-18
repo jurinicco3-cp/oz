@@ -77,7 +77,14 @@ for(const entry of index.aspects.values()){
     const block=fixture({quiet});addAspect(block,entry);
     const p=buildTimetableBlock(block,configs,index);assertResult(block,p);
     assert.ok(p.every(r=>r.allInfluences.some(i=>i.interpretationId===entry.id)));
-    assert.ok(p.every(r=>r.groups[0].influences.some(i=>i.interpretationId===entry.id)));
+    const slow=entry.bodies.every(body=>["jupiter","saturn","uranus","neptune","pluto"].includes(body));
+    if(slow){
+      assert.ok(p.every(r=>r.allInfluences.find(i=>i.interpretationId===entry.id).background));
+      assert.ok(p.every(r=>r.groups[0].influences.every(i=>i.interpretationId!==entry.id)));
+      const exactBlock=fixture({quiet});addAspect(exactBlock,entry,0,true);
+      const exactResults=buildTimetableBlock(exactBlock,configs,index);assertResult(exactBlock,exactResults);
+      assert.ok(exactResults.every(r=>r.influences.some(i=>i.interpretationId===entry.id)));
+    }else assert.ok(p.every(r=>r.groups[0].influences.some(i=>i.interpretationId===entry.id)));
     covered.add(entry.id);
   }
 }
