@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "pilot_not_integrated",
+  "status": "draft_not_integrated",
   "theme_ids": [
     "identity",
     "emotion",
@@ -48,7 +48,7 @@
         "initiate"
       ],
       "guidance": "自分のやりたいことと気持ちが一致しやすく、素直な気持ちで物事に取り組めそうです。",
-      "hint": "周りの意見や期待よりも、自分が何をしたいのかを大切にしてみましょう。新しいことを始めたり、これからの予定を考えたりするのにも向いている時間帯です。",
+      "hint": "自分が何をしたいのかを大切にして、取り組みたいことやこれからの予定を考えてみましょう。",
       "action_ids": [
         "self_analysis",
         "goal_setting",
@@ -60,7 +60,7 @@
         "self_analysis",
         "planning"
       ],
-      "hint_label": "星と上手に付き合うヒント",
+      "hint_label": "星の力を活かすヒント",
       "meaning": "自分らしさを象徴する太陽と、気持ちを象徴する月が重なる配置です。"
     },
     {
@@ -93,7 +93,7 @@
         "hobby",
         "study"
       ],
-      "hint_label": "星と上手に付き合うヒント",
+      "hint_label": "星の力を活かすヒント",
       "meaning": "自分らしさを象徴する太陽と、気持ちを象徴する月が調和する配置です。"
     },
     {
@@ -113,14 +113,15 @@
         "routine",
         "rest"
       ],
-      "guidance": "やりたいことがあっても、気持ちがついてこないことがあるかもしれません。そんなときは、無理に頑張らず、できることから少しずつ進めていきましょう。",
-      "hint": "いつも通りの家事や慣れている仕事など、自分のペースで進められることに取り組んでみましょう。予定を詰め込みすぎず、気分転換や休憩の時間も大切にしましょう。",
+      "guidance": "やりたいことがあっても、気持ちがついてこないことがあるかもしれません。そんなときは、無理に頑張らなくても大丈夫。できることから少しずつ進めていきましょう。",
+      "hint": "いつも通りの家事や慣れている仕事など、取り組みやすいことを選んでみましょう。予定通りに進まなくても、焦らず自分のペースを大切にしましょう。",
       "action_ids": [
         "housework",
         "administration",
         "walk",
         "break",
-        "self_care"
+        "self_care",
+        "task"
       ],
       "quiet_action_ids": [
         "break",
@@ -164,7 +165,7 @@
         "hobby",
         "review"
       ],
-      "hint_label": "星と上手に付き合うヒント",
+      "hint_label": "星の力を活かすヒント",
       "meaning": "自分らしさを象徴する太陽と、気持ちを象徴する月が調和する配置です。"
     },
     {
@@ -202,6 +203,6674 @@
       ],
       "hint_label": "星と上手に付き合うヒント",
       "meaning": "自分らしさを象徴する太陽と、気持ちを象徴する月が向かい合う配置です。"
+    },
+    {
+      "id": "sun_mercury:conjunction",
+      "bodies": [
+        "sun",
+        "mercury"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "identity",
+        "communication",
+        "learning"
+      ],
+      "direction_ids": [
+        "express",
+        "plan"
+      ],
+      "guidance": "考えていることを言葉にしやすく、自分の意見がまとまりそうです。",
+      "hint": "頭の中にある考えを文章やメモにしてみましょう。伝えたいことがはっきりしそうです。",
+      "action_ids": [
+        "self_expression",
+        "planning",
+        "materials",
+        "ideation"
+      ],
+      "quiet_action_ids": [
+        "self_expression",
+        "planning",
+        "materials"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "自分らしさを象徴する太陽と、考えや会話を象徴する水星が重なる配置です。"
+    },
+    {
+      "id": "sun_venus:conjunction",
+      "bodies": [
+        "sun",
+        "venus"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "identity",
+        "relationships",
+        "creativity"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "express"
+      ],
+      "guidance": "自分の好きなものや心地よいと感じることが、はっきりしてきそうです。",
+      "hint": "人からどう見られるかよりも、自分が好きだと思えるものを選んでみましょう。",
+      "action_ids": [
+        "hobby",
+        "fashion",
+        "creation",
+        "self_expression",
+        "date"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "creation",
+        "self_expression"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "自分らしさを象徴する太陽と、愛情や喜びを象徴する金星が重なる配置です。"
+    },
+    {
+      "id": "sun_mars:conjunction",
+      "bodies": [
+        "sun",
+        "mars"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "identity",
+        "career",
+        "change"
+      ],
+      "direction_ids": [
+        "initiate",
+        "focus"
+      ],
+      "guidance": "やると決めたことに力を注ぎやすく、行動を起こす意欲が高まりそうです。",
+      "hint": "やりかけのことや、始めるきっかけを探していたことに力を使ってみましょう。",
+      "action_ids": [
+        "task",
+        "challenge",
+        "exercise",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "preparation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "自分らしさを象徴する太陽と、行動力を象徴する火星が重なる配置です。"
+    },
+    {
+      "id": "sun_mars:sextile",
+      "bodies": [
+        "sun",
+        "mars"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "identity",
+        "career",
+        "change"
+      ],
+      "direction_ids": [
+        "initiate",
+        "explore"
+      ],
+      "guidance": "やりたいことに向けて、自分から動くきっかけをつかみやすくなりそうです。",
+      "hint": "気になっていたことは、まず準備や短い作業から試してみましょう。",
+      "action_ids": [
+        "preparation",
+        "challenge",
+        "skill",
+        "exercise"
+      ],
+      "quiet_action_ids": [
+        "preparation",
+        "skill"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "自分らしさを象徴する太陽と、行動力を象徴する火星が調和する配置です。"
+    },
+    {
+      "id": "sun_mars:square",
+      "bodies": [
+        "sun",
+        "mars"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "identity",
+        "career",
+        "change"
+      ],
+      "direction_ids": [
+        "adjust",
+        "focus"
+      ],
+      "guidance": "気持ちばかりが先に進み、思ったように動けないことがあるかもしれません。",
+      "hint": "急いで結果を出すよりも、目の前の作業に集中しましょう。体を動かして気分を切り替えるのもよさそうです。",
+      "action_ids": [
+        "task",
+        "checking",
+        "exercise",
+        "stretch"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "stretch"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "自分らしさを象徴する太陽と、行動力を象徴する火星がぶつかり合う配置です。"
+    },
+    {
+      "id": "sun_mars:trine",
+      "bodies": [
+        "sun",
+        "mars"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "identity",
+        "career",
+        "change"
+      ],
+      "direction_ids": [
+        "focus",
+        "initiate"
+      ],
+      "guidance": "自分の意志と行動がかみ合い、目の前のことに力を注ぎやすくなりそうです。",
+      "hint": "進めたい作業にまとまった時間を使ってみましょう。無理のない範囲で少し難しいことに取り組むのもよさそうです。",
+      "action_ids": [
+        "task",
+        "training",
+        "challenge",
+        "skill"
+      ],
+      "quiet_action_ids": [
+        "skill"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "自分らしさを象徴する太陽と、行動力を象徴する火星が調和する配置です。"
+    },
+    {
+      "id": "sun_mars:opposition",
+      "bodies": [
+        "sun",
+        "mars"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "identity",
+        "career",
+        "change"
+      ],
+      "direction_ids": [
+        "adjust",
+        "connect"
+      ],
+      "guidance": "自分のやり方を通したい気持ちと、周りの状況との間で迷うかもしれません。",
+      "hint": "何を優先したいのかをはっきりさせ、協力が必要なことは相手と進め方を合わせてみましょう。",
+      "action_ids": [
+        "planning",
+        "coordination",
+        "discussion",
+        "task"
+      ],
+      "quiet_action_ids": [
+        "planning"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "自分らしさを象徴する太陽と、行動力を象徴する火星が向かい合う配置です。"
+    },
+    {
+      "id": "sun_jupiter:conjunction",
+      "bodies": [
+        "sun",
+        "jupiter"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "identity",
+        "learning",
+        "career"
+      ],
+      "direction_ids": [
+        "explore",
+        "plan"
+      ],
+      "guidance": "新しいことへの関心が広がり、これから何をしたいか考えるのが楽しくなりそうです。",
+      "hint": "興味を持ったことを調べたり、やってみたいことの準備をしたりしてみましょう。",
+      "action_ids": [
+        "research",
+        "study",
+        "planning",
+        "goal_setting"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "study",
+        "planning"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "自分らしさを象徴する太陽と、成長や可能性を象徴する木星が重なる配置です。"
+    },
+    {
+      "id": "sun_jupiter:sextile",
+      "bodies": [
+        "sun",
+        "jupiter"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "identity",
+        "learning",
+        "career"
+      ],
+      "direction_ids": [
+        "explore",
+        "initiate"
+      ],
+      "guidance": "普段とは違う考え方や経験から、自分の可能性を広げられそうです。",
+      "hint": "少し気になっていた分野の本や情報に触れてみましょう。新しい楽しみや学びのきっかけになりそうです。",
+      "action_ids": [
+        "reading",
+        "research",
+        "study",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "reading",
+        "research",
+        "study"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "自分らしさを象徴する太陽と、成長や可能性を象徴する木星が調和する配置です。"
+    },
+    {
+      "id": "sun_jupiter:square",
+      "bodies": [
+        "sun",
+        "jupiter"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "identity",
+        "learning",
+        "career"
+      ],
+      "direction_ids": [
+        "adjust",
+        "enjoy"
+      ],
+      "guidance": "やりたいことが増え、つい予定を詰め込みすぎてしまうかもしれません。",
+      "hint": "楽しみが増えるとあれもこれもとやりたくなりますが、ひとつひとつ楽しむ余裕を持ちましょう。特に楽しみたいことを選んで、じっくり楽しむ時間にしてみましょう。",
+      "action_ids": [
+        "planning",
+        "hobby",
+        "reading",
+        "outing"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "hobby",
+        "reading"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "自分らしさを象徴する太陽と、成長や可能性を象徴する木星がぶつかり合う配置です。"
+    },
+    {
+      "id": "sun_jupiter:trine",
+      "bodies": [
+        "sun",
+        "jupiter"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "identity",
+        "learning",
+        "career"
+      ],
+      "direction_ids": [
+        "focus",
+        "explore"
+      ],
+      "guidance": "自分が積み重ねてきたことに手応えを感じ、前向きに取り組めそうです。",
+      "hint": "今までできるようになったことを土台にして、少し難しい課題や新しい知識に触れてみましょう。",
+      "action_ids": [
+        "study",
+        "skill",
+        "review",
+        "challenge"
+      ],
+      "quiet_action_ids": [
+        "study",
+        "skill",
+        "review"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "自分らしさを象徴する太陽と、成長や可能性を象徴する木星が調和する配置です。"
+    },
+    {
+      "id": "sun_jupiter:opposition",
+      "bodies": [
+        "sun",
+        "jupiter"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "identity",
+        "learning",
+        "career"
+      ],
+      "direction_ids": [
+        "adjust",
+        "plan"
+      ],
+      "guidance": "できることを広げたい気持ちと、今使える時間や力との間に差を感じるかもしれません。",
+      "hint": "予定や目標を見直し、取り組むことの順番を決めてみましょう。すべてを引き受ける必要はありません。",
+      "action_ids": [
+        "planning",
+        "goal_setting",
+        "review",
+        "self_analysis"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "goal_setting",
+        "review"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "自分らしさを象徴する太陽と、成長や可能性を象徴する木星が向かい合う配置です。"
+    },
+    {
+      "id": "sun_saturn:conjunction",
+      "bodies": [
+        "sun",
+        "saturn"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "identity",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "focus",
+        "plan"
+      ],
+      "guidance": "やらなければいけないことに意識が向き、まじめに取り組めそうです。",
+      "hint": "取りかかる順番を決めて、一つの作業を終えてから次に進んでみましょう。",
+      "action_ids": [
+        "planning",
+        "task",
+        "documents",
+        "review"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "documents",
+        "review"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "自分らしさを象徴する太陽と、責任や努力を象徴する土星が重なる配置です。"
+    },
+    {
+      "id": "sun_saturn:sextile",
+      "bodies": [
+        "sun",
+        "saturn"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "identity",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "improve",
+        "routine"
+      ],
+      "guidance": "こつこつ続けてきたことを、さらに進めるきっかけが見つかりそうです。",
+      "hint": "普段の作業で気になっていた部分を整えたり、学んだことを復習したりするのに向いていそうです。",
+      "action_ids": [
+        "process_improvement",
+        "review",
+        "cleaning",
+        "task"
+      ],
+      "quiet_action_ids": [
+        "process_improvement",
+        "review"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "自分らしさを象徴する太陽と、責任や努力を象徴する土星が調和する配置です。"
+    },
+    {
+      "id": "sun_saturn:square",
+      "bodies": [
+        "sun",
+        "saturn"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "identity",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "adjust",
+        "routine"
+      ],
+      "guidance": "やらなければいけないことが気になり、心に余裕がなくなるかもしれません。",
+      "hint": "すべてを一度にこなそうとせず、できることから一つずつ取り組んでみましょう。",
+      "action_ids": [
+        "planning",
+        "task",
+        "administration",
+        "break"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "break"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "自分らしさを象徴する太陽と、責任や努力を象徴する土星がぶつかり合う配置です。"
+    },
+    {
+      "id": "sun_saturn:trine",
+      "bodies": [
+        "sun",
+        "saturn"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "identity",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "focus",
+        "routine"
+      ],
+      "guidance": "落ち着いて物事に取り組み、細かいところまで集中しやすくなりそうです。",
+      "hint": "勉強や書類作成など、じっくり進めたいことに時間を使ってみましょう。",
+      "action_ids": [
+        "study",
+        "documents",
+        "task",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "study",
+        "documents",
+        "checking"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "自分らしさを象徴する太陽と、責任や努力を象徴する土星が調和する配置です。"
+    },
+    {
+      "id": "sun_saturn:opposition",
+      "bodies": [
+        "sun",
+        "saturn"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "identity",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "adjust",
+        "plan"
+      ],
+      "guidance": "自分のやりたいことと、果たしたい責任の間で迷うかもしれません。",
+      "hint": "必要なことと後でもできることを分け、自分の時間も確保できる予定に整えてみましょう。",
+      "action_ids": [
+        "planning",
+        "checking",
+        "self_care",
+        "administration"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking",
+        "self_care"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "自分らしさを象徴する太陽と、責任や努力を象徴する土星が向かい合う配置です。"
+    },
+    {
+      "id": "sun_uranus:conjunction",
+      "bodies": [
+        "sun",
+        "uranus"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "identity",
+        "change",
+        "creativity"
+      ],
+      "direction_ids": [
+        "initiate",
+        "improve"
+      ],
+      "guidance": "いつもと違う方法を試したい気持ちが強まりそうです。",
+      "hint": "不便に感じていた習慣や作業を、小さく変えて試してみましょう。",
+      "action_ids": [
+        "ideation",
+        "process_improvement",
+        "planning",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "process_improvement",
+        "planning"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "自分らしさを象徴する太陽と、変化や自由を象徴する天王星が重なる配置です。"
+    },
+    {
+      "id": "sun_uranus:sextile",
+      "bodies": [
+        "sun",
+        "uranus"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "identity",
+        "change",
+        "creativity"
+      ],
+      "direction_ids": [
+        "explore",
+        "improve"
+      ],
+      "guidance": "新しい発想を自分の生活に取り入れやすくなりそうです。",
+      "hint": "気になっていた道具や方法を調べ、使えそうなものを試す機会にしてみましょう。",
+      "action_ids": [
+        "research",
+        "skill",
+        "hobby",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "skill",
+        "hobby"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "自分らしさを象徴する太陽と、変化や自由を象徴する天王星が調和する配置です。"
+    },
+    {
+      "id": "sun_uranus:square",
+      "bodies": [
+        "sun",
+        "uranus"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "identity",
+        "change",
+        "creativity"
+      ],
+      "direction_ids": [
+        "adjust",
+        "improve"
+      ],
+      "guidance": "決まった予定ややり方が窮屈に感じられるかもしれません。",
+      "hint": "すべてを変えるのではなく、自分で変えられる部分を探してみましょう。",
+      "action_ids": [
+        "self_analysis",
+        "planning",
+        "ideation",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "self_analysis",
+        "planning",
+        "ideation"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "自分らしさを象徴する太陽と、変化や自由を象徴する天王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "sun_uranus:trine",
+      "bodies": [
+        "sun",
+        "uranus"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "identity",
+        "change",
+        "creativity"
+      ],
+      "direction_ids": [
+        "express",
+        "improve"
+      ],
+      "guidance": "自分らしい工夫が自然と浮かび、いつもの作業を楽しく進められそうです。",
+      "hint": "慣れたことに少し違うやり方を取り入れてみましょう。自由な発想が生まれそうです。",
+      "action_ids": [
+        "creation",
+        "ideation",
+        "process_improvement",
+        "skill"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "ideation",
+        "process_improvement"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "自分らしさを象徴する太陽と、変化や自由を象徴する天王星が調和する配置です。"
+    },
+    {
+      "id": "sun_uranus:opposition",
+      "bodies": [
+        "sun",
+        "uranus"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "identity",
+        "change",
+        "creativity"
+      ],
+      "direction_ids": [
+        "adjust",
+        "plan"
+      ],
+      "guidance": "自由に動きたい気持ちと周りから求められることが食い違うかもしれません。",
+      "hint": "変えたい部分と守りたい予定を分け、無理なく取り入れられる工夫を考えてみましょう。",
+      "action_ids": [
+        "planning",
+        "self_analysis",
+        "coordination",
+        "ideation"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "self_analysis",
+        "ideation"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "自分らしさを象徴する太陽と、変化や自由を象徴する天王星が向かい合う配置です。"
+    },
+    {
+      "id": "sun_neptune:conjunction",
+      "bodies": [
+        "sun",
+        "neptune"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "identity",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "express",
+        "enjoy"
+      ],
+      "guidance": "想像力が広がり、自分が思い描く世界に気持ちが向きそうです。",
+      "hint": "好きな作品に触れたり、浮かんだイメージを自分なりの形にしてみましょう。",
+      "action_ids": [
+        "creation",
+        "hobby",
+        "reading",
+        "self_expression"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "hobby",
+        "reading"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "自分らしさを象徴する太陽と、夢や想像力を象徴する海王星が重なる配置です。"
+    },
+    {
+      "id": "sun_neptune:sextile",
+      "bodies": [
+        "sun",
+        "neptune"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "identity",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "explore",
+        "express"
+      ],
+      "guidance": "ふと浮かんだイメージが、新しい表現や工夫のきっかけになりそうです。",
+      "hint": "気になった言葉や景色から受けた印象を残し、創作や企画に活かしてみましょう。",
+      "action_ids": [
+        "creation",
+        "ideation",
+        "reading",
+        "planning_concept"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "ideation",
+        "reading"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "自分らしさを象徴する太陽と、夢や想像力を象徴する海王星が調和する配置です。"
+    },
+    {
+      "id": "sun_neptune:square",
+      "bodies": [
+        "sun",
+        "neptune"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "identity",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "verify",
+        "focus"
+      ],
+      "guidance": "思い描いていたことと実際の状況に違いを感じ、何から始めるか迷うかもしれません。",
+      "hint": "今わかっていることを確認し、まず手をつけられる作業を選んでみましょう。",
+      "action_ids": [
+        "checking",
+        "planning",
+        "task",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "planning",
+        "preparation"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "自分らしさを象徴する太陽と、夢や想像力を象徴する海王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "sun_neptune:trine",
+      "bodies": [
+        "sun",
+        "neptune"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "identity",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "express",
+        "focus"
+      ],
+      "guidance": "想像力を自分らしい表現につなげやすくなりそうです。",
+      "hint": "集中して作品を作ったり、好きなものに触れたりする時間を楽しんでみましょう。",
+      "action_ids": [
+        "creation",
+        "hobby",
+        "reading",
+        "self_expression"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "hobby",
+        "reading"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "自分らしさを象徴する太陽と、夢や想像力を象徴する海王星が調和する配置です。"
+    },
+    {
+      "id": "sun_neptune:opposition",
+      "bodies": [
+        "sun",
+        "neptune"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "identity",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "review",
+        "adjust"
+      ],
+      "guidance": "こうありたいという思いが強くなり、現実の自分に物足りなさを感じるかもしれません。",
+      "hint": "理想と比べるより、できていることを確かめながら次に取り組むことを考えてみましょう。",
+      "action_ids": [
+        "reflection",
+        "self_analysis",
+        "planning",
+        "review"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "self_analysis",
+        "planning"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "自分らしさを象徴する太陽と、夢や想像力を象徴する海王星が向かい合う配置です。"
+    },
+    {
+      "id": "sun_pluto:conjunction",
+      "bodies": [
+        "sun",
+        "pluto"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "identity",
+        "change",
+        "career"
+      ],
+      "direction_ids": [
+        "focus",
+        "explore"
+      ],
+      "guidance": "一つのことに深く向き合いたい気持ちが強まりそうです。",
+      "hint": "気になり続けていた課題を選び、原因や仕組みをじっくり調べてみましょう。",
+      "action_ids": [
+        "research",
+        "task",
+        "self_analysis",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "self_analysis",
+        "process_improvement"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "自分らしさを象徴する太陽と、大きな変化を象徴する冥王星が重なる配置です。"
+    },
+    {
+      "id": "sun_pluto:sextile",
+      "bodies": [
+        "sun",
+        "pluto"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "identity",
+        "change",
+        "career"
+      ],
+      "direction_ids": [
+        "review",
+        "improve"
+      ],
+      "guidance": "続けてきたことの中に、もっと自分に合う方法を見つけられそうです。",
+      "hint": "使いにくい仕組みや必要のなくなったものを見直す機会にしてみましょう。",
+      "action_ids": [
+        "decluttering",
+        "tidying",
+        "self_analysis",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "tidying",
+        "self_analysis",
+        "process_improvement"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "自分らしさを象徴する太陽と、大きな変化を象徴する冥王星が調和する配置です。"
+    },
+    {
+      "id": "sun_pluto:square",
+      "bodies": [
+        "sun",
+        "pluto"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "identity",
+        "change",
+        "career"
+      ],
+      "direction_ids": [
+        "adjust",
+        "focus"
+      ],
+      "guidance": "思い通りに進めたい気持ちが強まり、細かいことまで気になるかもしれません。",
+      "hint": "自分で工夫できる部分に集中し、途中の状態でもいったん区切りをつけてみましょう。",
+      "action_ids": [
+        "task",
+        "checking",
+        "planning",
+        "break"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "planning",
+        "break"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "自分らしさを象徴する太陽と、大きな変化を象徴する冥王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "sun_pluto:trine",
+      "bodies": [
+        "sun",
+        "pluto"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "identity",
+        "change",
+        "career"
+      ],
+      "direction_ids": [
+        "focus",
+        "improve"
+      ],
+      "guidance": "難しい課題にも腰を据えて向き合いやすくなりそうです。",
+      "hint": "途中で止まっていた作業や、根本から整えたいことにじっくり時間を使ってみましょう。",
+      "action_ids": [
+        "task",
+        "research",
+        "process_improvement",
+        "tidying"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "process_improvement",
+        "tidying"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "自分らしさを象徴する太陽と、大きな変化を象徴する冥王星が調和する配置です。"
+    },
+    {
+      "id": "sun_pluto:opposition",
+      "bodies": [
+        "sun",
+        "pluto"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "identity",
+        "change",
+        "career"
+      ],
+      "direction_ids": [
+        "review",
+        "adjust"
+      ],
+      "guidance": "大切にしている考えと、変わりつつある状況の間で迷うかもしれません。",
+      "hint": "これからも残したいものと、変えてもよいものを分けて考えてみましょう。",
+      "action_ids": [
+        "self_analysis",
+        "reflection",
+        "planning",
+        "decluttering"
+      ],
+      "quiet_action_ids": [
+        "self_analysis",
+        "reflection",
+        "planning"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "自分らしさを象徴する太陽と、大きな変化を象徴する冥王星が向かい合う配置です。"
+    },
+    {
+      "id": "moon_mercury:conjunction",
+      "bodies": [
+        "moon",
+        "mercury"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "emotion",
+        "communication",
+        "learning"
+      ],
+      "direction_ids": [
+        "express",
+        "connect"
+      ],
+      "guidance": "自分の感じていることを言葉にしやすくなりそうです。",
+      "hint": "うまく説明できなかった気持ちを文章にしたり、話せる相手に伝えたりしてみましょう。",
+      "action_ids": [
+        "self_expression",
+        "reflection",
+        "line",
+        "consultation"
+      ],
+      "quiet_action_ids": [
+        "self_expression",
+        "reflection"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、考えや会話を象徴する水星が重なる配置です。"
+    },
+    {
+      "id": "moon_mercury:sextile",
+      "bodies": [
+        "moon",
+        "mercury"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "emotion",
+        "communication",
+        "learning"
+      ],
+      "direction_ids": [
+        "explore",
+        "connect"
+      ],
+      "guidance": "ちょっとした会話や情報から、自分の気持ちを理解する手がかりが見つかりそうです。",
+      "hint": "気になった言葉をメモしたり、相手の感じ方を聞いたりしてみましょう。",
+      "action_ids": [
+        "reading",
+        "reflection",
+        "discussion",
+        "socializing"
+      ],
+      "quiet_action_ids": [
+        "reading",
+        "reflection"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、考えや会話を象徴する水星が調和する配置です。"
+    },
+    {
+      "id": "moon_mercury:square",
+      "bodies": [
+        "moon",
+        "mercury"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "emotion",
+        "communication",
+        "learning"
+      ],
+      "direction_ids": [
+        "adjust",
+        "verify"
+      ],
+      "guidance": "気持ちと考えが食い違い、言葉がうまくまとまらないかもしれません。",
+      "hint": "伝えたいことを一度メモにまとめてみましょう。連絡や資料は読み返してから使うと落ち着いて進められそうです。",
+      "action_ids": [
+        "reflection",
+        "checking",
+        "materials",
+        "line"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "checking",
+        "materials"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "気持ちを象徴する月と、考えや会話を象徴する水星がぶつかり合う配置です。"
+    },
+    {
+      "id": "moon_mercury:trine",
+      "bodies": [
+        "moon",
+        "mercury"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "emotion",
+        "communication",
+        "learning"
+      ],
+      "direction_ids": [
+        "express",
+        "connect"
+      ],
+      "guidance": "気持ちを落ち着いて整理し、人の話にも耳を傾けやすくなりそうです。",
+      "hint": "考えていたことを言葉にしたり、相手の話をじっくり聞いたりしてみましょう。",
+      "action_ids": [
+        "self_expression",
+        "discussion",
+        "consultation",
+        "reading"
+      ],
+      "quiet_action_ids": [
+        "self_expression",
+        "reading"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、考えや会話を象徴する水星が調和する配置です。"
+    },
+    {
+      "id": "moon_mercury:opposition",
+      "bodies": [
+        "moon",
+        "mercury"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "emotion",
+        "communication",
+        "learning"
+      ],
+      "direction_ids": [
+        "review",
+        "adjust"
+      ],
+      "guidance": "頭で納得していても気持ちが違う方向に向くかもしれません。",
+      "hint": "どう思うかと、実際に何が起きているかを分けて考えてみましょう。",
+      "action_ids": [
+        "reflection",
+        "self_analysis",
+        "checking",
+        "consultation"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "self_analysis",
+        "checking"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "気持ちを象徴する月と、考えや会話を象徴する水星が向かい合う配置です。"
+    },
+    {
+      "id": "moon_venus:conjunction",
+      "bodies": [
+        "moon",
+        "venus"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "emotion",
+        "relationships",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "connect"
+      ],
+      "guidance": "心地よい時間や人とのつながりを求める気持ちが強まりそうです。",
+      "hint": "自分がほっとできるものを選んでみましょう。大切な人への感謝を言葉にするのも素敵です。",
+      "action_ids": [
+        "hobby",
+        "relaxation",
+        "meal",
+        "affection"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "relaxation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、愛情や喜びを象徴する金星が重なる配置です。"
+    },
+    {
+      "id": "moon_venus:sextile",
+      "bodies": [
+        "moon",
+        "venus"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "emotion",
+        "relationships",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "improve"
+      ],
+      "guidance": "身近な楽しみが気持ちを明るくするきっかけになりそうです。",
+      "hint": "好きな料理や作品を楽しんだり、心地よく過ごせる場所を整えたりしてみましょう。",
+      "action_ids": [
+        "cooking",
+        "hobby",
+        "tidying",
+        "relaxation"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "tidying",
+        "relaxation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、愛情や喜びを象徴する金星が調和する配置です。"
+    },
+    {
+      "id": "moon_venus:square",
+      "bodies": [
+        "moon",
+        "venus"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "emotion",
+        "relationships",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "adjust",
+        "enjoy"
+      ],
+      "guidance": "人に合わせたい気持ちと、自分が心地よく過ごしたい気持ちが重なるかもしれません。",
+      "hint": "相手のためだけでなく、自分も楽しめる予定や過ごし方を選んでみましょう。",
+      "action_ids": [
+        "planning",
+        "hobby",
+        "self_care",
+        "consultation"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "hobby",
+        "self_care"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "気持ちを象徴する月と、愛情や喜びを象徴する金星がぶつかり合う配置です。"
+    },
+    {
+      "id": "moon_venus:trine",
+      "bodies": [
+        "moon",
+        "venus"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "emotion",
+        "relationships",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "connect"
+      ],
+      "guidance": "親しみのあるものや人に安心感を得やすく、穏やかな時間を楽しめそうです。",
+      "hint": "好きなものを味わうことや、気を使わずに過ごせる時間を大切にしましょう。",
+      "action_ids": [
+        "meal",
+        "hobby",
+        "date",
+        "reading",
+        "relaxation"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "reading",
+        "relaxation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、愛情や喜びを象徴する金星が調和する配置です。"
+    },
+    {
+      "id": "moon_venus:opposition",
+      "bodies": [
+        "moon",
+        "venus"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "emotion",
+        "relationships",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "adjust",
+        "rest"
+      ],
+      "guidance": "誰かと過ごしたい気持ちと、一人でくつろぎたい気持ちの間で迷うかもしれません。",
+      "hint": "一人の時間と人と関わる時間を無理のないように組み合わせてみましょう。",
+      "action_ids": [
+        "planning",
+        "relaxation",
+        "self_care",
+        "socializing"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "relaxation",
+        "self_care"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "気持ちを象徴する月と、愛情や喜びを象徴する金星が向かい合う配置です。"
+    },
+    {
+      "id": "moon_mars:conjunction",
+      "bodies": [
+        "moon",
+        "mars"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "emotion",
+        "daily_life",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "initiate",
+        "focus"
+      ],
+      "guidance": "気持ちが行動につながりやすく、物事に勢いよく取り組めそうです。",
+      "hint": "気になっていた家事や作業に手をつけたり、体を動かしたりしてみましょう。",
+      "action_ids": [
+        "housework",
+        "task",
+        "exercise",
+        "stretch"
+      ],
+      "quiet_action_ids": [
+        "stretch"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、行動力を象徴する火星が重なる配置です。"
+    },
+    {
+      "id": "moon_mars:sextile",
+      "bodies": [
+        "moon",
+        "mars"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "emotion",
+        "daily_life",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "initiate",
+        "routine"
+      ],
+      "guidance": "やりたいと思ったことを始めやすく、身の回りの作業も進められそうです。",
+      "hint": "短い時間で終わることから取りかかってみましょう。気分も切り替わりそうです。",
+      "action_ids": [
+        "tidying",
+        "cleaning",
+        "preparation",
+        "stretch"
+      ],
+      "quiet_action_ids": [
+        "tidying",
+        "preparation",
+        "stretch"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、行動力を象徴する火星が調和する配置です。"
+    },
+    {
+      "id": "moon_mars:square",
+      "bodies": [
+        "moon",
+        "mars"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "emotion",
+        "daily_life",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "adjust",
+        "routine"
+      ],
+      "guidance": "ちょっとしたことが気になり、反応が急になるかもしれません。",
+      "hint": "言葉や行動を急がず、慣れた作業や軽い運動に気持ちを向けてみましょう。",
+      "action_ids": [
+        "housework",
+        "task",
+        "stretch",
+        "break"
+      ],
+      "quiet_action_ids": [
+        "stretch",
+        "break"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "気持ちを象徴する月と、行動力を象徴する火星がぶつかり合う配置です。"
+    },
+    {
+      "id": "moon_mars:trine",
+      "bodies": [
+        "moon",
+        "mars"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "emotion",
+        "daily_life",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "focus",
+        "initiate"
+      ],
+      "guidance": "気持ちと体の動きがかみ合い、取り組みたいことに集中しやすくなりそうです。",
+      "hint": "動きのある作業や運動など、自分のペースで進められることに力を使ってみましょう。",
+      "action_ids": [
+        "exercise",
+        "housework",
+        "task",
+        "training",
+        "stretch"
+      ],
+      "quiet_action_ids": [
+        "stretch"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、行動力を象徴する火星が調和する配置です。"
+    },
+    {
+      "id": "moon_mars:opposition",
+      "bodies": [
+        "moon",
+        "mars"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "emotion",
+        "daily_life",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "adjust",
+        "review"
+      ],
+      "guidance": "気持ちのままに動きたい一方、周りの反応も気になるかもしれません。",
+      "hint": "何を伝えたいのか落ち着いて考え、気持ちを切り替えてから必要な行動を選びましょう。",
+      "action_ids": [
+        "reflection",
+        "planning",
+        "stretch",
+        "discussion"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "planning",
+        "stretch"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "気持ちを象徴する月と、行動力を象徴する火星が向かい合う配置です。"
+    },
+    {
+      "id": "moon_jupiter:conjunction",
+      "bodies": [
+        "moon",
+        "jupiter"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "emotion",
+        "relationships",
+        "learning"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "explore"
+      ],
+      "guidance": "気持ちが広がり、楽しいことや人とのつながりに関心が向きそうです。",
+      "hint": "身近な楽しみや興味のあることにゆっくり時間を使ってみましょう。",
+      "action_ids": [
+        "hobby",
+        "reading",
+        "meal",
+        "socializing"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "reading"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、成長や可能性を象徴する木星が重なる配置です。"
+    },
+    {
+      "id": "moon_jupiter:sextile",
+      "bodies": [
+        "moon",
+        "jupiter"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "emotion",
+        "relationships",
+        "learning"
+      ],
+      "direction_ids": [
+        "explore",
+        "enjoy"
+      ],
+      "guidance": "いつもとは違う経験が、気持ちにゆとりを生むきっかけになりそうです。",
+      "hint": "新しい本や話題に触れてみたり、興味のある場所を調べたりしてみましょう。",
+      "action_ids": [
+        "reading",
+        "research",
+        "hobby",
+        "outing"
+      ],
+      "quiet_action_ids": [
+        "reading",
+        "research",
+        "hobby"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、成長や可能性を象徴する木星が調和する配置です。"
+    },
+    {
+      "id": "moon_jupiter:square",
+      "bodies": [
+        "moon",
+        "jupiter"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "emotion",
+        "relationships",
+        "learning"
+      ],
+      "direction_ids": [
+        "adjust",
+        "verify"
+      ],
+      "guidance": "楽しい気分から予定や買い物の候補が増えすぎるかもしれません。",
+      "hint": "使える時間や予算を確認し、特に楽しみたいものに絞ってみましょう。",
+      "action_ids": [
+        "planning",
+        "budget",
+        "price_comparison",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "budget",
+        "price_comparison"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "気持ちを象徴する月と、成長や可能性を象徴する木星がぶつかり合う配置です。"
+    },
+    {
+      "id": "moon_jupiter:trine",
+      "bodies": [
+        "moon",
+        "jupiter"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "emotion",
+        "relationships",
+        "learning"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "explore"
+      ],
+      "guidance": "気持ちに余裕が生まれ、人や物事を広い視点で受け止めやすくなりそうです。",
+      "hint": "好きなことを楽しむ時間や、興味のあることを学ぶ時間をゆったり取ってみましょう。",
+      "action_ids": [
+        "hobby",
+        "study",
+        "reading",
+        "socializing"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "study",
+        "reading"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、成長や可能性を象徴する木星が調和する配置です。"
+    },
+    {
+      "id": "moon_jupiter:opposition",
+      "bodies": [
+        "moon",
+        "jupiter"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "emotion",
+        "relationships",
+        "learning"
+      ],
+      "direction_ids": [
+        "adjust",
+        "plan"
+      ],
+      "guidance": "楽しみたい気持ちと、落ち着いて過ごしたい気持ちの両方が大きくなるかもしれません。",
+      "hint": "予定にゆとりを持たせ、途中で過ごし方を変えられるようにしておきましょう。",
+      "action_ids": [
+        "planning",
+        "reflection",
+        "relaxation",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "reflection",
+        "relaxation"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "気持ちを象徴する月と、成長や可能性を象徴する木星が向かい合う配置です。"
+    },
+    {
+      "id": "moon_saturn:conjunction",
+      "bodies": [
+        "moon",
+        "saturn"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "emotion",
+        "responsibility",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "routine",
+        "focus"
+      ],
+      "guidance": "身の回りのことや、果たしたい役割に気持ちが向きそうです。",
+      "hint": "いつもの家事や仕事を一つずつ進め、終わったことを確かめてみましょう。",
+      "action_ids": [
+        "housework",
+        "administration",
+        "checking",
+        "tidying"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "tidying"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、責任や努力を象徴する土星が重なる配置です。"
+    },
+    {
+      "id": "moon_saturn:sextile",
+      "bodies": [
+        "moon",
+        "saturn"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "emotion",
+        "responsibility",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "routine",
+        "improve"
+      ],
+      "guidance": "生活を整えることで、気持ちも落ち着きやすくなりそうです。",
+      "hint": "身の回りを片づけたり、必要な手続きを確認したりする時間にしてみましょう。",
+      "action_ids": [
+        "tidying",
+        "cleaning",
+        "household_ledger",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "tidying",
+        "household_ledger",
+        "checking"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、責任や努力を象徴する土星が調和する配置です。"
+    },
+    {
+      "id": "moon_saturn:square",
+      "bodies": [
+        "moon",
+        "saturn"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "emotion",
+        "responsibility",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "adjust",
+        "routine"
+      ],
+      "guidance": "責任を意識するあまり、気持ちに余裕がなくなるかもしれません。",
+      "hint": "できることを選んで進め、必要なときには周りに頼ったり休憩を取ったりしましょう。",
+      "action_ids": [
+        "planning",
+        "housework",
+        "consultation",
+        "break"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "break"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "気持ちを象徴する月と、責任や努力を象徴する土星がぶつかり合う配置です。"
+    },
+    {
+      "id": "moon_saturn:trine",
+      "bodies": [
+        "moon",
+        "saturn"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "emotion",
+        "responsibility",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "focus",
+        "routine"
+      ],
+      "guidance": "落ち着いていつものことに取り組みやすくなりそうです。",
+      "hint": "慣れた家事や勉強など、こつこつ進めることに時間を使ってみましょう。",
+      "action_ids": [
+        "housework",
+        "study",
+        "review",
+        "administration"
+      ],
+      "quiet_action_ids": [
+        "study",
+        "review"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、責任や努力を象徴する土星が調和する配置です。"
+    },
+    {
+      "id": "moon_saturn:opposition",
+      "bodies": [
+        "moon",
+        "saturn"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "emotion",
+        "responsibility",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "adjust",
+        "plan"
+      ],
+      "guidance": "自分の気持ちと引き受けている役割との間で迷うかもしれません。",
+      "hint": "今必要なことを確認し、自分のための休憩や時間も予定に入れてみましょう。",
+      "action_ids": [
+        "planning",
+        "checking",
+        "break",
+        "self_care"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking",
+        "break"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "気持ちを象徴する月と、責任や努力を象徴する土星が向かい合う配置です。"
+    },
+    {
+      "id": "moon_uranus:conjunction",
+      "bodies": [
+        "moon",
+        "uranus"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "emotion",
+        "change",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "explore",
+        "improve"
+      ],
+      "guidance": "いつもと違う刺激が欲しくなり、気分に合わせて過ごし方を変えたくなりそうです。",
+      "hint": "身近な環境や趣味に小さな変化を取り入れてみましょう。",
+      "action_ids": [
+        "hobby",
+        "redecorating",
+        "ideation",
+        "tidying"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "ideation",
+        "tidying"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、変化や自由を象徴する天王星が重なる配置です。"
+    },
+    {
+      "id": "moon_uranus:sextile",
+      "bodies": [
+        "moon",
+        "uranus"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "emotion",
+        "change",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "explore",
+        "initiate"
+      ],
+      "guidance": "ちょっとした発見が気分を新鮮にしてくれそうです。",
+      "hint": "普段選ばない本や作業の方法を試してみるのもよさそうです。",
+      "action_ids": [
+        "reading",
+        "research",
+        "hobby",
+        "skill"
+      ],
+      "quiet_action_ids": [
+        "reading",
+        "research",
+        "hobby"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、変化や自由を象徴する天王星が調和する配置です。"
+    },
+    {
+      "id": "moon_uranus:square",
+      "bodies": [
+        "moon",
+        "uranus"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "emotion",
+        "change",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "adjust",
+        "routine"
+      ],
+      "guidance": "予定の変更や周囲の変化が気になり、落ち着かないことがあるかもしれません。",
+      "hint": "変更できる予定には余裕を持たせ、安心できる慣れた作業にも時間を使いましょう。",
+      "action_ids": [
+        "planning",
+        "housework",
+        "review",
+        "relaxation"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "review",
+        "relaxation"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "気持ちを象徴する月と、変化や自由を象徴する天王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "moon_uranus:trine",
+      "bodies": [
+        "moon",
+        "uranus"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "emotion",
+        "change",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "improve",
+        "enjoy"
+      ],
+      "guidance": "新しいことも気負わず楽しめ、いつもの生活を工夫しやすくなりそうです。",
+      "hint": "自分が使いやすいように身の回りを整えたり、好きな活動に違う方法を取り入れたりしてみましょう。",
+      "action_ids": [
+        "redecorating",
+        "tidying",
+        "hobby",
+        "creation"
+      ],
+      "quiet_action_ids": [
+        "tidying",
+        "hobby",
+        "creation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、変化や自由を象徴する天王星が調和する配置です。"
+    },
+    {
+      "id": "moon_uranus:opposition",
+      "bodies": [
+        "moon",
+        "uranus"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "emotion",
+        "change",
+        "daily_life"
+      ],
+      "direction_ids": [
+        "adjust",
+        "plan"
+      ],
+      "guidance": "自由に過ごしたい気持ちと、慣れた環境で安心したい気持ちが交互に出てくるかもしれません。",
+      "hint": "変更することとそのままにしておくことを分け、気分に合わせて選べるようにしましょう。",
+      "action_ids": [
+        "planning",
+        "reflection",
+        "hobby",
+        "self_care"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "reflection",
+        "hobby"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "気持ちを象徴する月と、変化や自由を象徴する天王星が向かい合う配置です。"
+    },
+    {
+      "id": "moon_neptune:conjunction",
+      "bodies": [
+        "moon",
+        "neptune"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "emotion",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "express"
+      ],
+      "guidance": "周りの雰囲気や作品から受ける印象が心に残りやすくなりそうです。",
+      "hint": "自分が心地よいと感じる音や言葉、作品に触れる時間を大切にしてみましょう。",
+      "action_ids": [
+        "hobby",
+        "reading",
+        "creation",
+        "relaxation"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "reading",
+        "creation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、夢や想像力を象徴する海王星が重なる配置です。"
+    },
+    {
+      "id": "moon_neptune:sextile",
+      "bodies": [
+        "moon",
+        "neptune"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "emotion",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "express",
+        "explore"
+      ],
+      "guidance": "感じ取ったことが、優しい言葉や創作のきっかけになりそうです。",
+      "hint": "浮かんだ気持ちをメモしたり、好きな表現にしてみたりしましょう。",
+      "action_ids": [
+        "self_expression",
+        "creation",
+        "reflection",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "self_expression",
+        "creation",
+        "reflection"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、夢や想像力を象徴する海王星が調和する配置です。"
+    },
+    {
+      "id": "moon_neptune:square",
+      "bodies": [
+        "moon",
+        "neptune"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "emotion",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "adjust",
+        "review"
+      ],
+      "guidance": "周りの気分に影響され、何を感じているのかわかりにくくなるかもしれません。",
+      "hint": "一人で落ち着ける時間を作り、自分の気持ちと相手の事情を分けてみましょう。",
+      "action_ids": [
+        "reflection",
+        "self_care",
+        "reading",
+        "relaxation"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "self_care",
+        "reading"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "気持ちを象徴する月と、夢や想像力を象徴する海王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "moon_neptune:trine",
+      "bodies": [
+        "moon",
+        "neptune"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "emotion",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "express",
+        "enjoy"
+      ],
+      "guidance": "想像することや人の気持ちを受け止めることを自然に楽しめそうです。",
+      "hint": "作品を作ることや、心に残る本にじっくり触れる時間を過ごしてみましょう。",
+      "action_ids": [
+        "creation",
+        "reading",
+        "hobby",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "reading",
+        "hobby"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、夢や想像力を象徴する海王星が調和する配置です。"
+    },
+    {
+      "id": "moon_neptune:opposition",
+      "bodies": [
+        "moon",
+        "neptune"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "emotion",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "adjust",
+        "rest"
+      ],
+      "guidance": "相手への共感が大きくなり、自分の希望が後回しになるかもしれません。",
+      "hint": "力になりたい気持ちも大切にしながら、自分ができる範囲を考えてみましょう。",
+      "action_ids": [
+        "self_analysis",
+        "reflection",
+        "self_care",
+        "consultation"
+      ],
+      "quiet_action_ids": [
+        "self_analysis",
+        "reflection",
+        "self_care"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "気持ちを象徴する月と、夢や想像力を象徴する海王星が向かい合う配置です。"
+    },
+    {
+      "id": "moon_pluto:conjunction",
+      "bodies": [
+        "moon",
+        "pluto"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "emotion",
+        "change",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "review",
+        "focus"
+      ],
+      "guidance": "心に残っていた出来事や気持ちに、深く意識が向きそうです。",
+      "hint": "気になっていることを言葉にして、何が大切だったのか振り返ってみましょう。",
+      "action_ids": [
+        "reflection",
+        "self_analysis",
+        "reading",
+        "consultation"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "self_analysis",
+        "reading"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、大きな変化を象徴する冥王星が重なる配置です。"
+    },
+    {
+      "id": "moon_pluto:sextile",
+      "bodies": [
+        "moon",
+        "pluto"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "emotion",
+        "change",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "review",
+        "improve"
+      ],
+      "guidance": "引っかかっていた気持ちを整理するきっかけが見つかりそうです。",
+      "hint": "思い出の品や記録を見直したり、気持ちを書き留めたりしてみましょう。",
+      "action_ids": [
+        "reflection",
+        "tidying",
+        "decluttering",
+        "self_analysis"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "tidying",
+        "self_analysis"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、大きな変化を象徴する冥王星が調和する配置です。"
+    },
+    {
+      "id": "moon_pluto:square",
+      "bodies": [
+        "moon",
+        "pluto"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "emotion",
+        "change",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "adjust",
+        "routine"
+      ],
+      "guidance": "一つの出来事が強く気になり、ほかのことに気持ちを向けにくいかもしれません。",
+      "hint": "答えを急がず、いったん目の前の作業に戻ってみましょう。気持ちを書き留めておくのもよさそうです。",
+      "action_ids": [
+        "reflection",
+        "task",
+        "housework",
+        "relaxation"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "relaxation"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "気持ちを象徴する月と、大きな変化を象徴する冥王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "moon_pluto:trine",
+      "bodies": [
+        "moon",
+        "pluto"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "emotion",
+        "change",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "review",
+        "improve"
+      ],
+      "guidance": "自分の気持ちを落ち着いて見つめ、必要な変化を考えやすくなりそうです。",
+      "hint": "ずっと気になっていたものや習慣を、自分に合う形に整えてみましょう。",
+      "action_ids": [
+        "self_analysis",
+        "reflection",
+        "tidying",
+        "decluttering"
+      ],
+      "quiet_action_ids": [
+        "self_analysis",
+        "reflection",
+        "tidying"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "気持ちを象徴する月と、大きな変化を象徴する冥王星が調和する配置です。"
+    },
+    {
+      "id": "moon_pluto:opposition",
+      "bodies": [
+        "moon",
+        "pluto"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "emotion",
+        "change",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "adjust",
+        "review"
+      ],
+      "guidance": "自分が大切にしたい気持ちと、相手や状況の変化との間で迷うかもしれません。",
+      "hint": "自分では変えられないことまで抱え込まず、今できることを選んでみましょう。",
+      "action_ids": [
+        "reflection",
+        "planning",
+        "self_care",
+        "consultation"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "planning",
+        "self_care"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "気持ちを象徴する月と、大きな変化を象徴する冥王星が向かい合う配置です。"
+    },
+    {
+      "id": "mercury_venus:conjunction",
+      "bodies": [
+        "mercury",
+        "venus"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "communication",
+        "relationships",
+        "creativity"
+      ],
+      "direction_ids": [
+        "express",
+        "connect"
+      ],
+      "guidance": "好みや感謝の気持ちを、言葉や表現にしやすくなりそうです。",
+      "hint": "伝えたいことに合う言葉を選んだり、文章や作品に自分らしさを加えたりしてみましょう。",
+      "action_ids": [
+        "self_expression",
+        "creation",
+        "line",
+        "materials"
+      ],
+      "quiet_action_ids": [
+        "self_expression",
+        "creation",
+        "materials"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "考えや会話を象徴する水星と、愛情や喜びを象徴する金星が重なる配置です。"
+    },
+    {
+      "id": "mercury_venus:sextile",
+      "bodies": [
+        "mercury",
+        "venus"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "communication",
+        "relationships",
+        "creativity"
+      ],
+      "direction_ids": [
+        "connect",
+        "explore"
+      ],
+      "guidance": "言葉を交わすことが、新しい楽しみや人とのつながりにつながりそうです。",
+      "hint": "相手が興味を持っていることを知ったり、自分の好きなものを紹介したりする機会にしてみましょう。",
+      "action_ids": [
+        "socializing",
+        "discussion",
+        "research",
+        "reading"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "reading"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "考えや会話を象徴する水星と、愛情や喜びを象徴する金星が調和する配置です。"
+    },
+    {
+      "id": "mercury_mars:conjunction",
+      "bodies": [
+        "mercury",
+        "mars"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "communication",
+        "career",
+        "learning"
+      ],
+      "direction_ids": [
+        "focus",
+        "initiate"
+      ],
+      "guidance": "考えたことをすぐに試したくなり、頭と手を動かす作業が進みそうです。",
+      "hint": "調べながら試す作業や、手順が明確な課題に集中してみましょう。",
+      "action_ids": [
+        "task",
+        "skill",
+        "study",
+        "research"
+      ],
+      "quiet_action_ids": [
+        "skill",
+        "study",
+        "research"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "考えや会話を象徴する水星と、行動力を象徴する火星が重なる配置です。"
+    },
+    {
+      "id": "mercury_mars:sextile",
+      "bodies": [
+        "mercury",
+        "mars"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "communication",
+        "career",
+        "learning"
+      ],
+      "direction_ids": [
+        "explore",
+        "initiate"
+      ],
+      "guidance": "考えを行動に移すための手がかりを見つけやすくなりそうです。",
+      "hint": "仕事や勉強で気になっていた方法を調べ、小さな実践につなげてみましょう。",
+      "action_ids": [
+        "research",
+        "skill",
+        "training",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "skill",
+        "preparation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "考えや会話を象徴する水星と、行動力を象徴する火星が調和する配置です。"
+    },
+    {
+      "id": "mercury_mars:square",
+      "bodies": [
+        "mercury",
+        "mars"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "communication",
+        "career",
+        "learning"
+      ],
+      "direction_ids": [
+        "verify",
+        "adjust"
+      ],
+      "guidance": "考えを急いでまとめようとして、確認が抜けたり言葉が強くなったりするかもしれません。",
+      "hint": "送る前に文章を読み返し、作業の手順を一つずつ確かめてみましょう。",
+      "action_ids": [
+        "checking",
+        "documents",
+        "task",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "documents",
+        "reflection"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "考えや会話を象徴する水星と、行動力を象徴する火星がぶつかり合う配置です。"
+    },
+    {
+      "id": "mercury_mars:trine",
+      "bodies": [
+        "mercury",
+        "mars"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "communication",
+        "career",
+        "learning"
+      ],
+      "direction_ids": [
+        "focus",
+        "express"
+      ],
+      "guidance": "考えと行動のまとまりがよく、作業をテンポよく進められそうです。",
+      "hint": "書類作成や練習など、考えたことを形にする作業に時間を使ってみましょう。",
+      "action_ids": [
+        "documents",
+        "materials",
+        "skill",
+        "study"
+      ],
+      "quiet_action_ids": [
+        "documents",
+        "materials",
+        "skill"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "考えや会話を象徴する水星と、行動力を象徴する火星が調和する配置です。"
+    },
+    {
+      "id": "mercury_mars:opposition",
+      "bodies": [
+        "mercury",
+        "mars"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "communication",
+        "career",
+        "learning"
+      ],
+      "direction_ids": [
+        "adjust",
+        "connect"
+      ],
+      "guidance": "自分の考えを早く伝えたい気持ちと、相手の意見を聞く必要との間で迷うかもしれません。",
+      "hint": "話し合いでは、結論を急がずお互いの考えを確かめてから進めましょう。",
+      "action_ids": [
+        "discussion",
+        "meeting",
+        "checking",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "reflection"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "考えや会話を象徴する水星と、行動力を象徴する火星が向かい合う配置です。"
+    },
+    {
+      "id": "mercury_jupiter:conjunction",
+      "bodies": [
+        "mercury",
+        "jupiter"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "communication",
+        "learning",
+        "career"
+      ],
+      "direction_ids": [
+        "explore",
+        "express"
+      ],
+      "guidance": "知りたいことが増え、考えが広がりやすくなりそうです。",
+      "hint": "興味のある分野の情報を集め、学んだことを自分なりにまとめてみましょう。",
+      "action_ids": [
+        "study",
+        "research",
+        "reading",
+        "materials"
+      ],
+      "quiet_action_ids": [
+        "study",
+        "research",
+        "reading"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "考えや会話を象徴する水星と、成長や可能性を象徴する木星が重なる配置です。"
+    },
+    {
+      "id": "mercury_jupiter:sextile",
+      "bodies": [
+        "mercury",
+        "jupiter"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "communication",
+        "learning",
+        "career"
+      ],
+      "direction_ids": [
+        "explore",
+        "initiate"
+      ],
+      "guidance": "新しい知識や人の意見が、自分の考えを広げるきっかけになりそうです。",
+      "hint": "普段は触れない分野の本を読んだり、気になっていることを調べたりしてみましょう。",
+      "action_ids": [
+        "reading",
+        "study",
+        "research",
+        "discussion"
+      ],
+      "quiet_action_ids": [
+        "reading",
+        "study",
+        "research"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "考えや会話を象徴する水星と、成長や可能性を象徴する木星が調和する配置です。"
+    },
+    {
+      "id": "mercury_jupiter:square",
+      "bodies": [
+        "mercury",
+        "jupiter"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "communication",
+        "learning",
+        "career"
+      ],
+      "direction_ids": [
+        "verify",
+        "focus"
+      ],
+      "guidance": "たくさんの情報が気になり、細かな確認が後回しになるかもしれません。",
+      "hint": "調べたいことの範囲を決め、数字や条件などの大切な部分も確かめてみましょう。",
+      "action_ids": [
+        "checking",
+        "research",
+        "study",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "research",
+        "study"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "考えや会話を象徴する水星と、成長や可能性を象徴する木星がぶつかり合う配置です。"
+    },
+    {
+      "id": "mercury_jupiter:trine",
+      "bodies": [
+        "mercury",
+        "jupiter"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "communication",
+        "learning",
+        "career"
+      ],
+      "direction_ids": [
+        "focus",
+        "express"
+      ],
+      "guidance": "幅広い情報をつなげて考えやすく、学びが深まりそうです。",
+      "hint": "読んだ内容をまとめたり、学んだことを使って資料を作ったりしてみましょう。",
+      "action_ids": [
+        "study",
+        "reading",
+        "materials",
+        "review"
+      ],
+      "quiet_action_ids": [
+        "study",
+        "reading",
+        "materials"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "考えや会話を象徴する水星と、成長や可能性を象徴する木星が調和する配置です。"
+    },
+    {
+      "id": "mercury_jupiter:opposition",
+      "bodies": [
+        "mercury",
+        "jupiter"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "communication",
+        "learning",
+        "career"
+      ],
+      "direction_ids": [
+        "verify",
+        "review"
+      ],
+      "guidance": "大きな話に関心が向き、身近な事実との違いに迷うかもしれません。",
+      "hint": "話や情報をそのまま受け取らず、自分に関係する部分や根拠を確かめてみましょう。",
+      "action_ids": [
+        "research",
+        "checking",
+        "reflection",
+        "review"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "checking",
+        "reflection"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "考えや会話を象徴する水星と、成長や可能性を象徴する木星が向かい合う配置です。"
+    },
+    {
+      "id": "mercury_saturn:conjunction",
+      "bodies": [
+        "mercury",
+        "saturn"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "communication",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "focus",
+        "verify"
+      ],
+      "guidance": "細かな情報や手順に意識が向き、慎重に考えをまとめられそうです。",
+      "hint": "書類や予定を整えたり、難しい課題を一つずつ解いたりするのに向いていそうです。",
+      "action_ids": [
+        "documents",
+        "planning",
+        "checking",
+        "study"
+      ],
+      "quiet_action_ids": [
+        "documents",
+        "planning",
+        "checking"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "考えや会話を象徴する水星と、責任や努力を象徴する土星が重なる配置です。"
+    },
+    {
+      "id": "mercury_saturn:sextile",
+      "bodies": [
+        "mercury",
+        "saturn"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "communication",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "plan",
+        "improve"
+      ],
+      "guidance": "考えを順序立てて整理しやすく、作業の手順を整えられそうです。",
+      "hint": "よく使う資料や手続きの流れを見直し、進めやすい形にしてみましょう。",
+      "action_ids": [
+        "materials",
+        "process_improvement",
+        "planning",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "materials",
+        "process_improvement",
+        "planning"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "考えや会話を象徴する水星と、責任や努力を象徴する土星が調和する配置です。"
+    },
+    {
+      "id": "mercury_saturn:square",
+      "bodies": [
+        "mercury",
+        "saturn"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "communication",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "verify",
+        "adjust"
+      ],
+      "guidance": "間違えたくない気持ちが強まり、考えがまとまりにくいかもしれません。",
+      "hint": "まず必要な情報を集めて、確認する点を分けてみましょう。完璧にしようとしなくてもよさそうです。",
+      "action_ids": [
+        "research",
+        "checking",
+        "planning",
+        "review"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "checking",
+        "planning"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "考えや会話を象徴する水星と、責任や努力を象徴する土星がぶつかり合う配置です。"
+    },
+    {
+      "id": "mercury_saturn:trine",
+      "bodies": [
+        "mercury",
+        "saturn"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "communication",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "focus",
+        "verify"
+      ],
+      "guidance": "一つのことに落ち着いて集中し、丁寧に仕上げやすくなりそうです。",
+      "hint": "書類作成や復習など、正確さが必要な作業にじっくり取り組んでみましょう。",
+      "action_ids": [
+        "documents",
+        "review",
+        "study",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "documents",
+        "review",
+        "study"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "考えや会話を象徴する水星と、責任や努力を象徴する土星が調和する配置です。"
+    },
+    {
+      "id": "mercury_saturn:opposition",
+      "bodies": [
+        "mercury",
+        "saturn"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "communication",
+        "responsibility",
+        "career"
+      ],
+      "direction_ids": [
+        "adjust",
+        "verify"
+      ],
+      "guidance": "自分の考えと決まりや条件との違いが気になるかもしれません。",
+      "hint": "守るべき条件を確かめ、自分の考えをどう伝えればよいか整理してみましょう。",
+      "action_ids": [
+        "checking",
+        "reflection",
+        "materials",
+        "discussion"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "reflection",
+        "materials"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "考えや会話を象徴する水星と、責任や努力を象徴する土星が向かい合う配置です。"
+    },
+    {
+      "id": "mercury_uranus:conjunction",
+      "bodies": [
+        "mercury",
+        "uranus"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "communication",
+        "change",
+        "creativity"
+      ],
+      "direction_ids": [
+        "explore",
+        "initiate"
+      ],
+      "guidance": "次々と発想が浮かび、いつもと違う角度から考えられそうです。",
+      "hint": "浮かんだ案を残して、使えそうなものを小さく試してみましょう。",
+      "action_ids": [
+        "ideation",
+        "creation",
+        "research",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "creation",
+        "research"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "考えや会話を象徴する水星と、変化や自由を象徴する天王星が重なる配置です。"
+    },
+    {
+      "id": "mercury_uranus:sextile",
+      "bodies": [
+        "mercury",
+        "uranus"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "communication",
+        "change",
+        "creativity"
+      ],
+      "direction_ids": [
+        "explore",
+        "improve"
+      ],
+      "guidance": "新しい情報が、慣れた仕事や勉強の工夫につながりそうです。",
+      "hint": "使ったことのない機能や方法を調べて、身近な作業に取り入れてみましょう。",
+      "action_ids": [
+        "research",
+        "skill",
+        "process_improvement",
+        "study"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "skill",
+        "process_improvement"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "考えや会話を象徴する水星と、変化や自由を象徴する天王星が調和する配置です。"
+    },
+    {
+      "id": "mercury_uranus:square",
+      "bodies": [
+        "mercury",
+        "uranus"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "communication",
+        "change",
+        "creativity"
+      ],
+      "direction_ids": [
+        "adjust",
+        "focus"
+      ],
+      "guidance": "情報や思いつきが増えて、注意があちこちに向くかもしれません。",
+      "hint": "浮かんだ案はメモに残し、作業中は一つのことに意識を戻してみましょう。",
+      "action_ids": [
+        "ideation",
+        "task",
+        "planning",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "planning",
+        "checking"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "考えや会話を象徴する水星と、変化や自由を象徴する天王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "mercury_uranus:trine",
+      "bodies": [
+        "mercury",
+        "uranus"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "communication",
+        "change",
+        "creativity"
+      ],
+      "direction_ids": [
+        "express",
+        "improve"
+      ],
+      "guidance": "新しい知識と自分の発想を結びつけやすくなりそうです。",
+      "hint": "自分なりの工夫を加えた資料や作品を作ってみましょう。",
+      "action_ids": [
+        "materials",
+        "creation",
+        "ideation",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "materials",
+        "creation",
+        "ideation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "考えや会話を象徴する水星と、変化や自由を象徴する天王星が調和する配置です。"
+    },
+    {
+      "id": "mercury_uranus:opposition",
+      "bodies": [
+        "mercury",
+        "uranus"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "communication",
+        "change",
+        "creativity"
+      ],
+      "direction_ids": [
+        "adjust",
+        "explore"
+      ],
+      "guidance": "自分の新しい考えと、周りの慣れたやり方が合わないかもしれません。",
+      "hint": "違う意見をすぐに否定せず、試せる範囲や目的を確かめてみましょう。",
+      "action_ids": [
+        "research",
+        "planning",
+        "discussion",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "planning",
+        "process_improvement"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "考えや会話を象徴する水星と、変化や自由を象徴する天王星が向かい合う配置です。"
+    },
+    {
+      "id": "mercury_neptune:conjunction",
+      "bodies": [
+        "mercury",
+        "neptune"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "communication",
+        "creativity",
+        "learning"
+      ],
+      "direction_ids": [
+        "express",
+        "explore"
+      ],
+      "guidance": "言葉や情報からイメージが広がり、自由な発想が浮かびそうです。",
+      "hint": "文章や作品のアイデアを考えたり、気になった表現を書き留めたりしてみましょう。",
+      "action_ids": [
+        "ideation",
+        "creation",
+        "reading",
+        "self_expression"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "creation",
+        "reading"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "考えや会話を象徴する水星と、夢や想像力を象徴する海王星が重なる配置です。"
+    },
+    {
+      "id": "mercury_neptune:sextile",
+      "bodies": [
+        "mercury",
+        "neptune"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "communication",
+        "creativity",
+        "learning"
+      ],
+      "direction_ids": [
+        "express",
+        "initiate"
+      ],
+      "guidance": "ふとした印象が、言葉や絵にするきっかけになりそうです。",
+      "hint": "好きな作品に触れ、思い浮かんだことを文章や企画に活かしてみましょう。",
+      "action_ids": [
+        "creation",
+        "reading",
+        "ideation",
+        "planning_concept"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "reading",
+        "ideation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "考えや会話を象徴する水星と、夢や想像力を象徴する海王星が調和する配置です。"
+    },
+    {
+      "id": "mercury_neptune:square",
+      "bodies": [
+        "mercury",
+        "neptune"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "communication",
+        "creativity",
+        "learning"
+      ],
+      "direction_ids": [
+        "verify",
+        "adjust"
+      ],
+      "guidance": "想像が先に広がり、聞いた話の意味を取り違えることがあるかもしれません。",
+      "hint": "気になった内容は元の情報を見直し、事実と自分の想像を分けて考えてみましょう。",
+      "action_ids": [
+        "checking",
+        "research",
+        "reflection",
+        "materials"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "research",
+        "reflection"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "考えや会話を象徴する水星と、夢や想像力を象徴する海王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "mercury_neptune:trine",
+      "bodies": [
+        "mercury",
+        "neptune"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "communication",
+        "creativity",
+        "learning"
+      ],
+      "direction_ids": [
+        "express",
+        "focus"
+      ],
+      "guidance": "イメージを言葉にすることが楽しくなり、柔らかな表現ができそうです。",
+      "hint": "創作や文章づくりなど、自由に発想できる作業を楽しんでみましょう。",
+      "action_ids": [
+        "creation",
+        "self_expression",
+        "hobby",
+        "reading"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "self_expression",
+        "hobby"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "考えや会話を象徴する水星と、夢や想像力を象徴する海王星が調和する配置です。"
+    },
+    {
+      "id": "mercury_neptune:opposition",
+      "bodies": [
+        "mercury",
+        "neptune"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "communication",
+        "creativity",
+        "learning"
+      ],
+      "direction_ids": [
+        "verify",
+        "review"
+      ],
+      "guidance": "なんとなく感じたことと、はっきりわかっていることの間で迷うかもしれません。",
+      "hint": "気になることはメモに残し、必要な条件や根拠を確認してから考えてみましょう。",
+      "action_ids": [
+        "reflection",
+        "checking",
+        "research",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "checking",
+        "research"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "考えや会話を象徴する水星と、夢や想像力を象徴する海王星が向かい合う配置です。"
+    },
+    {
+      "id": "mercury_pluto:conjunction",
+      "bodies": [
+        "mercury",
+        "pluto"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "communication",
+        "learning",
+        "change"
+      ],
+      "direction_ids": [
+        "focus",
+        "explore"
+      ],
+      "guidance": "気になったことを深く知りたい気持ちが強まりそうです。",
+      "hint": "一つの疑問に絞って調べ、背景や理由まで確かめてみましょう。",
+      "action_ids": [
+        "research",
+        "study",
+        "checking",
+        "reading"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "study",
+        "checking"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "考えや会話を象徴する水星と、大きな変化を象徴する冥王星が重なる配置です。"
+    },
+    {
+      "id": "mercury_pluto:sextile",
+      "bodies": [
+        "mercury",
+        "pluto"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "communication",
+        "learning",
+        "change"
+      ],
+      "direction_ids": [
+        "explore",
+        "improve"
+      ],
+      "guidance": "何気ない情報から、物事の仕組みを知る手がかりが見つかりそうです。",
+      "hint": "よく使う資料や記録を見返して、改善につながる点を探してみましょう。",
+      "action_ids": [
+        "research",
+        "review",
+        "checking",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "review",
+        "checking"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "考えや会話を象徴する水星と、大きな変化を象徴する冥王星が調和する配置です。"
+    },
+    {
+      "id": "mercury_pluto:square",
+      "bodies": [
+        "mercury",
+        "pluto"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "communication",
+        "learning",
+        "change"
+      ],
+      "direction_ids": [
+        "verify",
+        "adjust"
+      ],
+      "guidance": "一つの考えに集中しすぎて、別の可能性を見落とすことがあるかもしれません。",
+      "hint": "異なる情報も確認し、結論を出す前にほかの見方がないか考えてみましょう。",
+      "action_ids": [
+        "research",
+        "checking",
+        "reflection",
+        "reading"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "checking",
+        "reflection"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "考えや会話を象徴する水星と、大きな変化を象徴する冥王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "mercury_pluto:trine",
+      "bodies": [
+        "mercury",
+        "pluto"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "communication",
+        "learning",
+        "change"
+      ],
+      "direction_ids": [
+        "focus",
+        "review"
+      ],
+      "guidance": "複雑な内容にも集中し、原因や仕組みを理解しやすくなりそうです。",
+      "hint": "時間をかけて調べたかったことや、整理しにくい資料に取り組んでみましょう。",
+      "action_ids": [
+        "research",
+        "study",
+        "materials",
+        "task"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "study",
+        "materials"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "考えや会話を象徴する水星と、大きな変化を象徴する冥王星が調和する配置です。"
+    },
+    {
+      "id": "mercury_pluto:opposition",
+      "bodies": [
+        "mercury",
+        "pluto"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "communication",
+        "learning",
+        "change"
+      ],
+      "direction_ids": [
+        "adjust",
+        "verify"
+      ],
+      "guidance": "自分の見方と相手の説明の違いが気になりそうです。",
+      "hint": "自分の考えを押し通すよりも、理由を聞いて共通する事実を確かめてみましょう。",
+      "action_ids": [
+        "discussion",
+        "checking",
+        "reflection",
+        "research"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "reflection",
+        "research"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "考えや会話を象徴する水星と、大きな変化を象徴する冥王星が向かい合う配置です。"
+    },
+    {
+      "id": "venus_mars:conjunction",
+      "bodies": [
+        "venus",
+        "mars"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "express",
+        "initiate"
+      ],
+      "guidance": "好きなことや人への思いが強くなり、行動する意欲も高まりそうです。",
+      "hint": "自分の好きなことを形にしたり、相手の気持ちも大切にしながら好意を表現したりしてみましょう。",
+      "action_ids": [
+        "creation",
+        "hobby",
+        "approach",
+        "date",
+        "self_expression"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "hobby",
+        "self_expression"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "愛情や喜びを象徴する金星と、行動力を象徴する火星が重なる配置です。"
+    },
+    {
+      "id": "venus_mars:sextile",
+      "bodies": [
+        "venus",
+        "mars"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "express",
+        "initiate"
+      ],
+      "guidance": "好きなことへの意欲が高まり、自分の気持ちを素直に表現しやすくなりそうです。",
+      "hint": "好きなことに積極的に取り組んだり、自分の気持ちを表現したりするのに向いている時間帯です。",
+      "action_ids": [
+        "creation",
+        "hobby",
+        "date",
+        "socializing",
+        "self_expression"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "hobby",
+        "self_expression"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "愛情や喜びを象徴する金星と、行動力を象徴する火星が調和する配置です。"
+    },
+    {
+      "id": "venus_mars:square",
+      "bodies": [
+        "venus",
+        "mars"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "adjust",
+        "enjoy"
+      ],
+      "guidance": "楽しみたい気持ちが強くなり、相手や自分のペースを見失うかもしれません。",
+      "hint": "好きなことに力を使いつつ、人と関わるときはお互いが心地よく過ごせる方法を選びましょう。",
+      "action_ids": [
+        "hobby",
+        "creation",
+        "exercise",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "creation",
+        "reflection"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "愛情や喜びを象徴する金星と、行動力を象徴する火星がぶつかり合う配置です。"
+    },
+    {
+      "id": "venus_mars:trine",
+      "bodies": [
+        "venus",
+        "mars"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "express"
+      ],
+      "guidance": "気持ちと行動が自然とかみ合い、好きなことを思いきり楽しめそうです。",
+      "hint": "創作や趣味など、夢中になれることに時間を使ってみましょう。人との時間にも自分らしさを活かせそうです。",
+      "action_ids": [
+        "creation",
+        "hobby",
+        "exercise",
+        "date",
+        "affection"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "hobby"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "愛情や喜びを象徴する金星と、行動力を象徴する火星が調和する配置です。"
+    },
+    {
+      "id": "venus_mars:opposition",
+      "bodies": [
+        "venus",
+        "mars"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "adjust",
+        "connect"
+      ],
+      "guidance": "自分から動きたい気持ちと、相手の気持ちを大切にしたい思いの間で迷うかもしれません。",
+      "hint": "相手に合わせすぎず、自分の希望も伝えられる関わり方を考えてみましょう。",
+      "action_ids": [
+        "reflection",
+        "discussion",
+        "planning",
+        "self_expression"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "planning",
+        "self_expression"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "愛情や喜びを象徴する金星と、行動力を象徴する火星が向かい合う配置です。"
+    },
+    {
+      "id": "venus_jupiter:conjunction",
+      "bodies": [
+        "venus",
+        "jupiter"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "creativity"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "connect"
+      ],
+      "guidance": "好きなものや人とのつながりが広がり、楽しみに気持ちが向きそうです。",
+      "hint": "今ある楽しみをゆっくり味わい、自分が本当に喜べることに時間を使ってみましょう。",
+      "action_ids": [
+        "hobby",
+        "meal",
+        "date",
+        "socializing",
+        "reading"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "reading"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "愛情や喜びを象徴する金星と、成長や可能性を象徴する木星が重なる配置です。"
+    },
+    {
+      "id": "venus_jupiter:sextile",
+      "bodies": [
+        "venus",
+        "jupiter"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "creativity"
+      ],
+      "direction_ids": [
+        "explore",
+        "connect"
+      ],
+      "guidance": "新しい楽しみや気の合う人に出会うきっかけがありそうです。",
+      "hint": "興味のある趣味や交流の機会を調べ、気軽に楽しめるものを選んでみましょう。",
+      "action_ids": [
+        "research",
+        "hobby",
+        "dating_search",
+        "socializing"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "hobby"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "愛情や喜びを象徴する金星と、成長や可能性を象徴する木星が調和する配置です。"
+    },
+    {
+      "id": "venus_jupiter:square",
+      "bodies": [
+        "venus",
+        "jupiter"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "creativity"
+      ],
+      "direction_ids": [
+        "verify",
+        "adjust"
+      ],
+      "guidance": "欲しいものや楽しみたいことが増え、使う時間やお金が膨らみやすいかもしれません。",
+      "hint": "予算や予定を確かめながら、本当に楽しみたいものを選びましょう。",
+      "action_ids": [
+        "budget",
+        "price_comparison",
+        "planning",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "budget",
+        "price_comparison",
+        "planning"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "愛情や喜びを象徴する金星と、成長や可能性を象徴する木星がぶつかり合う配置です。"
+    },
+    {
+      "id": "venus_jupiter:trine",
+      "bodies": [
+        "venus",
+        "jupiter"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "creativity"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "connect"
+      ],
+      "guidance": "日常の楽しみをゆったり味わい、人と心地よく関われそうです。",
+      "hint": "好きな料理や趣味を楽しんだり、親しい人と喜びを分かち合ったりしてみましょう。",
+      "action_ids": [
+        "meal",
+        "cooking",
+        "hobby",
+        "date",
+        "socializing"
+      ],
+      "quiet_action_ids": [
+        "hobby"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "愛情や喜びを象徴する金星と、成長や可能性を象徴する木星が調和する配置です。"
+    },
+    {
+      "id": "venus_jupiter:opposition",
+      "bodies": [
+        "venus",
+        "jupiter"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "creativity"
+      ],
+      "direction_ids": [
+        "adjust",
+        "plan"
+      ],
+      "guidance": "楽しみに使いたいものと、今大切にしておきたい時間やお金の間で迷うかもしれません。",
+      "hint": "自由に使える範囲を確認して、残しておきたい余裕も考えてみましょう。",
+      "action_ids": [
+        "budget",
+        "household_finance",
+        "planning",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "budget",
+        "household_finance",
+        "planning"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "愛情や喜びを象徴する金星と、成長や可能性を象徴する木星が向かい合う配置です。"
+    },
+    {
+      "id": "venus_saturn:conjunction",
+      "bodies": [
+        "venus",
+        "saturn"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "routine",
+        "connect"
+      ],
+      "guidance": "大切なものや人との関係を、長く続けたい気持ちが高まりそうです。",
+      "hint": "普段の感謝を伝えることや、持ち物を手入れすることなど、身近なところから丁寧に取り組みましょう。",
+      "action_ids": [
+        "tidying",
+        "self_care",
+        "affection",
+        "line"
+      ],
+      "quiet_action_ids": [
+        "tidying",
+        "self_care"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "愛情や喜びを象徴する金星と、責任や努力を象徴する土星が重なる配置です。"
+    },
+    {
+      "id": "venus_saturn:sextile",
+      "bodies": [
+        "venus",
+        "saturn"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "improve",
+        "routine"
+      ],
+      "guidance": "思いやりや普段の積み重ねを形にしやすくなりそうです。",
+      "hint": "約束や予定を確認し、長く大切に使いたいものの手入れにも時間を使ってみましょう。",
+      "action_ids": [
+        "checking",
+        "planning",
+        "tidying",
+        "affection"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "planning",
+        "tidying"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "愛情や喜びを象徴する金星と、責任や努力を象徴する土星が調和する配置です。"
+    },
+    {
+      "id": "venus_saturn:square",
+      "bodies": [
+        "venus",
+        "saturn"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "adjust",
+        "plan"
+      ],
+      "guidance": "楽しみたい気持ちがあっても、責任や費用が気になるかもしれません。",
+      "hint": "無理に楽しみを我慢するのではなく、時間や予算の中で自分が満足できることを選んでみましょう。",
+      "action_ids": [
+        "budget",
+        "planning",
+        "hobby",
+        "relaxation"
+      ],
+      "quiet_action_ids": [
+        "budget",
+        "planning",
+        "hobby"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "愛情や喜びを象徴する金星と、責任や努力を象徴する土星がぶつかり合う配置です。"
+    },
+    {
+      "id": "venus_saturn:trine",
+      "bodies": [
+        "venus",
+        "saturn"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "routine",
+        "connect"
+      ],
+      "guidance": "じっくり時間をかけて、大切なものや信頼関係を育てやすくなりそうです。",
+      "hint": "手入れや家計の整理、相手への思いやりなど、日頃の積み重ねを大切にしてみましょう。",
+      "action_ids": [
+        "tidying",
+        "household_ledger",
+        "reflection",
+        "affection"
+      ],
+      "quiet_action_ids": [
+        "tidying",
+        "household_ledger",
+        "reflection"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "愛情や喜びを象徴する金星と、責任や努力を象徴する土星が調和する配置です。"
+    },
+    {
+      "id": "venus_saturn:opposition",
+      "bodies": [
+        "venus",
+        "saturn"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "adjust",
+        "review"
+      ],
+      "guidance": "自分が心地よく過ごしたい気持ちと、約束や責任との間で迷うかもしれません。",
+      "hint": "お互いの負担にならない約束や、続けやすい楽しみ方を見直してみましょう。",
+      "action_ids": [
+        "planning",
+        "budget",
+        "discussion",
+        "self_care"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "budget",
+        "self_care"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "愛情や喜びを象徴する金星と、責任や努力を象徴する土星が向かい合う配置です。"
+    },
+    {
+      "id": "venus_uranus:conjunction",
+      "bodies": [
+        "venus",
+        "uranus"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "change"
+      ],
+      "direction_ids": [
+        "explore",
+        "express"
+      ],
+      "guidance": "いつもと違う好みや楽しみ方が気になりそうです。",
+      "hint": "服装や趣味、身の回りのものに自分らしい変化を取り入れてみましょう。",
+      "action_ids": [
+        "fashion",
+        "hobby",
+        "creation",
+        "redecorating"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "creation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "愛情や喜びを象徴する金星と、変化や自由を象徴する天王星が重なる配置です。"
+    },
+    {
+      "id": "venus_uranus:sextile",
+      "bodies": [
+        "venus",
+        "uranus"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "change"
+      ],
+      "direction_ids": [
+        "explore",
+        "enjoy"
+      ],
+      "guidance": "新しいものに触れることが、気分や楽しみ方を変えるきっかけになりそうです。",
+      "hint": "普段は選ばない作品や趣味を調べて、気になるものを試してみましょう。",
+      "action_ids": [
+        "research",
+        "hobby",
+        "reading",
+        "fashion"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "hobby",
+        "reading"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "愛情や喜びを象徴する金星と、変化や自由を象徴する天王星が調和する配置です。"
+    },
+    {
+      "id": "venus_uranus:square",
+      "bodies": [
+        "venus",
+        "uranus"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "change"
+      ],
+      "direction_ids": [
+        "adjust",
+        "verify"
+      ],
+      "guidance": "新鮮なものに惹かれ、予定や気持ちが急に変わるかもしれません。",
+      "hint": "すぐに買ったり決めたりする必要はありません。まず候補として残して、使う時間や予算を確認してみましょう。",
+      "action_ids": [
+        "price_comparison",
+        "budget",
+        "planning",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "price_comparison",
+        "budget",
+        "planning"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "愛情や喜びを象徴する金星と、変化や自由を象徴する天王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "venus_uranus:trine",
+      "bodies": [
+        "venus",
+        "uranus"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "change"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "express"
+      ],
+      "guidance": "自分らしい楽しみ方を自然に見つけられそうです。",
+      "hint": "決まった形にこだわらず、好きな組み合わせや創作を自由に楽しんでみましょう。",
+      "action_ids": [
+        "creation",
+        "hobby",
+        "fashion",
+        "redecorating"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "hobby"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "愛情や喜びを象徴する金星と、変化や自由を象徴する天王星が調和する配置です。"
+    },
+    {
+      "id": "venus_uranus:opposition",
+      "bodies": [
+        "venus",
+        "uranus"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "change"
+      ],
+      "direction_ids": [
+        "adjust",
+        "plan"
+      ],
+      "guidance": "誰かと気持ちを分かち合いたい一方で、自由な時間も欲しくなりそうです。",
+      "hint": "一緒に過ごす楽しみと一人で過ごす楽しみを、それぞれ大切にできる予定を考えてみましょう。",
+      "action_ids": [
+        "planning",
+        "hobby",
+        "reflection",
+        "socializing"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "hobby",
+        "reflection"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "愛情や喜びを象徴する金星と、変化や自由を象徴する天王星が向かい合う配置です。"
+    },
+    {
+      "id": "venus_neptune:conjunction",
+      "bodies": [
+        "venus",
+        "neptune"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "express"
+      ],
+      "guidance": "美しいものや優しい気持ちに心が向き、想像力も豊かになりそうです。",
+      "hint": "好きな作品に触れたり、感じたことを自分なりの表現にしたりしてみましょう。",
+      "action_ids": [
+        "creation",
+        "hobby",
+        "reading",
+        "relaxation"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "hobby",
+        "reading"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "愛情や喜びを象徴する金星と、夢や想像力を象徴する海王星が重なる配置です。"
+    },
+    {
+      "id": "venus_neptune:sextile",
+      "bodies": [
+        "venus",
+        "neptune"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "explore",
+        "express"
+      ],
+      "guidance": "心に残る景色や言葉から、新しい楽しみや表現が生まれそうです。",
+      "hint": "好きな色や言葉を取り入れて、身の回りや作品に小さな工夫をしてみましょう。",
+      "action_ids": [
+        "creation",
+        "redecorating",
+        "fashion",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "hobby"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "愛情や喜びを象徴する金星と、夢や想像力を象徴する海王星が調和する配置です。"
+    },
+    {
+      "id": "venus_neptune:square",
+      "bodies": [
+        "venus",
+        "neptune"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "verify",
+        "adjust"
+      ],
+      "guidance": "素敵だと思う気持ちが大きくなり、相手や物事の実際の 姿が見えにくいかもしれません。",
+      "hint": "気持ちを否定せず、必要なことは事実や条件も確かめながら考えてみましょう。",
+      "action_ids": [
+        "reflection",
+        "checking",
+        "price_comparison",
+        "research"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "checking",
+        "price_comparison"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "愛情や喜びを象徴する金星と、夢や想像力を象徴する海王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "venus_neptune:trine",
+      "bodies": [
+        "venus",
+        "neptune"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "enjoy",
+        "focus"
+      ],
+      "guidance": "優しさや美しさを感じることを、自然に楽しめそうです。",
+      "hint": "好きな作品や創作にじっくり時間を使い、心地よいひとときを過ごしてみましょう。",
+      "action_ids": [
+        "hobby",
+        "creation",
+        "reading",
+        "relaxation"
+      ],
+      "quiet_action_ids": [
+        "hobby",
+        "creation",
+        "reading"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "愛情や喜びを象徴する金星と、夢や想像力を象徴する海王星が調和する配置です。"
+    },
+    {
+      "id": "venus_neptune:opposition",
+      "bodies": [
+        "venus",
+        "neptune"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "relationships",
+        "creativity",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "review",
+        "verify"
+      ],
+      "guidance": "思い描いている関係や楽しみ方と、実際の状況の違いが気になるかもしれません。",
+      "hint": "こうあってほしいという思いと、今わかっていることを分けて考えてみましょう。",
+      "action_ids": [
+        "reflection",
+        "self_analysis",
+        "consultation",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "self_analysis",
+        "checking"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "愛情や喜びを象徴する金星と、夢や想像力を象徴する海王星が向かい合う配置です。"
+    },
+    {
+      "id": "venus_pluto:conjunction",
+      "bodies": [
+        "venus",
+        "pluto"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "change"
+      ],
+      "direction_ids": [
+        "review",
+        "connect"
+      ],
+      "guidance": "好きなものや大切な人への思いが深くなりそうです。",
+      "hint": "何に価値を感じているのかを考え、今あるものや関係を丁寧に扱ってみましょう。",
+      "action_ids": [
+        "reflection",
+        "self_analysis",
+        "tidying",
+        "affection"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "self_analysis",
+        "tidying"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "愛情や喜びを象徴する金星と、大きな変化を象徴する冥王星が重なる配置です。"
+    },
+    {
+      "id": "venus_pluto:sextile",
+      "bodies": [
+        "venus",
+        "pluto"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "change"
+      ],
+      "direction_ids": [
+        "review",
+        "improve"
+      ],
+      "guidance": "持ち物や人との関わりを、もっと自分に合う形に整えるきっかけが見つかりそうです。",
+      "hint": "長く使いたいものを選び、必要のなくなったものを整理してみましょう。",
+      "action_ids": [
+        "decluttering",
+        "tidying",
+        "self_analysis"
+      ],
+      "quiet_action_ids": [
+        "tidying",
+        "self_analysis"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "愛情や喜びを象徴する金星と、大きな変化を象徴する冥王星が調和する配置です。"
+    },
+    {
+      "id": "venus_pluto:square",
+      "bodies": [
+        "venus",
+        "pluto"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "change"
+      ],
+      "direction_ids": [
+        "adjust",
+        "review"
+      ],
+      "guidance": "好きなものへのこだわりが強くなり、手放すことが難しく感じられるかもしれません。",
+      "hint": "本当に必要なものかを考え、決めにくいことはいったん保留してもよさそうです。",
+      "action_ids": [
+        "self_analysis",
+        "reflection",
+        "budget",
+        "tidying"
+      ],
+      "quiet_action_ids": [
+        "self_analysis",
+        "reflection",
+        "budget"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "愛情や喜びを象徴する金星と、大きな変化を象徴する冥王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "venus_pluto:trine",
+      "bodies": [
+        "venus",
+        "pluto"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "change"
+      ],
+      "direction_ids": [
+        "focus",
+        "enjoy"
+      ],
+      "guidance": "大切にしたいものにじっくり向き合い、自分の好みがはっきりしそうです。",
+      "hint": "好きなことや作品づくりに集中したり、持ち物を丁寧に整えたりしてみましょう。",
+      "action_ids": [
+        "creation",
+        "hobby",
+        "tidying",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "hobby",
+        "tidying"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "愛情や喜びを象徴する金星と、大きな変化を象徴する冥王星が調和する配置です。"
+    },
+    {
+      "id": "venus_pluto:opposition",
+      "bodies": [
+        "venus",
+        "pluto"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "relationships",
+        "resources",
+        "change"
+      ],
+      "direction_ids": [
+        "adjust",
+        "connect"
+      ],
+      "guidance": "自分の大切にしているものと、相手の価値観の違いが気になるかもしれません。",
+      "hint": "同じものを好きになる必要はありません。違いを認めながら、自分が心地よい関わり方を考えてみましょう。",
+      "action_ids": [
+        "self_analysis",
+        "reflection",
+        "discussion",
+        "consultation"
+      ],
+      "quiet_action_ids": [
+        "self_analysis",
+        "reflection"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "愛情や喜びを象徴する金星と、大きな変化を象徴する冥王星が向かい合う配置です。"
+    },
+    {
+      "id": "mars_jupiter:conjunction",
+      "bodies": [
+        "mars",
+        "jupiter"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "career",
+        "change",
+        "learning"
+      ],
+      "direction_ids": [
+        "initiate",
+        "explore"
+      ],
+      "guidance": "新しいことを試したい意欲が高まり、行動の幅を広げたくなりそうです。",
+      "hint": "関心のある分野の練習や準備など、無理なく始められることに力を使ってみましょう。",
+      "action_ids": [
+        "challenge",
+        "training",
+        "skill",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "skill",
+        "preparation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "行動力を象徴する火星と、成長や可能性を象徴する木星が重なる配置です。"
+    },
+    {
+      "id": "mars_jupiter:sextile",
+      "bodies": [
+        "mars",
+        "jupiter"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "career",
+        "change",
+        "learning"
+      ],
+      "direction_ids": [
+        "initiate",
+        "explore"
+      ],
+      "guidance": "少し難しいことにも取り組むきっかけが見つかりそうです。",
+      "hint": "興味のある学びや活動を、小さな課題から実際に試してみましょう。",
+      "action_ids": [
+        "study",
+        "training",
+        "challenge",
+        "skill"
+      ],
+      "quiet_action_ids": [
+        "study",
+        "skill"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "行動力を象徴する火星と、成長や可能性を象徴する木星が調和する配置です。"
+    },
+    {
+      "id": "mars_jupiter:square",
+      "bodies": [
+        "mars",
+        "jupiter"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "career",
+        "change",
+        "learning"
+      ],
+      "direction_ids": [
+        "adjust",
+        "verify"
+      ],
+      "guidance": "勢いがつき、できる範囲を超えて引き受けたくなるかもしれません。",
+      "hint": "使える時間や体力を考えて取り組むことを選び、途中で進み具合を確かめましょう。",
+      "action_ids": [
+        "planning",
+        "task",
+        "checking",
+        "stretch"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking",
+        "stretch"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "行動力を象徴する火星と、成長や可能性を象徴する木星がぶつかり合う配置です。"
+    },
+    {
+      "id": "mars_jupiter:trine",
+      "bodies": [
+        "mars",
+        "jupiter"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "career",
+        "change",
+        "learning"
+      ],
+      "direction_ids": [
+        "focus",
+        "initiate"
+      ],
+      "guidance": "意欲を保ちながら、目標に向けて行動を進めやすくなりそうです。",
+      "hint": "勉強や練習、仕事などで普段より一歩先の課題に取り組んでみましょう。",
+      "action_ids": [
+        "study",
+        "skill",
+        "task",
+        "training",
+        "challenge"
+      ],
+      "quiet_action_ids": [
+        "study",
+        "skill"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "行動力を象徴する火星と、成長や可能性を象徴する木星が調和する配置です。"
+    },
+    {
+      "id": "mars_jupiter:opposition",
+      "bodies": [
+        "mars",
+        "jupiter"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "career",
+        "change",
+        "learning"
+      ],
+      "direction_ids": [
+        "adjust",
+        "plan"
+      ],
+      "guidance": "もっと進みたい気持ちと、時間や力の限界との間で迷うかもしれません。",
+      "hint": "何に力を使うかを決め、残りのことは無理のない予定に組み直してみましょう。",
+      "action_ids": [
+        "planning",
+        "goal_setting",
+        "preparation",
+        "break"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "goal_setting",
+        "preparation"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "行動力を象徴する火星と、成長や可能性を象徴する木星が向かい合う配置です。"
+    },
+    {
+      "id": "mars_saturn:conjunction",
+      "bodies": [
+        "mars",
+        "saturn"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "career",
+        "responsibility",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "focus",
+        "routine"
+      ],
+      "guidance": "やるべきことに意欲が向き、地道な作業にも取り組めそうです。",
+      "hint": "順番を決め、途中で進み具合を確かめながら一つずつ仕上げてみましょう。",
+      "action_ids": [
+        "task",
+        "planning",
+        "checking",
+        "review"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking",
+        "review"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "行動力を象徴する火星と、責任や努力を象徴する土星が重なる配置です。"
+    },
+    {
+      "id": "mars_saturn:sextile",
+      "bodies": [
+        "mars",
+        "saturn"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "career",
+        "responsibility",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "plan",
+        "initiate"
+      ],
+      "guidance": "行動したい気持ちを、具体的な手順につなげやすくなりそうです。",
+      "hint": "途中になっている作業の手順を確認し、短い時間でできるところから進めてみましょう。",
+      "action_ids": [
+        "preparation",
+        "task",
+        "review",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "preparation",
+        "review",
+        "planning"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "行動力を象徴する火星と、責任や努力を象徴する土星が調和する配置です。"
+    },
+    {
+      "id": "mars_saturn:square",
+      "bodies": [
+        "mars",
+        "saturn"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "career",
+        "responsibility",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "verify",
+        "adjust"
+      ],
+      "guidance": "早く進めたい気持ちがあっても、手順や条件に足を止められるかもしれません。",
+      "hint": "急いで突破するより、必要な準備や確認を進めてみましょう。次の作業がしやすくなりそうです。",
+      "action_ids": [
+        "checking",
+        "preparation",
+        "documents",
+        "study"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "preparation",
+        "documents"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "行動力を象徴する火星と、責任や努力を象徴する土星がぶつかり合う配置です。"
+    },
+    {
+      "id": "mars_saturn:trine",
+      "bodies": [
+        "mars",
+        "saturn"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "career",
+        "responsibility",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "focus",
+        "routine"
+      ],
+      "guidance": "集中力と粘り強さを活かして、こつこつ進められそうです。",
+      "hint": "練習や勉強、細かな作業など、時間をかけて仕上げたいことに取り組んでみましょう。",
+      "action_ids": [
+        "training",
+        "study",
+        "task",
+        "skill"
+      ],
+      "quiet_action_ids": [
+        "study",
+        "skill"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "行動力を象徴する火星と、責任や努力を象徴する土星が調和する配置です。"
+    },
+    {
+      "id": "mars_saturn:opposition",
+      "bodies": [
+        "mars",
+        "saturn"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "career",
+        "responsibility",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "adjust",
+        "plan"
+      ],
+      "guidance": "進めたい気持ちと守るべき条件がぶつかり、もどかしく感じるかもしれません。",
+      "hint": "今すぐ動ける部分と、準備や確認が必要な部分を分けてみましょう。",
+      "action_ids": [
+        "planning",
+        "checking",
+        "preparation",
+        "task"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking",
+        "preparation"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "行動力を象徴する火星と、責任や努力を象徴する土星が向かい合う配置です。"
+    },
+    {
+      "id": "mars_uranus:conjunction",
+      "bodies": [
+        "mars",
+        "uranus"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "change",
+        "career",
+        "creativity"
+      ],
+      "direction_ids": [
+        "initiate",
+        "improve"
+      ],
+      "guidance": "今までとは違うやり方を、すぐに試してみたくなりそうです。",
+      "hint": "安全に試せる小さな工夫から始めて、使いやすい方法を探してみましょう。",
+      "action_ids": [
+        "process_improvement",
+        "skill",
+        "ideation",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "process_improvement",
+        "skill",
+        "ideation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "行動力を象徴する火星と、変化や自由を象徴する天王星が重なる配置です。"
+    },
+    {
+      "id": "mars_uranus:sextile",
+      "bodies": [
+        "mars",
+        "uranus"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "change",
+        "career",
+        "creativity"
+      ],
+      "direction_ids": [
+        "improve",
+        "initiate"
+      ],
+      "guidance": "新しい手段や道具が、作業を進めるきっかけになりそうです。",
+      "hint": "普段の仕事や趣味で不便なところを、一つ選んで工夫してみましょう。",
+      "action_ids": [
+        "process_improvement",
+        "skill",
+        "preparation",
+        "creation"
+      ],
+      "quiet_action_ids": [
+        "process_improvement",
+        "skill",
+        "preparation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "行動力を象徴する火星と、変化や自由を象徴する天王星が調和する配置です。"
+    },
+    {
+      "id": "mars_uranus:square",
+      "bodies": [
+        "mars",
+        "uranus"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "change",
+        "career",
+        "creativity"
+      ],
+      "direction_ids": [
+        "verify",
+        "adjust"
+      ],
+      "guidance": "急な変更や思いつきで、行動が慌ただしくなるかもしれません。",
+      "hint": "手順や周りの状況を確認し、落ち着いて安全に進められる方法を選びましょう。",
+      "action_ids": [
+        "checking",
+        "planning",
+        "task",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "planning",
+        "preparation"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "行動力を象徴する火星と、変化や自由を象徴する天王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "mars_uranus:trine",
+      "bodies": [
+        "mars",
+        "uranus"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "change",
+        "career",
+        "creativity"
+      ],
+      "direction_ids": [
+        "improve",
+        "focus"
+      ],
+      "guidance": "思いついた工夫を実際に試し、使いやすい形にしやすくなりそうです。",
+      "hint": "方法を変えたかった作業や、新しい技術の練習に取り組んでみましょう。",
+      "action_ids": [
+        "process_improvement",
+        "skill",
+        "training",
+        "creation"
+      ],
+      "quiet_action_ids": [
+        "process_improvement",
+        "skill",
+        "creation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "行動力を象徴する火星と、変化や自由を象徴する天王星が調和する配置です。"
+    },
+    {
+      "id": "mars_uranus:opposition",
+      "bodies": [
+        "mars",
+        "uranus"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "change",
+        "career",
+        "creativity"
+      ],
+      "direction_ids": [
+        "adjust",
+        "plan"
+      ],
+      "guidance": "自分の方法で進めたい気持ちと、周囲の予定が合わないかもしれません。",
+      "hint": "変えられることを確認し、周りと調整が必要なことは順番を決めて進めましょう。",
+      "action_ids": [
+        "planning",
+        "coordination",
+        "checking",
+        "ideation"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking",
+        "ideation"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "行動力を象徴する火星と、変化や自由を象徴する天王星が向かい合う配置です。"
+    },
+    {
+      "id": "mars_neptune:conjunction",
+      "bodies": [
+        "mars",
+        "neptune"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "creativity",
+        "career",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "express",
+        "initiate"
+      ],
+      "guidance": "想像したことを行動や表現にしたい気持ちが高まりそうです。",
+      "hint": "頭に浮かんだものを、無理のない範囲で作品や小さな試作品にしてみましょう。",
+      "action_ids": [
+        "creation",
+        "ideation",
+        "preparation",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "ideation",
+        "preparation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "行動力を象徴する火星と、夢や想像力を象徴する海王星が重なる配置です。"
+    },
+    {
+      "id": "mars_neptune:sextile",
+      "bodies": [
+        "mars",
+        "neptune"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "creativity",
+        "career",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "express",
+        "explore"
+      ],
+      "guidance": "イメージを実際の形にするための工夫が浮かびそうです。",
+      "hint": "好きな活動や創作で、気になった方法を少しずつ試してみましょう。",
+      "action_ids": [
+        "creation",
+        "hobby",
+        "training",
+        "skill"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "hobby",
+        "skill"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "行動力を象徴する火星と、夢や想像力を象徴する海王星が調和する配置です。"
+    },
+    {
+      "id": "mars_neptune:square",
+      "bodies": [
+        "mars",
+        "neptune"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "creativity",
+        "career",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "verify",
+        "adjust"
+      ],
+      "guidance": "やる気があっても、何に力を使えばよいか迷うかもしれません。",
+      "hint": "目的と作業の手順を確かめ、短い時間で区切れることから始めてみましょう。",
+      "action_ids": [
+        "planning",
+        "checking",
+        "preparation",
+        "task"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking",
+        "preparation"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "行動力を象徴する火星と、夢や想像力を象徴する海王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "mars_neptune:trine",
+      "bodies": [
+        "mars",
+        "neptune"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "creativity",
+        "career",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "express",
+        "focus"
+      ],
+      "guidance": "思い描いたものに向けて、自然に手を動かせそうです。",
+      "hint": "創作や練習など、自分の感覚を活かせる作業にじっくり取り組んでみましょう。",
+      "action_ids": [
+        "creation",
+        "training",
+        "hobby",
+        "skill"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "hobby",
+        "skill"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "行動力を象徴する火星と、夢や想像力を象徴する海王星が調和する配置です。"
+    },
+    {
+      "id": "mars_neptune:opposition",
+      "bodies": [
+        "mars",
+        "neptune"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "creativity",
+        "career",
+        "wellbeing"
+      ],
+      "direction_ids": [
+        "adjust",
+        "verify"
+      ],
+      "guidance": "力になりたい気持ちや理想に向けた意欲が、実際にできることを上回るかもしれません。",
+      "hint": "引き受けられる範囲を確認し、具体的にできることを選びましょう。",
+      "action_ids": [
+        "planning",
+        "reflection",
+        "checking",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "reflection",
+        "checking"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "行動力を象徴する火星と、夢や想像力を象徴する海王星が向かい合う配置です。"
+    },
+    {
+      "id": "mars_pluto:conjunction",
+      "bodies": [
+        "mars",
+        "pluto"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "career",
+        "change",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "focus",
+        "initiate"
+      ],
+      "guidance": "一つのことに力を注ぎ、しっかりやり遂げたい気持ちが高まりそうです。",
+      "hint": "気になっていた難しい課題を選び、途中で区切りを設けながら集中してみましょう。",
+      "action_ids": [
+        "task",
+        "research",
+        "training",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "checking"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "行動力を象徴する火星と、大きな変化を象徴する冥王星が重なる配置です。"
+    },
+    {
+      "id": "mars_pluto:sextile",
+      "bodies": [
+        "mars",
+        "pluto"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "career",
+        "change",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "improve",
+        "initiate"
+      ],
+      "guidance": "根本から改善したいことに、取りかかるきっかけが見つかりそうです。",
+      "hint": "繰り返し困っている作業の原因を調べ、変えられる部分から試してみましょう。",
+      "action_ids": [
+        "process_improvement",
+        "research",
+        "task",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "process_improvement",
+        "research",
+        "preparation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "行動力を象徴する火星と、大きな変化を象徴する冥王星が調和する配置です。"
+    },
+    {
+      "id": "mars_pluto:square",
+      "bodies": [
+        "mars",
+        "pluto"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "career",
+        "change",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "adjust",
+        "focus"
+      ],
+      "guidance": "思い通りに進めたい気持ちが強まり、必要以上に力を入れてしまうかもしれません。",
+      "hint": "進める範囲を決め、やり直しや休憩の時間も確保しながら取り組んでみましょう。",
+      "action_ids": [
+        "planning",
+        "task",
+        "checking",
+        "break"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking",
+        "break"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "行動力を象徴する火星と、大きな変化を象徴する冥王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "mars_pluto:trine",
+      "bodies": [
+        "mars",
+        "pluto"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "career",
+        "change",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "focus",
+        "improve"
+      ],
+      "guidance": "手間のかかることにも集中し、粘り強く取り組めそうです。",
+      "hint": "途中で止まっていた整理や、時間をかけて改善したい作業を進めてみましょう。",
+      "action_ids": [
+        "decluttering",
+        "tidying",
+        "task",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "tidying",
+        "process_improvement"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "行動力を象徴する火星と、大きな変化を象徴する冥王星が調和する配置です。"
+    },
+    {
+      "id": "mars_pluto:opposition",
+      "bodies": [
+        "mars",
+        "pluto"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "career",
+        "change",
+        "responsibility"
+      ],
+      "direction_ids": [
+        "adjust",
+        "connect"
+      ],
+      "guidance": "自分が変えたいことと、周りの意向がぶつかるかもしれません。",
+      "hint": "力で進めようとせず、自分で変えられる部分や共通の目的を確かめましょう。",
+      "action_ids": [
+        "planning",
+        "reflection",
+        "discussion",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "reflection",
+        "process_improvement"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "行動力を象徴する火星と、大きな変化を象徴する冥王星が向かい合う配置です。"
+    },
+    {
+      "id": "jupiter_saturn:conjunction",
+      "bodies": [
+        "jupiter",
+        "saturn"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "learning",
+        "responsibility",
+        "career",
+        "resources"
+      ],
+      "direction_ids": [
+        "plan",
+        "verify"
+      ],
+      "guidance": "広げたいことと、続けるための条件に意識が向きそうです。",
+      "hint": "興味のある計画に必要な時間や準備を確かめ、無理のない手順を考えてみましょう。",
+      "action_ids": [
+        "planning",
+        "research",
+        "budget",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "research",
+        "budget"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "成長や可能性を象徴する木星と、責任や努力を象徴する土星が重なる配置です。"
+    },
+    {
+      "id": "jupiter_saturn:sextile",
+      "bodies": [
+        "jupiter",
+        "saturn"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "learning",
+        "responsibility",
+        "career",
+        "resources"
+      ],
+      "direction_ids": [
+        "plan",
+        "initiate"
+      ],
+      "guidance": "やってみたいことを、現実的な計画に落とし込みやすくなりそうです。",
+      "hint": "勉強や仕事の目標に向け、今できる準備を小さく始めてみましょう。",
+      "action_ids": [
+        "study",
+        "planning",
+        "preparation",
+        "skill"
+      ],
+      "quiet_action_ids": [
+        "study",
+        "planning",
+        "preparation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "成長や可能性を象徴する木星と、責任や努力を象徴する土星が調和する配置です。"
+    },
+    {
+      "id": "jupiter_saturn:square",
+      "bodies": [
+        "jupiter",
+        "saturn"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "learning",
+        "responsibility",
+        "career",
+        "resources"
+      ],
+      "direction_ids": [
+        "adjust",
+        "plan"
+      ],
+      "guidance": "目標を広げたい気持ちと、今できることの違いが気になるかもしれません。",
+      "hint": "予定や予算を見直し、続けられる範囲で取り組むことを選んでみましょう。",
+      "action_ids": [
+        "planning",
+        "budget",
+        "checking",
+        "goal_setting"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "budget",
+        "checking"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "成長や可能性を象徴する木星と、責任や努力を象徴する土星がぶつかり合う配置です。"
+    },
+    {
+      "id": "jupiter_saturn:trine",
+      "bodies": [
+        "jupiter",
+        "saturn"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "learning",
+        "responsibility",
+        "career",
+        "resources"
+      ],
+      "direction_ids": [
+        "plan",
+        "focus"
+      ],
+      "guidance": "可能性を広げながら、地道に進める方法も考えやすくなりそうです。",
+      "hint": "これから学びたいことや仕事の計画を、具体的な手順にまとめてみましょう。",
+      "action_ids": [
+        "career_planning",
+        "planning",
+        "study",
+        "financial_planning"
+      ],
+      "quiet_action_ids": [
+        "career_planning",
+        "planning",
+        "study"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "成長や可能性を象徴する木星と、責任や努力を象徴する土星が調和する配置です。"
+    },
+    {
+      "id": "jupiter_saturn:opposition",
+      "bodies": [
+        "jupiter",
+        "saturn"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "learning",
+        "responsibility",
+        "career",
+        "resources"
+      ],
+      "direction_ids": [
+        "adjust",
+        "explore"
+      ],
+      "guidance": "新しいことに挑戦したい気持ちと、今の役割を守りたい気持ちの間で迷うかもしれません。",
+      "hint": "今の予定や条件を確かめ、負担を増やさず試せることを探してみましょう。",
+      "action_ids": [
+        "planning",
+        "checking",
+        "research",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking",
+        "research"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "成長や可能性を象徴する木星と、責任や努力を象徴する土星が向かい合う配置です。"
+    },
+    {
+      "id": "jupiter_uranus:conjunction",
+      "bodies": [
+        "jupiter",
+        "uranus"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "learning",
+        "change",
+        "career"
+      ],
+      "direction_ids": [
+        "explore",
+        "plan"
+      ],
+      "guidance": "新しい方法や広い選択肢に関心が向きそうです。",
+      "hint": "気になっている技術や分野の情報を集め、試してみたいことを考えてみましょう。",
+      "action_ids": [
+        "research",
+        "study",
+        "ideation",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "study",
+        "ideation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "成長や可能性を象徴する木星と、変化や自由を象徴する天王星が重なる配置です。"
+    },
+    {
+      "id": "jupiter_uranus:sextile",
+      "bodies": [
+        "jupiter",
+        "uranus"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "learning",
+        "change",
+        "career"
+      ],
+      "direction_ids": [
+        "explore",
+        "initiate"
+      ],
+      "guidance": "いつもとは違う情報が、できることを広げるきっかけになりそうです。",
+      "hint": "普段使わない機能や練習方法を、小さく試してみましょう。",
+      "action_ids": [
+        "research",
+        "skill",
+        "training",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "skill",
+        "process_improvement"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "成長や可能性を象徴する木星と、変化や自由を象徴する天王星が調和する配置です。"
+    },
+    {
+      "id": "jupiter_uranus:square",
+      "bodies": [
+        "jupiter",
+        "uranus"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "learning",
+        "change",
+        "career"
+      ],
+      "direction_ids": [
+        "verify",
+        "adjust"
+      ],
+      "guidance": "可能性がたくさん見えて、次々と予定を変えたくなるかもしれません。",
+      "hint": "面白そうな案は残しておき、時間や費用を確かめてから試す順番を決めましょう。",
+      "action_ids": [
+        "ideation",
+        "planning",
+        "budget",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "planning",
+        "budget"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "成長や可能性を象徴する木星と、変化や自由を象徴する天王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "jupiter_uranus:trine",
+      "bodies": [
+        "jupiter",
+        "uranus"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "learning",
+        "change",
+        "career"
+      ],
+      "direction_ids": [
+        "explore",
+        "improve"
+      ],
+      "guidance": "新しい発想と学びが結びつき、自分なりの工夫を広げやすくなりそうです。",
+      "hint": "調べていた方法やアイデアを、勉強や仕事の改善に活かしてみましょう。",
+      "action_ids": [
+        "study",
+        "research",
+        "process_improvement",
+        "ideation"
+      ],
+      "quiet_action_ids": [
+        "study",
+        "research",
+        "process_improvement"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "成長や可能性を象徴する木星と、変化や自由を象徴する天王星が調和する配置です。"
+    },
+    {
+      "id": "jupiter_uranus:opposition",
+      "bodies": [
+        "jupiter",
+        "uranus"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "learning",
+        "change",
+        "career"
+      ],
+      "direction_ids": [
+        "review",
+        "verify"
+      ],
+      "guidance": "選択肢を広げたい気持ちと、慣れた方針を変えることへの迷いが生まれるかもしれません。",
+      "hint": "それぞれの方法に必要な準備を比べ、試せる範囲を考えてみましょう。",
+      "action_ids": [
+        "research",
+        "planning",
+        "checking",
+        "price_comparison"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "planning",
+        "checking"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "成長や可能性を象徴する木星と、変化や自由を象徴する天王星が向かい合う配置です。"
+    },
+    {
+      "id": "jupiter_neptune:conjunction",
+      "bodies": [
+        "jupiter",
+        "neptune"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "learning",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "explore",
+        "express"
+      ],
+      "guidance": "思い描く世界が広がり、さまざまなことに希望や興味を持ちやすくなりそうです。",
+      "hint": "好きな分野の本や作品に触れて、やってみたいことを自由に考えてみましょう。",
+      "action_ids": [
+        "reading",
+        "creation",
+        "ideation",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "reading",
+        "creation",
+        "ideation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "成長や可能性を象徴する木星と、夢や想像力を象徴する海王星が重なる配置です。"
+    },
+    {
+      "id": "jupiter_neptune:sextile",
+      "bodies": [
+        "jupiter",
+        "neptune"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "learning",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "explore",
+        "express"
+      ],
+      "guidance": "ふと浮かんだ理想が、学びや創作のきっかけになりそうです。",
+      "hint": "関心を持ったことを調べ、浮かんだイメージをメモや作品にしてみましょう。",
+      "action_ids": [
+        "research",
+        "reading",
+        "creation",
+        "ideation"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "reading",
+        "creation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "成長や可能性を象徴する木星と、夢や想像力を象徴する海王星が調和する配置です。"
+    },
+    {
+      "id": "jupiter_neptune:square",
+      "bodies": [
+        "jupiter",
+        "neptune"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "learning",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "verify",
+        "adjust"
+      ],
+      "guidance": "期待が膨らみ、実際に必要な時間や費用を見落とすかもしれません。",
+      "hint": "魅力を感じるものほど条件を確かめ、今できる準備から考えてみましょう。",
+      "action_ids": [
+        "checking",
+        "budget",
+        "research",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "budget",
+        "research"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "成長や可能性を象徴する木星と、夢や想像力を象徴する海王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "jupiter_neptune:trine",
+      "bodies": [
+        "jupiter",
+        "neptune"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "learning",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "focus",
+        "explore"
+      ],
+      "guidance": "想像力と広い視野を活かして、自由に考えや表現を広げられそうです。",
+      "hint": "創作や企画、興味のある分野の学びにじっくり時間を使ってみましょう。",
+      "action_ids": [
+        "creation",
+        "planning_concept",
+        "study",
+        "reading"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "planning_concept",
+        "study"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "成長や可能性を象徴する木星と、夢や想像力を象徴する海王星が調和する配置です。"
+    },
+    {
+      "id": "jupiter_neptune:opposition",
+      "bodies": [
+        "jupiter",
+        "neptune"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "learning",
+        "creativity",
+        "identity"
+      ],
+      "direction_ids": [
+        "review",
+        "verify"
+      ],
+      "guidance": "思い描く可能性と、今わかっている現実の間に違いを感じるかもしれません。",
+      "hint": "希望は大切にしながら、必要な情報や条件を調べてみましょう。",
+      "action_ids": [
+        "research",
+        "checking",
+        "reflection",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "checking",
+        "reflection"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "成長や可能性を象徴する木星と、夢や想像力を象徴する海王星が向かい合う配置です。"
+    },
+    {
+      "id": "jupiter_pluto:conjunction",
+      "bodies": [
+        "jupiter",
+        "pluto"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "change",
+        "career",
+        "learning"
+      ],
+      "direction_ids": [
+        "focus",
+        "explore"
+      ],
+      "guidance": "一つのテーマを深め、もっと知りたい気持ちが高まりそうです。",
+      "hint": "関心のある課題を選び、背景や仕組みを調べて今後の方向を考えてみましょう。",
+      "action_ids": [
+        "research",
+        "study",
+        "career_planning",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "study",
+        "career_planning"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "成長や可能性を象徴する木星と、大きな変化を象徴する冥王星が重なる配置です。"
+    },
+    {
+      "id": "jupiter_pluto:sextile",
+      "bodies": [
+        "jupiter",
+        "pluto"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "change",
+        "career",
+        "learning"
+      ],
+      "direction_ids": [
+        "review",
+        "improve"
+      ],
+      "guidance": "深く調べたことが、今までのやり方を改善するきっかけになりそうです。",
+      "hint": "学んだことを見直し、日常や仕事で活かせる部分を探してみましょう。",
+      "action_ids": [
+        "review",
+        "study",
+        "process_improvement",
+        "research"
+      ],
+      "quiet_action_ids": [
+        "review",
+        "study",
+        "process_improvement"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "成長や可能性を象徴する木星と、大きな変化を象徴する冥王星が調和する配置です。"
+    },
+    {
+      "id": "jupiter_pluto:square",
+      "bodies": [
+        "jupiter",
+        "pluto"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "change",
+        "career",
+        "learning"
+      ],
+      "direction_ids": [
+        "adjust",
+        "plan"
+      ],
+      "guidance": "目指すことが大きくなり、今使える時間や力を超えて取り組みたくなるかもしれません。",
+      "hint": "一度に変える範囲を広げず、優先したい課題を選んでみましょう。",
+      "action_ids": [
+        "planning",
+        "goal_setting",
+        "checking",
+        "self_analysis"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "goal_setting",
+        "checking"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "成長や可能性を象徴する木星と、大きな変化を象徴する冥王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "jupiter_pluto:trine",
+      "bodies": [
+        "jupiter",
+        "pluto"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "change",
+        "career",
+        "learning"
+      ],
+      "direction_ids": [
+        "focus",
+        "explore"
+      ],
+      "guidance": "難しいテーマにも腰を据えて向き合い、理解を深めやすくなりそうです。",
+      "hint": "専門的な知識を学んだり、仕事の仕組みをじっくり調べたりしてみましょう。",
+      "action_ids": [
+        "study",
+        "research",
+        "skill",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "study",
+        "research",
+        "skill"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "成長や可能性を象徴する木星と、大きな変化を象徴する冥王星が調和する配置です。"
+    },
+    {
+      "id": "jupiter_pluto:opposition",
+      "bodies": [
+        "jupiter",
+        "pluto"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "change",
+        "career",
+        "learning"
+      ],
+      "direction_ids": [
+        "review",
+        "verify"
+      ],
+      "guidance": "自分の信じている考えと、新しく知ったこととの間で迷いが出るかもしれません。",
+      "hint": "どちらかをすぐに選ばず、理由や背景を比べて考えてみましょう。",
+      "action_ids": [
+        "research",
+        "reflection",
+        "reading",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "reflection",
+        "reading"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "成長や可能性を象徴する木星と、大きな変化を象徴する冥王星が向かい合う配置です。"
+    },
+    {
+      "id": "saturn_uranus:conjunction",
+      "bodies": [
+        "saturn",
+        "uranus"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "responsibility",
+        "change",
+        "daily_life",
+        "career"
+      ],
+      "direction_ids": [
+        "review",
+        "improve"
+      ],
+      "guidance": "今までの仕組みを守りながら、変えたい部分にも意識が向きそうです。",
+      "hint": "使いにくい道具や手順を見直し、一つずつ改善できる点を探してみましょう。",
+      "action_ids": [
+        "process_improvement",
+        "checking",
+        "tidying",
+        "ideation"
+      ],
+      "quiet_action_ids": [
+        "process_improvement",
+        "checking",
+        "tidying"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "責任や努力を象徴する土星と、変化や自由を象徴する天王星が重なる配置です。"
+    },
+    {
+      "id": "saturn_uranus:sextile",
+      "bodies": [
+        "saturn",
+        "uranus"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "responsibility",
+        "change",
+        "daily_life",
+        "career"
+      ],
+      "direction_ids": [
+        "improve",
+        "initiate"
+      ],
+      "guidance": "慣れたやり方に新しい工夫を取り入れるきっかけが見つかりそうです。",
+      "hint": "普段の作業の中で、変えても困らない小さな部分から試してみましょう。",
+      "action_ids": [
+        "process_improvement",
+        "skill",
+        "planning",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "process_improvement",
+        "skill",
+        "planning"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "責任や努力を象徴する土星と、変化や自由を象徴する天王星が調和する配置です。"
+    },
+    {
+      "id": "saturn_uranus:square",
+      "bodies": [
+        "saturn",
+        "uranus"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "responsibility",
+        "change",
+        "daily_life",
+        "career"
+      ],
+      "direction_ids": [
+        "verify",
+        "adjust"
+      ],
+      "guidance": "今の決まりと新しいやり方の違いに、もどかしさを感じるかもしれません。",
+      "hint": "必要な条件を確認し、残す仕組みと変える部分を分けて考えてみましょう。",
+      "action_ids": [
+        "checking",
+        "planning",
+        "research",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "planning",
+        "research"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "責任や努力を象徴する土星と、変化や自由を象徴する天王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "saturn_uranus:trine",
+      "bodies": [
+        "saturn",
+        "uranus"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "responsibility",
+        "change",
+        "daily_life",
+        "career"
+      ],
+      "direction_ids": [
+        "improve",
+        "plan"
+      ],
+      "guidance": "新しい方法を、無理なく続けられる仕組みに整えやすくなりそうです。",
+      "hint": "使いやすさを試したり、作業の手順をまとめたりする時間にしてみましょう。",
+      "action_ids": [
+        "process_improvement",
+        "materials",
+        "checking",
+        "skill"
+      ],
+      "quiet_action_ids": [
+        "process_improvement",
+        "materials",
+        "checking"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "責任や努力を象徴する土星と、変化や自由を象徴する天王星が調和する配置です。"
+    },
+    {
+      "id": "saturn_uranus:opposition",
+      "bodies": [
+        "saturn",
+        "uranus"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "responsibility",
+        "change",
+        "daily_life",
+        "career"
+      ],
+      "direction_ids": [
+        "adjust",
+        "plan"
+      ],
+      "guidance": "安定したやり方を守ることと、変える必要性との間で迷うかもしれません。",
+      "hint": "すべてを一度に変えず、試した結果を確認できる小さな計画を考えてみましょう。",
+      "action_ids": [
+        "planning",
+        "checking",
+        "research",
+        "ideation"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking",
+        "research"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "責任や努力を象徴する土星と、変化や自由を象徴する天王星が向かい合う配置です。"
+    },
+    {
+      "id": "saturn_neptune:conjunction",
+      "bodies": [
+        "saturn",
+        "neptune"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "responsibility",
+        "creativity",
+        "career"
+      ],
+      "direction_ids": [
+        "plan",
+        "initiate"
+      ],
+      "guidance": "思い描いていることに、具体的な形を与えたい気持ちが強まりそうです。",
+      "hint": "かかる時間や必要な道具を確かめ、作品や計画の準備を進めてみましょう。",
+      "action_ids": [
+        "planning",
+        "creation",
+        "preparation",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "creation",
+        "preparation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "責任や努力を象徴する土星と、夢や想像力を象徴する海王星が重なる配置です。"
+    },
+    {
+      "id": "saturn_neptune:sextile",
+      "bodies": [
+        "saturn",
+        "neptune"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "responsibility",
+        "creativity",
+        "career"
+      ],
+      "direction_ids": [
+        "plan",
+        "improve"
+      ],
+      "guidance": "理想を現実の作業につなげる手がかりが見つかりそうです。",
+      "hint": "やってみたいことを小さな手順に分け、試せる部分を考えてみましょう。",
+      "action_ids": [
+        "planning_concept",
+        "planning",
+        "skill",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "planning_concept",
+        "planning",
+        "skill"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "責任や努力を象徴する土星と、夢や想像力を象徴する海王星が調和する配置です。"
+    },
+    {
+      "id": "saturn_neptune:square",
+      "bodies": [
+        "saturn",
+        "neptune"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "responsibility",
+        "creativity",
+        "career"
+      ],
+      "direction_ids": [
+        "adjust",
+        "verify"
+      ],
+      "guidance": "思い描いていたことが形にならず、何をすればよいか迷うかもしれません。",
+      "hint": "今できる作業と情報が足りない部分を分け、必要なことから確かめてみましょう。",
+      "action_ids": [
+        "checking",
+        "research",
+        "planning",
+        "task"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "research",
+        "planning"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "責任や努力を象徴する土星と、夢や想像力を象徴する海王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "saturn_neptune:trine",
+      "bodies": [
+        "saturn",
+        "neptune"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "responsibility",
+        "creativity",
+        "career"
+      ],
+      "direction_ids": [
+        "focus",
+        "express"
+      ],
+      "guidance": "想像したことを、落ち着いて形にしやすくなりそうです。",
+      "hint": "創作や企画の下書き、材料の整理など、完成につながる作業に時間を使ってみましょう。",
+      "action_ids": [
+        "creation",
+        "materials",
+        "planning_concept",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "materials",
+        "planning_concept"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "責任や努力を象徴する土星と、夢や想像力を象徴する海王星が調和する配置です。"
+    },
+    {
+      "id": "saturn_neptune:opposition",
+      "bodies": [
+        "saturn",
+        "neptune"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "responsibility",
+        "creativity",
+        "career"
+      ],
+      "direction_ids": [
+        "adjust",
+        "plan"
+      ],
+      "guidance": "理想を大切にしたい気持ちと、現実の負担との間で迷うかもしれません。",
+      "hint": "必要な時間や費用を確かめ、続けられる形に計画を整えてみましょう。",
+      "action_ids": [
+        "budget",
+        "planning",
+        "checking",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "budget",
+        "planning",
+        "checking"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "責任や努力を象徴する土星と、夢や想像力を象徴する海王星が向かい合う配置です。"
+    },
+    {
+      "id": "saturn_pluto:conjunction",
+      "bodies": [
+        "saturn",
+        "pluto"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "responsibility",
+        "change",
+        "career",
+        "resources"
+      ],
+      "direction_ids": [
+        "review",
+        "focus"
+      ],
+      "guidance": "長く続けてきた仕組みや課題に目が向きそうです。",
+      "hint": "繰り返し困っていることの原因や、必要のなくなった手順を整理してみましょう。",
+      "action_ids": [
+        "research",
+        "checking",
+        "process_improvement",
+        "tidying"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "checking",
+        "process_improvement"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "責任や努力を象徴する土星と、大きな変化を象徴する冥王星が重なる配置です。"
+    },
+    {
+      "id": "saturn_pluto:sextile",
+      "bodies": [
+        "saturn",
+        "pluto"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "responsibility",
+        "change",
+        "career",
+        "resources"
+      ],
+      "direction_ids": [
+        "review",
+        "improve"
+      ],
+      "guidance": "身近な仕組みを根本から整える手がかりが見つかりそうです。",
+      "hint": "記録や手順を見直し、不便が重なる部分を一つ選んで改善してみましょう。",
+      "action_ids": [
+        "process_improvement",
+        "checking",
+        "review",
+        "materials"
+      ],
+      "quiet_action_ids": [
+        "process_improvement",
+        "checking",
+        "review"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "責任や努力を象徴する土星と、大きな変化を象徴する冥王星が調和する配置です。"
+    },
+    {
+      "id": "saturn_pluto:square",
+      "bodies": [
+        "saturn",
+        "pluto"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "responsibility",
+        "change",
+        "career",
+        "resources"
+      ],
+      "direction_ids": [
+        "adjust",
+        "plan"
+      ],
+      "guidance": "変えたいことが思うように進まず、負担が気になるかもしれません。",
+      "hint": "自分だけで解決しようとせず、できることと協力が必要なことを整理してみましょう。",
+      "action_ids": [
+        "planning",
+        "checking",
+        "consultation",
+        "task"
+      ],
+      "quiet_action_ids": [
+        "planning",
+        "checking"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "責任や努力を象徴する土星と、大きな変化を象徴する冥王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "saturn_pluto:trine",
+      "bodies": [
+        "saturn",
+        "pluto"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "responsibility",
+        "change",
+        "career",
+        "resources"
+      ],
+      "direction_ids": [
+        "focus",
+        "improve"
+      ],
+      "guidance": "手間のかかる課題や整理にも根気よく取り組めそうです。",
+      "hint": "長く使う資料や仕組みを見直し、今後も使いやすい形に整えてみましょう。",
+      "action_ids": [
+        "materials",
+        "tidying",
+        "process_improvement",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "materials",
+        "tidying",
+        "process_improvement"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "責任や努力を象徴する土星と、大きな変化を象徴する冥王星が調和する配置です。"
+    },
+    {
+      "id": "saturn_pluto:opposition",
+      "bodies": [
+        "saturn",
+        "pluto"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "responsibility",
+        "change",
+        "career",
+        "resources"
+      ],
+      "direction_ids": [
+        "review",
+        "adjust"
+      ],
+      "guidance": "続けてきたことを守るべきか、見直すべきか迷うかもしれません。",
+      "hint": "今も役立つものと、負担のほうが大きくなったものを分けて考えてみましょう。",
+      "action_ids": [
+        "reflection",
+        "checking",
+        "planning",
+        "decluttering"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "checking",
+        "planning"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "責任や努力を象徴する土星と、大きな変化を象徴する冥王星が向かい合う配置です。"
+    },
+    {
+      "id": "uranus_neptune:conjunction",
+      "bodies": [
+        "uranus",
+        "neptune"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "change",
+        "creativity",
+        "learning"
+      ],
+      "direction_ids": [
+        "explore",
+        "express"
+      ],
+      "guidance": "普段とは違うイメージや新しい発想に関心が向きそうです。",
+      "hint": "浮かんだ案を記録したり、興味のある技術や作品を調べたりしてみましょう。",
+      "action_ids": [
+        "ideation",
+        "research",
+        "creation",
+        "reading"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "research",
+        "creation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "変化や自由を象徴する天王星と、夢や想像力を象徴する海王星が重なる配置です。"
+    },
+    {
+      "id": "uranus_neptune:sextile",
+      "bodies": [
+        "uranus",
+        "neptune"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "change",
+        "creativity",
+        "learning"
+      ],
+      "direction_ids": [
+        "explore",
+        "initiate"
+      ],
+      "guidance": "好きな表現に新しい道具や方法を組み合わせるきっかけが見つかりそうです。",
+      "hint": "普段と違う方法を小さく試し、作品や企画の可能性を広げてみましょう。",
+      "action_ids": [
+        "creation",
+        "skill",
+        "ideation",
+        "hobby"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "skill",
+        "ideation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "変化や自由を象徴する天王星と、夢や想像力を象徴する海王星が調和する配置です。"
+    },
+    {
+      "id": "uranus_neptune:square",
+      "bodies": [
+        "uranus",
+        "neptune"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "change",
+        "creativity",
+        "learning"
+      ],
+      "direction_ids": [
+        "adjust",
+        "focus"
+      ],
+      "guidance": "新しい発想が次々と浮かび、どれを形にするか迷うかもしれません。",
+      "hint": "浮かんだ案は残しておき、今試せる範囲のものを一つ選んでみましょう。",
+      "action_ids": [
+        "ideation",
+        "planning",
+        "creation",
+        "preparation"
+      ],
+      "quiet_action_ids": [
+        "ideation",
+        "planning",
+        "creation"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "変化や自由を象徴する天王星と、夢や想像力を象徴する海王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "uranus_neptune:trine",
+      "bodies": [
+        "uranus",
+        "neptune"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "change",
+        "creativity",
+        "learning"
+      ],
+      "direction_ids": [
+        "express",
+        "improve"
+      ],
+      "guidance": "自由な発想を楽しみながら、思い描いたものに工夫を加えられそうです。",
+      "hint": "好きな作品づくりや、新しい方法を取り入れた企画に時間を使ってみましょう。",
+      "action_ids": [
+        "creation",
+        "planning_concept",
+        "skill",
+        "ideation"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "planning_concept",
+        "skill"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "変化や自由を象徴する天王星と、夢や想像力を象徴する海王星が調和する配置です。"
+    },
+    {
+      "id": "uranus_neptune:opposition",
+      "bodies": [
+        "uranus",
+        "neptune"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "change",
+        "creativity",
+        "learning"
+      ],
+      "direction_ids": [
+        "review",
+        "adjust"
+      ],
+      "guidance": "新しい方法への興味と、思い描く完成形がかみ合わないことがあるかもしれません。",
+      "hint": "どんな形にしたいのかを確かめ、使う方法や道具を選び直してみましょう。",
+      "action_ids": [
+        "planning_concept",
+        "checking",
+        "research",
+        "creation"
+      ],
+      "quiet_action_ids": [
+        "planning_concept",
+        "checking",
+        "research"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "変化や自由を象徴する天王星と、夢や想像力を象徴する海王星が向かい合う配置です。"
+    },
+    {
+      "id": "uranus_pluto:conjunction",
+      "bodies": [
+        "uranus",
+        "pluto"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "change",
+        "career",
+        "identity"
+      ],
+      "direction_ids": [
+        "review",
+        "explore"
+      ],
+      "guidance": "変えたいことの奥にある仕組みや理由が気になりそうです。",
+      "hint": "慣れている方法が今も自分に合っているか、使い方や記録を見直してみましょう。",
+      "action_ids": [
+        "self_analysis",
+        "research",
+        "checking",
+        "process_improvement"
+      ],
+      "quiet_action_ids": [
+        "self_analysis",
+        "research",
+        "checking"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "変化や自由を象徴する天王星と、大きな変化を象徴する冥王星が重なる配置です。"
+    },
+    {
+      "id": "uranus_pluto:sextile",
+      "bodies": [
+        "uranus",
+        "pluto"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "change",
+        "career",
+        "identity"
+      ],
+      "direction_ids": [
+        "improve",
+        "initiate"
+      ],
+      "guidance": "小さな工夫から、長く続く改善のきっかけを見つけられそうです。",
+      "hint": "繰り返し面倒に感じることを選び、手順を変えて試してみましょう。",
+      "action_ids": [
+        "process_improvement",
+        "ideation",
+        "preparation",
+        "skill"
+      ],
+      "quiet_action_ids": [
+        "process_improvement",
+        "ideation",
+        "preparation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "変化や自由を象徴する天王星と、大きな変化を象徴する冥王星が調和する配置です。"
+    },
+    {
+      "id": "uranus_pluto:square",
+      "bodies": [
+        "uranus",
+        "pluto"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "change",
+        "career",
+        "identity"
+      ],
+      "direction_ids": [
+        "verify",
+        "adjust"
+      ],
+      "guidance": "変えたい気持ちが強まり、今あるものを一気に変えたくなるかもしれません。",
+      "hint": "大切なものや必要な手順を確認してから、小さく変更して結果を見てみましょう。",
+      "action_ids": [
+        "checking",
+        "planning",
+        "process_improvement",
+        "tidying"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "planning",
+        "process_improvement"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "変化や自由を象徴する天王星と、大きな変化を象徴する冥王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "uranus_pluto:trine",
+      "bodies": [
+        "uranus",
+        "pluto"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "change",
+        "career",
+        "identity"
+      ],
+      "direction_ids": [
+        "review",
+        "improve"
+      ],
+      "guidance": "新しい視点から、今ある仕組みを深く見直しやすくなりそうです。",
+      "hint": "仕事や生活の中で繰り返し困ることを調べ、使いやすい方法を考えてみましょう。",
+      "action_ids": [
+        "research",
+        "process_improvement",
+        "ideation",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "process_improvement",
+        "ideation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "変化や自由を象徴する天王星と、大きな変化を象徴する冥王星が調和する配置です。"
+    },
+    {
+      "id": "uranus_pluto:opposition",
+      "bodies": [
+        "uranus",
+        "pluto"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "change",
+        "career",
+        "identity"
+      ],
+      "direction_ids": [
+        "adjust",
+        "review"
+      ],
+      "guidance": "自由に変えたいことと、長く大切にしてきたことの間で迷うかもしれません。",
+      "hint": "役立っている部分を残しつつ、変えられるところを考えてみましょう。",
+      "action_ids": [
+        "self_analysis",
+        "reflection",
+        "planning",
+        "checking"
+      ],
+      "quiet_action_ids": [
+        "self_analysis",
+        "reflection",
+        "planning"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "変化や自由を象徴する天王星と、大きな変化を象徴する冥王星が向かい合う配置です。"
+    },
+    {
+      "id": "neptune_pluto:conjunction",
+      "bodies": [
+        "neptune",
+        "pluto"
+      ],
+      "aspect": "conjunction",
+      "theme_ids": [
+        "creativity",
+        "change",
+        "emotion"
+      ],
+      "direction_ids": [
+        "review",
+        "express"
+      ],
+      "guidance": "心に残っている物語や理想に、深く意識が向きそうです。",
+      "hint": "印象に残った作品や言葉に触れ、自分が何を感じたのかを記録してみましょう。",
+      "action_ids": [
+        "reading",
+        "reflection",
+        "creation",
+        "self_expression"
+      ],
+      "quiet_action_ids": [
+        "reading",
+        "reflection",
+        "creation"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "夢や想像力を象徴する海王星と、大きな変化を象徴する冥王星が重なる配置です。"
+    },
+    {
+      "id": "neptune_pluto:sextile",
+      "bodies": [
+        "neptune",
+        "pluto"
+      ],
+      "aspect": "sextile",
+      "theme_ids": [
+        "creativity",
+        "change",
+        "emotion"
+      ],
+      "direction_ids": [
+        "explore",
+        "express"
+      ],
+      "guidance": "感じたことが、今までと違う見方につながるきっかけになりそうです。",
+      "hint": "心に残るテーマを調べたり、自分なりの作品や言葉にしてみたりしましょう。",
+      "action_ids": [
+        "research",
+        "creation",
+        "reading",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "research",
+        "creation",
+        "reading"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "夢や想像力を象徴する海王星と、大きな変化を象徴する冥王星が調和する配置です。"
+    },
+    {
+      "id": "neptune_pluto:square",
+      "bodies": [
+        "neptune",
+        "pluto"
+      ],
+      "aspect": "square",
+      "theme_ids": [
+        "creativity",
+        "change",
+        "emotion"
+      ],
+      "direction_ids": [
+        "adjust",
+        "verify"
+      ],
+      "guidance": "理想や強い思いに気持ちが集中し、別の面が見えにくいことがあるかもしれません。",
+      "hint": "印象だけで決めず、わかっていることを確認したり、違う考え方に触れたりしてみましょう。",
+      "action_ids": [
+        "checking",
+        "research",
+        "reflection",
+        "reading"
+      ],
+      "quiet_action_ids": [
+        "checking",
+        "research",
+        "reflection"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "夢や想像力を象徴する海王星と、大きな変化を象徴する冥王星がぶつかり合う配置です。"
+    },
+    {
+      "id": "neptune_pluto:trine",
+      "bodies": [
+        "neptune",
+        "pluto"
+      ],
+      "aspect": "trine",
+      "theme_ids": [
+        "creativity",
+        "change",
+        "emotion"
+      ],
+      "direction_ids": [
+        "focus",
+        "express"
+      ],
+      "guidance": "想像力を活かして、一つのテーマに深く向き合いやすくなりそうです。",
+      "hint": "好きな作品や創作にゆっくり時間を使い、感じたことを自分なりに表してみましょう。",
+      "action_ids": [
+        "creation",
+        "reading",
+        "hobby",
+        "reflection"
+      ],
+      "quiet_action_ids": [
+        "creation",
+        "reading",
+        "hobby"
+      ],
+      "hint_label": "星の力を活かすヒント",
+      "meaning": "夢や想像力を象徴する海王星と、大きな変化を象徴する冥王星が調和する配置です。"
+    },
+    {
+      "id": "neptune_pluto:opposition",
+      "bodies": [
+        "neptune",
+        "pluto"
+      ],
+      "aspect": "opposition",
+      "theme_ids": [
+        "creativity",
+        "change",
+        "emotion"
+      ],
+      "direction_ids": [
+        "review",
+        "adjust"
+      ],
+      "guidance": "強く心を惹かれるイメージと、実際に大切にしたいことの間で迷うかもしれません。",
+      "hint": "何に惹かれているのかを振り返り、今の生活の中で大切にできることを探してみましょう。",
+      "action_ids": [
+        "reflection",
+        "self_analysis",
+        "reading",
+        "planning"
+      ],
+      "quiet_action_ids": [
+        "reflection",
+        "self_analysis",
+        "reading"
+      ],
+      "hint_label": "星と上手に付き合うヒント",
+      "meaning": "夢や想像力を象徴する海王星と、大きな変化を象徴する冥王星が向かい合う配置です。"
     }
   ]
 }
