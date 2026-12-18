@@ -49,6 +49,20 @@ for(const day of ["2026-12-11","2026-12-18","2026-12-31","2027-01-01","2027-07-0
    }
    const eventIds=new Set(p.allInfluences.flatMap(z=>[z.evidence.event,...(z.evidence.events??[]),...(z.evidence.exactEvents??[]),...(z.evidence.relatedEvents??[])]).filter(Boolean).map(e=>e.id));
    for(const event of x.events)assert.ok(eventIds.has(event.id),"exact event retained: "+event.id);
+   const advice=p.periodAdvice;
+   assert.ok(advice.meaning&&advice.guidance&&advice.hint&&advice.hint_label);
+   assert.deepEqual(advice.stars,advice.influenceIds.map(id=>all.get(id).title));
+   assert.ok(advice.actions.length&&advice.actions.length<=5);
+   for(const action of advice.actions){
+    assert.ok(action.evidenceIds.length&&dictionary.actions.has(action.id)&&!blockedActionIds.has(action.id));
+    for(const id of action.evidenceIds){
+     assert.ok(advice.influenceIds.includes(id));
+     const source=all.get(id),entry=dictionary.aspects.get(source.interpretationId)??dictionary.states.get(source.interpretationId);
+     assert.ok(entry.action_ids.includes(action.id));if(p.quiet)assert.ok(quietActionIds.has(action.id)&&entry.quiet_action_ids.includes(action.id));
+    }
+   }
+   for(const influence of p.influences)if(influence.type==="voc"||influence.evidence.event||influence.evidence.exactEvents?.length)
+    assert.ok(advice.influenceIds.includes(influence.id));
    for(const group of p.groups){
     assert.ok(group.guidance&&group.hint&&group.hint_label&&group.actions.length);
     for(const action of group.actions){
@@ -79,9 +93,17 @@ for(const day of ["2026-12-11","2026-12-18","2026-12-31","2027-01-01","2027-07-0
    for(const source of f.sourceFortunes)assert.equal(source.quiet,f.quiet);
   }
  }
- console.log("PRESENTATION_REVIEW "+JSON.stringify({day,blocks:presentationFortunes(s,0).map(f=>({startTime:f.startTime,endTime:f.endTime,quiet:f.quiet,groups:f.groups.map(g=>({stars:g.influences.map(i=>i.title),guidance:g.guidance,hint:g.hint,actions:g.actions.map(a=>a.label)}))}))}));
+ if(day==="2026-12-18"){
+  const example=selectPresentedFortune(s,0,day+"T17:25:00+09:00");
+  assert.deepEqual(example.periodAdvice.stars,["太陽と木星のトライン","水星の射手座滞在","月と土星のコンジャンクション"]);
+  assert.equal(example.periodAdvice.ruleId,"learning-in-practice");
+  assert.ok(example.periodAdvice.guidance.includes("身につけた知識を活かす"));
+  assert.equal(example.quiet,false);
+ }
+ console.log("PRESENTATION_REVIEW "+JSON.stringify({day,blocks:presentationFortunes(s,0).map(f=>({startTime:f.startTime,endTime:f.endTime,quiet:f.quiet,advice:{...f.periodAdvice,actions:f.periodAdvice.actions.map(a=>a.label)}}))}));
  assert.equal(selectCurrentFortune(s,0,b),null);
  console.log("TIMETABLE_REVIEW "+JSON.stringify({day,blocks:s.blocks.map(x=>({startTime:x.startTime,endTime:x.endTime,groups:x.timetable[0].groups.map(g=>({stars:g.influences.map(i=>i.title),guidance:g.guidance,hint:g.hint,actions:g.actions.map(a=>a.label)}))}))}));
  console.log(day,s.blocks.length,"blocks",s.events.length,"events, 12 timetable fortunes per block: passed");
 }
 console.log(total,"real-ephemeris timetable results: passed");
+

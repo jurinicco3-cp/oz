@@ -32,17 +32,16 @@ export function renderFortune(fortune,dayEnd){
   const card=node("article","fortune-card");
   card.dataset.startTime=fortune.startTime;card.dataset.endTime=fortune.endTime;card.dataset.sign=String(fortune.signIndex);
   card.append(node("h3","fortune-time",formatRange(fortune,dayEnd)));
-  for(const group of fortune.groups){
-    const section=node("div","fortune-group");
-    for(const influence of group.influences){
-      section.append(node("h4","star-title",influence.title),node("p","star-meaning",influence.meaning));
-    }
-    section.append(node("p","fortune-guidance",group.guidance),node("h4","fortune-label",group.hint_label),node("p","fortune-hint",group.hint),node("h4","fortune-label","おすすめの行動"));
-    const tags=node("ul","action-list");
-    for(const action of group.actions)tags.append(node("li","action-tag",action.label));
-    section.append(tags);
-    card.append(section);
-  }
+  const advice=fortune.periodAdvice;
+  const section=node("div","fortune-group");
+  section.append(node("h4","fortune-label","星の動き"),
+    node("h4","star-title",advice.stars.join("・")),node("p","star-meaning",advice.meaning),
+    node("h4","fortune-label","この時間の過ごし方"),node("p","fortune-guidance",advice.guidance),
+    node("h4","fortune-label",advice.hint_label),node("p","fortune-hint",advice.hint),
+    node("h4","fortune-label","おすすめの行動"));
+  const tags=node("ul","action-list");
+  for(const action of advice.actions)tags.append(node("li","action-tag",action.label));
+  section.append(tags);card.append(section);
   return card;
 }
 export function startFortunePage(){
@@ -114,3 +113,4 @@ export function startFortunePage(){
   addEventListener("focus",()=>refresh());
 }
 if(typeof document!=="undefined")startFortunePage();
+

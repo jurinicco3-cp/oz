@@ -47,6 +47,26 @@ function assertResult(block,results){
     assert.ok(p.groups.length&&p.groups.length<=3&&p.actions.length);
     assert.equal(new Set(p.allInfluences.map(i=>i.id)).size,p.allInfluences.length);
     const all=new Map(p.allInfluences.map(i=>[i.id,i]));
+    const advice=p.periodAdvice;
+    assert.ok(advice.meaning&&advice.guidance&&advice.hint&&advice.hint_label);
+    assert.ok(advice.stars.length&&advice.actions.length&&advice.actions.length<=5);
+    assert.deepEqual(advice.stars,advice.influenceIds.map(id=>all.get(id).title));
+    assert.equal(new Set(advice.actions.map(a=>a.id)).size,advice.actions.length);
+    assert.equal(new Set(advice.influenceIds).size,advice.influenceIds.length);
+    for(const influence of p.influences){
+      if(influence.type==="voc"||influence.evidence.event||influence.evidence.exactEvents?.length)
+        assert.ok(advice.influenceIds.includes(influence.id),"important visible influence retained");
+    }
+    for(const action of advice.actions){
+      assert.ok(index.actions.has(action.id)&&!blockedActionIds.has(action.id));
+      assert.ok(action.evidenceIds.length);
+      for(const id of action.evidenceIds){
+        assert.ok(advice.influenceIds.includes(id));
+        const source=all.get(id),entry=index.aspects.get(source.interpretationId)??index.states.get(source.interpretationId);
+        assert.ok(entry.action_ids.includes(action.id));
+        if(p.quiet)assert.ok(quietActionIds.has(action.id)&&entry.quiet_action_ids.includes(action.id)&&action.conditions.includes("quiet_if_awake"));
+      }
+    }
     for(const group of p.groups){
       assert.ok(group.guidance&&group.hint&&group.hint_label&&group.actions.length&&group.actions.length<=5);
       for(const i of group.influences){assert.ok(i.title&&i.meaning&&all.has(i.id));}
@@ -184,5 +204,14 @@ class Element{
 globalThis.document={createElement:tag=>new Element(tag)};
 const first=schedule.blocks[0].timetable[0];
 assert.deepEqual(renderFortune(first,schedule.endTime),renderFortune(selectCurrentFortune(schedule,0,first.startTime),schedule.endTime));
+const card=renderFortune(first,schedule.endTime);
+assert.equal(card.children.length,2,"one advice section per time block");
+const section=card.children[1];
+assert.deepEqual(section.children.filter(n=>n.className==="fortune-label").map(n=>n.textContent),
+ ["星の動き","この時間の過ごし方",first.periodAdvice.hint_label,"おすすめの行動"]);
+assert.equal(section.children.filter(n=>n.className==="fortune-guidance").length,1);
+assert.equal(section.children.filter(n=>n.className==="action-list").length,1);
+assert.equal(section.children.find(n=>n.className==="star-title").textContent,first.periodAdvice.stars.join("・"));
 delete globalThis.document;
 console.log("PASS: shared renderer, local day and exact display edge labels");
+

@@ -3,6 +3,8 @@
 import {createInterpretationIndex, quietActionIds, blockedActionIds} from "./interpretation-data.js";
 import {buildCandidates, personalizeCandidates, compatibleTime, topics} from "./fortune-candidates.js";
 
+import {buildPeriodAdvice} from "./period-advice.js";
+
 const unique=xs=>[...new Set(xs)];
 const ms=x=>+new Date(x);
 // Keep the prior pilot's conservative local 22:00–06:00 overlap policy.
@@ -182,6 +184,7 @@ export function buildTimetableBlock(block,configs,index=createInterpretationInde
   return Array.from({length:12},(_,signIndex)=>{
     const all=personalizeCandidates(items,block,configs,index,signIndex);
     const groups=selectGroups(all,index,quiet).map(group=>renderGroup(group,all,index,quiet));
+    const periodAdvice=buildPeriodAdvice(groups,all,index,quiet);
     const influences=groups.flatMap(group=>group.influences);
     const actionMap=new Map();
     for(const g of groups)for(const a of g.actions){
@@ -189,7 +192,7 @@ export function buildTimetableBlock(block,configs,index=createInterpretationInde
       if(current)current.evidenceIds=unique([...current.evidenceIds,...a.evidenceIds]);
       else actionMap.set(a.id,{...a,evidenceIds:[...a.evidenceIds]});
     }
-    return {signIndex,startTime:block.startTime,endTime:block.endTime,quiet,groups,influences,allInfluences:all.map(publicInfluence),
+    return {signIndex,startTime:block.startTime,endTime:block.endTime,quiet,groups,periodAdvice,influences,allInfluences:all.map(publicInfluence),
       actions:[...actionMap.values()]};
   });
 }
@@ -204,7 +207,7 @@ export function selectCurrentFortune(schedule,signIndex,now=new Date()){
  // Keep every source block and its evidence; never merge distinct advice.
  export function presentationFortunes(schedule,signIndex){
    const result=[];
-   const signature=f=>JSON.stringify([f.quiet,f.groups.map(g=>[g.influences.map(i=>[i.title,i.meaning]),g.guidance,g.hint_label,g.hint,g.actions.map(a=>a.label)])]);
+   const signature=f=>JSON.stringify([f.quiet,f.periodAdvice.stars,f.periodAdvice.meaning,f.periodAdvice.guidance,f.periodAdvice.hint_label,f.periodAdvice.hint,f.periodAdvice.actions.map(a=>a.label)]);
    for(const block of schedule?.blocks??[]){
      const f=block.timetable[signIndex],previous=result.at(-1);
      const important=f.allInfluences.some(i=>i.evidence.event||i.evidence.exactEvents?.length||i.evidence.events?.length);
@@ -218,3 +221,4 @@ export function selectCurrentFortune(schedule,signIndex,now=new Date()){
    const t=ms(now);
    return presentationFortunes(schedule,signIndex).find(f=>ms(f.startTime)<=t&&t<ms(f.endTime))??null;
  }
+
