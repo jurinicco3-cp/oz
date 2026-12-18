@@ -1,0 +1,179 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import {loadConfigs,validateConfigs} from "../engine/config-loader.js";
+import {createInterpretationIndex,quietActionIds,blockedActionIds} from "../engine/interpretation-data.js";
+import {buildTimetableBlock,selectCurrentFortune,quietHours,findIntegration} from "../engine/timetable-fortune.js";
+import {buildCandidates,personalizeCandidates} from "../engine/fortune-candidates.js";
+import {buildJsonSchedule} from "../engine/json-schedule-engine.js";
+import {buildTimeBlocks} from "../engine/time-block-builder.js";
+import {aspectWindows} from "../engine/event-priority.js";
+process.env.TZ="Asia/Tokyo";
+const fetchConfig=async path=>new Response(await fs.readFile(path));
+globalThis.fetch=fetchConfig;
+const configs=await loadConfigs("./config/");
+assert.equal(validateConfigs(configs),true);
+const index=createInterpretationIndex(configs);
+assert.equal(index.aspects.size,214);assert.equal(index.states.size,266);
+const corrupt=(edit)=>{const copy=structuredClone(configs);edit(copy);assert.throws(()=>validateConfigs(copy),/解釈設定/);};
+corrupt(c=>c.stateInterpretations.entries.pop());
+corrupt(c=>c.aspectInterpretations.entries.push(c.aspectInterpretations.entries[0]));
+corrupt(c=>c.aspectInterpretations.entries[0].action_ids=["not_an_action"]);
+corrupt(c=>c.aspectInterpretations.entries[0].quiet_action_ids=["date"]);
+corrupt(c=>c.stateInterpretations.entries[0].match.body="sun");
+corrupt(c=>c.influenceIntegration.rules[0].action_candidates.push("sweepstakes"));
+corrupt(c=>c.aspects.aspects.find(x=>x.id==="sextile").default_orb_degrees=20);
+const B=[...index.planets.keys()],S=[...index.signs.keys()];
+const iso=t=>new Date(t).toISOString();
+const day=Date.parse("2026-12-18T00:00:00+09:00"),hour=3600000;
+function fixture({quiet=false}={}){
+  const a=day+(quiet?1:9)*hour,b=a+hour;
+  return {startTime:iso(a),endTime:iso(b),midpoint:iso((a+b)/2),durationMinutes:60,
+    positions:{planets:Object.fromEntries(B.map((body,i)=>[body,{longitude:15+i*30,sign_index:i}]))},
+    events:[],activeInfluences:[],aspects:[],retrograde:Object.fromEntries(B.slice(2).map(body=>[body,false])),vocActive:false,activeVoc:null};
+}
+function setPosition(block,body,sign,degree=15){block.positions.planets[body]={longitude:sign*30+degree,sign_index:sign};}
+function addAspect(block,entry,{exact=false,orb=0}={}){
+  const [a,b]=entry.bodies,rule=index.aspectRules.get(entry.aspect);
+  const lon=(block.positions.planets[a].longitude+rule.angle+orb)%360;
+  block.positions.planets[b]={longitude:lon,sign_index:Math.floor(lon/30)};
+  block.activeInfluences.push({bodies:entry.bodies,aspectType:entry.aspect,startTime:block.startTime,endTime:block.endTime,priority:entry.bodies.includes("moon")?1:2,precision:"interpolated"});
+  block.aspects.push({planetA:a,planetB:b,aspectType:entry.aspect,orb,applying:true});
+  if(exact)block.events.push({type:"aspect",bodies:entry.bodies,angle:rule.angle,exactTime:block.startTime,utc:block.startTime,priority:2});
+}
+function assertResult(block,results){
+  assert.equal(results.length,12);
+  for(const p of results){
+    assert.equal(p.startTime,block.startTime);assert.equal(p.endTime,block.endTime);
+    assert.ok(p.groups.length&&p.groups.length<=3&&p.actions.length);
+    assert.equal(new Set(p.allInfluences.map(i=>i.id)).size,p.allInfluences.length);
+    const all=new Map(p.allInfluences.map(i=>[i.id,i]));
+    for(const group of p.groups){
+      assert.ok(group.guidance&&group.hint&&group.hint_label&&group.actions.length&&group.actions.length<=5);
+      for(const i of group.influences){assert.ok(i.title&&i.meaning&&all.has(i.id));}
+      for(const a of group.actions){
+        assert.ok(index.actions.has(a.id)&&!blockedActionIds.has(a.id));
+        if(p.quiet)assert.ok(quietActionIds.has(a.id)&&a.conditions.includes("quiet_if_awake"));
+        for(const id of a.evidenceIds){
+          const source=all.get(id);assert.ok(source&&group.influenceIds.includes(id));
+          const entry=index.aspects.get(source.interpretationId)??index.states.get(source.interpretationId);
+          assert.ok(entry.action_ids.includes(a.id));if(p.quiet)assert.ok(entry.quiet_action_ids.includes(a.id));
+        }
+      }
+    }
+    if(block.vocActive)assert.ok(p.influences.some(i=>i.type==="voc"));
+    for(const i of p.allInfluences){
+      assert.ok(i.interpretationId&&i.evidence.houses.every(h=>h.house>=1&&h.house<=12));
+      assert.ok(Number.isFinite(i.strength)&&i.strength>=0&&i.strength<=1);
+      assert.ok(!("favorability" in i));
+      if(i.linkedTo){assert.ok(all.has(i.linkedTo));assert.ok(!p.groups.some(g=>g.influenceIds.includes(i.id)));}
+    }
+  }
+}
+// Every interpretation has a constructible candidate, in a synthetic fixture;
+// these are schema/selection tests, not real astronomical occurrence claims.
+const covered=new Set();
+for(const entry of index.aspects.values()){
+  for(const quiet of [false,true]){
+    const block=fixture({quiet});addAspect(block,entry);
+    const p=buildTimetableBlock(block,configs,index);assertResult(block,p);
+    assert.ok(p.every(r=>r.allInfluences.some(i=>i.interpretationId===entry.id)));
+    assert.ok(p.every(r=>r.groups[0].influences.some(i=>i.interpretationId===entry.id)));
+    covered.add(entry.id);
+  }
+}
+for(const entry of index.states.values()){
+  const m=entry.match;
+  for(const quiet of [false,true]){
+    const block=fixture({quiet});
+    if(m.kind==="station"){block.retrograde[m.body]=m.retrograde;block.events.push({type:"station",body:m.body,retrograde:m.retrograde,utc:block.startTime,exactTime:block.startTime,priority:3});}
+    else if(m.kind==="retrograde")block.retrograde[m.body]=true;
+    else if(m.kind==="residence"||m.kind==="ingress"){
+      const s=S.indexOf(m.sign);setPosition(block,m.body,s);
+      if(m.kind==="ingress")block.events.push({type:"ingress",body:m.body,to_sign:s,from_sign:(s+11)%12,direction:1,utc:block.startTime,exactTime:block.startTime,priority:2});
+    }else if(m.kind==="voc"){
+      block.vocActive=true;block.activeVoc={start_utc:block.startTime,end_utc:block.endTime};
+    }else if(m.kind==="voc_end")block.events.push({type:"voc_end",utc:block.startTime,exactTime:block.startTime,priority:2});
+    const p=buildTimetableBlock(block,configs,index);assertResult(block,p);
+    assert.ok(p.every(r=>r.allInfluences.some(i=>i.interpretationId===entry.id)));
+    if(["station","ingress","voc","voc_end"].includes(m.kind))assert.ok(p.every(r=>r.influences.some(i=>i.interpretationId===entry.id)));
+    covered.add(entry.id);
+  }
+}
+assert.equal(covered.size,480);
+// Concrete related example: Saturn retrograde review + Sun/Mars action.
+const blend=fixture();setPosition(blend,"sun",5);setPosition(blend,"saturn",5);addAspect(blend,index.aspects.get("sun_mars:trine"));
+blend.retrograde.saturn=true;
+const candidates=personalizeCandidates(buildCandidates(blend,configs,index),blend,configs,index,0);
+const main=candidates.find(c=>c.interpretationId==="sun_mars:trine");
+const retro=candidates.find(c=>c.interpretationId==="retrograde:saturn");
+// The different planets still combine through a concrete shared work topic
+// and supported review + initiate method, not merely the same category.
+assert.ok(findIntegration(main,retro,index,false));
+assert.ok(buildTimetableBlock(blend,configs,index)[0].groups.some(g=>g.integration));
+const off={...retro,evidence:{...retro.evidence,interval:{startTime:iso(day-hour),endTime:iso(day)}}};
+assert.equal(findIntegration(main,off,index,false),null);
+assert.equal(findIntegration(main,{...retro,topics:[]},index,false),null);
+const example=fixture({quiet:true});addAspect(example,index.aspects.get("venus_mars:sextile"));
+const ex=buildTimetableBlock(example,configs,index)[0];
+assert.ok(!ex.actions.some(x=>["date","socializing"].includes(x.id)));
+assert.ok(ex.groups[0].hint.includes("起きている時間"));
+const eventBlock=fixture();eventBlock.retrograde.saturn=true;eventBlock.events.push({type:"station",body:"saturn",retrograde:true,utc:eventBlock.startTime,exactTime:eventBlock.startTime,priority:3});
+const p=buildTimetableBlock(eventBlock,configs,index)[0];
+assert.equal(p.allInfluences.find(x=>x.interpretationId==="retrograde:saturn").linkedTo,p.influences.find(x=>x.type==="station").id);
+const simultaneous=fixture();
+simultaneous.events.push({type:"ingress",body:"moon",to_sign:1,from_sign:0,direction:1,utc:simultaneous.startTime,exactTime:simultaneous.startTime,priority:2},{type:"voc_end",utc:simultaneous.startTime,exactTime:simultaneous.startTime,priority:2});
+const sim=buildTimetableBlock(simultaneous,configs,index)[0];
+assert.ok(sim.influences.some(i=>i.type==="voc_end"));
+assert.ok(sim.allInfluences.find(i=>i.type==="voc_end").linkedTo);
+const change=fixture();
+addAspect(change,index.aspects.get("sun_mars:trine"));
+addAspect(change,index.aspects.get("moon_jupiter:square"));
+const result=buildTimetableBlock(change,configs,index);
+assert.ok(result.every(r=>r.allInfluences.some(i=>i.interpretationId==="sun_mars:trine")&&r.allInfluences.some(i=>i.interpretationId==="moon_jupiter:square")));
+assert.ok(result.some(r=>r.influences.some(i=>i.interpretationId==="sun_mars:trine")&&r.influences.some(i=>i.interpretationId==="moon_jupiter:square")));
+const noScores=structuredClone(configs);
+noScores.scoringRules.aspect_nature={};noScores.scoringRules.scoring.rating_bands=[];noScores.scoringRules.money_subcategory_weights={};
+assert.deepEqual(buildTimetableBlock(change,noScores),result);
+assert.deepEqual(buildTimetableBlock(change,configs),result);
+assert.equal(quietHours({startTime:iso(day+5*hour),endTime:iso(day+7*hour)}),true);
+// Connect the new generator to unchanged event/orb boundaries, including
+// an exact transition and VOC crossing midnight, using a controlled fake store.
+const start=day,end=day+24*hour,transition=day+8*hour;
+const mockEvents=[{type:"station",body:"saturn",retrograde:true,utc:iso(transition)}];
+const mockVoc=[{start_utc:iso(day-hour),end_utc:iso(day+6*hour)}];
+const store={
+ async prepare(){},
+ events(a,b){return mockEvents.filter(e=>Date.parse(e.utc)>=a&&Date.parse(e.utc)<b);},
+ voc(a,b){return mockVoc.filter(v=>Date.parse(v.start_utc)<b&&Date.parse(v.end_utc)>a);},
+ calculatePositions(t){return {planets:Object.fromEntries(B.map((body,i)=>{const longitude=(((body==="mercury"?30:body==="venus"?45:15+i*29)+(body==="moon"?(t-day)/hour*0.5:0))%360+360)%360;return [body,{longitude,sign_index:Math.floor(longitude/30)}];}))};},
+ retrograde(body,t){return body==="saturn"&&t>=transition;}
+};
+const schedule=await buildJsonSchedule(store,start,end,configs);
+const expected=buildTimeBlocks([...schedule.events,...aspectWindows(store,start,end,configs).flatMap(w=>[{exactTime:w.startTime},{exactTime:w.endTime}])],{startTime:start,endTime:end,minimumBlockMinutes:0,mergeSimultaneousEvents:true});
+assert.deepEqual(schedule.blocks.map(b=>[b.startTime,b.endTime]),expected.map(b=>[b.startTime,b.endTime]));
+assert.ok(!("dailyPoints" in schedule));
+for(const [i,b] of schedule.blocks.entries()){
+  assert.ok(!("fortuneData" in b));assertResult(b,b.timetable);
+  for(let s=0;s<12;s++){
+    assert.equal(selectCurrentFortune(schedule,s,b.startTime),b.timetable[s]);
+    if(i+1<schedule.blocks.length)assert.equal(selectCurrentFortune(schedule,s,b.endTime),schedule.blocks[i+1].timetable[s]);
+  }
+}
+assert.equal(selectCurrentFortune(schedule,0,end),null);
+console.log("PASS: 480 dictionary entries × day/night × 12 signs; malformed data, evidence, integration, quiet periods, exact transitions, boundaries and current/timetable identity");
+// Shared renderer contract and local-time labels; this is not a visual test.
+const {localDay,formatRange,renderFortune}=await import("../engine/fortune-page.js");
+const local=localDay(new Date("2026-12-18T07:00:00+09:00"));
+assert.equal(local.start.toISOString(),"2026-12-17T15:00:00.000Z");
+assert.equal(local.end.toISOString(),"2026-12-18T15:00:00.000Z");
+assert.equal(formatRange({startTime:"2026-12-18T14:00:00Z",endTime:local.end},local.end),"23:00〜24:00");
+assert.equal(formatRange({startTime:"2026-12-18T01:00:00.000Z",endTime:"2026-12-18T01:00:00.020Z"},local.end),"10:00:00.000〜10:00:00.020");
+class Element{
+ constructor(tag){this.tag=tag;this.className="";this.children=[];this.dataset={};this.textContent="";}
+ append(...children){this.children.push(...children);}
+}
+globalThis.document={createElement:tag=>new Element(tag)};
+const first=schedule.blocks[0].timetable[0];
+assert.deepEqual(renderFortune(first,schedule.endTime),renderFortune(selectCurrentFortune(schedule,0,first.startTime),schedule.endTime));
+delete globalThis.document;
+console.log("PASS: shared renderer, local day and exact display edge labels");

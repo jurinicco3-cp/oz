@@ -1,3 +1,4 @@
+import {createInterpretationIndex} from "./interpretation-data.js";
 
 const CONFIG_PATHS = {
   signs: "signs.json",
@@ -8,11 +9,15 @@ const CONFIG_PATHS = {
   scoringRules: "scoring-rules.json",
   interpretationRules: "interpretation-rules.json",
   planetCombinations: "planet-combinations.json",
-  dailySummaryRules: "daily-summary-rules.json"
+  dailySummaryRules: "daily-summary-rules.json",
+  actions: "actions.json",
+  aspectInterpretations: "aspect-interpretations.json",
+  stateInterpretations: "state-interpretations.json",
+  influenceIntegration: "influence-integration.json"
 };
 
 /**
- * 8つの設定ファイルを読み込む
+ * 設定ファイルを読み込む（旧検証用データも維持）
  *
  * basePath:
  * 設定ファイルが置かれているフォルダのURL
@@ -61,7 +66,7 @@ export function validateConfigs(configs) {
     "scoringRules",
     "interpretationRules",
     "planetCombinations",
-    "dailySummaryRules"
+    "dailySummaryRules", "actions", "aspectInterpretations", "stateInterpretations", "influenceIntegration"
   ];
 
   for (const key of requiredKeys) {
@@ -126,5 +131,6 @@ export function validateConfigs(configs) {
     throw new Error("天体組み合わせ設定の構造が不正です");
   }
 
+  createInterpretationIndex(configs);
   return true;
 }

@@ -105,8 +105,27 @@
 
     .selected-sign p {
       margin: 0;
-      color: #77717d;
-      font-size: 13px;
+      color: #504957;
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .selected-sign[hidden] { display: none; }
+    .fortune-section { text-align: left; margin-top: 24px; }
+    .fortune-section > h3 { font-size: 18px; margin: 0 0 12px; }
+    .fortune-card { background: #fbf9fc; border: 1px solid #e6dfeb; border-radius: 12px; padding: 16px; margin: 0 0 12px; }
+    .fortune-card .fortune-time { color: #64516f; font-size: 16px; margin: 0 0 15px; font-variant-numeric: tabular-nums; }
+    .fortune-group + .fortune-group { border-top: 1px solid #e6dfeb; margin-top: 18px; padding-top: 18px; }
+    .star-title { font-size: 15px; margin: 10px 0 4px; }
+    .fortune-card .star-meaning { font-size: 13px; color: #746a7d; }
+    .fortune-card .fortune-guidance { margin-top: 14px; }
+    .fortune-label { color: #64516f; font-size: 13px; font-weight: 650; margin: 16px 0 5px; }
+    .action-list { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+    .action-tag { color: #574361; background: #f0eaf5; border-radius: 999px; padding: 5px 11px; font-size: 12px; }
+    .retry-button { margin: 12px 0; padding: 8px 14px; border: 1px solid #9277a8; background: #fff; color: #574361; border-radius: 8px; cursor: pointer; }
+    @media (max-width: 420px) {
+      .selected-sign { padding: 15px; }
+      .fortune-card { padding: 13px; }
     }
 
     footer {
@@ -126,7 +145,6 @@
 <body>
   <main>
     <header>
-      <p>DAILY HOROSCOPE</p>
       <h1>今日の星占い</h1>
       <div class="description">
         星を、毎日の暮らしを考えるきっかけに。
@@ -139,86 +157,24 @@
 
     <div class="sign-grid" id="signGrid"></div>
 
-    <section class="selected-sign" id="selectedSign">
-      <h2>星座を選択してください</h2>
-      <p>選んだ星座の運勢をここに表示します。</p>
+    <section class="selected-sign" id="selectedSign" hidden>
+      <h2 id="selectedSignTitle"></h2>
+      <div class="fortune-section">
+        <h3>今の運勢</h3>
+        <div id="currentTimeFortune" aria-live="polite"></div>
+      </div>
+      <div class="fortune-section">
+        <h3>時間割運勢</h3>
+        <div id="timeSchedule"></div>
+      </div>
     </section>
 
     <footer>
-      星は行動を命令するものではなく、行動を考えるきっかけ。
+      星は行動を命令するものではなく、行動を考えるきっかけ。<br>占星術上の解釈をもとにした過ごし方のヒントです。
     </footer>
   </main>
 
   <script src="engine/ephemeris-store.js"></script>
-  <script>
-    const ephemeris = EphemerisStore.create();
-    let selection = 0;
-    const signs = [
-      ["aries", "♈", "おひつじ座"],
-      ["taurus", "♉", "おうし座"],
-      ["gemini", "♊", "ふたご座"],
-      ["cancer", "♋", "かに座"],
-      ["leo", "♌", "しし座"],
-      ["virgo", "♍", "おとめ座"],
-      ["libra", "♎", "てんびん座"],
-      ["scorpio", "♏", "さそり座"],
-      ["sagittarius", "♐", "いて座"],
-      ["capricorn", "♑", "やぎ座"],
-      ["aquarius", "♒", "みずがめ座"],
-      ["pisces", "♓", "うお座"]
-    ];
-
-    const grid = document.getElementById("signGrid");
-    const selectedArea = document.getElementById("selectedSign");
-
-    document.getElementById("today").textContent =
-      new Intl.DateTimeFormat("ja-JP", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        weekday: "long"
-      }).format(new Date());
-
-    signs.forEach(sign => {
-      const button = document.createElement("button");
-      button.className = "sign-button";
-      button.type = "button";
-      button.innerHTML =
-        '<span class="symbol">' + sign[1] + '</span>' + sign[2];
-
-      button.addEventListener("click", async () => {
-        const token = ++selection;
-        document.querySelectorAll(".sign-button").forEach(item => {
-          item.classList.remove("selected");
-        });
-
-        button.classList.add("selected");
-
-        selectedArea.innerHTML =
-          "<h2>" + sign[1] + " " + sign[2] + "</h2>" +
-          "<p>天文データを読み込んでいます…</p>";
-        try {
-          const now = new Date();
-          const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-          const end = new Date(now.getFullYear(), now.getMonth(), now.getDate()+1);
-          await ephemeris.prepare(start,end);
-          const positions = ephemeris.calculatePositions(now);
-          const events = ephemeris.events(start,end);
-          const voc = ephemeris.voc(start,end);
-          if(token !== selection) return;
-          selectedArea.querySelector("p").textContent =
-            "天文データ取得済み（月：" + signs[positions.planets.moon.sign_index][2] +
-            "、今日の天文イベント：" + events.length + "件、VOC期間：" + voc.length +
-            "件）。運勢の解釈は実装中です。";
-        } catch(error) {
-          if(token === selection) selectedArea.querySelector("p").textContent =
-            "天文データを取得できませんでした。対象期間または通信状況をご確認ください。";
-          console.error(error);
-        }
-      });
-
-      grid.appendChild(button);
-    });
-  </script>
+  <script type="module" src="engine/fortune-page.js"></script>
 </body>
 </html>

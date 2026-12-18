@@ -1,6 +1,6 @@
 import {buildTimetableBlock} from "./timetable-fortune.js";
 import {annotateEvents,aspectWindows,signRelevance} from "./event-priority.js";
-import {buildFortuneData} from "./fortune-engine.js";
+import {createInterpretationIndex} from "./interpretation-data.js";
 import {buildTimeBlocks} from "./time-block-builder.js";
 const wrap=x=>((x+180)%360+360)%360-180;
 const ms=x=>new Date(x).getTime();
@@ -19,6 +19,7 @@ export function activeAspects(p,before,after,configs){
  return out;
 }
 export async function buildJsonSchedule(store,start,end,configs){
+ const dictionary=createInterpretationIndex(configs);
  const a=ms(start),b=ms(end);
  if(!Number.isFinite(a)||!Number.isFinite(b)||b<=a)throw Error("Invalid day");
  await store.prepare(a,b);
@@ -35,8 +36,8 @@ export async function buildJsonSchedule(store,start,end,configs){
   const before=store.calculatePositions(Math.max(a,t-60000)),after=store.calculatePositions(Math.min(b-1,t+60000));
   const aspects=activeAspects(p,before,after,configs);
   const local=ranked.filter(e=>ms(e.exactTime)>=ms(block.startTime)&&ms(e.exactTime)<ms(block.endTime));
-  const records=local.filter(e=>e.type==="aspect").map(e=>({planetA:e.bodies[0],planetB:e.bodies[1],aspectType:configs.aspects.aspects.find(x=>x.angle===e.angle).id,exactTime:e.utc,orb:0}));
-  return {...block,positions:p,aspects,events:local,activeInfluences:windows.filter(w=>ms(w.startTime)<=t&&t<ms(w.endTime)).map(w=>({...w,signRelevance:signRelevance(w.bodies,p,configs.scoringRules)})),retrograde:Object.fromEntries(Object.keys(p.planets).slice(2).map(n=>[n,store.retrograde(n,t)])),vocActive:voc.some(v=>ms(v.start_utc)<=t&&t<ms(v.end_utc)),fortuneData:buildFortuneData(aspects,p,configs,records)};
+  const activeVoc=voc.find(v=>ms(v.start_utc)<=t&&t<ms(v.end_utc))??null;
+  return {...block,positions:p,aspects,events:local,activeInfluences:windows.filter(w=>ms(w.startTime)<=t&&t<ms(w.endTime)).map(w=>({...w,signRelevance:signRelevance(w.bodies,p,configs.scoringRules)})),retrograde:Object.fromEntries(Object.keys(p.planets).slice(2).map(n=>[n,store.retrograde(n,t)])),vocActive:activeVoc!==null,activeVoc};
  })};
- return {...schedule,blocks:schedule.blocks.map(block=>({...block,timetable:buildTimetableBlock(block,configs)}))};
+ return {...schedule,blocks:schedule.blocks.map(block=>({...block,timetable:buildTimetableBlock(block,configs,dictionary)}))};
 }

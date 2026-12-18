@@ -1,6 +1,6 @@
 # 行動を後押しする運勢生成：現状監査と設計案
 
-状態: 設計案（実装・検証前）。採用済みコンセプトは SPECIFICATIONS.md を参照。
+状態: 当初設計の記録。検証用の初期実装・合成テスト結果は docs/influence-integration-v1.md を参照。採用済みコンセプトは SPECIFICATIONS.md を参照。
 
 ## 現状監査
 - fortune-scorer.js は influence と favorability を別計算する。後者は harmonious +1 / challenging -1 / neutral 0 の加重平均を50±20に変換する。新生成処理では使用しない。旧出力は依存確認まで維持する。
@@ -28,4 +28,4 @@
 - 根拠のない星の説明や運の格付けがないこと、文章の自然さ、行動を後押しする品質を実出力で確認。
 - 既存天文データ・境界・検証結果に回帰がないこと。
 
-本書は設計段階の記録であり、コード変更・テスト実行・文章データ完成を意味しない。
+本書は設計段階の記録であり、最新の実装状況は docs/influence-integration-v1.md および docs/interpretation-data-v1.md を参照。

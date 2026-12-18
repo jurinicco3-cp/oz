@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "pilot_not_integrated",
+  "status": "pilot_preview_integrated",
   "vocabulary_source": "aspect-interpretations.json",
   "policy": {
     "require_semantic_and_domain_compatibility": true,

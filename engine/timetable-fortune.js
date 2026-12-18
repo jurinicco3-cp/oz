@@ -1,64 +1,201 @@
-// Timetable prose: astronomical evidence and editorial interpretation stay separate.
-// Pilot editorial rules. Other combinations retain their existing interpretation until reviewed.
-const symbols={sun:"自分らしさ",moon:"気持ちや安心感",mercury:"考えや会話",venus:"愛情や喜び",mars:"行動力",jupiter:"成長や可能性",saturn:"責任や努力",uranus:"変化や自由",neptune:"夢や想像力",pluto:"大きな変化"};
-const relations={conjunction:"重なる",sextile:"調和する",trine:"調和する",square:"ぶつかり合う",opposition:"向かい合う"};
-const pilot={
- "mars_venus:sextile":{guidance:"好きなことへの意欲が高まり、自分の気持ちを素直に表現しやすくなりそうです。心が満たされることを大切にしてみましょう。",caution:"気持ちが盛り上がっても、相手の気持ちや自分のペースを大切にしましょう。",action:"好きなことを楽しんだり、大切な人に気持ちを伝えたりしてみましょう。",quiet:"まだ起きているなら、好きな音楽を聴いたり、明日の楽しみを考えたりしてみましょう。"},
- "mercury_saturn:trine":{guidance:"考えがまとまりやすく、落ち着いて物事に取り組めそうです。後回しにしていたことも、できることから始めてみませんか？",caution:"すべてを完璧にこなそうとせず、余裕を持って進めましょう。",action:"予定を書き出して、最初に取り組むことを一つ決めてみましょう。",quiet:"まだ起きているなら、明日の予定を軽く整理して、ゆっくり休みましょう。"},
- "moon_saturn:square":{guidance:"やらなければいけないことが気になり、心に余裕がなくなるかもしれません。すべてを一度にこなそうとせず、できることから一つずつ取り組んでみましょう。",caution:"思い通りに進まなくても、自分を責めすぎないようにしましょう。",action:"やるべきことを書き出し、一番取り組みやすいものから始めてみましょう。",quiet:"気になることはメモに残して、今は休む時間を大切にしましょう。"}
-};
-const houseScenes=["自分の目標","お金や持ち物","身近な会話や学び","家や家族","趣味や楽しみ","毎日の仕事や生活習慣","身近な人との関係","大切な人と分かち合うこと","新しい学び","仕事や将来の目標","友人や仲間","一人で過ごす時間"];
-// A block that overlaps local quiet hours uses advice safe throughout that block.
-function quietHours(block){
- const a=new Date(block.startTime),b=new Date(block.endTime);
- if(!Number.isFinite(+a)||!Number.isFinite(+b))return false;
- const d=new Date(a);d.setHours(0,0,0,0);
- while(+d<+b){const six=new Date(d);six.setHours(6);const night=new Date(d);night.setHours(22);const next=new Date(d);next.setDate(next.getDate()+1);
- if((+a<+six&&+b>+d)||(+a<+next&&+b>+night))return true;
- d.setDate(d.getDate()+1);}
- return false;
+// This module selects and composes existing interpretations only.
+// Astronomical evidence, editorial importance, and advice are kept separate.
+import {createInterpretationIndex, quietActionIds, blockedActionIds} from "./interpretation-data.js";
+import {buildCandidates, personalizeCandidates, compatibleTime, topics} from "./fortune-candidates.js";
+
+const unique=xs=>[...new Set(xs)];
+const ms=x=>+new Date(x);
+// Keep the prior pilot's conservative local 22:00–06:00 overlap policy.
+export function quietHours(block){
+  const a=ms(block.startTime),b=ms(block.endTime);
+  if(!Number.isFinite(a)||!Number.isFinite(b)||a>=b)throw Error("時間帯の範囲が不正です");
+  const d=new Date(a);d.setHours(0,0,0,0);
+  while(+d<b){
+    const six=new Date(d);six.setHours(6);
+    const night=new Date(d);night.setHours(22);
+    const next=new Date(d);next.setDate(next.getDate()+1);
+    if((a<+six&&b>+d)||(a<+next&&b>+night))return true;
+    d.setDate(d.getDate()+1);
+  }
+  return false;
 }
-const pair=x=>[...x].sort().join("_");
-const unique=x=>[...new Set(x)];
-export function buildTimetableBlock(block,configs){
- const names=Object.fromEntries(configs.planets.planets.map(p=>[p.id,p.name]));
- const planets=Object.fromEntries(configs.planets.planets.map(p=>[p.id,p]));
- const rules=new Map(Object.entries(configs.dailySummaryRules).map(([k,v])=>[pair(k.split("_")),v]));
- const aspects=Object.fromEntries(configs.aspects.aspects.map(a=>[a.id,a]));
- const house=(body,s)=>(block.positions.planets[body].sign_index-s+12)%12+1;
- const area=(body,s)=>houseScenes[house(body,s)-1];
- const quiet=quietHours(block);
- return Array.from({length:12},(_,signIndex)=>{
-  const items=[];
-  const add=(x)=>items.push(x);
-  if(block.vocActive)add({type:"voc",title:"月のボイドタイム",meaning:"占星術では月の働きが弱まるとされ、判断やコミュニケーションを慎重に進めたい時間帯です。",guidance:"重要な決断は急がず、落ち着いて過ごしましょう。",caution:"大きな買い物や契約では、思い込みや確認不足に気をつけましょう。",action:"普段通りの作業やセルフケア、休息を取り入れましょう。",rank:100,evidence:{type:"voc",active:true}});
-  for(const e of block.events){
-   if(e.type==="station"||e.type==="ingress"||e.type==="voc_end"){
-    const n=names[e.body],domain=e.body?area(e.body,signIndex):null;
-    const title=e.type==="station"?n+(e.retrograde?"の逆行開始":"の順行開始"):e.type==="ingress"?n+"の"+configs.signs.signs[e.to_sign].name+"入り":"月のボイドタイム終了";
-    const meaning=e.type==="station"?symbols[e.body]+"を象徴する"+n+"が"+(e.retrograde?"逆行":"順行")+"に切り替わります。"+(e.retrograde?"占星術では見直しの節目とされます。":"占星術では見直したことを進める節目とされます。"):e.type==="ingress"?symbols[e.body]+"を象徴する"+n+"が"+configs.signs.signs[e.to_sign].name+"に入ります。":"月が次の星座に入り、ボイドタイムが終了します。";
-    add({type:e.type,title,meaning,guidance:domain?domain+"に関する予定や気持ちを整理してみましょう。":"気持ちを切り替え、予定を確認してみましょう。",caution:"変化を急がず、状況を確認しましょう。",action:"次に取り組むことを一つ決めましょう。",rank:80+e.priority,evidence:{...e}});
-   }
+// Templates are deliberately limited to combinations with a concrete common
+// life-domain and supported action candidates. No rule based only on a tag
+// or on sharing a planet can combine prose.
+const templates={
+  "initiate|review": {mode:"complement",topics:["career","daily_life","learning","change","creativity","identity"], hint:"これまでの方法を見直し、試せる改善から少しずつ取り組んでみましょう。"},
+  "focus|plan": {mode:"reinforce",topics:["career","daily_life","learning","responsibility","creativity","identity"],hint:"先に取り組む順番を決めて、一つのことにじっくり時間を使ってみましょう。"},
+  "connect|express": {mode:"complement",topics:["relationships","communication","creativity"],hint:"自分の気持ちや考えを大切にしながら、相手にも伝わりやすい形を考えてみましょう。"},
+  "initiate|verify": {mode:"adjust",topics:["career","daily_life","learning","change","identity"],hint:"取りかかる前に必要な情報や手順を確かめ、準備できたところから進めてみましょう。"},
+  "adjust|initiate": {mode:"adjust",topics:["career","daily_life","learning","change","identity"],hint:"すべてを一度に進めようとせず、今使える時間や力に合わせて取り組むことを選んでみましょう。"},
+  "focus|rest": {mode:"adjust",topics:["career","daily_life","learning","wellbeing","emotion","creativity"],hint:"一つのことに集中する時間と、気持ちや体を休める時間を分けてみましょう。"},
+  "focus|review": {mode:"complement",topics:["career","daily_life","learning","responsibility","change","resources","identity","creativity"],hint:"気になっていたことを確認し、見直したい部分に集中してみましょう。"}
+};
+const actionAllowed=(candidate,id,quiet)=>candidate.entry.action_ids.includes(id)&&!blockedActionIds.has(id)&&(!quiet||(candidate.entry.quiet_action_ids.includes(id)&&quietActionIds.has(id)));
+
+export function findIntegration(primary,secondary,index,quiet){
+  if(secondary.linkedTo||!compatibleTime(primary,secondary))return null;
+  if(secondary.background&&(primary.background||(!primary.mandatory&&primary.strength<0.45)))return null;
+  // Long-running background needs a concrete method/domain match; a shared
+  // body alone is not enough, and different bodies can complement each other.
+  const sharedBody=primary.bodies.some(b=>secondary.bodies.includes(b));
+  const commonTopics=primary.topics.filter(k=>secondary.topics.includes(k));
+  for(const topicId of commonTopics){
+    const topic=topics[topicId];
+    const supported=c=>c.entry.action_ids.filter(a=>topic.actions.includes(a)&&actionAllowed(c,a,quiet));
+    const a=supported(primary),b=supported(secondary);
+    if(!a.length||!b.length)continue;
+    for(const rule of index.integration){
+      const key=[...rule.directions].sort().join("|"),template=templates[key];
+      if(!template||template.mode!==rule.mode||!template.topics.includes(topicId))continue;
+      const [d1,d2]=rule.directions;
+      const p=primary.direction_ids,s=secondary.direction_ids;
+      if(!((p.includes(d1)&&s.includes(d2))||(p.includes(d2)&&s.includes(d1))))continue;
+      // Anchor the specific rule in concrete action IDs from its source
+      // interpretations. Each source must independently fit the same topic.
+      const anchors=rule.action_candidates.filter(id=>topic.actions.includes(id)&&(a.includes(id)||b.includes(id)));
+      if(!anchors.length)continue;
+      if(secondary.background&&!sharedBody&&(rule.mode==="reinforce"||!["career","learning","daily_life","change","creativity"].includes(topicId)))continue;
+      // Do not hide a conflicting method behind an unrelated reinforcing rule.
+      const tension=(p.includes("initiate")&&(s.includes("adjust")||s.includes("verify")||s.includes("rest")))||
+        (s.includes("initiate")&&(p.includes("adjust")||p.includes("verify")||p.includes("rest")))||
+        (p.includes("focus")&&s.includes("rest"))||(s.includes("focus")&&p.includes("rest"));
+      if(tension&&rule.mode!=="adjust")continue;
+      return {mode:rule.mode,topicId,ruleDirections:[...rule.directions],resultDirections:[...rule.result_directions],anchors,
+        hint:topic.scene+"では、"+template.hint,candidateIds:[primary.id,secondary.id]};
+    }
+    // Same concrete action and direction in the same domain: reinforce only
+    // if neither entry asks for a conflicting method.
+    const shared=a.filter(id=>b.includes(id));
+    const same=primary.direction_ids.filter(d=>secondary.direction_ids.includes(d)&&["focus","review","improve","routine","enjoy","explore","express","verify"].includes(d));
+    const caution=[...primary.direction_ids,...secondary.direction_ids].some(d=>["adjust","rest"].includes(d));
+    if((!secondary.background||sharedBody)&&shared.length&&same.length&&!caution&&!primary.direction_ids.includes("initiate")&&!secondary.direction_ids.includes("initiate")){
+      return {mode:"reinforce",topicId,ruleDirections:[same[0]],resultDirections:[same[0]],anchors:shared,
+        hint:null,candidateIds:[primary.id,secondary.id]};
+    }
   }
-  for(const w of block.activeInfluences){
-   const i=block.fortuneData.interpretations.find(z=>pair(z.planets)===pair(w.bodies)&&z.aspectType===w.aspectType);
-   if(!i)continue;
-   const rule=rules.get(pair(w.bodies)),a=aspects[w.aspectType];
-   const exact=block.events.filter(e=>e.type==="aspect"&&pair(e.bodies)===pair(w.bodies)&&e.angle===a.angle);
-   const domains=unique(w.bodies.map(n=>area(n,signIndex)));
-   const p=pilot[pair(w.bodies)+":"+w.aspectType];
-   const meaning=w.bodies.map(n=>symbols[n]+"を象徴する"+names[n]).join("と")+"が"+(relations[w.aspectType]??"関わり合う")+"配置です。";
-   add({type:"aspect",title:w.bodies.map(n=>names[n]).join("と")+"の"+a.name,meaning,guidance:(p?.guidance??((rule?.today_point??i.opportunity)+"。").replace(/。。/g,"。"))+" "+domains[0]+"についても、できることを考えてみましょう。",caution:p?.caution??i.caution,action:quiet?(p?.quiet??"まだ起きているなら、気になることをメモして、休む時間も大切にしましょう。"):(p?.action??rule?.action_hints?.[0]??i.opportunity),rank:(exact.length?50:0)+w.priority*5+i.influence/10+w.signRelevance[signIndex].relevance.overall,evidence:{...w,exactEvents:exact.map(e=>e.utc),motion:i.motion,orb:i.orb,houses:w.bodies.map(body=>({body,house:house(body,signIndex)}))}});
+  return null;
+}
+function selectGroups(candidates,index,quiet){
+  const available=candidates.filter(c=>!c.linkedTo);
+  const front=available.filter(c=>!c.background);
+  const primary=front[0]??available.find(c=>c.type==="residence"&&c.bodies[0]==="moon");
+  if(!primary)throw Error("時間帯に対応する解釈を選べません");
+  const groups=[{primary,secondary:null,integration:null}];
+  let used=new Set([primary.id]),count=1;
+  const add=(candidate,integration)=>{
+    if(count>=3||used.has(candidate.id))return;
+    if(integration&&!groups[0].secondary){groups[0].secondary=candidate;groups[0].integration=integration;}
+    else groups.push({primary:candidate,secondary:null,integration:null});
+    used.add(candidate.id);count++;
+  };
+  // A VOC and boundary events are retained as real separate explanations if
+  // not compatible. All other events are still kept in allInfluences.
+  const mandatory=front.filter(c=>c.mandatory&&c.id!==primary.id);
+  mandatory.sort((a,b)=>(b.type==="voc")-(a.type==="voc")||b.rank-a.rank||(a.id<b.id?-1:1));
+  for(const c of mandatory){
+    const relation=groups[0].secondary?null:findIntegration(primary,c,index,quiet);
+    add(c,relation);
   }
-  // Continuing retrograde is background, not a new station.
-  for(const [body,active] of Object.entries(block.retrograde))if(active&&!block.events.some(e=>e.type==="station"&&e.body===body)){
-   add({type:"retrograde",title:names[body]+"の逆行中",meaning:symbols[body]+"を象徴する"+names[body]+"が逆行しています。占星術では、これまでのことを振り返る時期とされます。",guidance:area(body,signIndex)+"に関わることを振り返ってみましょう。",caution:"思い込みで進めず、必要な情報を確認しましょう。",action:"以前の計画や記録を見直しましょう。",rank:1,evidence:{body,retrograde:true}});
+  if(count<3&&!groups[0].secondary){
+    for(const c of available){
+      if(used.has(c.id))continue;
+      // Avoid using a weak/near-edge orb as the reinforcing theme.
+      if(!c.background&&c.type==="aspect"&&!c.mandatory&&c.strength<0.35)continue;
+      const relation=findIntegration(primary,c,index,quiet);
+      if(relation){add(c,relation);break;}
+    }
   }
-  items.sort((a,b)=>b.rank-a.rank||a.title.localeCompare(b.title,"ja"));
-  // Keep all evidence; show VOC, transitions, exact aspects and up to two background influences.
-  const foreground=items.filter(i=>i.rank>=50),background=items.filter(i=>i.rank<50).slice(0,2);
-  const shown=[...foreground,...background];
-  if(!shown.length)shown.push({type:"background",title:"月の"+configs.signs.signs[block.positions.planets.moon.sign_index].name+"滞在",meaning:configs.signs.signs[block.positions.planets.moon.sign_index].principle,guidance:area("moon",signIndex)+"に意識を向け、自分のペースで過ごしましょう。",caution:"無理に予定を詰め込まないようにしましょう。",action:"身近な予定を一つ整理しましょう。",evidence:{body:"moon",signIndex:block.positions.planets.moon.sign_index}});
-  return {signIndex,startTime:block.startTime,endTime:block.endTime,influences:shown,allInfluences:items,guidance:unique(shown.map(i=>i.guidance)),cautions:unique(shown.map(i=>i.caution)),actions:unique(shown.map(i=>i.action))};
- });
+  // Two comparably strong aspects may be distinct. Do not average them away.
+  if(count<3){
+    const other=front.find(c=>!used.has(c.id)&&c.type==="aspect"&&primary.type==="aspect"&&
+      c.strength>=0.55&&Math.abs(c.rank-primary.rank)<=5);
+    if(other)add(other,null);
+  }
+  return groups;
+}
+const quietPhrases={
+  reading:"本を読む",hobby:"静かに楽しめる趣味を選ぶ",creation:"静かな創作を楽しむ",study:"勉強する",
+  review:"学んだことを復習する",research:"気になる情報を調べる",skill:"無理のない練習をする",
+  tidying:"身の回りを軽く整える",stretch:"軽く体を伸ばす",break:"休憩を取る",relaxation:"気持ちをほぐす",
+  self_care:"自分のケアをする",self_analysis:"自分について振り返る",reflection:"気になったことを振り返る",
+  self_expression:"思いを文章にする",ideation:"浮かんだ案を書き留める",planning_concept:"企画の案を考える",
+  planning:"予定を整理する",preparation:"できる準備を整える",goal_setting:"目標を考える",
+  materials:"資料をまとめる",documents:"書類を整える",checking:"確認する",process_improvement:"作業の改善点を考える",
+  career_planning:"これからの働き方を考える",household_finance:"家計を確認する",household_ledger:"家計簿を整理する",
+  budget:"予算を確認する",cashflow_review:"収支を見直す",fixed_cost_review:"固定費を確認する",
+  price_comparison:"価格や条件を比較する",financial_planning:"予算や費用の予定を整理する"
+};
+function actionsForGroup(group,index,quiet){
+  const sources=[group.primary,...(group.secondary?[group.secondary]:[])],map=new Map(),t=group.integration?.topicId;
+  for(const candidate of sources){
+    const entry=candidate.entry;
+    for(const id of entry.action_ids){
+      if(!actionAllowed(candidate,id,quiet))continue;
+      if(t&&!topics[t].actions.includes(id))continue;
+      const a=index.actions.get(id);
+      if(!a)throw Error("未登録の行動名: "+id);
+      const existing=map.get(id);
+      // Category is an internal relevance signal; never a separate fortune.
+      const score=Math.max(...a.categories.map(cat=>candidate.categoryRelevance[cat]??0))+
+        (candidate.topics.some(k=>topics[k].actions.includes(id))?0.75:0)+(candidate===group.primary?0.3:0)+
+        (group.integration?.anchors.includes(id)?0.5:0);
+      if(existing){existing.evidenceIds.push(candidate.id);existing.score=Math.max(existing.score,score);}
+      else map.set(id,{id,label:a.label,categories:a.categories,evidenceIds:[candidate.id],score});
+    }
+  }
+  if(!map.size)throw Error("適合する行動候補がありません: "+group.primary.interpretationId);
+  return [...map.values()].sort((a,b)=>b.score-a.score).slice(0,5).map(({score,...a})=>({...a,conditions:quiet?["quiet_if_awake"]:[]})); 
+}
+function quietHint(group,actions,hint){
+  const ids=actions.map(a=>a.id);
+  const sources=[group.primary,...(group.secondary?[group.secondary]:[])];
+  const alreadyQuiet=sources.every(c=>c.entry.action_ids.every(id=>quietActionIds.has(id)))&&
+    !/(連絡|相手|会話|外出|運動|話し合|一緒に|人と関わ|出かけ|電話|デート|LINE|伝えたり)/.test(hint);
+  if(alreadyQuiet)return hint;
+  const list=ids.slice(0,2).map(id=>quietPhrases[id]).filter(Boolean);
+  if(!list.length)throw Error("深夜の文章候補がありません");
+  const intro=group.primary.type==="voc"?"判断が必要なことは、条件をよく確認しましょう。":
+    sources.some(c=>c.entry.hint_label==="星と上手に付き合うヒント")?"無理に進めようとせず、自分のペースを大切にしましょう。":"";
+  return intro+"起きている時間なら、"+(list.length===1?list[0]+"など":list[0]+"ことや、"+list[1]+"ことなど")+"、静かにできることを選んでみましょう。";
+}
+function publicInfluence(c){
+  return {id:c.id,interpretationId:c.interpretationId,type:c.type,title:c.title,meaning:c.entry.meaning,
+    evidence:c.evidence,importance:c.priority,strength:c.strength,background:c.background,linkedTo:c.linkedTo,
+    theme_ids:c.theme_ids,direction_ids:c.direction_ids,topics:c.topics,categoryRelevance:c.categoryRelevance};
+}
+function renderGroup(group,all,index,quiet){
+  const sources=[group.primary,...(group.secondary?[group.secondary]:[])];
+  const actions=actionsForGroup(group,index,quiet);
+  const entry=group.primary.entry;
+  const label=group.integration?.mode==="adjust"||sources.some(c=>c.entry.hint_label==="星と上手に付き合うヒント")
+    ?"星と上手に付き合うヒント":entry.hint_label;
+  const hint=group.integration?.hint??entry.hint;
+  const linked=all.filter(c=>c.type==="voc_end"&&sources.some(s=>c.linkedTo===s.id));
+  return {primaryId:group.primary.id,influenceIds:sources.map(c=>c.id),influences:[...sources,...linked].map(publicInfluence),
+    integration:group.integration,guidance:entry.guidance,hint_label:label,hint:quiet?quietHint(group,actions,hint):hint,actions};
+}
+
+export function buildTimetableBlock(block,configs,index=createInterpretationIndex(configs)){
+  const quiet=quietHours(block);
+  const items=buildCandidates(block,configs,index);
+  return Array.from({length:12},(_,signIndex)=>{
+    const all=personalizeCandidates(items,block,configs,index,signIndex);
+    const groups=selectGroups(all,index,quiet).map(group=>renderGroup(group,all,index,quiet));
+    const influences=groups.flatMap(group=>group.influences);
+    const actionMap=new Map();
+    for(const g of groups)for(const a of g.actions){
+      const current=actionMap.get(a.id);
+      if(current)current.evidenceIds=unique([...current.evidenceIds,...a.evidenceIds]);
+      else actionMap.set(a.id,{...a,evidenceIds:[...a.evidenceIds]});
+    }
+    return {signIndex,startTime:block.startTime,endTime:block.endTime,quiet,groups,influences,allInfluences:all.map(publicInfluence),
+      actions:[...actionMap.values()]};
+  });
+}
+export function selectCurrentFortune(schedule,signIndex,now=new Date()){
+  if(!Number.isInteger(signIndex)||signIndex<0||signIndex>11)throw Error("星座が不正です");
+  const t=ms(now);
+  if(!Number.isFinite(t))throw Error("時刻が不正です");
+  return schedule?.blocks?.find(b=>ms(b.startTime)<=t&&t<ms(b.endTime))?.timetable[signIndex]??null;
 }

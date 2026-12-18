@@ -1,17 +1,17 @@
-import {buildTimetableBlock} from "../engine/timetable-fortune.js";
-import {buildFortuneData} from "../engine/fortune-engine.js";
+import {buildTimetableBlock,selectCurrentFortune} from "../engine/timetable-fortune.js";
 import {eventPriority,aspectWindows} from "../engine/event-priority.js";
+import {createInterpretationIndex,quietActionIds,blockedActionIds} from "../engine/interpretation-data.js";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import "../engine/ephemeris-store.js";
 import {buildJsonSchedule} from "../engine/json-schedule-engine.js";
-import {validateConfigs} from "../engine/config-loader.js";
+import {loadConfigs} from "../engine/config-loader.js";
+process.env.TZ="Asia/Tokyo";
 globalThis.location={href:"https://example.test/oz/index.html"};
+globalThis.fetch=async path=>new Response(await fs.readFile(path));
 const fetcher=async u=>new Response(await fs.readFile("."+u.pathname.replace(/^\/oz/,"")));
 const store=EphemerisStore.create("./data/ephemeris/",fetcher);
-const files={signs:"signs",planets:"planets",aspects:"aspects",houses:"houses",fortuneCategories:"fortune-categories",scoringRules:"scoring-rules",interpretationRules:"interpretation-rules",planetCombinations:"planet-combinations",dailySummaryRules:"daily-summary-rules"};
-const configs=Object.fromEntries(await Promise.all(Object.entries(files).map(async ([k,v])=>[k,JSON.parse(await fs.readFile("config/"+v+".json","utf8"))])));
-validateConfigs(configs);
+const configs=await loadConfigs("./config/"),dictionary=createInterpretationIndex(configs);
 assert.equal(eventPriority({type:"aspect",bodies:["sun","mars"],angle:90}),eventPriority({type:"aspect",bodies:["sun","mars"],angle:120}));
 const fake={calculatePositions:t=>({planets:{sun:{longitude:0},moon:{longitude:(350+20*t/3600000)%360}}})};
 const synthetic=aspectWindows(fake,0,3600000,{aspects:{aspects:[{id:"conjunction",angle:0,default_orb_degrees:5}]}});
@@ -21,7 +21,8 @@ const right=aspectWindows(fake,1800000,3600000,{aspects:{aspects:[{id:"conjuncti
 assert.equal(left[0].endTime,right[0].startTime);assert.ok(left[0].clippedEnd&&right[0].clippedStart);
 assert.ok(Math.abs(Date.parse(synthetic[0].startTime)-900000)<=1);
 assert.ok(Math.abs(Date.parse(synthetic[0].endTime)-2700000)<=1);
-for(const day of ["2026-12-11","2026-12-31","2027-01-01","2027-07-09","2027-07-10","2027-12-15"]){
+let total=0;
+for(const day of ["2026-12-11","2026-12-18","2026-12-31","2027-01-01","2027-07-09","2027-07-10","2027-12-15"]){
  const a=Date.parse(day+"T00:00:00+09:00"),b=a+86400000;
  const s=await buildJsonSchedule(store,a,b,configs);
  assert.ok(!("dailyPoints" in s));
@@ -31,23 +32,41 @@ for(const day of ["2026-12-11","2026-12-31","2027-01-01","2027-07-09","2027-07-1
  for(const e of s.events){assert.ok(e.priority>0);assert.equal(e.signRelevance.length,12);}
  for(const w of s.windows){assert.ok(Date.parse(w.startTime)>=a&&Date.parse(w.endTime)<=b&&Date.parse(w.startTime)<Date.parse(w.endTime));}
  for(let i=0;i<s.blocks.length;i++){
- const x=s.blocks[i];assert.ok(x.durationMinutes>0);if(i)assert.equal(x.startTime,s.blocks[i-1].endTime);
- assert.equal(x.timetable.length,12);
- assert.deepEqual(x.timetable,buildTimetableBlock(x,configs));
- for(const p of x.timetable){
-  assert.equal(p.startTime,x.startTime);assert.equal(p.endTime,x.endTime);
-  assert.ok(p.influences.length&&p.guidance.length&&p.cautions.length&&p.actions.length);
-  assert.equal(p.influences.some(z=>z.type==="voc"),x.vocActive);
-  for(const z of p.influences){assert.ok(z.title&&z.meaning&&z.guidance&&z.caution&&z.action&&z.evidence);if(z.type==="aspect")assert.ok(x.activeInfluences.some(w=>w.aspectType===z.evidence.aspectType&&w.bodies.join()===z.evidence.bodies.join()));}
+  const x=s.blocks[i];assert.ok(x.durationMinutes>0);if(i)assert.equal(x.startTime,s.blocks[i-1].endTime);
+  assert.ok(!("fortuneData" in x));assert.equal(x.timetable.length,12);
+  assert.deepEqual(x.timetable,buildTimetableBlock(x,configs,dictionary));
+  for(const p of x.timetable){
+   assert.equal(p.startTime,x.startTime);assert.equal(p.endTime,x.endTime);
+   assert.equal(selectCurrentFortune(s,p.signIndex,x.startTime),p);
+   assert.ok(p.groups.length&&p.groups.length<=3&&p.actions.length);
+   assert.equal(p.influences.some(z=>z.type==="voc"),x.vocActive);
+   const all=new Map(p.allInfluences.map(z=>[z.id,z]));
+   for(const z of p.allInfluences){
+    assert.ok(z.title&&z.meaning&&z.evidence&&z.interpretationId);
+    assert.ok(z.evidence.houses.every(h=>h.house>=1&&h.house<=12));
+    if(z.type==="aspect")assert.ok(x.activeInfluences.some(w=>w.aspectType===z.evidence.aspectType&&w.bodies.join()===z.evidence.bodies.join())||z.evidence.exactEvents.length);
+    if(z.linkedTo)assert.ok(all.has(z.linkedTo));
+   }
+   const eventIds=new Set(p.allInfluences.flatMap(z=>[z.evidence.event,...(z.evidence.events??[]),...(z.evidence.exactEvents??[]),...(z.evidence.relatedEvents??[])]).filter(Boolean).map(e=>e.id));
+   for(const event of x.events)assert.ok(eventIds.has(event.id),"exact event retained: "+event.id);
+   for(const group of p.groups){
+    assert.ok(group.guidance&&group.hint&&group.hint_label&&group.actions.length);
+    for(const action of group.actions){
+     assert.ok(dictionary.actions.has(action.id)&&!blockedActionIds.has(action.id));
+     if(p.quiet)assert.ok(quietActionIds.has(action.id));
+     for(const id of action.evidenceIds){
+      assert.ok(group.influenceIds.includes(id));
+      const source=all.get(id),entry=dictionary.aspects.get(source.interpretationId)??dictionary.states.get(source.interpretationId);
+      assert.ok(entry.action_ids.includes(action.id));if(p.quiet)assert.ok(entry.quiet_action_ids.includes(action.id));
+     }
+    }
+   }
+  }
+  for(const w of x.activeInfluences)for(const rel of w.signRelevance){assert.ok(rel.houses.every(h=>h.house>=1&&h.house<=12));assert.ok(Object.values(rel.relevance).every(v=>Number.isFinite(v)&&v>=0));}
+  total+=x.timetable.length;
  }
- assert.equal(x.fortuneData.scores.length,12);
- const modified=x.aspects.map(z=>({...z,priority:999}));
- assert.deepEqual(buildFortuneData(modified,x.positions,configs,[]).scores,x.fortuneData.scores);
- for(const w of x.activeInfluences)for(const rel of w.signRelevance){assert.ok(rel.houses.every(h=>h.house>=1&&h.house<=12));assert.ok(Object.values(rel.relevance).every(v=>Number.isFinite(v)&&v>=0));}
- for(const sign of x.fortuneData.scores){assert.equal(Object.keys(sign.categories).length,4);for(const c of Object.values(sign.categories))assert.ok(Number.isFinite(c.influence)&&Number.isFinite(c.favorability));}
- assert.equal(Object.keys(x.fortuneData.signAdvice).length,12);
- assert.equal(x.fortuneData.events.length,x.events.filter(e=>e.type==="aspect").length);
- }
- console.log("TIMETABLE_REVIEW "+JSON.stringify({day,blocks:s.blocks.map(x=>({startTime:x.startTime,endTime:x.endTime,sign:x.timetable[0]}))}));
+ assert.equal(selectCurrentFortune(s,0,b),null);
+ console.log("TIMETABLE_REVIEW "+JSON.stringify({day,blocks:s.blocks.map(x=>({startTime:x.startTime,endTime:x.endTime,groups:x.timetable[0].groups.map(g=>({stars:g.influences.map(i=>i.title),guidance:g.guidance,hint:g.hint,actions:g.actions.map(a=>a.label)}))}))}));
  console.log(day,s.blocks.length,"blocks",s.events.length,"events, 12 timetable fortunes per block: passed");
 }
+console.log(total,"real-ephemeris timetable results: passed");
