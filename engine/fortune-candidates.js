@@ -113,7 +113,7 @@ export function buildCandidates(block, configs, index) {
     add(entry,"aspect",w.bodies.map(names).join("と")+"の"+rule.name,w.bodies,{
       interval:{startTime:w.startTime,endTime:w.endTime,scope:"orb_window",clippedStart:w.clippedStart,clippedEnd:w.clippedEnd,precision:w.precision},
       aspectType:w.aspectType,orb,motion,exactEvents:exact.map(eventCopy)
-    },{priority:w.priority??1,strength,mandatory:exact.length>0});
+    },{priority:w.priority??1,strength,background:!exact.length&&w.bodies.every(body=>["jupiter","saturn","uranus","neptune","pluto"].includes(body)),mandatory:exact.length>0});
   }
   // Exact events remain evidence even if an interpolated orb interval is absent.
   // No artificial duration is assigned to such an event.
