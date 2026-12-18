@@ -1,3 +1,4 @@
+import {actionFamily} from "../engine/action-selection.js";
 import {requiredContext,requiredBoundary,isLunar} from "../engine/period-advice.js";
 import {buildTimetableBlock,selectCurrentFortune,presentationFortunes,selectPresentedFortune} from "../engine/timetable-fortune.js";
 import {eventPriority,aspectWindows} from "../engine/event-priority.js";
@@ -108,7 +109,22 @@ for(const day of ["2026-12-11","2026-12-18","2026-12-31","2027-01-01","2027-07-0
   const example=selectPresentedFortune(s,0,day+"T17:25:00+09:00");
   assert.deepEqual(example.periodAdvice.stars,["太陽と木星のトライン","水星の射手座滞在","月と土星のコンジャンクション"]);
   assert.equal(example.periodAdvice.ruleId,"learning-in-practice");
-  assert.ok(example.periodAdvice.guidance.includes("身につけた知識を活かす"));
+  assert.ok(example.periodAdvice.guidance.includes("これまでの経験を活かしながら"));
+  const daytime=example.periodAdvice.actions.map(a=>a.id);
+  assert.ok(daytime.includes("housework")&&daytime.includes("task")&&daytime.includes("skill"));
+  assert.ok(new Set(daytime.map(actionFamily)).size>=4);
+  const early=selectPresentedFortune(s,0,day+"T01:00:00+09:00").periodAdvice;
+  assert.ok(early.actions.some(a=>a.id==="relaxation"));
+  assert.ok(early.actions.some(a=>a.id==="hobby"||a.id==="creation"));
+  assert.ok(!early.actions.some(a=>["study","review"].includes(a.id)));
+  const morning=selectPresentedFortune(s,0,day+"T07:00:00+09:00").periodAdvice;
+  assert.ok(morning.actions.some(a=>a.id==="tidying")&&morning.actions.some(a=>a.id==="reflection"));
+  const night=selectPresentedFortune(s,0,day+"T22:30:00+09:00").periodAdvice;
+  assert.ok(night.actions.some(a=>a.id==="tidying")&&night.actions.some(a=>a.id==="hobby"));
+  const visibleExample=presentationFortunes(s,0);
+  const labels=visibleExample.flatMap(f=>f.periodAdvice.actions.map(a=>a.id));
+  assert.equal(visibleExample.length,6);
+  assert.ok(labels.filter(id=>["study","review","skill"].includes(id)).length<labels.length/2);
   assert.equal(example.quiet,false);
   assert.ok(isLunar(example.allInfluences.find(i=>i.id===example.periodAdvice.anchorId)));
   for(const clock of ["12:10","14:21","17:25","18:00"]){

@@ -2780,18 +2780,20 @@
       ],
       "meaning": "考えや会話を象徴する水星が、学びや新しい経験を大切にする射手座に滞在しています。",
       "guidance": "広い視点から考え、新しい分野の知識に関心が向きそうです。",
-      "hint": "普段は触れない分野を学んだり、情報の違いを調べたりしてみましょう。",
+      "hint": "気になっていたことを調べたり、普段は触れない分野の本を読んだりしてみましょう。新しいアイデアを考えてみるのもよさそうです。",
       "hint_label": "星の力を活かすヒント",
       "action_ids": [
         "reading",
         "study",
         "research",
-        "review"
+        "review",
+        "ideation"
       ],
       "quiet_action_ids": [
         "reading",
         "study",
-        "research"
+        "research",
+        "ideation"
       ]
     },
     {

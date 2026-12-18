@@ -1,3 +1,4 @@
+import {actionFamily,diverseActions} from "../engine/action-selection.js";
 import {requiredContext,requiredBoundary,isLunar} from "../engine/period-advice.js";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -15,6 +16,13 @@ const configs=await loadConfigs("./config/");
 assert.equal(validateConfigs(configs),true);
 const index=createInterpretationIndex(configs);
 assert.equal(index.aspects.size,214);assert.equal(index.states.size,266);
+assert.equal(index.actions.size,99);
+assert.ok([...index.actions.keys()].every(id=>actionFamily(id)));
+const candidateAction=(id,score)=>({...index.actions.get(id),evidenceIds:["source"],score,conditions:[]});
+const activityPool=[candidateAction("study",2),candidateAction("review",1.9),candidateAction("housework",1.8),candidateAction("hobby",1.7)];
+assert.deepEqual(diverseActions(activityPool,3).map(a=>a.id),["study","housework","hobby"]);
+assert.deepEqual(diverseActions(activityPool.slice(0,2)).map(a=>a.id),["study","review"],"do not manufacture unrelated activities to meet a quota");
+assert.equal(diverseActions([candidateAction("study",2)]).length,1);
 const corrupt=(edit)=>{const copy=structuredClone(configs);edit(copy);assert.throws(()=>validateConfigs(copy),/解釈設定/);};
 corrupt(c=>c.stateInterpretations.entries.pop());
 corrupt(c=>c.aspectInterpretations.entries.push(c.aspectInterpretations.entries[0]));

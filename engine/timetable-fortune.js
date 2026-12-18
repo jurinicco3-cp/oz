@@ -3,6 +3,7 @@
 import {createInterpretationIndex, quietActionIds, blockedActionIds} from "./interpretation-data.js";
 import {buildCandidates, personalizeCandidates, compatibleTime, topics} from "./fortune-candidates.js";
 
+import {actionFamily,diverseActions} from "./action-selection.js";
 import {buildPeriodAdvice,findPeriodCombination,isLunar,requiredContext,requiredBoundary,lunarThemeMinimum} from "./period-advice.js";
 
 const unique=xs=>[...new Set(xs)];
@@ -31,7 +32,7 @@ const templates={
   "initiate|verify": {mode:"adjust",topics:["career","daily_life","learning","change","identity"],hint:"取りかかる前に必要な情報や手順を確かめ、準備できたところから進めてみましょう。"},
   "adjust|initiate": {mode:"adjust",topics:["career","daily_life","learning","change","identity"],hint:"すべてを一度に進めようとせず、今使える時間や力に合わせて取り組むことを選んでみましょう。"},
   "focus|rest": {mode:"adjust",topics:["career","daily_life","learning","wellbeing","emotion","creativity"],hint:"一つのことに集中する時間と、気持ちや体を休める時間を分けてみましょう。"},
-  "focus|review": {mode:"complement",topics:["career","daily_life","learning","responsibility","change","resources","identity","creativity"],hint:"気になっていたことを確認し、見直したい部分に集中してみましょう。"}
+  "focus|review": {mode:"complement",topics:["career","daily_life","learning","responsibility","change","resources","identity","creativity"],hint:"気になっていたことを確かめたり、続けていることをじっくり深めたりしてみましょう。"}
 };
 const actionAllowed=(candidate,id,quiet)=>candidate.entry.action_ids.includes(id)&&!blockedActionIds.has(id)&&(!quiet||(candidate.entry.quiet_action_ids.includes(id)&&quietActionIds.has(id)));
 
@@ -71,7 +72,7 @@ export function findIntegration(primary,secondary,index,quiet){
         (p.includes("focus")&&s.includes("rest"))||(s.includes("focus")&&p.includes("rest"));
       if(tension&&rule.mode!=="adjust")continue;
       return {mode:rule.mode,topicId,ruleDirections:[...rule.directions],resultDirections:[...rule.result_directions],anchors,
-        hint:topic.scene+"では、"+template.hint,candidateIds:[primary.id,secondary.id]};
+        hint:(topicId==="learning"?"興味のあることや普段の取り組みの中で、":topic.scene+"では、")+template.hint,candidateIds:[primary.id,secondary.id]};
     }
     // Same concrete action and direction in the same domain: reinforce only
     // if neither entry asks for a conflicting method.
@@ -152,8 +153,8 @@ function selectGroups(candidates,index,quiet,lunarThemeKey){
   return {groups,combination:null};
 }
 const quietPhrases={
-  reading:"本を読む",hobby:"静かに楽しめる趣味を選ぶ",creation:"静かな創作を楽しむ",study:"勉強する",
-  review:"学んだことを復習する",research:"気になる情報を調べる",skill:"無理のない練習をする",
+  reading:"本を読む",hobby:"好きなことを楽しむ",creation:"静かな創作を楽しむ",study:"勉強する",
+  review:"以前覚えたことを振り返る",research:"気になることを調べる",skill:"無理のない練習をする",
   tidying:"身の回りを軽く整える",stretch:"軽く体を伸ばす",break:"休憩を取る",relaxation:"気持ちをほぐす",
   self_care:"自分のケアをする",self_analysis:"自分について振り返る",reflection:"気になったことを振り返る",
   self_expression:"思いを文章にする",ideation:"浮かんだ案を書き留める",planning_concept:"企画の案を考える",
@@ -169,7 +170,12 @@ function actionsForGroup(group,index,quiet){
     const entry=candidate.entry;
     for(const id of entry.action_ids){
       if(!actionAllowed(candidate,id,quiet))continue;
-      if(t&&!topics[t].actions.includes(id))continue;
+      // An integrated learning theme also includes interests, ideas and
+      // practical challenges, when the specific source supports them.
+      // Do not widen unrelated life topics or add unsupported activities.
+      const broadLearning=t==="learning"&&["hobby","ideation","challenge"].includes(id)&&
+        candidate.direction_ids.some(d=>["focus","explore","review","improve","initiate"].includes(d));
+      if(t&&!topics[t].actions.includes(id)&&!broadLearning)continue;
       const a=index.actions.get(id);
       if(!a)throw Error("未登録の行動名: "+id);
       const existing=map.get(id);
@@ -182,7 +188,7 @@ function actionsForGroup(group,index,quiet){
     }
   }
   if(!map.size)throw Error("適合する行動候補がありません: "+group.primary.interpretationId);
-  return [...map.values()].sort((a,b)=>b.score-a.score).slice(0,5).map(({score,...a})=>({...a,conditions:quiet?["quiet_if_awake"]:[]})); 
+  return diverseActions([...map.values()]).map(a=>({...a,conditions:quiet?["quiet_if_awake"]:[]})); 
 }
 function quietHint(group,actions,hint){
   const ids=actions.map(a=>a.id);
@@ -190,11 +196,16 @@ function quietHint(group,actions,hint){
   const alreadyQuiet=sources.every(c=>c.entry.action_ids.every(id=>quietActionIds.has(id)))&&
     !/(連絡|相手|会話|外出|運動|話し合|一緒に|人と関わ|出かけ|電話|デート|LINE|伝えたり)/.test(hint);
   if(alreadyQuiet)return hint;
-  const list=ids.slice(0,2).map(id=>quietPhrases[id]).filter(Boolean);
+  // Examples at night should not fall into an exclusively productive or
+  // study-oriented framing when the selected evidence offers quiet alternatives.
+  const personal=new Set(["hobby","relaxation","self_care","reading","creation","stretch","break","tidying","reflection","self_expression"]);
+  const first=ids.find(id=>personal.has(id))??ids[0];
+  const next=ids.find(id=>id!==first&&actionFamily(id)!==actionFamily(first))??ids.find(id=>id!==first);
+  const list=[first,next].filter(Boolean).map(id=>quietPhrases[id]).filter(Boolean);
   if(!list.length)throw Error("深夜の文章候補がありません");
   const intro=group.primary.type==="voc"?"判断が必要なことは、条件をよく確認しましょう。":
     sources.some(c=>c.entry.hint_label==="星と上手に付き合うヒント")?"無理に進めようとせず、自分のペースを大切にしましょう。":"";
-  return intro+"起きている時間なら、"+(list.length===1?list[0]+"など":list[0]+"ことや、"+list[1]+"ことなど")+"、静かにできることを選んでみましょう。";
+  return intro+"起きている時間なら、"+list[0]+"のもよさそうです。"+(list.length===2?list[1]+"など、無理なくできることを選んでみましょう。":"自分のペースで過ごしてみましょう。");
 }
 function publicInfluence(c){
   return {id:c.id,interpretationId:c.interpretationId,type:c.type,title:c.title,meaning:c.entry.meaning,

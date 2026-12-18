@@ -534,17 +534,19 @@
         "explore"
       ],
       "guidance": "自分が積み重ねてきたことに手応えを感じ、前向きに取り組めそうです。",
-      "hint": "今までできるようになったことを土台にして、少し難しい課題や新しい知識に触れてみましょう。",
+      "hint": "今までできるようになったことを土台にして、好きな活動を深めたり、興味のあることに取り組んだりしてみましょう。",
       "action_ids": [
         "study",
         "skill",
         "review",
-        "challenge"
+        "challenge",
+        "hobby"
       ],
       "quiet_action_ids": [
         "study",
         "skill",
-        "review"
+        "review",
+        "hobby"
       ],
       "hint_label": "星の力を活かすヒント",
       "meaning": "自分らしさを象徴する太陽と、成長や可能性を象徴する木星が調和する配置です。"
@@ -1867,13 +1869,14 @@
         "routine",
         "focus"
       ],
-      "guidance": "身の回りのことや、果たしたい役割に気持ちが向きそうです。",
-      "hint": "いつもの家事や仕事を一つずつ進め、終わったことを確かめてみましょう。",
+      "guidance": "身の回りのことや、自分が続けている取り組みに気持ちが向きそうです。",
+      "hint": "いつもの家事や作業を一つずつ進め、終わったことを確かめてみましょう。",
       "action_ids": [
         "housework",
         "administration",
         "checking",
-        "tidying"
+        "tidying",
+        "task"
       ],
       "quiet_action_ids": [
         "checking",
@@ -2057,17 +2060,19 @@
         "initiate"
       ],
       "guidance": "ちょっとした発見が気分を新鮮にしてくれそうです。",
-      "hint": "普段選ばない本や作業の方法を試してみるのもよさそうです。",
+      "hint": "普段選ばない本や趣味に触れたり、いつもと違う方法を考えたりしてみましょう。",
       "action_ids": [
         "reading",
         "research",
         "hobby",
-        "skill"
+        "skill",
+        "ideation"
       ],
       "quiet_action_ids": [
         "reading",
         "research",
-        "hobby"
+        "hobby",
+        "ideation"
       ],
       "hint_label": "星の力を活かすヒント",
       "meaning": "気持ちを象徴する月と、変化や自由を象徴する天王星が調和する配置です。"
@@ -2195,7 +2200,8 @@
       "quiet_action_ids": [
         "hobby",
         "reading",
-        "creation"
+        "creation",
+        "relaxation"
       ],
       "hint_label": "星の力を活かすヒント",
       "meaning": "気持ちを象徴する月と、夢や想像力を象徴する海王星が重なる配置です。"

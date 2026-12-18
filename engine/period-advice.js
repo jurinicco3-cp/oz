@@ -1,6 +1,7 @@
 // Editorial synthesis for one period, never a computation of good/bad luck.
 // Groups remain internal evidence. Only a coherent, grounded plan is shown.
 import {quietActionIds, blockedActionIds} from "./interpretation-data.js";
+import {diverseActions} from "./action-selection.js";
 import {compatibleTime,topics} from "./fortune-candidates.js";
 
 const cautionLabel="星と上手に付き合うヒント", positiveLabel="星の力を活かすヒント";
@@ -22,52 +23,59 @@ export const requiredBoundary=c=>requiredContext(c)&&
 const allowed=(c,id,quiet)=>c.entry.action_ids.includes(id)&&!blockedActionIds.has(id)&&
   (!quiet||(quietActionIds.has(id)&&c.entry.quiet_action_ids.includes(id)));
 function selectActions(sources,ids,index,quiet){
-  return unique(ids).flatMap(id=>{
+  const eligible=unique(ids).flatMap((id,i)=>{
     const evidenceIds=sources.filter(c=>allowed(c,id,quiet)).map(c=>c.id);
     const a=index.actions.get(id);
-    return evidenceIds.length&&a?[{id,label:a.label,categories:a.categories,evidenceIds,conditions:quiet?["quiet_if_awake"]:[]}]:[];
-  }).slice(0,5);
+    return evidenceIds.length&&a?[{id,label:a.label,categories:a.categories,evidenceIds,score:2-i*0.20,conditions:quiet?["quiet_if_awake"]:[]}]:[];
+  });
+  return diverseActions(eligible);
 }
 const rules=[
   {
     id:"learning-in-practice",
     match:(a,b)=>theme(a,"learning")&&(has(a,"explore")||has(a,"focus"))&&has(b,"routine")&&has(b,"focus")&&theme(b,"responsibility"),
-    meaning:"成長や学びを後押しする星の影響と、物事に着実に取り組む力が重なるため、知識を実際の行動に活かすことに向いています。",
-    guidance:"これまで学んできたことを、実際の仕事や生活に取り入れるのに向いている時間帯です。新しい知識を増やすだけでなく、身につけた知識を活かすことを意識してみましょう。",
-    hint:"最近覚えた仕事の方法を試したり、勉強したことを実践したりするのもおすすめです。普段の作業を効率よく進めるための工夫にも向いています。",
-    quietGuidance:"これまで学んできたことを振り返り、普段の生活に活かせることを見つける時間にしてみましょう。",
-    quietHint:"起きている時間なら、最近覚えたことを復習し、次の作業で試したいことを考えてみましょう。",
-    ids:["review","skill","checking","administration","study","housework","reading"]
+    meaning:"成長や学びを後押しする星の影響と、物事に着実に取り組む力が重なっています。",
+    guidance:"これまでの経験を活かしながら、身の回りのことを着実に進めるのに向いている時間帯です。",
+    hint:"普段から続けていることに、小さな工夫を取り入れてみましょう。いつもの作業が楽になったり、できることが増えたりするきっかけになりそうです。",
+    quietGuidance:"身の回りを整えたり、最近できるようになったことを振り返ったりするのによさそうな時間帯です。",
+    quietHint:"起きている時間なら、次に使うものを整えたり、続けている趣味や作業のことを振り返ったりしてみましょう。無理に何かを進めなくても構いません。",
+    ids:["housework","task","skill","ideation","tidying","checking","review","hobby","study","reading","administration"],
+    quietIds:["tidying","hobby","checking","review","reading","skill"],
+    fallbackIds:["study","ideation"]
   },
   {
     id:"learning-new-method",
     match:(a,b)=>theme(a,"learning")&&has(a,"explore")&&theme(b,"change")&&has(b,"explore")&&has(b,"initiate"),
     meaning:"学びや可能性を広げる星の影響に、変化を楽しむ力が重なっています。",
-    guidance:"普段とは違う分野や方法に触れて、自分のできることを広げてみるのによさそうな時間帯です。",
-    hint:"気になっていた本や情報を調べたり、いつもと違うやり方を一つ試したりしてみましょう。",
-    quietGuidance:"新しい知識や発見を、静かに楽しむ時間にしてみましょう。",
-    quietHint:"起きている時間なら、普段は選ばない本を読んだり、気になる分野を調べたりするのもおすすめです。",
-    ids:["reading","research","study","skill","hobby"]
+    guidance:"いつもとは少し違うことを楽しみ、自分の興味を広げてみるのによさそうな時間帯です。",
+    hint:"普段は選ばないものに触れたり、慣れたことでも違うやり方を考えたりしてみましょう。",
+    quietGuidance:"ちょっとした新しい発見を楽しみながら、自分のペースで過ごしてみましょう。",
+    quietHint:"起きている時間なら、普段は選ばない本や趣味に触れたり、ふと思いついたアイデアを書き留めたりするのもおすすめです。",
+    ids:["hobby","ideation","reading","research","skill","challenge"],
+    fallbackIds:["study","review"]
   },
   {
     id:"learning-creative-enjoyment",
     match:(a,b)=>theme(a,"learning")&&has(a,"explore")&&theme(b,"creativity")&&has(b,"enjoy")&&has(b,"express"),
-    meaning:"知識を広げる星の影響と、作品や表現を楽しむ星の影響が重なっています。",
-    guidance:"興味のある分野に触れ、自分が楽しいと感じるものから学びを広げてみるのによさそうです。",
-    hint:"好きな作品から新しい知識や表現を見つけたり、自分でも試してみたりする時間にしてみましょう。",
-    quietGuidance:"好きなことに触れながら、新しい発見を楽しむ時間にしてみましょう。",
-    quietHint:"起きている時間なら、好きな本や作品にゆっくり触れてみましょう。気に入った表現を覚えておくのもおすすめです。",
-    ids:["reading","hobby","creation","study","review"]
+    meaning:"可能性を広げる星の影響と、感性や想像力を大切にする星の影響が重なっています。",
+    guidance:"心が動くものに触れ、好きなことを楽しむのによさそうな時間帯です。",
+    hint:"好きな作品に触れたり、思いついたことを形にしたりしてみましょう。自分が心地よいと感じるものを選んで過ごすのもおすすめです。",
+    quietGuidance:"好きなことに触れながら、心地よく過ごす時間にしてみましょう。",
+    quietHint:"起きている時間なら、好きな作品を楽しんだり、思いついたことを形にしたりしてみましょう。気持ちをゆるめる時間にするのもよさそうです。",
+    ids:["hobby","creation","relaxation","reading"],
+    fallbackIds:["ideation","study","review"]
   },
   {
     id:"learning-reflection",
     match:(a,b)=>theme(a,"learning")&&(has(a,"explore")||has(a,"focus"))&&theme(b,"emotion")&&has(b,"review")&&has(b,"improve"),
     meaning:"学びを広げる星の影響と、これまでの気持ちや取り組みを見直す力が重なっています。",
-    guidance:"自分がこれまで学んだことや経験したことを振り返り、これから続けたいことを考える時間にしてみましょう。",
-    hint:"過去の記録や勉強のノートを見返し、今の自分にも役立ちそうなことを見つけてみましょう。",
-    quietGuidance:"これまでの経験や学びを、無理のない範囲でゆっくり振り返るのもよさそうです。",
-    quietHint:"起きている時間なら、学んだことを復習したり、心に残っていることを書き留めたりしてみましょう。",
-    ids:["review","reflection","self_analysis","study","reading"]
+    guidance:"今の自分に必要なものや、これからも続けたいことを見直すのによさそうな時間帯です。",
+    hint:"身の回りの物や、これまでの自分の記録を見直してみましょう。今も大切にしたいものや、これから役立ちそうなことが見つかるかもしれません。",
+    quietGuidance:"これまでの経験や気持ちを、自分のペースでゆっくり振り返ってみましょう。",
+    quietHint:"起きている時間なら、心に残っていることを書き留めたり、身の回りを軽く整えたりしてみましょう。",
+    ids:["reflection","tidying","self_analysis","decluttering","review"],
+    quietIds:["reflection","tidying","self_analysis","review","reading"],
+    fallbackIds:["study","reading"]
   }
 ];
 // For validated domain integrations, turn complementary directions into
@@ -97,13 +105,20 @@ function compatibleRule(primary,secondary,others,index,quiet,capacity){
     if(!(r.match(primary,secondary)||r.match(secondary,primary)))continue;
     const pair=[primary,secondary];
     if(pair.some(c=>c.entry.hint_label===cautionLabel))continue;
+    const ids=quiet&&r.quietIds?r.quietIds:r.ids;
+    const fallbackIds=unique([...ids,...(r.fallbackIds??[])]);
     const support=capacity>=3?others.find(c=>c.type==="residence"&&!c.evidence.bodies.includes("moon")&&
       theme(c,"learning")&&(has(c,"review")||has(c,"explore"))&&!requiredContext(c)&&
       c.entry.hint_label!==cautionLabel&&pair.every(p=>compatibleTime(p,c))&&
-      r.ids.some(id=>allowed(c,id,quiet))):null;
+      fallbackIds.some(id=>allowed(c,id,quiet))):null;
     for(const sources of support?[[...pair,support],pair]:[pair]){
-      const actions=selectActions(sources,r.ids,index,quiet);
-      if(actions.length<2||sources.some(c=>!actions.some(a=>a.evidenceIds.includes(c.id))))continue;
+      const covers=actions=>actions.length>=2&&sources.every(c=>actions.some(a=>a.evidenceIds.includes(c.id)));
+      let actions=selectActions(sources,ids,index,quiet);
+      // Preserve a valid source that has only study-oriented evidence. Such
+      // actions are not forbidden; they are just not the default for every
+      // expression of curiosity, creativity or practical experience.
+      if(!covers(actions))actions=selectActions(sources,fallbackIds,index,quiet);
+      if(!covers(actions))continue;
       return {sources,ruleId:r.id,meaning:r.meaning,guidance:quiet?r.quietGuidance:r.guidance,hint:quiet?r.quietHint:r.hint,hint_label:positiveLabel,actions};
     }
   }
