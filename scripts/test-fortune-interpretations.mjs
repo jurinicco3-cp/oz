@@ -81,9 +81,10 @@ for(const entry of index.aspects.values()){
     if(slow){
       assert.ok(p.every(r=>r.allInfluences.find(i=>i.interpretationId===entry.id).background));
       assert.ok(p.every(r=>r.groups[0].influences.every(i=>i.interpretationId!==entry.id)));
-      const exactBlock=fixture({quiet});addAspect(exactBlock,entry,0,true);
+      const exactBlock=fixture({quiet});addAspect(exactBlock,entry,{orb:0,exact:true});
       const exactResults=buildTimetableBlock(exactBlock,configs,index);assertResult(exactBlock,exactResults);
-      assert.ok(exactResults.every(r=>r.influences.some(i=>i.interpretationId===entry.id)));
+      assert.equal(exactBlock.events.length,1);
+      assert.ok(exactResults.every(r=>r.influences.some(i=>i.interpretationId===entry.id&&i.evidence.exactEvents?.length===1&&!i.background)));
     }else assert.ok(p.every(r=>r.groups[0].influences.some(i=>i.interpretationId===entry.id)));
     covered.add(entry.id);
   }
