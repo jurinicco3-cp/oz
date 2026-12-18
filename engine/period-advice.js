@@ -1,13 +1,24 @@
 // Editorial synthesis for one period, never a computation of good/bad luck.
 // Groups remain internal evidence. Only a coherent, grounded plan is shown.
 import {quietActionIds, blockedActionIds} from "./interpretation-data.js";
-import {topics} from "./fortune-candidates.js";
+import {compatibleTime,topics} from "./fortune-candidates.js";
 
 const cautionLabel="星と上手に付き合うヒント", positiveLabel="星の力を活かすヒント";
 const unique=xs=>[...new Set(xs)];
 const has=(c,d)=>c.direction_ids.includes(d);
 const theme=(c,t)=>c.theme_ids.includes(t);
-const isImportant=c=>c.mandatory||c.type==="voc";
+const slowerBodies=new Set(["jupiter","saturn","uranus","neptune","pluto"]);
+export const lunarThemeMinimum=0.4;
+export const isLunar=c=>c.type==="aspect"&&c.evidence.bodies.includes("moon");
+// Only distinct state changes, VOC, exact-only events and rare slow-planet
+// exact contacts necessarily get separate context. An ordinary exact aspect
+// within its already active window is not a new period by itself.
+export const requiredContext=c=>c.type==="voc"||["station","ingress","voc_end"].includes(c.type)||
+  (c.type==="aspect"&&(!!c.evidence.event||
+    (!!c.evidence.exactEvents?.length&&c.evidence.bodies.every(b=>slowerBodies.has(b)))));
+export const requiredBoundary=c=>requiredContext(c)&&
+  !!(c.evidence.event||c.evidence.exactEvents?.length||c.evidence.events?.length);
+
 const allowed=(c,id,quiet)=>c.entry.action_ids.includes(id)&&!blockedActionIds.has(id)&&
   (!quiet||(quietActionIds.has(id)&&c.entry.quiet_action_ids.includes(id)));
 function selectActions(sources,ids,index,quiet){
@@ -76,16 +87,38 @@ const sameDirection={
   enjoy:["好きなことを楽しむ","好きなことにゆっくり時間を使う"],explore:["新しい発見を楽しむ","気になっていたことに触れる"],
   express:["気持ちや考えを表現する","自分らしい表現を楽しむ"],verify:["内容を確かめる","気になる点を一つずつ確認する"]
 };
-function compatibleRule(primary,secondary,others,index,quiet){
+function compatibleRule(primary,secondary,others,index,quiet,capacity){
+  if(capacity<2||!compatibleTime(primary,secondary))return null;
+  // These reviewed templates combine a learning-oriented background with
+  // the Moon's changing theme. Do not arbitrarily combine two lunar aspects
+  // or use unrelated slow background as the sole reason for the advice.
+  if(isLunar(primary)===isLunar(secondary))return null;
   for(const r of rules){
     if(!(r.match(primary,secondary)||r.match(secondary,primary)))continue;
-    // Additional supporting candidate must reinforce the learning purpose,
-    // rather than being included only because it appears in the same slot.
-    const sources=[primary,secondary,...others.filter(c=>theme(c,"learning")&&(has(c,"review")||has(c,"explore"))&&!isImportant(c)&&c.entry.hint_label!==cautionLabel)];
-    if(sources.some(c=>c.entry.hint_label===cautionLabel))continue;
-    const actions=selectActions(sources,r.ids,index,quiet);
-    if(actions.length<2||sources.some(c=>!actions.some(a=>a.evidenceIds.includes(c.id))))continue;
-    return {sources,ruleId:r.id,meaning:r.meaning,guidance:quiet?r.quietGuidance:r.guidance,hint:quiet?r.quietHint:r.hint,hint_label:positiveLabel,actions};
+    const pair=[primary,secondary];
+    if(pair.some(c=>c.entry.hint_label===cautionLabel))continue;
+    const support=capacity>=3?others.find(c=>c.type==="residence"&&!c.evidence.bodies.includes("moon")&&
+      theme(c,"learning")&&(has(c,"review")||has(c,"explore"))&&!requiredContext(c)&&
+      c.entry.hint_label!==cautionLabel&&pair.every(p=>compatibleTime(p,c))&&
+      r.ids.some(id=>allowed(c,id,quiet))):null;
+    for(const sources of support?[[...pair,support],pair]:[pair]){
+      const actions=selectActions(sources,r.ids,index,quiet);
+      if(actions.length<2||sources.some(c=>!actions.some(a=>a.evidenceIds.includes(c.id))))continue;
+      return {sources,ruleId:r.id,meaning:r.meaning,guidance:quiet?r.quietGuidance:r.guidance,hint:quiet?r.quietHint:r.hint,hint_label:positiveLabel,actions};
+    }
+  }
+  return null;
+}
+// Look for a reviewed concrete synthesis before the old group/rank cap can
+// discard a still-relevant non-lunar context. The primary remains the anchor.
+export function findPeriodCombination(primary,candidates,index,quiet,capacity){
+  if(requiredContext(primary))return null;
+  for(const secondary of candidates){
+    if(secondary===primary||secondary.linkedTo||requiredContext(secondary))continue;
+    if(secondary.type==="aspect"&&secondary.continuityStrength<lunarThemeMinimum)continue;
+    if(secondary.background&&secondary.type==="aspect")continue;
+    const plan=compatibleRule(primary,secondary,candidates.filter(c=>c!==primary&&c!==secondary&&!c.linkedTo),index,quiet,capacity);
+    if(plan)return plan;
   }
   return null;
 }
@@ -108,20 +141,15 @@ function groupPlan(group,all,index,quiet){
   return {sources:[sources[0]],ruleId:"single",meaning:sources[0].entry.meaning,guidance:sources[0].entry.guidance,
     hint,hint_label,actions:actions.filter(a=>a.evidenceIds.includes(sources[0].id)).map(a=>({...a,evidenceIds:[sources[0].id]}))};
 }
-export function buildPeriodAdvice(groups,all,index,quiet){
+export function buildPeriodAdvice(groups,all,index,quiet,combination=null){
   const selected=groups.flatMap(g=>g.influenceIds).map(id=>all.find(c=>c.id===id));
   const primary=selected[0];
-  let plan=null;
-  for(const secondary of selected.slice(1)){
-    plan=compatibleRule(primary,secondary,selected.filter(c=>c!==primary&&c!==secondary),index,quiet);
-    if(plan)break;
-  }
-  if(!plan)plan=groupPlan(groups[0],all,index,quiet);
+  let plan=combination??groupPlan(groups[0],all,index,quiet);
   // Unrelated ordinary influences stay in internal evidence, not in the UI.
   // Important transitions/VOC remain factual context, without inventing a
   // connection. A caution becomes a condition of the main plan, not a
   // second independent list of activities.
-  const additional=selected.filter(c=>isImportant(c)&&!plan.sources.includes(c));
+  const additional=selected.filter(c=>requiredContext(c)&&!plan.sources.includes(c));
   const linked=all.filter(c=>c.type==="voc_end"&&[...plan.sources,...additional].some(s=>c.linkedTo===s.id));
   const caution=additional.find(c=>c.entry.hint_label===cautionLabel);
   const voc=[...plan.sources,...additional].find(c=>c.type==="voc");
@@ -134,8 +162,13 @@ export function buildPeriodAdvice(groups,all,index,quiet){
     if(!plan.hint.includes(condition))plan.hint=condition+plan.hint;
   }
   const {sources, ...visible}=plan;
-  const chosen=new Set([...sources,...additional]);
-  const influences=[...selected.filter(c=>chosen.has(c)),...linked];
-  return {...visible,meaning:visible.meaning+additional.map(c=>c.entry.meaning).join("")+
+  // A stable order for compatible synthesized context; priority variations
+  // do not reorder the same stars and create an artificial display boundary.
+  const displaySources=(combination||sources.length>1&&!sources.some(requiredContext))?[...sources].sort((a,b)=>
+    Number(isLunar(a))-Number(isLunar(b))||
+    Number(a.type!=="aspect")-Number(b.type!=="aspect")||
+    a.interpretationId.localeCompare(b.interpretationId)):sources;
+  const influences=[...displaySources,...additional,...linked];
+  return {...visible,anchorId:primary.id,meaning:visible.meaning+additional.map(c=>c.entry.meaning).join("")+
     linked.map(c=>c.entry.meaning).join(""),influenceIds:influences.map(c=>c.id),stars:influences.map(c=>c.title)};
 }

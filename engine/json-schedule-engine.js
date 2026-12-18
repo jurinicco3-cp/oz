@@ -1,6 +1,7 @@
 import {buildTimetableBlock} from "./timetable-fortune.js";
 import {annotateEvents,aspectWindows,signRelevance} from "./event-priority.js";
 import {createInterpretationIndex} from "./interpretation-data.js";
+import {lunarThemeMinimum} from "./period-advice.js";
 import {buildTimeBlocks} from "./time-block-builder.js";
 const wrap=x=>((x+180)%360+360)%360-180;
 const ms=x=>new Date(x).getTime();
@@ -18,6 +19,38 @@ export function activeAspects(p,before,after,configs){
  }
  return out;
 }
+// The astronomical event/window boundaries remain exact as before. Sample
+// the Moon's relative closeness on a quarter-hour editorial grid so that a
+// change of dominant short-term theme cannot be hidden inside a long raw
+// astronomical interval. No quarter-hour is claimed as an exact event.
+function lunarAdviceTimeline(store,start,end,windows,configs){
+ const lunar=windows.filter(w=>w.bodies.includes("moon"));
+ const rules=new Map(configs.aspects.aspects.map(r=>[r.id,r]));
+ const decay=configs.scoringRules.event_influence?.use_orb_decay!==false;
+ const at=t=>{
+  const p=store.calculatePositions(t).planets;
+  const active=lunar.filter(w=>ms(w.startTime)<=t&&t<ms(w.endTime)).map(w=>{
+   const r=rules.get(w.aspectType),[x,y]=w.bodies;
+   const orb=Math.abs(Math.abs(wrap(p[x].longitude-p[y].longitude))-r.angle);
+   return {key:w.bodies.join(":")+":"+w.aspectType,strength:decay?Math.max(0,Math.min(1,1-orb/r.default_orb_degrees)):1};
+  }).filter(c=>c.strength>=lunarThemeMinimum).sort((a,b)=>b.strength-a.strength||a.key.localeCompare(b.key));
+  return active[0]?.key??null;
+ };
+ const step=15*60000;
+ const marker=(t,themeKey)=>({id:"lunar-advice-"+new Date(t).toISOString(),exactTime:new Date(t).toISOString(),type:"lunar_advice_boundary",editorial:true,themeKey});
+ let previous=lunar.length?at(start):null;
+ const out=[marker(start,previous)];
+ if(!lunar.length)return out;
+ for(let t=start+step;t<end;t+=step){
+  const theme=at(t);
+  if(theme!==previous){
+   out.push(marker(t,theme));
+   previous=theme;
+  }
+ }
+ return out;
+}
+export function lunarAdviceBoundaries(store,start,end,windows,configs){return lunarAdviceTimeline(store,start,end,windows,configs).slice(1);}
 export async function buildJsonSchedule(store,start,end,configs){
  const dictionary=createInterpretationIndex(configs);
  const a=ms(start),b=ms(end);
@@ -40,14 +73,18 @@ export async function buildJsonSchedule(store,start,end,configs){
   }
   day.setDate(day.getDate()+1);
  }
- const blocks=buildTimeBlocks([...events,...boundaries,...lifestyle],{startTime:a,endTime:b,minimumBlockMinutes:0,mergeSimultaneousEvents:true});
- const schedule={startTime:new Date(a).toISOString(),endTime:new Date(b).toISOString(),events:ranked,voc,windows,blocks:blocks.map(block=>{
+ const lunarTimeline=lunarAdviceTimeline(store,a,b,windows,configs);
+ const adviceBoundaries=lunarTimeline.slice(1);
+ const blocks=buildTimeBlocks([...events,...boundaries,...lifestyle,...adviceBoundaries],{startTime:a,endTime:b,minimumBlockMinutes:0,mergeSimultaneousEvents:true});
+ const schedule={startTime:new Date(a).toISOString(),endTime:new Date(b).toISOString(),events:ranked,voc,windows,adviceBoundaries,blocks:blocks.map(block=>{
   const t=ms(block.midpoint),p=store.calculatePositions(t);
   const before=store.calculatePositions(Math.max(a,t-60000)),after=store.calculatePositions(Math.min(b-1,t+60000));
   const aspects=activeAspects(p,before,after,configs);
   const local=ranked.filter(e=>ms(e.exactTime)>=ms(block.startTime)&&ms(e.exactTime)<ms(block.endTime));
   const activeVoc=voc.find(v=>ms(v.start_utc)<=t&&t<ms(v.end_utc))??null;
-  return {...block,positions:p,aspects,events:local,activeInfluences:windows.filter(w=>ms(w.startTime)<=t&&t<ms(w.endTime)).map(w=>({...w,signRelevance:signRelevance(w.bodies,p,configs.scoringRules)})),retrograde:Object.fromEntries(Object.keys(p.planets).slice(2).map(n=>[n,store.retrograde(n,t)])),vocActive:activeVoc!==null,activeVoc};
+  const lunarThemeKey=lunarTimeline.findLast(marker=>ms(marker.exactTime)<=ms(block.startTime))?.themeKey??null;
+  return {...block,lunarThemeKey,positions:p,aspects,events:local,activeInfluences:windows.filter(w=>ms(w.startTime)<=t&&t<ms(w.endTime)).map(w=>({...w,signRelevance:signRelevance(w.bodies,p,configs.scoringRules)})),retrograde:Object.fromEntries(Object.keys(p.planets).slice(2).map(n=>[n,store.retrograde(n,t)])),vocActive:activeVoc!==null,activeVoc};
  })};
  return {...schedule,blocks:schedule.blocks.map(block=>({...block,timetable:buildTimetableBlock(block,configs,dictionary)}))};
 }
+

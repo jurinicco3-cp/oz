@@ -50,7 +50,7 @@ export function buildCandidates(block, configs, index) {
     const id=entry.id+"@"+(evidence.event?.exactTime??evidence.event?.utc??evidence.interval?.startTime??block.startTime);
     if(items.some(x=>x.id===id)) throw Error("運勢候補の重複: "+id);
     const candidate={id,interpretationId:entry.id,type,title,bodies,entry,priority:opts.priority??0,
-      strength:opts.strength??1,background:opts.background??false,point:opts.point??false,
+      strength:opts.strength??1,continuityStrength:opts.continuityStrength??opts.strength??1,background:opts.background??false,point:opts.point??false,
       mandatory:opts.mandatory??false, linkedTo:null,evidence:{type,bodies,...evidence}};
     items.push(candidate);return candidate;
   }
@@ -113,7 +113,7 @@ export function buildCandidates(block, configs, index) {
     add(entry,"aspect",w.bodies.map(names).join("と")+"の"+rule.name,w.bodies,{
       interval:{startTime:w.startTime,endTime:w.endTime,scope:"orb_window",clippedStart:w.clippedStart,clippedEnd:w.clippedEnd,precision:w.precision},
       aspectType:w.aspectType,orb,motion,exactEvents:exact.map(eventCopy)
-    },{priority:w.priority??1,strength,background:!exact.length&&w.bodies.every(body=>["jupiter","saturn","uranus","neptune","pluto"].includes(body)),mandatory:exact.length>0});
+    },{priority:w.priority??1,strength,continuityStrength:decay,background:!exact.length&&w.bodies.every(body=>["jupiter","saturn","uranus","neptune","pluto"].includes(body)),mandatory:exact.length>0});
   }
   // Exact events remain evidence even if an interpolated orb interval is absent.
   // No artificial duration is assigned to such an event.
@@ -159,7 +159,12 @@ export function personalizeCandidates(items,block,configs,index,signIndex){
     const importance=item.type==="station"?5:item.type==="ingress"||item.type==="voc_end"?4:item.type==="voc"?4:
       item.type==="aspect"?(item.mandatory?3:2):item.type==="residence"&&item.bodies[0]==="moon"?0.5:0.2;
     const rank=importance*10+item.priority+item.strength*5+domainRelevance*3;
-    return {...item,houses,topics:matchedTopics,categoryRelevance:categories,rank,
+    // Use continuous orb distance for the choice of the period's theme.
+    // Exact occurrence and applying/separating are still preserved in strength
+    // and evidence, but must not instantly swap a continuing theme.
+    const continuityRank=rank+(item.continuityStrength-item.strength)*5-
+      (item.type==="aspect"&&item.mandatory&&item.evidence.interval?10:0);
+    return {...item,houses,topics:matchedTopics,categoryRelevance:categories,rank,continuityRank,
       evidence:{...item.evidence,houses},theme_ids:item.entry.theme_ids,direction_ids:item.entry.direction_ids};
   }).sort((x,y)=>y.rank-x.rank||(x.id<y.id?-1:x.id>y.id?1:0));
 }
@@ -171,3 +176,4 @@ export function compatibleTime(a,b){
   if(y.event&&x.interval)return ms(x.interval.startTime)<=ms(y.event.exactTime)&&ms(y.event.exactTime)<ms(x.interval.endTime);
   return x.interval&&y.interval&&overlap(ms(x.interval.startTime),ms(x.interval.endTime),ms(y.interval.startTime),ms(y.interval.endTime));
 }
+

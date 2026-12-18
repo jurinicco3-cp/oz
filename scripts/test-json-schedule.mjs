@@ -1,3 +1,4 @@
+import {requiredContext,requiredBoundary,isLunar} from "../engine/period-advice.js";
 import {buildTimetableBlock,selectCurrentFortune,presentationFortunes,selectPresentedFortune} from "../engine/timetable-fortune.js";
 import {eventPriority,aspectWindows} from "../engine/event-priority.js";
 import {createInterpretationIndex,quietActionIds,blockedActionIds} from "../engine/interpretation-data.js";
@@ -51,6 +52,7 @@ for(const day of ["2026-12-11","2026-12-18","2026-12-31","2027-01-01","2027-07-0
    for(const event of x.events)assert.ok(eventIds.has(event.id),"exact event retained: "+event.id);
    const advice=p.periodAdvice;
    assert.ok(advice.meaning&&advice.guidance&&advice.hint&&advice.hint_label);
+   assert.ok(advice.influenceIds.includes(advice.anchorId));
    assert.deepEqual(advice.stars,advice.influenceIds.map(id=>all.get(id).title));
    assert.ok(advice.actions.length&&advice.actions.length<=5);
    for(const action of advice.actions){
@@ -61,7 +63,7 @@ for(const day of ["2026-12-11","2026-12-18","2026-12-31","2027-01-01","2027-07-0
      assert.ok(entry.action_ids.includes(action.id));if(p.quiet)assert.ok(quietActionIds.has(action.id)&&entry.quiet_action_ids.includes(action.id));
     }
    }
-   for(const influence of p.influences)if(influence.type==="voc"||influence.evidence.event||influence.evidence.exactEvents?.length)
+   for(const influence of p.influences)if(requiredContext(influence))
     assert.ok(advice.influenceIds.includes(influence.id));
    for(const group of p.groups){
     assert.ok(group.guidance&&group.hint&&group.hint_label&&group.actions.length);
@@ -90,7 +92,16 @@ for(const day of ["2026-12-11","2026-12-18","2026-12-31","2027-01-01","2027-07-0
    assert.deepEqual(selectPresentedFortune(s,sign,f.startTime),f);
    const hour=new Date(f.startTime).getHours();
    assert.equal(f.quiet,hour<6||hour>=22);
-   for(const source of f.sourceFortunes)assert.equal(source.quiet,f.quiet);
+   for(const [j,source] of f.sourceFortunes.entries()){
+    assert.equal(source.quiet,f.quiet);
+    if(j)assert.ok(!source.allInfluences.some(requiredBoundary),"meaningful state transitions keep their own boundary");
+    // Every displayed influence and recommendation is supported throughout
+    // the merged period, not extrapolated from its first raw block.
+    assert.deepEqual(source.periodAdvice.stars,f.periodAdvice.stars);
+    assert.deepEqual([source.periodAdvice.meaning,source.periodAdvice.guidance,source.periodAdvice.hint_label,source.periodAdvice.hint,source.periodAdvice.actions.map(a=>a.label)],
+      [f.periodAdvice.meaning,f.periodAdvice.guidance,f.periodAdvice.hint_label,f.periodAdvice.hint,f.periodAdvice.actions.map(a=>a.label)]);
+    assert.deepEqual(selectPresentedFortune(s,sign,source.startTime),f);
+   }
   }
  }
  if(day==="2026-12-18"){
@@ -99,6 +110,20 @@ for(const day of ["2026-12-11","2026-12-18","2026-12-31","2027-01-01","2027-07-0
   assert.equal(example.periodAdvice.ruleId,"learning-in-practice");
   assert.ok(example.periodAdvice.guidance.includes("身につけた知識を活かす"));
   assert.equal(example.quiet,false);
+  assert.ok(isLunar(example.allInfluences.find(i=>i.id===example.periodAdvice.anchorId)));
+  for(const clock of ["12:10","14:21","17:25","18:00"]){
+   const same=selectPresentedFortune(s,0,day+"T"+clock+":00+09:00");
+   assert.equal(same.startTime,example.startTime);
+   assert.equal(same.endTime,example.endTime);
+   assert.deepEqual(same.periodAdvice,example.periodAdvice);
+  }
+  assert.ok(example.sourceFortunes.some(f=>f.allInfluences.some(i=>i.interpretationId==="moon_saturn:conjunction"&&i.evidence.exactEvents?.length)));
+  assert.ok(s.adviceBoundaries.length>0&&s.adviceBoundaries.every(e=>e.editorial&&!s.events.some(x=>x.id===e.id)));
+  assert.ok(presentationFortunes(s,0).length<11,"repeated ordinary exact contacts do not create redundant displayed periods");
+  const allDayWindows=s.windows.filter(w=>w.bodies.join()==="moon,saturn"&&w.aspectType==="conjunction");
+  assert.equal(allDayWindows.length,1);
+  assert.equal(Date.parse(allDayWindows[0].startTime),a);
+  assert.equal(Date.parse(allDayWindows[0].endTime),b);
  }
  console.log("PRESENTATION_REVIEW "+JSON.stringify({day,blocks:presentationFortunes(s,0).map(f=>({startTime:f.startTime,endTime:f.endTime,quiet:f.quiet,advice:{...f.periodAdvice,actions:f.periodAdvice.actions.map(a=>a.label)}}))}));
  assert.equal(selectCurrentFortune(s,0,b),null);

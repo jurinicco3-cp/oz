@@ -3,7 +3,7 @@
 import {createInterpretationIndex, quietActionIds, blockedActionIds} from "./interpretation-data.js";
 import {buildCandidates, personalizeCandidates, compatibleTime, topics} from "./fortune-candidates.js";
 
-import {buildPeriodAdvice} from "./period-advice.js";
+import {buildPeriodAdvice,findPeriodCombination,isLunar,requiredContext,requiredBoundary,lunarThemeMinimum} from "./period-advice.js";
 
 const unique=xs=>[...new Set(xs)];
 const ms=x=>+new Date(x);
@@ -37,11 +37,18 @@ const actionAllowed=(candidate,id,quiet)=>candidate.entry.action_ids.includes(id
 
 export function findIntegration(primary,secondary,index,quiet){
   if(secondary.linkedTo||!compatibleTime(primary,secondary))return null;
-  if(secondary.background&&(primary.background||(!primary.mandatory&&primary.strength<0.45)))return null;
+  if(secondary.background&&(primary.background||(!requiredContext(primary)&&primary.continuityStrength<0.45)))return null;
   // Long-running background needs a concrete method/domain match; a shared
   // body alone is not enough, and different bodies can complement each other.
   const sharedBody=primary.bodies.some(b=>secondary.bodies.includes(b));
-  const commonTopics=primary.topics.filter(k=>secondary.topics.includes(k));
+  const sharedHouseTopics=primary.topics.filter(k=>secondary.topics.includes(k));
+  // When the Moon supplies the short-term method and another candidate the
+  // context, a shared dictionary domain may be relevant via either one's
+  // solar house. Still require concrete supported actions and a rule.
+  const complementaryTopics=isLunar(primary)!==isLunar(secondary)?
+    primary.theme_ids.filter(k=>secondary.theme_ids.includes(k)&&
+      (primary.topics.includes(k)||secondary.topics.includes(k))):[];
+  const commonTopics=unique([...sharedHouseTopics,...complementaryTopics]);
   for(const topicId of commonTopics){
     const topic=topics[topicId];
     const supported=c=>c.entry.action_ids.filter(a=>topic.actions.includes(a)&&actionAllowed(c,a,quiet));
@@ -78,10 +85,32 @@ export function findIntegration(primary,secondary,index,quiet){
   }
   return null;
 }
-function selectGroups(candidates,index,quiet){
-  const available=candidates.filter(c=>!c.linkedTo);
+// Initial, reviewable editorial thresholds: the Moon can lead a practical
+// short-term interpretation if it is sufficiently close and not greatly
+// outweighed by another active influence. A significant non-lunar state
+// change is still eligible to lead. These are not astronomical cutoffs.
+const lunarRankMargin=5;
+const stableOrder=(a,b)=>b.continuityRank-a.continuityRank||
+  a.interpretationId.localeCompare(b.interpretationId);
+function selectGroups(candidates,index,quiet,lunarThemeKey){
+  const available=candidates.filter(c=>!c.linkedTo).sort(stableOrder);
   const front=available.filter(c=>!c.background);
-  const primary=front[0]??available.find(c=>c.type==="residence"&&c.bodies[0]==="moon");
+  const essential=front.filter(requiredContext).sort((a,b)=>b.rank-a.rank||stableOrder(a,b));
+  const ordinary=front.filter(c=>!requiredContext(c));
+  const leading=ordinary[0];
+  const lunarEligible=ordinary.filter(c=>isLunar(c)&&
+    (!leading||c.continuityRank>=leading.continuityRank-lunarRankMargin));
+  const closestLunar=lunarEligible.filter(c=>c.continuityStrength>=lunarThemeMinimum)
+    .sort((a,b)=>b.continuityStrength-a.continuityStrength||stableOrder(a,b))[0];
+  // Use the most recent editorial sample throughout its short decision
+  // interval, provided the aspect really remains active and relevant.
+  // A coincidental raw boundary must not move this decision to a different
+  // time merely by shifting the midpoint. If its window ended, re-evaluate.
+  const indicated=lunarThemeKey?ordinary.find(c=>isLunar(c)&&
+    c.bodies.join(":")+":"+c.evidence.aspectType===lunarThemeKey&&c.continuityStrength>0&&
+    (!leading||c.continuityRank>=leading.continuityRank-lunarRankMargin-1)):null;
+  const lunar=lunarThemeKey===null?null:indicated??closestLunar;
+  const primary=essential[0]??lunar??leading??available.find(c=>c.type==="residence"&&c.bodies[0]==="moon");
   if(!primary)throw Error("時間帯に対応する解釈を選べません");
   const groups=[{primary,secondary:null,integration:null}];
   let used=new Set([primary.id]),count=1;
@@ -91,10 +120,16 @@ function selectGroups(candidates,index,quiet){
     else groups.push({primary:candidate,secondary:null,integration:null});
     used.add(candidate.id);count++;
   };
-  // A VOC and boundary events are retained as real separate explanations if
-  // not compatible. All other events are still kept in allInfluences.
-  const mandatory=front.filter(c=>c.mandatory&&c.id!==primary.id);
-  mandatory.sort((a,b)=>(b.type==="voc")-(a.type==="voc")||b.rank-a.rank||(a.id<b.id?-1:1));
+  const mandatory=essential.filter(c=>c.id!==primary.id);
+  mandatory.sort((a,b)=>(b.type==="voc")-(a.type==="voc")||b.rank-a.rank||stableOrder(a,b));
+  // Reserve room for true transitions. Ordinary exact aspects have the same
+  // role as the active orb window, so they cannot force a standalone group.
+  const combination=findPeriodCombination(primary,available,index,quiet,Math.max(1,3-mandatory.length));
+  if(combination){
+    for(const c of combination.sources)if(c!==primary)add(c,null);
+    for(const c of mandatory)add(c,null);
+    return {groups,combination};
+  }
   for(const c of mandatory){
     const relation=groups[0].secondary?null:findIntegration(primary,c,index,quiet);
     add(c,relation);
@@ -102,19 +137,19 @@ function selectGroups(candidates,index,quiet){
   if(count<3&&!groups[0].secondary){
     for(const c of available){
       if(used.has(c.id))continue;
-      // Avoid using a weak/near-edge orb as the reinforcing theme.
-      if(!c.background&&c.type==="aspect"&&!c.mandatory&&c.strength<0.35)continue;
+      if(c.type==="aspect"&&!requiredContext(c)&&c.continuityStrength<0.35)continue;
       const relation=findIntegration(primary,c,index,quiet);
       if(relation){add(c,relation);break;}
     }
   }
-  // Two comparably strong aspects may be distinct. Do not average them away.
+  // Keep comparably strong, relevant candidates for evidence/review. Stable
+  // closeness rather than the exact-event importance spike determines this.
   if(count<3){
     const other=front.find(c=>!used.has(c.id)&&c.type==="aspect"&&primary.type==="aspect"&&
-      c.strength>=0.55&&Math.abs(c.rank-primary.rank)<=5);
+      c.continuityStrength>=0.55&&Math.abs(c.continuityRank-primary.continuityRank)<=5);
     if(other)add(other,null);
   }
-  return groups;
+  return {groups,combination:null};
 }
 const quietPhrases={
   reading:"本を読む",hobby:"静かに楽しめる趣味を選ぶ",creation:"静かな創作を楽しむ",study:"勉強する",
@@ -163,7 +198,7 @@ function quietHint(group,actions,hint){
 }
 function publicInfluence(c){
   return {id:c.id,interpretationId:c.interpretationId,type:c.type,title:c.title,meaning:c.entry.meaning,
-    evidence:c.evidence,importance:c.priority,strength:c.strength,background:c.background,linkedTo:c.linkedTo,
+    evidence:c.evidence,importance:c.priority,strength:c.strength,continuityStrength:c.continuityStrength,background:c.background,linkedTo:c.linkedTo,
     theme_ids:c.theme_ids,direction_ids:c.direction_ids,topics:c.topics,categoryRelevance:c.categoryRelevance};
 }
 function renderGroup(group,all,index,quiet){
@@ -183,8 +218,9 @@ export function buildTimetableBlock(block,configs,index=createInterpretationInde
   const items=buildCandidates(block,configs,index);
   return Array.from({length:12},(_,signIndex)=>{
     const all=personalizeCandidates(items,block,configs,index,signIndex);
-    const groups=selectGroups(all,index,quiet).map(group=>renderGroup(group,all,index,quiet));
-    const periodAdvice=buildPeriodAdvice(groups,all,index,quiet);
+    const selection=selectGroups(all,index,quiet,block.lunarThemeKey);
+    const groups=selection.groups.map(group=>renderGroup(group,all,index,quiet));
+    const periodAdvice=buildPeriodAdvice(groups,all,index,quiet,selection.combination);
     const influences=groups.flatMap(group=>group.influences);
     const actionMap=new Map();
     for(const g of groups)for(const a of g.actions){
@@ -210,7 +246,7 @@ export function selectCurrentFortune(schedule,signIndex,now=new Date()){
    const signature=f=>JSON.stringify([f.quiet,f.periodAdvice.stars,f.periodAdvice.meaning,f.periodAdvice.guidance,f.periodAdvice.hint_label,f.periodAdvice.hint,f.periodAdvice.actions.map(a=>a.label)]);
    for(const block of schedule?.blocks??[]){
      const f=block.timetable[signIndex],previous=result.at(-1);
-     const important=f.allInfluences.some(i=>i.evidence.event||i.evidence.exactEvents?.length||i.evidence.events?.length);
+     const important=f.allInfluences.some(requiredBoundary);
      if(previous&&previous.endTime===f.startTime&&!important&&signature(previous)===signature(f)){
        previous.endTime=f.endTime;previous.sourceFortunes.push(f);
      }else result.push({...f,sourceFortunes:[f]});

@@ -1,10 +1,11 @@
+import {requiredContext,requiredBoundary,isLunar} from "../engine/period-advice.js";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import {loadConfigs,validateConfigs} from "../engine/config-loader.js";
 import {createInterpretationIndex,quietActionIds,blockedActionIds} from "../engine/interpretation-data.js";
 import {buildTimetableBlock,selectCurrentFortune,quietHours,findIntegration} from "../engine/timetable-fortune.js";
 import {buildCandidates,personalizeCandidates} from "../engine/fortune-candidates.js";
-import {buildJsonSchedule} from "../engine/json-schedule-engine.js";
+import {buildJsonSchedule,lunarAdviceBoundaries} from "../engine/json-schedule-engine.js";
 import {buildTimeBlocks} from "../engine/time-block-builder.js";
 import {aspectWindows} from "../engine/event-priority.js";
 process.env.TZ="Asia/Tokyo";
@@ -50,11 +51,13 @@ function assertResult(block,results){
     const advice=p.periodAdvice;
     assert.ok(advice.meaning&&advice.guidance&&advice.hint&&advice.hint_label);
     assert.ok(advice.stars.length&&advice.actions.length&&advice.actions.length<=5);
+    assert.ok(advice.influenceIds.includes(advice.anchorId));
+    assert.ok(p.allInfluences.every(i=>Number.isFinite(i.continuityStrength)&&i.continuityStrength>=0&&i.continuityStrength<=1));
     assert.deepEqual(advice.stars,advice.influenceIds.map(id=>all.get(id).title));
     assert.equal(new Set(advice.actions.map(a=>a.id)).size,advice.actions.length);
     assert.equal(new Set(advice.influenceIds).size,advice.influenceIds.length);
     for(const influence of p.influences){
-      if(influence.type==="voc"||influence.evidence.event||influence.evidence.exactEvents?.length)
+      if(requiredContext(influence))
         assert.ok(advice.influenceIds.includes(influence.id),"important visible influence retained");
     }
     for(const action of advice.actions){
@@ -159,6 +162,23 @@ addAspect(change,index.aspects.get("moon_jupiter:square"));
 const result=buildTimetableBlock(change,configs,index);
 assert.ok(result.every(r=>r.allInfluences.some(i=>i.interpretationId==="sun_mars:trine")&&r.allInfluences.some(i=>i.interpretationId==="moon_jupiter:square")));
 assert.ok(result.some(r=>r.influences.some(i=>i.interpretationId==="sun_mars:trine")&&r.influences.some(i=>i.interpretationId==="moon_jupiter:square")));
+// An ordinary exact conjunction must not eject a relevant learning context.
+const ongoing=fixture();
+setPosition(ongoing,"sun",8);setPosition(ongoing,"mercury",8);setPosition(ongoing,"moon",0);
+addAspect(ongoing,index.aspects.get("sun_jupiter:trine"));
+addAspect(ongoing,index.aspects.get("moon_saturn:conjunction"),{orb:0.5});
+ongoing.lunarThemeKey="moon:saturn:conjunction";
+const exactOngoing=structuredClone(ongoing);
+exactOngoing.events.push({id:"exact-moon-saturn",type:"aspect",bodies:["moon","saturn"],angle:0,exactTime:ongoing.startTime,utc:ongoing.startTime,priority:2});
+const withoutExact=buildTimetableBlock(ongoing,configs,index)[0],withExact=buildTimetableBlock(exactOngoing,configs,index)[0];
+for(const f of [withoutExact,withExact]){
+  assert.equal(f.periodAdvice.ruleId,"learning-in-practice");
+  assert.ok(isLunar(f.allInfluences.find(i=>i.id===f.periodAdvice.anchorId)));
+  assert.deepEqual(f.periodAdvice.stars,["太陽と木星のトライン","水星の射手座滞在","月と土星のコンジャンクション"]);
+}
+assert.deepEqual(withoutExact.periodAdvice,withExact.periodAdvice);
+assert.ok(withExact.allInfluences.some(i=>i.evidence.exactEvents?.some(e=>e.id==="exact-moon-saturn")));
+assert.ok(!withExact.allInfluences.some(requiredBoundary));
 const noScores=structuredClone(configs);
 noScores.scoringRules.aspect_nature={};noScores.scoringRules.scoring.rating_bands=[];noScores.scoringRules.money_subcategory_weights={};
 assert.deepEqual(buildTimetableBlock(change,noScores),result);
@@ -177,9 +197,11 @@ const store={
  retrograde(body,t){return body==="saturn"&&t>=transition;}
 };
 const schedule=await buildJsonSchedule(store,start,end,configs);
-const expected=buildTimeBlocks([...schedule.events,...[6,22].map(h=>({exactTime:iso(day+h*hour)})),...aspectWindows(store,start,end,configs).flatMap(w=>[{exactTime:w.startTime},{exactTime:w.endTime}])],{startTime:start,endTime:end,minimumBlockMinutes:0,mergeSimultaneousEvents:true});
+const expected=buildTimeBlocks([...schedule.events,...schedule.adviceBoundaries,...[6,22].map(h=>({exactTime:iso(day+h*hour)})),...aspectWindows(store,start,end,configs).flatMap(w=>[{exactTime:w.startTime},{exactTime:w.endTime}])],{startTime:start,endTime:end,minimumBlockMinutes:0,mergeSimultaneousEvents:true});
 assert.deepEqual(schedule.blocks.map(b=>[b.startTime,b.endTime]),expected.map(b=>[b.startTime,b.endTime]));
 assert.ok(!("dailyPoints" in schedule));
+assert.deepEqual(schedule.adviceBoundaries,lunarAdviceBoundaries(store,start,end,schedule.windows,configs));
+assert.ok(schedule.adviceBoundaries.every(e=>e.editorial&&e.type==="lunar_advice_boundary"&&!schedule.events.some(x=>x.id===e.id)));
 for(const [i,b] of schedule.blocks.entries()){
   assert.ok(!("fortuneData" in b));assertResult(b,b.timetable);
   const h=new Date(b.startTime).getHours();assert.ok(b.timetable.every(f=>f.quiet===(h<6||h>=22)));
