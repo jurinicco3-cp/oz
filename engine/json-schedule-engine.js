@@ -30,7 +30,17 @@ export async function buildJsonSchedule(store,start,end,configs){
  const ranked=annotateEvents(events,store,configs.scoringRules);
  const windows=aspectWindows(store,a,b,configs);
  const boundaries=windows.flatMap((w,i)=>[{id:"orb-start-"+i,exactTime:w.startTime},{id:"orb-end-"+i,exactTime:w.endTime}]);
- const blocks=buildTimeBlocks([...events,...boundaries],{startTime:a,endTime:b,minimumBlockMinutes:0,mergeSimultaneousEvents:true});
+ // Editorial day/night boundaries, not astronomical events.
+ const lifestyle=[];
+ const day=new Date(a);day.setHours(0,0,0,0);
+ while(+day<b){
+  for(const hour of [6,22]){
+   const t=new Date(day);t.setHours(hour,0,0,0);
+   if(+t>a&&+t<b)lifestyle.push({id:"lifestyle-"+t.toISOString(),exactTime:t.toISOString()});
+  }
+  day.setDate(day.getDate()+1);
+ }
+ const blocks=buildTimeBlocks([...events,...boundaries,...lifestyle],{startTime:a,endTime:b,minimumBlockMinutes:0,mergeSimultaneousEvents:true});
  const schedule={startTime:new Date(a).toISOString(),endTime:new Date(b).toISOString(),events:ranked,voc,windows,blocks:blocks.map(block=>{
   const t=ms(block.midpoint),p=store.calculatePositions(t);
   const before=store.calculatePositions(Math.max(a,t-60000)),after=store.calculatePositions(Math.min(b-1,t+60000));
