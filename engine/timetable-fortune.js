@@ -199,3 +199,22 @@ export function selectCurrentFortune(schedule,signIndex,now=new Date()){
   if(!Number.isFinite(t))throw Error("時刻が不正です");
   return schedule?.blocks?.find(b=>ms(b.startTime)<=t&&t<ms(b.endTime))?.timetable[signIndex]??null;
 }
+
+ // Presentation only: identical visible advice may span multiple raw blocks.
+ // Keep every source block and its evidence; never merge distinct advice.
+ export function presentationFortunes(schedule,signIndex){
+   const result=[];
+   const signature=f=>JSON.stringify([f.quiet,f.groups.map(g=>[g.influences.map(i=>[i.title,i.meaning]),g.guidance,g.hint_label,g.hint,g.actions.map(a=>a.label)])]);
+   for(const block of schedule?.blocks??[]){
+     const f=block.timetable[signIndex],previous=result.at(-1);
+     const important=f.allInfluences.some(i=>i.evidence.event||i.evidence.exactEvents?.length||i.evidence.events?.length);
+     if(previous&&previous.endTime===f.startTime&&!important&&signature(previous)===signature(f)){
+       previous.endTime=f.endTime;previous.sourceFortunes.push(f);
+     }else result.push({...f,sourceFortunes:[f]});
+   }
+   return result;
+ }
+ export function selectPresentedFortune(schedule,signIndex,now=new Date()){
+   const t=ms(now);
+   return presentationFortunes(schedule,signIndex).find(f=>ms(f.startTime)<=t&&t<ms(f.endTime))??null;
+ }
