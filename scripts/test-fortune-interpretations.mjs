@@ -157,11 +157,12 @@ const store={
  retrograde(body,t){return body==="saturn"&&t>=transition;}
 };
 const schedule=await buildJsonSchedule(store,start,end,configs);
-const expected=buildTimeBlocks([...schedule.events,...aspectWindows(store,start,end,configs).flatMap(w=>[{exactTime:w.startTime},{exactTime:w.endTime}])],{startTime:start,endTime:end,minimumBlockMinutes:0,mergeSimultaneousEvents:true});
+const expected=buildTimeBlocks([...schedule.events,...[6,22].map(h=>({exactTime:iso(day+h*hour)})),...aspectWindows(store,start,end,configs).flatMap(w=>[{exactTime:w.startTime},{exactTime:w.endTime}])],{startTime:start,endTime:end,minimumBlockMinutes:0,mergeSimultaneousEvents:true});
 assert.deepEqual(schedule.blocks.map(b=>[b.startTime,b.endTime]),expected.map(b=>[b.startTime,b.endTime]));
 assert.ok(!("dailyPoints" in schedule));
 for(const [i,b] of schedule.blocks.entries()){
   assert.ok(!("fortuneData" in b));assertResult(b,b.timetable);
+  const h=new Date(b.startTime).getHours();assert.ok(b.timetable.every(f=>f.quiet===(h<6||h>=22)));
   for(let s=0;s<12;s++){
     assert.equal(selectCurrentFortune(schedule,s,b.startTime),b.timetable[s]);
     if(i+1<schedule.blocks.length)assert.equal(selectCurrentFortune(schedule,s,b.endTime),schedule.blocks[i+1].timetable[s]);
