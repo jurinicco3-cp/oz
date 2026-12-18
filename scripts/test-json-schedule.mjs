@@ -1,4 +1,4 @@
-import {buildTimetableBlock,selectCurrentFortune} from "../engine/timetable-fortune.js";
+import {buildTimetableBlock,selectCurrentFortune,presentationFortunes,selectPresentedFortune} from "../engine/timetable-fortune.js";
 import {eventPriority,aspectWindows} from "../engine/event-priority.js";
 import {createInterpretationIndex,quietActionIds,blockedActionIds} from "../engine/interpretation-data.js";
 import assert from "node:assert/strict";
@@ -65,6 +65,21 @@ for(const day of ["2026-12-11","2026-12-18","2026-12-31","2027-01-01","2027-07-0
   for(const w of x.activeInfluences)for(const rel of w.signRelevance){assert.ok(rel.houses.every(h=>h.house>=1&&h.house<=12));assert.ok(Object.values(rel.relevance).every(v=>Number.isFinite(v)&&v>=0));}
   total+=x.timetable.length;
  }
+ for(let sign=0;sign<12;sign++){
+  const visible=presentationFortunes(s,sign);
+  assert.equal(Date.parse(visible[0].startTime),a);
+  assert.equal(Date.parse(visible.at(-1).endTime),b);
+  assert.deepEqual(visible.flatMap(f=>f.sourceFortunes),s.blocks.map(x=>x.timetable[sign]));
+  for(let i=0;i<visible.length;i++){
+   const f=visible[i];
+   if(i)assert.equal(f.startTime,visible[i-1].endTime);
+   assert.deepEqual(selectPresentedFortune(s,sign,f.startTime),f);
+   const hour=new Date(f.startTime).getHours();
+   assert.equal(f.quiet,hour<6||hour>=22);
+   for(const source of f.sourceFortunes)assert.equal(source.quiet,f.quiet);
+  }
+ }
+ console.log("PRESENTATION_REVIEW "+JSON.stringify({day,blocks:presentationFortunes(s,0).map(f=>({startTime:f.startTime,endTime:f.endTime,quiet:f.quiet,groups:f.groups.map(g=>({stars:g.influences.map(i=>i.title),guidance:g.guidance,hint:g.hint,actions:g.actions.map(a=>a.label)}))}))}));
  assert.equal(selectCurrentFortune(s,0,b),null);
  console.log("TIMETABLE_REVIEW "+JSON.stringify({day,blocks:s.blocks.map(x=>({startTime:x.startTime,endTime:x.endTime,groups:x.timetable[0].groups.map(g=>({stars:g.influences.map(i=>i.title),guidance:g.guidance,hint:g.hint,actions:g.actions.map(a=>a.label)}))}))}));
  console.log(day,s.blocks.length,"blocks",s.events.length,"events, 12 timetable fortunes per block: passed");
