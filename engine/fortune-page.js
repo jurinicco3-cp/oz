@@ -1,6 +1,6 @@
 import {loadConfigs} from "./config-loader.js";
 import {buildJsonSchedule} from "./json-schedule-engine.js";
-import {selectCurrentFortune} from "./timetable-fortune.js";
+import {selectPresentedFortune,presentationFortunes} from "./timetable-fortune.js";
 
 const signs=[
   ["aries","♈","おひつじ座"],["taurus","♉","おうし座"],["gemini","♊","ふたご座"],
@@ -58,14 +58,14 @@ export function startFortunePage(){
   }
   function updateDayLabel(now){date.textContent=new Intl.DateTimeFormat("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(now);}
   function updateCurrent(now){
-    const fortune=selectCurrentFortune(schedule,chosen,now);
+    const fortune=selectPresentedFortune(schedule,chosen,now);
     if(!fortune){currentKey=null;status(current,"現在の時間帯の運勢を確認できません。");return;}
     const key=chosen+"|"+fortune.startTime;
     if(currentKey!==key){current.replaceChildren(renderFortune(fortune,schedule.endTime));currentKey=key;}
   }
   function render(now){
     if(!schedule||chosen===null)return;
-    timetable.replaceChildren(...schedule.blocks.map(b=>renderFortune(b.timetable[chosen],schedule.endTime)));
+    timetable.replaceChildren(...presentationFortunes(schedule,chosen).map(f=>renderFortune(f,schedule.endTime)));
     currentKey=null;updateCurrent(now);
   }
   async function refresh(force=false){
