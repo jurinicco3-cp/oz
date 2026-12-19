@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf0df">
+  <title>おうし座の運勢｜今日の星占い</title>
+  <meta name="description" content="おうし座の今の運勢と時間別の運勢。星の動き、過ごし方のヒント、おすすめの行動から一日の予定を考えましょう。">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-sign="taurus">
+  <a class="skip-link" href="#main">運勢へ移動</a>
+  <main class="paper" id="main">
+    <nav class="site-nav" aria-label="ページナビゲーション"><a href="../">‹ ホーム</a><a href="#sign-list">12星座一覧</a></nav>
+    <header class="sign-heading">
+      <span class="sign-symbol" aria-hidden="true">♉︎</span>
+      <h1>おうし座</h1>
+      <p class="latin-name">Taurus</p>
+    </header>
+    <nav class="date-nav" aria-label="日付を選ぶ">
+      <button class="date-prev" id="prevDay" type="button">‹ 昨日</button>
+      <time id="viewDate" aria-live="polite">日付を確認中</time>
+      <button class="date-next" id="nextDay" type="button">明日 ›</button>
+    </nav>
+    <button id="returnToday" class="today-link" type="button" hidden>今日に戻る</button>
+    <div id="currentIntro" class="current-intro">
+      <div id="planetArt" class="planet-art" aria-hidden="true"></div>
+      <h2 id="currentTitle">今の運勢</h2>
+      <p id="currentRange" class="current-range"></p>
+    </div>
+    <div class="category-nav" aria-label="運勢のカテゴリー">
+      <div class="category-switch" role="group" aria-label="今の運勢と時間別の運勢のカテゴリー">
+        <button type="button" aria-pressed="true">総合運</button>
+        <button type="button" aria-pressed="false" disabled>恋愛対人運</button>
+        <button type="button" aria-pressed="false" disabled>金運</button>
+        <button type="button" aria-pressed="false" disabled>仕事運</button>
+      </div>
+      <p class="category-note">恋愛対人運・金運・仕事運は準備中です。</p>
+    </div>
+    <section id="currentSection" class="current-content" aria-labelledby="currentTitle">
+      <div id="currentTimeFortune" aria-live="polite"><p class="status">運勢を読み込んでいます…</p></div>
+    </section>
+    <section class="timeline" aria-labelledby="timelineTitle">
+      <div class="timeline-heading">
+        <h2 id="timelineTitle">時間別の運勢</h2>
+        <div class="text-controls">
+          <button id="openAll" class="text-button" type="button" disabled>すべて開く</button><span class="control-sep" aria-hidden="true">|</span><button id="closeAll" class="text-button" type="button" disabled>すべて閉じる</button>
+        </div>
+      </div>
+      <div id="timeSchedule" aria-live="polite"><p class="status">時間別の運勢を読み込んでいます…</p></div>
+      <noscript><p>運勢の表示にはJavaScriptを有効にしてください。</p></noscript>
+    </section>
+    <section id="sign-list" class="sign-footer" aria-labelledby="signListTitle">
+      <h2 id="signListTitle" class="section-rule">12星座一覧</h2>
+      <nav class="zodiac-list" aria-label="12星座一覧"><a class="zodiac-card" data-sign-link href="../aries/"><span class="art" aria-hidden="true" style="--x:0%;--y:0%"></span><span>おひつじ座</span></a>
+<a class="zodiac-card" data-sign-link href="../taurus/" aria-current="page"><span class="art" aria-hidden="true" style="--x:33.333333333333336%;--y:0%"></span><span>おうし座</span></a>
+<a class="zodiac-card" data-sign-link href="../gemini/"><span class="art" aria-hidden="true" style="--x:66.66666666666667%;--y:0%"></span><span>ふたご座</span></a>
+<a class="zodiac-card" data-sign-link href="../cancer/"><span class="art" aria-hidden="true" style="--x:100%;--y:0%"></span><span>かに座</span></a>
+<a class="zodiac-card" data-sign-link href="../leo/"><span class="art" aria-hidden="true" style="--x:0%;--y:20%"></span><span>しし座</span></a>
+<a class="zodiac-card" data-sign-link href="../virgo/"><span class="art" aria-hidden="true" style="--x:33.333333333333336%;--y:20%"></span><span>おとめ座</span></a>
+<a class="zodiac-card" data-sign-link href="../libra/"><span class="art" aria-hidden="true" style="--x:66.66666666666667%;--y:20%"></span><span>てんびん座</span></a>
+<a class="zodiac-card" data-sign-link href="../scorpio/"><span class="art" aria-hidden="true" style="--x:100%;--y:20%"></span><span>さそり座</span></a>
+<a class="zodiac-card" data-sign-link href="../sagittarius/"><span class="art" aria-hidden="true" style="--x:0%;--y:40%"></span><span>いて座</span></a>
+<a class="zodiac-card" data-sign-link href="../capricorn/"><span class="art" aria-hidden="true" style="--x:33.333333333333336%;--y:40%"></span><span>やぎ座</span></a>
+<a class="zodiac-card" data-sign-link href="../aquarius/"><span class="art" aria-hidden="true" style="--x:66.66666666666667%;--y:40%"></span><span>みずがめ座</span></a>
+<a class="zodiac-card" data-sign-link href="../pisces/"><span class="art" aria-hidden="true" style="--x:100%;--y:40%"></span><span>うお座</span></a></nav>
+    </section>
+    <footer class="site-footer"><div class="ornament" aria-hidden="true">✧</div>星の動きから、自分らしい過ごし方を考えるためのヒントを。<br>占星術上の解釈であり、結果を保証するものではありません。</footer>
+  </main>
+  <script defer src="../engine/ephemeris-store.js"></script>
+  <script type="module" src="../engine/fortune-page.js"></script>
+</body>
+</html>

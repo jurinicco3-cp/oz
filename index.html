@@ -1,180 +1,43 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f4f0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf0df">
   <title>今日の星占い</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 24px 16px;
-      background: #f7f4f0;
-      color: #34313b;
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue",
-        "Yu Gothic", sans-serif;
-    }
-
-    main {
-      width: 100%;
-      max-width: 640px;
-      margin: 0 auto;
-    }
-
-    header {
-      text-align: center;
-      padding: 32px 16px;
-    }
-
-    header p {
-      color: #897f91;
-      font-size: 12px;
-      letter-spacing: 3px;
-    }
-
-    h1 {
-      margin: 12px 0;
-      font-size: 30px;
-      font-weight: 600;
-    }
-
-    .description {
-      color: #77717d;
-      font-size: 14px;
-    }
-
-    .date {
-      margin: 20px 0;
-      text-align: center;
-      color: #77717d;
-      font-size: 14px;
-    }
-
-    .section-title {
-      margin: 28px 0 14px;
-      font-size: 17px;
-      font-weight: 600;
-    }
-
-    .sign-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .sign-button {
-      min-height: 88px;
-      padding: 12px 6px;
-      border: 1px solid #e6dfeb;
-      border-radius: 14px;
-      background: #ffffff;
-      color: #45404d;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .sign-button .symbol {
-      display: block;
-      margin-bottom: 7px;
-      color: #9277a8;
-      font-size: 25px;
-    }
-
-    .sign-button.selected {
-      border: 2px solid #9277a8;
-      background: #f0eaf5;
-    }
-
-    .selected-sign {
-      margin-top: 24px;
-      padding: 22px;
-      border-radius: 16px;
-      background: #ffffff;
-      text-align: center;
-    }
-
-    .selected-sign h2 {
-      margin: 0 0 8px;
-      font-size: 22px;
-    }
-
-    .selected-sign p {
-      margin: 0;
-      color: #504957;
-      font-size: 14px;
-      line-height: 1.85;
-    }
-
-    .selected-sign[hidden] { display: none; }
-    .fortune-section { text-align: left; margin-top: 24px; }
-    .fortune-section > h3 { font-size: 18px; margin: 0 0 12px; }
-    .fortune-card { background: #fbf9fc; border: 1px solid #e6dfeb; border-radius: 12px; padding: 16px; margin: 0 0 12px; }
-    .fortune-card .fortune-time { color: #64516f; font-size: 16px; margin: 0 0 15px; font-variant-numeric: tabular-nums; }
-    .fortune-group + .fortune-group { border-top: 1px solid #e6dfeb; margin-top: 18px; padding-top: 18px; }
-    .star-title { font-size: 15px; margin: 10px 0 4px; }
-    .fortune-card .star-meaning { font-size: 13px; color: #746a7d; }
-    .fortune-card .fortune-guidance { margin-top: 14px; }
-    .fortune-label { color: #64516f; font-size: 13px; font-weight: 650; margin: 16px 0 5px; }
-    .action-list { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
-    .action-tag { color: #574361; background: #f0eaf5; border-radius: 999px; padding: 5px 11px; font-size: 12px; }
-    .retry-button { margin: 12px 0; padding: 8px 14px; border: 1px solid #9277a8; background: #fff; color: #574361; border-radius: 8px; cursor: pointer; }
-    @media (max-width: 420px) {
-      .selected-sign { padding: 15px; }
-      .fortune-card { padding: 13px; }
-    }
-
-    footer {
-      margin-top: 36px;
-      text-align: center;
-      color: #99919e;
-      font-size: 11px;
-    }
-
-    @media (max-width: 360px) {
-      .sign-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-  </style>
+  <meta name="description" content="星の動きを知り、日々の過ごし方を考える12星座占い。今の運勢と時間別の運勢から、自分らしい一日の予定を考えてみましょう。">
+  <link rel="stylesheet" href="./assets/site.css">
 </head>
 <body>
-  <main>
-    <header>
+  <main class="paper">
+    <header class="home-hero">
+      <div class="ornament" aria-hidden="true">✧</div>
       <h1>今日の星占い</h1>
-      <div class="description">
-        星を、毎日の暮らしを考えるきっかけに。
-      </div>
+      <p class="hero-copy">星の動きを知り、<br>自分らしい過ごし方を考える。</p>
+      <div class="hero-illustration" aria-hidden="true"><span class="small-star">✧</span><span class="art" aria-hidden="true" style="--x:66.66666666666667%;--y:100%"></span><span class="small-star">✧</span></div>
+      <p>今の運勢と時間別の運勢から、<br>一日の予定を考えるヒントをお届けします。</p>
     </header>
-
-    <div class="date" id="today"></div>
-
-    <h2 class="section-title">星座を選んでください</h2>
-
-    <div class="sign-grid" id="signGrid"></div>
-
-    <section class="selected-sign" id="selectedSign" hidden>
-      <h2 id="selectedSignTitle"></h2>
-      <div class="fortune-section">
-        <h3>今の運勢</h3>
-        <div id="currentTimeFortune" aria-live="polite"></div>
-      </div>
-      <div class="fortune-section">
-        <h3>時間割運勢</h3>
-        <div id="timeSchedule"></div>
-      </div>
+    <section id="sign-list" aria-labelledby="signListTitle">
+      <h2 id="signListTitle" class="section-rule">12星座から選ぶ</h2>
+      <nav class="zodiac-list" aria-label="12星座一覧"><a class="zodiac-card" data-sign-link href="./aries/"><span class="art" aria-hidden="true" style="--x:0%;--y:0%"></span><span>おひつじ座</span></a>
+<a class="zodiac-card" data-sign-link href="./taurus/"><span class="art" aria-hidden="true" style="--x:33.333333333333336%;--y:0%"></span><span>おうし座</span></a>
+<a class="zodiac-card" data-sign-link href="./gemini/"><span class="art" aria-hidden="true" style="--x:66.66666666666667%;--y:0%"></span><span>ふたご座</span></a>
+<a class="zodiac-card" data-sign-link href="./cancer/"><span class="art" aria-hidden="true" style="--x:100%;--y:0%"></span><span>かに座</span></a>
+<a class="zodiac-card" data-sign-link href="./leo/"><span class="art" aria-hidden="true" style="--x:0%;--y:20%"></span><span>しし座</span></a>
+<a class="zodiac-card" data-sign-link href="./virgo/"><span class="art" aria-hidden="true" style="--x:33.333333333333336%;--y:20%"></span><span>おとめ座</span></a>
+<a class="zodiac-card" data-sign-link href="./libra/"><span class="art" aria-hidden="true" style="--x:66.66666666666667%;--y:20%"></span><span>てんびん座</span></a>
+<a class="zodiac-card" data-sign-link href="./scorpio/"><span class="art" aria-hidden="true" style="--x:100%;--y:20%"></span><span>さそり座</span></a>
+<a class="zodiac-card" data-sign-link href="./sagittarius/"><span class="art" aria-hidden="true" style="--x:0%;--y:40%"></span><span>いて座</span></a>
+<a class="zodiac-card" data-sign-link href="./capricorn/"><span class="art" aria-hidden="true" style="--x:33.333333333333336%;--y:40%"></span><span>やぎ座</span></a>
+<a class="zodiac-card" data-sign-link href="./aquarius/"><span class="art" aria-hidden="true" style="--x:66.66666666666667%;--y:40%"></span><span>みずがめ座</span></a>
+<a class="zodiac-card" data-sign-link href="./pisces/"><span class="art" aria-hidden="true" style="--x:100%;--y:40%"></span><span>うお座</span></a></nav>
     </section>
-
-    <footer>
-      星は行動を命令するものではなく、行動を考えるきっかけ。<br>占星術上の解釈をもとにした過ごし方のヒントです。
-    </footer>
+    <footer class="site-footer"><div class="ornament" aria-hidden="true">✧</div>星の動きから、自分らしい過ごし方を考えるためのヒントを。<br>占星術上の解釈であり、結果を保証するものではありません。</footer>
   </main>
-
-  <script src="engine/ephemeris-store.js"></script>
-  <script type="module" src="engine/fortune-page.js"></script>
+  <script type="module">
+    const sign=new URLSearchParams(location.search).get("sign");
+    const link=[...document.querySelectorAll("[data-sign-link]")].find(a=>a.getAttribute("href")==="./"+sign+"/");
+    if(link){const url=new URL(link.href);const date=new URLSearchParams(location.search).get("date");if(date)url.searchParams.set("date",date);location.replace(url.href);}
+  </script>
 </body>
 </html>

@@ -2,7 +2,7 @@ name: Ephemeris integration
 on:
   push:
     branches: [validation/precomputed-skyfield]
-    paths: ['.github/workflows/ephemeris-integration.yml','engine/**','scripts/test-ephemeris-store.cjs','index.html','aries.html','scripts/test-json-schedule.mjs','scripts/test-fortune-interpretations.mjs','config/**']
+    paths: ['.github/workflows/ephemeris-integration.yml','engine/**','scripts/test-ephemeris-store.cjs','index.html','aries.html','*/index.html','assets/**','scripts/generate-sign-pages.mjs','scripts/test-fortune-page.mjs','scripts/test-json-schedule.mjs','scripts/test-fortune-interpretations.mjs','config/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,12 +26,16 @@ jobs:
           done
       - run: node scripts/test-ephemeris-store.cjs
       - run: node --experimental-default-type=module scripts/test-json-schedule.mjs
+      - run: node --experimental-default-type=module scripts/test-fortune-page.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: integration-preview
           path: |
             index.html
             aries.html
+            */index.html
+            assets/
             engine/*.js
             config/
             data/ephemeris/
+

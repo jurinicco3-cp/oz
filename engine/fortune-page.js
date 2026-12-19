@@ -1,19 +1,27 @@
 import {loadConfigs} from "./config-loader.js";
 import {buildJsonSchedule} from "./json-schedule-engine.js";
-import {selectPresentedFortune,presentationFortunes} from "./timetable-fortune.js";
+import {presentationFortunes} from "./timetable-fortune.js";
 
-const signs=[
-  ["aries","♈","おひつじ座"],["taurus","♉","おうし座"],["gemini","♊","ふたご座"],
-  ["cancer","♋","かに座"],["leo","♌","しし座"],["virgo","♍","おとめ座"],
-  ["libra","♎","てんびん座"],["scorpio","♏","さそり座"],["sagittarius","♐","いて座"],
-  ["capricorn","♑","やぎ座"],["aquarius","♒","みずがめ座"],["pisces","♓","うお座"]
-];
+const signs=["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"];
+const planetNames=["sun","moon","mercury","venus","mars","jupiter","saturn","uranus","neptune","pluto"];
+const pad=n=>String(n).padStart(2,"0");
 export function localDay(now=new Date()){
   const start=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   const end=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
   return {start,end,key:start.toISOString()};
 }
-const pad=n=>String(n).padStart(2,"0");
+export function dateString(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+export function parseDate(value){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(value??""))return null;
+  const [y,m,d]=value.split("-").map(Number),date=new Date(y,m-1,d);
+  return dateString(date)===value?date:null;
+}
+export function shiftDay(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
+export function dateInRange(d,today){return +d>=+shiftDay(today,-7)&&+d<=+shiftDay(today,7);}
+function supported(d){
+  const {start,end}=localDay(d);
+  return +start>=Date.UTC(2026,0,1)&&+end<=Date.UTC(2028,0,1);
+}
 function clock(iso,seconds=false){
   const d=new Date(iso);
   return pad(d.getHours())+":"+pad(d.getMinutes())+(seconds?":"+pad(d.getSeconds()):"");
@@ -34,9 +42,8 @@ export function renderFortune(fortune,dayEnd){
   card.append(node("h3","fortune-time",formatRange(fortune,dayEnd)));
   const advice=fortune.periodAdvice;
   const section=node("div","fortune-group");
-  section.append(node("h4","fortune-label","星の動き"),
-    node("h4","star-title",advice.stars.join("・")),node("p","star-meaning",advice.meaning),
-    node("h4","fortune-label","この時間の過ごし方"),node("p","fortune-guidance",advice.guidance),
+  section.append(node("h3","star-title",advice.stars.join("・")),node("p","star-meaning",advice.meaning),
+    node("h4","fortune-label","運勢と過ごし方"),node("p","fortune-guidance",advice.guidance),
     node("h4","fortune-label",advice.hint_label),node("p","fortune-hint",advice.hint),
     node("h4","fortune-label","おすすめの行動"));
   const tags=node("ul","action-list");
@@ -44,73 +51,137 @@ export function renderFortune(fortune,dayEnd){
   section.append(tags);card.append(section);
   return card;
 }
+export function renderPeriod(fortune,dayEnd){
+  const details=node("details","period"),summary=node("summary");
+  summary.append(node("span","summary-time",formatRange(fortune,dayEnd)),
+    node("span","summary-stars",fortune.periodAdvice.stars.join("・")));
+  details.append(summary,renderFortune(fortune,dayEnd));
+  return details;
+}
+// Only decorative bodies connected to the selected interpretation, never
+// their actual positions or aspects. Keep the primary influence first.
+export function illustratedBodies(fortune){
+  const advice=fortune.periodAdvice;
+  return [...new Set([advice.anchorId,...advice.influenceIds].filter(id=>advice.influenceIds.includes(id)).flatMap(id=>
+    fortune.allInfluences.find(c=>c.id===id)?.evidence?.bodies??[]))].filter(b=>planetNames.includes(b)).slice(0,3);
+}
+function renderPlanets(fortune,container){
+  const bodies=illustratedBodies(fortune);
+  const arts=bodies.flatMap((body,i)=>{
+    const idx=12+planetNames.indexOf(body),art=node("span","art");
+    art.style.setProperty("--x",idx%4*100/3+"%");art.style.setProperty("--y",Math.floor(idx/4)*20+"%");
+    return i?[node("span","star-separator","✧"),art]:[art];
+  });
+  container.replaceChildren(...arts);
+}
 export function startFortunePage(){
-  const ephemeris=globalThis.EphemerisStore.create();
-  const grid=document.getElementById("signGrid"),selected=document.getElementById("selectedSign");
-  const title=document.getElementById("selectedSignTitle"),current=document.getElementById("currentTimeFortune"),timetable=document.getElementById("timeSchedule"),date=document.getElementById("today");
-  let chosen=null,schedule=null,dayKey=null,loadToken=0,configPromise=null,pending=false,error=false,currentKey=null;
+  const chosen=signs.indexOf(document.body.dataset.sign);
+  if(chosen<0)return;
+  const root=new URL("../",import.meta.url);
+  const ephemeris=globalThis.EphemerisStore.create(new URL("data/ephemeris/",root).href);
+  const byId=id=>document.getElementById(id);
+  const current=byId("currentTimeFortune"),timetable=byId("timeSchedule"),date=byId("viewDate");
+  const previous=byId("prevDay"),next=byId("nextDay"),returnToday=byId("returnToday");
+  const openAll=byId("openAll"),closeAll=byId("closeAll");
+  const currentIntro=byId("currentIntro"),currentSection=byId("currentSection"),range=byId("currentRange"),planetArt=byId("planetArt");
+  let selectedDate=parseDate(new URLSearchParams(location.search).get("date"));
+  let schedule=null,fortunes=[],dayKey=null,loadToken=0,configPromise=null,pending=false,error=false,currentKey=null,navKey=null;
   function status(container,message,retry=false){
     container.replaceChildren(node("p","status",message));
     if(retry){
       const button=node("button","retry-button","再読み込み");button.type="button";button.addEventListener("click",()=>refresh(true));container.append(button);
     }
   }
-  function updateDayLabel(now){date.textContent=new Intl.DateTimeFormat("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(now);}
-  function updateCurrent(now){
-    const fortune=selectPresentedFortune(schedule,chosen,now);
-    if(!fortune){currentKey=null;status(current,"現在の時間帯の運勢を確認できません。");return;}
-    const key=chosen+"|"+fortune.startTime;
-    if(currentKey!==key){current.replaceChildren(renderFortune(fortune,schedule.endTime));currentKey=key;}
+  function syncDate(now){
+    const today=localDay(now).start;
+    if(selectedDate&&!dateInRange(selectedDate,today))selectedDate=null;
+    if(selectedDate&&+selectedDate===+today)selectedDate=null;
+    const day=localDay(selectedDate??today),isToday=!selectedDate;
+    const key=dateString(today)+"|"+dateString(day.start);
+    if(navKey!==key){
+      navKey=key;
+      date.dateTime=dateString(day.start);
+      date.textContent=new Intl.DateTimeFormat("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"short"}).format(day.start);
+      const prev=shiftDay(day.start,-1),following=shiftDay(day.start,1);
+      previous.disabled=!dateInRange(prev,today)||!supported(prev);
+      next.disabled=!dateInRange(following,today)||!supported(following);
+      previous.textContent=isToday?"‹ 昨日":"‹ 前日";
+      next.textContent=isToday?"明日 ›":"翌日 ›";
+      returnToday.hidden=isToday;currentIntro.hidden=!isToday;currentSection.hidden=!isToday;
+      const url=new URL(location.href);
+      if(isToday)url.searchParams.delete("date");else url.searchParams.set("date",dateString(day.start));
+      if(url.href!==location.href)history.replaceState(null,"",url);
+      for(const link of document.querySelectorAll("[data-sign-link]")){
+        const u=new URL(link.href);
+        if(isToday)u.searchParams.delete("date");else u.searchParams.set("date",dateString(day.start));
+        link.href=u.href;
+      }
+    }
+    return {...day,isToday};
   }
-  function render(now){
-    if(!schedule||chosen===null)return;
-    timetable.replaceChildren(...presentationFortunes(schedule,chosen).map(f=>renderFortune(f,schedule.endTime)));
-    currentKey=null;updateCurrent(now);
+  function clearCurrent(){
+    currentKey=null;range.textContent="";planetArt.replaceChildren();current.replaceChildren();
+  }
+  function updateCurrent(now,isToday){
+    if(!isToday){if(currentKey!==null)clearCurrent();return;}
+    const t=+now,fortune=fortunes.find(f=>+new Date(f.startTime)<=t&&t<+new Date(f.endTime));
+    if(!fortune){clearCurrent();status(current,"現在の時間帯の運勢を確認できません。");return;}
+    const key=fortune.startTime+"|"+fortune.endTime;
+    if(currentKey!==key){
+      current.replaceChildren(renderFortune(fortune,schedule.endTime));currentKey=key;
+      range.textContent=formatRange(fortune,schedule.endTime);renderPlanets(fortune,planetArt);
+    }
+  }
+  function controls(enabled){openAll.disabled=!enabled;closeAll.disabled=!enabled;}
+  function render(now,isToday){
+    if(!schedule)return;
+    fortunes=presentationFortunes(schedule,chosen);
+    timetable.replaceChildren(...fortunes.map(f=>renderPeriod(f,schedule.endTime)));
+    controls(fortunes.length>0);currentKey=null;updateCurrent(now,isToday);
   }
   async function refresh(force=false){
-    const now=new Date(),day=localDay(now);updateDayLabel(now);
-    if(chosen===null)return;
+    const now=new Date(),day=syncDate(now);
     if(!force&&dayKey===day.key&&(schedule||pending||error)){
-      if(schedule)updateCurrent(now);
+      if(schedule)updateCurrent(now,day.isToday);
       return;
     }
     const token=++loadToken;
-    dayKey=day.key;pending=true;error=false;schedule=null;currentKey=null;
-    status(current,"運勢を読み込んでいます…");status(timetable,"時間割を読み込んでいます…");
+    dayKey=day.key;pending=true;error=false;schedule=null;fortunes=[];
+    controls(false);clearCurrent();
+    if(day.isToday)status(current,"運勢を読み込んでいます…");
+    status(timetable,"時間別の運勢を読み込んでいます…");
     try{
-      if(!configPromise)configPromise=loadConfigs("./config/").catch(e=>{configPromise=null;throw e;});
+      if(!supported(day.start))throw Error("天文データの対象期間外です");
+      if(!configPromise)configPromise=loadConfigs(new URL("config/",root).href).catch(e=>{configPromise=null;throw e;});
       const configs=await configPromise;
+      if(token!==loadToken)return;
       const result=await buildJsonSchedule(ephemeris,day.start,day.end,configs);
       if(token!==loadToken)return;
-      const latest=new Date();
-      if(localDay(latest).key!==dayKey){pending=false;return refresh(true);}
-      schedule=result;pending=false;render(latest);
+      const latest=new Date(),latestDay=syncDate(latest);
+      if(latestDay.key!==dayKey){pending=false;return refresh(true);}
+      schedule=result;pending=false;render(latest,latestDay.isToday);
     }catch(e){
       if(token!==loadToken)return;
-      pending=false;error=true;schedule=null;currentKey=null;
-      status(current,"運勢を読み込めませんでした。対象期間や通信状況をご確認ください。",true);
-      status(timetable,"時間割を表示できません。");
+      pending=false;error=true;schedule=null;fortunes=[];clearCurrent();
+      const message=supported(day.start)?"運勢を読み込めませんでした。通信状況をご確認ください。":"この日付の天文データはありません。";
+      if(day.isToday)status(current,message,supported(day.start));
+      status(timetable,message,!day.isToday&&supported(day.start));
       console.error(e);
     }
   }
-  const buttons=signs.map((sign,i)=>{
-    const button=node("button","sign-button");button.type="button";button.setAttribute("aria-pressed","false");
-    button.append(node("span","symbol",sign[1]),document.createTextNode(sign[2]));
-    button.addEventListener("click",()=>choose(i));grid.append(button);return button;
-  });
-  function choose(i){
-    chosen=i;selected.hidden=false;title.textContent=signs[i][1]+" "+signs[i][2];
-    buttons.forEach((b,k)=>{b.classList.toggle("selected",k===i);b.setAttribute("aria-pressed",String(k===i));});
-    const now=new Date();
-    if(schedule&&localDay(now).key===dayKey)render(now);
-    else refresh(error);
+  function navigate(amount){
+    const today=localDay().start,target=shiftDay(selectedDate??today,amount);
+    if(!dateInRange(target,today)||!supported(target))return;
+    selectedDate=+target===+today?null:target;refresh();
   }
-  const initial=signs.findIndex(s=>s[0]===new URLSearchParams(location.search).get("sign"));
-  if(initial>=0)choose(initial);else updateDayLabel(new Date());
+  previous.addEventListener("click",()=>navigate(-1));next.addEventListener("click",()=>navigate(1));
+  returnToday.addEventListener("click",()=>{selectedDate=null;refresh();});
+  openAll.addEventListener("click",()=>{for(const d of timetable.querySelectorAll("details"))d.open=true;});
+  closeAll.addEventListener("click",()=>{for(const d of timetable.querySelectorAll("details"))d.open=false;});
+  refresh();
   setInterval(()=>refresh(),1000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
   addEventListener("pageshow",()=>refresh());
   addEventListener("focus",()=>refresh());
 }
 if(typeof document!=="undefined")startFortunePage();
-

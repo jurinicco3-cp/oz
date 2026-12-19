@@ -1,0 +1,88 @@
+// Integration-level DOM contract test without browser dependencies.
+// Real ephemeris and config files are required; this does not verify pixels.
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {fileURLToPath} from "node:url";
+import {startFortunePage,parseDate,dateString,dateInRange,shiftDay} from "../engine/fortune-page.js";
+import "../engine/ephemeris-store.js";
+process.env.TZ="Asia/Tokyo";
+const realDate=Date,realTimeout=setTimeout;
+let currentTime=+new realDate("2026-12-19T10:00:00+09:00");
+globalThis.Date=class extends realDate{
+  constructor(...args){super(...(args.length?args:[currentTime]));}
+  static now(){return currentTime;}
+};
+const slugs=["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"];
+const root=new URL("../",import.meta.url);
+const home=await readFile(new URL("index.html",root),"utf8");
+for(const slug of slugs){
+  assert.ok(home.includes('href="./'+slug+'/"'));
+  const html=await readFile(new URL(slug+"/index.html",root),"utf8");
+  assert.ok(html.includes('data-sign="'+slug+'"'));
+  assert.ok(html.includes('href="../assets/site.css"'));
+  assert.ok(html.includes('src="../engine/fortune-page.js"'));
+  for(const other of slugs)assert.ok(html.includes('href="../'+other+'/"'));
+}
+assert.equal(parseDate("2026-02-30"),null);
+assert.equal(parseDate("2026-12-19T00:00:00"),null);
+assert.equal(dateString(shiftDay(parseDate("2026-12-31"),1)),"2027-01-01");
+assert.ok(dateInRange(parseDate("2026-12-26"),parseDate("2026-12-19")));
+assert.ok(!dateInRange(parseDate("2026-12-27"),parseDate("2026-12-19")));
+class Element{
+  constructor(tag){this.tag=tag;this.className="";this.children=[];this.dataset={};this.style={setProperty(){}};this.events={};this.text="";this.open=false;this.disabled=false;this.hidden=false;}
+  append(...children){this.children.push(...children);}
+  replaceChildren(...children){this.children=children;this.text="";}
+  set textContent(t){this.text=t;this.children=[];}
+  get textContent(){return this.text+this.children.map(x=>x.textContent).join("");}
+  addEventListener(event,handler){this.events[event]=handler;}
+  click(){if(!this.disabled)this.events.click?.();}
+  querySelectorAll(tag){return this.children.flatMap(x=>[...(x.tag===tag?[x]:[]),...x.querySelectorAll(tag)]);}
+}
+const ids=["currentTimeFortune","timeSchedule","viewDate","prevDay","nextDay","returnToday","openAll","closeAll","currentIntro","currentSection","currentRange","planetArt"];
+const els=Object.fromEntries(ids.map(id=>[id,new Element("div")]));
+const links=slugs.map(slug=>({href:"https://test.invalid/oz/"+slug+"/"}));
+globalThis.document={body:{dataset:{sign:"aries"}},getElementById:id=>els[id],createElement:tag=>new Element(tag),querySelectorAll:()=>links,addEventListener(){}};
+globalThis.location={href:"https://test.invalid/oz/aries/"};
+globalThis.history={replaceState(_state,_title,url){location.href=url.href;}};
+globalThis.addEventListener=()=>{};
+let tick;globalThis.setInterval=fn=>{tick=fn;};
+globalThis.fetch=async path=>{
+  const url=new URL(path,location.href);
+  const relative=url.protocol==="file:"?url:new URL(url.pathname.replace(/^\/oz\//,""),root);
+  try{return new Response(await readFile(fileURLToPath(relative)),{status:200});}catch{return new Response(null,{status:404});}
+};
+// ephemeris-store was imported before fetch stub, but reads fetch at create().
+startFortunePage();
+const periods=()=>els.timeSchedule.querySelectorAll("details");
+async function waitFor(date){
+  for(let i=0;i<150;i++){
+    if(els.viewDate.dateTime===date&&periods().length&&!els.openAll.disabled)return;
+    await new Promise(resolve=>realTimeout(resolve,30));
+  }
+  throw Error("Date not loaded: "+date+" "+els.timeSchedule.textContent);
+}
+await waitFor("2026-12-19");
+assert.equal(els.currentSection.hidden,false);
+const card=els.currentTimeFortune.children[0];
+const matching=periods().map(p=>p.children[1]).find(c=>c.dataset.startTime===card.dataset.startTime);
+assert.ok(matching);assert.equal(matching.textContent,card.textContent);
+assert.ok(els.planetArt.children.length>0);
+assert.ok(periods().every(p=>!p.open));
+els.openAll.click();assert.ok(periods().every(p=>p.open));
+els.closeAll.click();assert.ok(periods().every(p=>!p.open));
+els.prevDay.click();await waitFor("2026-12-18");assert.equal(els.currentSection.hidden,true);assert.equal(els.currentIntro.hidden,true);
+assert.ok(links.every(l=>new URL(l.href).searchParams.get("date")==="2026-12-18"));
+for(let i=0;i<6;i++)els.prevDay.click();
+await waitFor("2026-12-12");assert.equal(els.prevDay.disabled,true);
+els.returnToday.click();await waitFor("2026-12-19");assert.equal(els.currentSection.hidden,false);
+for(let i=0;i<7;i++)els.nextDay.click();
+await waitFor("2026-12-26");assert.equal(els.nextDay.disabled,true);
+els.returnToday.click();await waitFor("2026-12-19");
+currentTime=+new realDate("2026-12-19T23:59:00+09:00");await tick();
+assert.notEqual(els.currentTimeFortune.children[0].dataset.startTime,card.dataset.startTime);
+currentTime=+new realDate("2026-12-20T00:01:00+09:00");await tick();await waitFor("2026-12-20");
+assert.equal(els.currentSection.hidden,false);
+currentTime=+new realDate("2026-12-31T23:59:00+09:00");await tick();await waitFor("2026-12-31");
+currentTime=+new realDate("2027-01-01T00:01:00+09:00");await tick();await waitFor("2027-01-01");
+assert.equal(els.currentSection.hidden,false);
+console.log("PASS: 12 static routes, real data, date bounds, date preservation, past/future visibility, current/schedule identity, illustration evidence, open/close, day and year rollover.");

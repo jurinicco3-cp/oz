@@ -238,7 +238,7 @@ const card=renderFortune(first,schedule.endTime);
 assert.equal(card.children.length,2,"one advice section per time block");
 const section=card.children[1];
 assert.deepEqual(section.children.filter(n=>n.className==="fortune-label").map(n=>n.textContent),
- ["星の動き","この時間の過ごし方",first.periodAdvice.hint_label,"おすすめの行動"]);
+ ["運勢と過ごし方",first.periodAdvice.hint_label,"おすすめの行動"]);
 assert.equal(section.children.filter(n=>n.className==="fortune-guidance").length,1);
 assert.equal(section.children.filter(n=>n.className==="action-list").length,1);
 assert.equal(section.children.find(n=>n.className==="star-title").textContent,first.periodAdvice.stars.join("・"));

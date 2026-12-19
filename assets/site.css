@@ -1,0 +1,149 @@
+:root {
+  color-scheme: light;
+  --paper: #faf0df;
+  --paper-light: #fffaf0;
+  --ink: #214c78;
+  --ink-strong: #153b65;
+  --gold: #ac8535;
+  --gold-line: #c8a65d;
+  --gold-soft: #eedbb4;
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", serif;
+  --sans: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #f4e7cf;
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.9;
+  -webkit-text-size-adjust: 100%;
+}
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; }
+a { color: var(--ink-strong); text-underline-offset: .25em; }
+a:hover { color: #386793; }
+button:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--ink); outline-offset: 4px;
+}
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .56; }
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2, h3, h4 { color: var(--ink-strong); line-height: 1.55; }
+.paper {
+  width: min(100% - 32px, 780px);
+  margin: 16px auto;
+  min-height: calc(100vh - 32px);
+  position: relative;
+  padding: clamp(24px, 5.8vw, 54px);
+  background:
+    radial-gradient(ellipse at 18% 12%, #fff9eccc, transparent 53%),
+    radial-gradient(ellipse at 90% 80%, #eed7ad35, transparent 58%),
+    linear-gradient(112deg,#faeed8,#fff7e8 52%,#f8ecd4);
+  border: 1px solid var(--gold-line);
+  box-shadow: inset 0 0 0 3px #fff7e6, inset 0 0 0 4px #d7bd80, 0 7px 34px #67451d0a;
+}
+.paper > * { min-width: 0; }
+.skip-link { position: absolute; inset: 0 auto auto 8px; transform: translateY(-150%); padding: 8px 16px; background: var(--paper-light); z-index: 10; }
+.skip-link:focus { transform: translateY(0); }
+.site-nav { display:flex; align-items:center; justify-content:space-between; gap: 12px; font-size: 14px; margin-bottom: 25px; }
+.site-nav a { padding: 5px 0; }
+.home-hero { text-align: center; padding: 3px 0 20px; }
+.home-hero h1 { font-size: clamp(27px, 5.1vw, 38px); letter-spacing: .045em; margin: 28px 0 16px; }
+.hero-copy { font-size: clamp(15px, 3.5vw, 18px); line-height: 2; }
+.hero-illustration { display: flex; align-items:center; justify-content:center; gap: 12px; margin: 12px 0 4px; }
+.hero-illustration .art { width: min(205px, 52vw); }
+.hero-illustration .small-star { color: var(--gold); font-size: 24px; }
+.ornament { display: flex; align-items:center; justify-content:center; gap: 13px; color: var(--gold); margin: 0 auto; max-width: 410px; font-size: 24px; line-height: 1; }
+.ornament::before, .ornament::after { content:""; flex:1; height:1px; background: linear-gradient(90deg,transparent,var(--gold)); }
+.ornament::after { transform: scaleX(-1); }
+.section-rule { display:flex; align-items:center; gap: 16px; text-align:center; margin: 0 0 24px; font-size: clamp(21px,4.7vw,27px); }
+.section-rule::before,.section-rule::after { content:""; height:1px; flex:1; background: var(--gold-line); }
+.zodiac-list { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap:14px; }
+.zodiac-card {
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  gap: 5px; text-align:center; padding: 14px 4px 15px; min-height: 110px;
+  border: 1px solid var(--gold-line); border-radius: 5px;
+  background: #fffbf026; text-decoration:none; font-weight:600;
+  transition: background-color .15s, border-color .15s;
+}
+.zodiac-card:hover { border-color:var(--gold); background:#fffbefc0; }
+.zodiac-card[aria-current="page"] { border-color:var(--ink); background:#e8dcbf80; }
+.zodiac-card .art { width: min(100%, 99px); }
+.art { display:block; aspect-ratio:1; flex-shrink:0; width: 72px; background-image: url("celestial-atlas.webp"); background-size: 400% 600%; background-position: var(--x,0%) var(--y,0%); background-repeat:no-repeat; }
+.sign-heading { text-align:center; margin: 0 auto 26px; }
+.sign-heading .sign-symbol { display:block; font-family: Georgia, "DejaVu Sans", serif; font-size: 43px; line-height: 1.2; color:var(--ink-strong); }
+.sign-heading h1 { font-size:clamp(28px,6vw,37px); margin:5px 0; letter-spacing:.06em; }
+.sign-heading .latin-name { font-size:16px; letter-spacing:.12em; font-family: Georgia,serif; }
+.date-nav { display:grid; grid-template-columns: minmax(56px, 1fr) minmax(0,auto) minmax(56px,1fr); gap:8px; align-items:center; border-block:1px solid #d8c096; padding:12px 0; }
+.date-nav button { border:0; background:transparent; padding:8px 2px; font-size:14px; white-space:nowrap; min-height:44px; }
+.date-nav button:not(:disabled):hover { text-decoration:underline; text-underline-offset:.25em; }
+.date-prev { text-align:left; }.date-next { text-align:right; }
+#viewDate { text-align:center; font-size:clamp(14px,3.55vw,19px); font-weight:600; font-variant-numeric:tabular-nums; }
+.today-link { display:block; text-align:center; border:0; background:none; font-size:14px; margin: 9px auto 0; padding:4px 12px; text-decoration:underline; text-underline-offset:.25em; }
+.current-intro { text-align:center; margin: 26px 0 17px; }
+.planet-art { display:flex; align-items:center; justify-content:center; gap:clamp(2px,2vw,20px); min-height:98px; margin:0 auto 16px; }
+.planet-art .art { width: clamp(62px,18vw,108px); }
+.planet-art .star-separator { color:var(--gold); font-size:23px; }
+.current-intro h2 { font-size:clamp(27px,6vw,34px); letter-spacing:.055em; }
+.current-range { margin-top:4px; font-family: Georgia,var(--serif); font-size:20px; font-variant-numeric:tabular-nums; letter-spacing:.025em; }
+.category-nav { margin: 24px 0 28px; }
+.category-switch { display:grid; grid-template-columns:1fr 1.4fr .85fr .85fr; gap:7px; }
+.category-switch button { background:transparent; border:1px solid var(--gold-line); border-radius:4px; padding:9px 2px; font-size:clamp(12px,3.2vw,15px); white-space:nowrap; min-height:42px; font-weight:600; }
+.category-switch button[aria-pressed="true"] { background:var(--ink-strong); color:var(--paper-light); border-color:var(--ink-strong); }
+.category-switch button:disabled { opacity:.62; }
+.category-note { font-family: var(--sans); font-size:12px; line-height:1.7; margin:9px 0 0; text-align:center; }
+.fortune-card { padding:0; }
+.current-content { border-top:1px solid var(--gold-line); padding-top:25px; }
+.current-content .fortune-time { display:none; }
+.fortune-time { font-family:Georgia,var(--serif); font-size:17px; letter-spacing:.01em; font-variant-numeric:tabular-nums; }
+.star-title { font-size:clamp(19px,4.5vw,24px); text-align:center; overflow-wrap:anywhere; margin-bottom:12px; }
+.star-meaning { text-align:left; font-size:15px; line-height:1.95; }
+.fortune-label { font-size:16px; line-height:1.65; font-weight:700; margin:29px 0 8px; }
+.fortune-label::before { content:""; display:inline-block; width:3px; height:1.03em; margin-right:8px; background:var(--gold); vertical-align:-.08em; }
+.fortune-group p { line-height:2; overflow-wrap:anywhere; }
+.action-list { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:0; }
+.action-tag { border:1px solid var(--gold-line); border-radius:4px; padding:4px 13px; font-size:14px; line-height:1.65; background:#fffbef55; }
+.timeline { border-top:1px solid var(--gold-line); margin-top:45px; padding-top:26px; }
+.timeline-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:5px 18px; margin-bottom:18px; }
+.timeline-heading h2 { font-size:clamp(22px,5.1vw,27px); letter-spacing:.02em; }
+.text-controls { display:flex; align-items:center; gap:8px; }
+.text-button { background:none; border:0; padding:5px 0; font-size:13px; text-decoration:underline; text-underline-offset:.25em; }
+.text-controls .control-sep { color:var(--gold); font-size:12px; }
+.period { border:1px solid var(--gold-line); border-radius:5px; background:#fffbef35; margin-bottom:10px; }
+.period summary { display:grid; grid-template-columns:auto minmax(0,1fr) 13px; align-items:center; column-gap:12px; padding:13px 14px; cursor:pointer; list-style:none; min-height:52px; color:var(--ink-strong); }
+.period summary::-webkit-details-marker { display:none; }
+.period summary::after { content:""; width:9px; height:9px; border-right:1.7px solid currentColor; border-bottom:1.7px solid currentColor; transform:rotate(45deg); justify-self:center; margin-bottom:4px; }
+.period[open] summary::after { transform:rotate(225deg); margin-top:4px; margin-bottom:0; }
+.period summary:hover { background:#fff9e9a0; }
+.period .summary-time { font-family:Georgia,var(--serif); font-variant-numeric:tabular-nums; white-space:nowrap; font-size:16px; font-weight:600; }
+.period .summary-stars { line-height:1.6; font-size:14px; overflow-wrap:anywhere; }
+.period .fortune-card { border-top:1px solid #dec9a0; margin:0 14px; padding:22px 0 25px; }
+.period .fortune-time { display:none; }
+.period .star-title { text-align:left; font-size:19px; }
+.sign-footer { margin-top:52px; scroll-margin-top:28px; }
+.sign-footer .zodiac-list { gap:10px; }
+.sign-footer .zodiac-card { min-height:81px; padding:7px 3px 10px; font-size:14px; }
+.sign-footer .art { width:64px; }
+.site-footer { margin-top:38px; text-align:center; font-family:var(--sans); font-size:12px; line-height:1.8; }
+.site-footer .ornament { max-width:220px; margin-bottom:15px; }
+.status { font-size:15px; padding:10px 0; }
+.retry-button { background:var(--paper-light); border:1px solid var(--gold-line); border-radius:4px; padding:7px 16px; margin-top:10px; }
+@media (max-width: 480px) {
+  .paper { width:calc(100% - 16px); margin:8px auto; padding:24px 17px; min-height:calc(100vh - 16px); }
+  .zodiac-list { gap:9px; }
+  .zodiac-card { min-height:104px; padding:9px 2px 12px; font-size:14px; }
+  .zodiac-card .art { width: min(100%, 76px); }
+  .period summary { grid-template-columns:1fr 13px; gap:2px 8px; padding:10px 12px; }
+  .period summary::after { grid-column:2; grid-row:1 / span 2; }
+  .period .summary-stars { grid-column:1; }
+  .period .fortune-card { margin:0 12px; }
+  .date-nav { gap:4px; }
+  .fortune-label { margin-top:24px; }
+  .timeline { margin-top:38px; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none!important; } }
+.planet-art:empty { display:none; }

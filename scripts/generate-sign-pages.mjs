@@ -1,0 +1,104 @@
+// Generate static, crawlable sign links and one page per sign from a single template.
+import {mkdir,writeFile} from "node:fs/promises";
+const signs=[
+  ["aries","♈","おひつじ座"],["taurus","♉","おうし座"],["gemini","♊","ふたご座"],
+  ["cancer","♋","かに座"],["leo","♌","しし座"],["virgo","♍","おとめ座"],
+  ["libra","♎","てんびん座"],["scorpio","♏","さそり座"],["sagittarius","♐","いて座"],
+  ["capricorn","♑","やぎ座"],["aquarius","♒","みずがめ座"],["pisces","♓","うお座"]
+];
+const title="今日の星占い"; // 仮タイトル。正式な名称決定後に差し替え。
+const art=i=>`<span class="art" aria-hidden="true" style="--x:${i%4*100/3}%;--y:${Math.floor(i/4)*20}%"></span>`;
+const grid=(base,current=-1)=>`<nav class="zodiac-list" aria-label="12星座一覧">${signs.map(([slug,,name],i)=>`<a class="zodiac-card" data-sign-link href="${base}${slug}/"${i===current?' aria-current="page"':''}>${art(i)}<span>${name}</span></a>`).join("\n")}</nav>`;
+const ornament='<div class="ornament" aria-hidden="true">✧</div>';
+const footer=`<footer class="site-footer">${ornament}星の動きから、自分らしい過ごし方を考えるためのヒントを。<br>占星術上の解釈であり、結果を保証するものではありません。</footer>`;
+const head=(base,pageTitle,description)=>`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf0df">
+  <title>${pageTitle}</title>
+  <meta name="description" content="${description}">
+  <link rel="stylesheet" href="${base}assets/site.css">
+</head>`;
+const home=`${head("./",title,"星の動きを知り、日々の過ごし方を考える12星座占い。今の運勢と時間別の運勢から、自分らしい一日の予定を考えてみましょう。")}
+<body>
+  <main class="paper">
+    <header class="home-hero">
+      ${ornament}
+      <h1>${title}</h1>
+      <p class="hero-copy">星の動きを知り、<br>自分らしい過ごし方を考える。</p>
+      <div class="hero-illustration" aria-hidden="true"><span class="small-star">✧</span>${art(22)}<span class="small-star">✧</span></div>
+      <p>今の運勢と時間別の運勢から、<br>一日の予定を考えるヒントをお届けします。</p>
+    </header>
+    <section id="sign-list" aria-labelledby="signListTitle">
+      <h2 id="signListTitle" class="section-rule">12星座から選ぶ</h2>
+      ${grid("./")}
+    </section>
+    ${footer}
+  </main>
+  <script type="module">
+    const sign=new URLSearchParams(location.search).get("sign");
+    const link=[...document.querySelectorAll("[data-sign-link]")].find(a=>a.getAttribute("href")==="./"+sign+"/");
+    if(link){const url=new URL(link.href);const date=new URLSearchParams(location.search).get("date");if(date)url.searchParams.set("date",date);location.replace(url.href);}
+  </script>
+</body>
+</html>\n`;
+await writeFile(new URL("../index.html",import.meta.url),home);
+for(const [i,[slug,symbol,name]] of signs.entries()){
+  const page=`${head("../",name+"の運勢｜"+title,name+"の今の運勢と時間別の運勢。星の動き、過ごし方のヒント、おすすめの行動から一日の予定を考えましょう。")}
+<body data-sign="${slug}">
+  <a class="skip-link" href="#main">運勢へ移動</a>
+  <main class="paper" id="main">
+    <nav class="site-nav" aria-label="ページナビゲーション"><a href="../">‹ ホーム</a><a href="#sign-list">12星座一覧</a></nav>
+    <header class="sign-heading">
+      <span class="sign-symbol" aria-hidden="true">${symbol}︎</span>
+      <h1>${name}</h1>
+      <p class="latin-name">${slug[0].toUpperCase()+slug.slice(1)}</p>
+    </header>
+    <nav class="date-nav" aria-label="日付を選ぶ">
+      <button class="date-prev" id="prevDay" type="button">‹ 昨日</button>
+      <time id="viewDate" aria-live="polite">日付を確認中</time>
+      <button class="date-next" id="nextDay" type="button">明日 ›</button>
+    </nav>
+    <button id="returnToday" class="today-link" type="button" hidden>今日に戻る</button>
+    <div id="currentIntro" class="current-intro">
+      <div id="planetArt" class="planet-art" aria-hidden="true"></div>
+      <h2 id="currentTitle">今の運勢</h2>
+      <p id="currentRange" class="current-range"></p>
+    </div>
+    <div class="category-nav" aria-label="運勢のカテゴリー">
+      <div class="category-switch" role="group" aria-label="今の運勢と時間別の運勢のカテゴリー">
+        <button type="button" aria-pressed="true">総合運</button>
+        <button type="button" aria-pressed="false" disabled>恋愛対人運</button>
+        <button type="button" aria-pressed="false" disabled>金運</button>
+        <button type="button" aria-pressed="false" disabled>仕事運</button>
+      </div>
+      <p class="category-note">恋愛対人運・金運・仕事運は準備中です。</p>
+    </div>
+    <section id="currentSection" class="current-content" aria-labelledby="currentTitle">
+      <div id="currentTimeFortune" aria-live="polite"><p class="status">運勢を読み込んでいます…</p></div>
+    </section>
+    <section class="timeline" aria-labelledby="timelineTitle">
+      <div class="timeline-heading">
+        <h2 id="timelineTitle">時間別の運勢</h2>
+        <div class="text-controls">
+          <button id="openAll" class="text-button" type="button" disabled>すべて開く</button><span class="control-sep" aria-hidden="true">|</span><button id="closeAll" class="text-button" type="button" disabled>すべて閉じる</button>
+        </div>
+      </div>
+      <div id="timeSchedule" aria-live="polite"><p class="status">時間別の運勢を読み込んでいます…</p></div>
+      <noscript><p>運勢の表示にはJavaScriptを有効にしてください。</p></noscript>
+    </section>
+    <section id="sign-list" class="sign-footer" aria-labelledby="signListTitle">
+      <h2 id="signListTitle" class="section-rule">12星座一覧</h2>
+      ${grid("../",i)}
+    </section>
+    ${footer}
+  </main>
+  <script defer src="../engine/ephemeris-store.js"></script>
+  <script type="module" src="../engine/fortune-page.js"></script>
+</body>
+</html>\n`;
+  const dir=new URL("../"+slug+"/",import.meta.url);
+  await mkdir(dir,{recursive:true});await writeFile(new URL("index.html",dir),page);
+}
