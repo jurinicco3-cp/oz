@@ -10,7 +10,7 @@ const title="今日の星占い"; // 仮タイトル。正式な名称決定後�
 const art=i=>`<span class="art" aria-hidden="true" style="--x:${i%4*100/3}%;--y:${Math.floor(i/4)*20}%"></span>`;
 const grid=(base,current=-1)=>`<nav class="zodiac-list" aria-label="12星座一覧">${signs.map(([slug,,name],i)=>`<a class="zodiac-card" data-sign-link href="${base}${slug}/"${i===current?' aria-current="page"':''}>${art(i)}<span>${name}</span></a>`).join("\n")}</nav>`;
 const ornament='<div class="ornament" aria-hidden="true">✧</div>';
-const footer=`<footer class="site-footer">${ornament}星の動きから、自分らしい過ごし方を考えるためのヒントを。<br>占星術上の解釈であり、結果を保証するものではありません。</footer>`;
+const footer=base=>`<footer class="site-footer">星の動きから、自分らしい過ごし方を考えるためのヒントを。<br>占星術上の解釈であり、結果を保証するものではありません。<img class="footer-clouds" src="${base}assets/footer-clouds.webp" alt="" aria-hidden="true" width="1200" height="240"></footer>`;
 const head=(base,pageTitle,description)=>`<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -35,7 +35,7 @@ const home=`${head("./",title,"星の動きを知り、日々の過ごし方を�
       <h2 id="signListTitle" class="section-rule">12星座から選ぶ</h2>
       ${grid("./")}
     </section>
-    ${footer}
+    ${footer("./")}
   </main>
   <script type="module">
     const sign=new URLSearchParams(location.search).get("sign");
@@ -93,7 +93,7 @@ for(const [i,[slug,symbol,name]] of signs.entries()){
       <h2 id="signListTitle" class="section-rule">12星座一覧</h2>
       ${grid("../",i)}
     </section>
-    ${footer}
+    ${footer("../")}
   </main>
   <script defer src="../engine/ephemeris-store.js"></script>
   <script type="module" src="../engine/fortune-page.js"></script>

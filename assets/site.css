@@ -43,8 +43,31 @@ h1, h2, h3, h4 { color: var(--ink-strong); line-height: 1.55; }
     radial-gradient(ellipse at 18% 12%, #fff9eccc, transparent 53%),
     radial-gradient(ellipse at 90% 80%, #eed7ad35, transparent 58%),
     linear-gradient(112deg,#faeed8,#fff7e8 52%,#f8ecd4);
-  border: 1px solid var(--gold-line);
-  box-shadow: inset 0 0 0 3px #fff7e6, inset 0 0 0 4px #d7bd80, 0 7px 34px #67451d0a;
+  box-shadow: 0 7px 34px #67451d0a;
+}
+/* Two fine gold rules with concave, rounded bookplate corners.
+   Keep the decoration outside the interactive and reading areas. */
+.paper::before,
+.paper::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  --curve: 24px;
+  --frame-ink: var(--gold);
+  inset: 6px;
+  background:
+    radial-gradient(circle at 0 0, transparent calc(var(--curve) - 1px), var(--frame-ink) calc(var(--curve) - 1px) var(--curve), transparent var(--curve)) top left / var(--curve) var(--curve) no-repeat,
+    radial-gradient(circle at 100% 0, transparent calc(var(--curve) - 1px), var(--frame-ink) calc(var(--curve) - 1px) var(--curve), transparent var(--curve)) top right / var(--curve) var(--curve) no-repeat,
+    radial-gradient(circle at 0 100%, transparent calc(var(--curve) - 1px), var(--frame-ink) calc(var(--curve) - 1px) var(--curve), transparent var(--curve)) bottom left / var(--curve) var(--curve) no-repeat,
+    radial-gradient(circle at 100% 100%, transparent calc(var(--curve) - 1px), var(--frame-ink) calc(var(--curve) - 1px) var(--curve), transparent var(--curve)) bottom right / var(--curve) var(--curve) no-repeat,
+    linear-gradient(var(--frame-ink), var(--frame-ink)) top center / calc(100% - 2 * var(--curve)) 1px no-repeat,
+    linear-gradient(var(--frame-ink), var(--frame-ink)) bottom center / calc(100% - 2 * var(--curve)) 1px no-repeat,
+    linear-gradient(var(--frame-ink), var(--frame-ink)) center left / 1px calc(100% - 2 * var(--curve)) no-repeat,
+    linear-gradient(var(--frame-ink), var(--frame-ink)) center right / 1px calc(100% - 2 * var(--curve)) no-repeat;
+}
+.paper::after {
+  inset: 10px;
+  --frame-ink: var(--gold-line);
 }
 .paper > * { min-width: 0; }
 .skip-link { position: absolute; inset: 0 auto auto 8px; transform: translateY(-150%); padding: 8px 16px; background: var(--paper-light); z-index: 10; }
@@ -129,11 +152,14 @@ h1, h2, h3, h4 { color: var(--ink-strong); line-height: 1.55; }
 .sign-footer .zodiac-card { min-height:81px; padding:7px 3px 10px; font-size:14px; }
 .sign-footer .art { width:64px; }
 .site-footer { margin-top:38px; text-align:center; font-family:var(--sans); font-size:12px; line-height:1.8; }
-.site-footer .ornament { max-width:220px; margin-bottom:15px; }
+.footer-clouds { display:block; width:100%; max-width:560px; margin:8px auto 3px; height:auto; aspect-ratio:5 / 1; object-fit:cover; object-position:center 75%; pointer-events:none; }
 .status { font-size:15px; padding:10px 0; }
 .retry-button { background:var(--paper-light); border:1px solid var(--gold-line); border-radius:4px; padding:7px 16px; margin-top:10px; }
 @media (max-width: 480px) {
-  .paper { width:calc(100% - 16px); margin:8px auto; padding:24px 17px; min-height:calc(100vh - 16px); }
+  .paper { width:calc(100% - 16px); margin:8px auto; padding:27px 19px; min-height:calc(100vh - 16px); }
+  .paper::before, .paper::after { --curve: 16px; }
+  .paper::before { inset:4px; }
+  .paper::after { inset:7px; }
   .zodiac-list { gap:9px; }
   .zodiac-card { min-height:104px; padding:9px 2px 12px; font-size:14px; }
   .zodiac-card .art { width: min(100%, 76px); }
