@@ -15,6 +15,7 @@ const forbiddenNight=new Set("line phone date dating_search marriage_search appr
 const available=new Set([...index.actions.values()].filter(a=>a.categories.includes("love")).map(a=>a.id));
 for(const e of entries.values()){
   assert.ok(e.guidance&&e.hint&&e.quietGuidance&&e.quietHint);
+  assert.ok(![e.hint,e.quietHint].some(t=>t.includes("のもおすすめです。")));
   assert.ok(e.action_ids.length&&e.quiet_action_ids.length);
   assert.ok([...e.action_ids,...e.quiet_action_ids].every(id=>available.has(id)));
   assert.ok(!e.quiet_action_ids.some(id=>forbiddenNight.has(id)));
@@ -36,6 +37,7 @@ for(const day of ["2026-12-11","2026-12-18","2026-12-19","2026-12-20","2026-12-3
       assert.deepEqual(p,buildLoveFortune(block.timetable[i],block,index,entries));
       assert.equal(p.category,"love");assert.equal(p.signIndex,i);
       assert.deepEqual(p.allInfluences,block.timetable[i].allInfluences);
+      assert.ok(!p.periodAdvice.hint.includes("のもおすすめです。"));
       const advice=p.periodAdvice,all=new Map(p.allInfluences.map(c=>[c.id,c]));
       assert.notEqual(advice.guidance,block.timetable[i].periodAdvice.guidance);
       assert.ok(advice.influenceIds.includes(advice.anchorId));

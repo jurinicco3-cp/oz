@@ -22,9 +22,9 @@ const cautionActions={
 };
 const nightHint={
   communication:"起きている時間なら、伝えたいことを自分の言葉にまとめてみましょう。連絡は相手の都合のよい時間に。",
-  emotion:"起きている時間なら、自分の気持ちを振り返ってみましょう。答えを急がず、ゆっくり過ごすのもおすすめです。",
+  emotion:"起きている時間なら、自分の気持ちを振り返ってみましょう。答えを急がず、ゆっくり過ごしてみましょう。",
   enjoy:"起きている時間なら、次に楽しみたい予定を考えたり、自分の好みを振り返ったりしてみましょう。",
-  initiative:"起きている時間なら、気になる交流の場を調べたり、次の機会に向けて準備したりするのもおすすめです。",
+  initiative:"起きている時間なら、気になる交流の場を調べたり、次の機会に向けて準備したりしてみましょう。",
   trust:"起きている時間なら、無理なく続けられる予定や約束を整理してみましょう。",
   review:"起きている時間なら、これまでの関わりを振り返り、これから大切にしたいことを考えてみましょう。"
 };
@@ -49,8 +49,8 @@ export function compileLoveEntries(configs,index){
     const copy=d.copy[e.bodies.join("_")];assert(Array.isArray(copy)&&copy.length===3&&copy.every(text),e.id+" 個別文章");
     const cautionId=hard?caution:positive;
     const guidance=e.aspect==="square"?copy[1]:e.aspect==="opposition"?copy[2]:copy[0];
-    const hint=hard?care+"ようにしましょう。":step+"のもおすすめです。";
-    const quietCopy="起きている時間なら、"+quiet+"のもおすすめです。"+(hard?"今すぐ答えを出さなくても構いません。":"");
+    const hint=hard?care+"ようにしましょう。":step;
+    const quietCopy="起きている時間なら、"+quiet+(hard?"今すぐ答えを出さなくても構いません。":"");
     const quietGuidanceByFocus={
       emotion:"心に残っていることや、自分が安心できる関わり方に目を向けてみましょう。",
       communication:"伝えたい気持ちや考えを、自分のペースで整理するのによさそうです。",
@@ -81,7 +81,7 @@ export function compileLoveEntries(configs,index){
       const [style,example,f]=s;
       results.set(e.id,entry(e.id,e.meaning,f,
         area+"では、"+style+"ことを意識してみましょう。",
-        example+"のもおすすめです。",unique([...focusActions(f),...words(bodyIds)]),
+        example,unique([...focusActions(f),...words(bodyIds)]),
         area+"について、自分の気持ちや希望を考えるのによさそうな時間帯です。",
         nightHint[f],focusActions(f,true)));
     }else{
@@ -185,7 +185,7 @@ export function buildLoveFortune(fortune,block,index,entries){
     const b=entries.get(sources[1].interpretationId);
     meaning=a.meaning+b.meaning;
     guidance=quiet?"これまでの関わりの中で気になっていたことを、ゆっくり振り返ってみましょう。":a.guidance;
-    hint=quiet?a.quietHint:a.hint+"これまでの関わり方で見直せるところを考えてみるのもおすすめです。";
+    hint=quiet?a.quietHint:a.hint+"これまでの関わり方で見直せるところを考えてみましょう。";
     ruleId="love:combined:review";
   }else if(sources.length>1){
     const b=entries.get(sources[1].interpretationId),f=integratedFocus(a,b),[subject,step]=synthesis[f];
