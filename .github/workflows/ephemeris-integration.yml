@@ -17,6 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node scripts/generate-sign-pages.mjs --check
       - run: node --experimental-default-type=module scripts/test-fortune-interpretations.mjs
       - run: pip install skyfield==1.53 numpy==2.2.6 scipy==1.15.3 jplephem==2.23 sgp4==2.24
       - run: curl --fail --location --retry 3 -o de440s.bsp https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de440s.bsp

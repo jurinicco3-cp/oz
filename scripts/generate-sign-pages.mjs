@@ -1,5 +1,17 @@
 // Generate static, crawlable sign links and one page per sign from a single template.
-import {mkdir,writeFile} from "node:fs/promises";
+import {mkdir,readFile,writeFile} from "node:fs/promises";
+// CSS is maintained independently; never write assets from this generator.
+const check=process.argv.includes("--check");
+const mismatches=[];
+async function emit(url,content){
+  if(check){
+    const actual=await readFile(url,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
+    if(actual!==content)mismatches.push(url.pathname);
+  }else{
+    await mkdir(new URL("./",url),{recursive:true});
+    await writeFile(url,content);
+  }
+}
 const signs=[
   ["aries","♈","おひつじ座"],["taurus","♉","おうし座"],["gemini","♊","ふたご座"],
   ["cancer","♋","かに座"],["leo","♌","しし座"],["virgo","♍","おとめ座"],
@@ -45,7 +57,7 @@ const home=`${head("./",title,"星の動きを知り、日々の過ごし方を�
   </script>
 </body>
 </html>\n`;
-await writeFile(new URL("../index.html",import.meta.url),home);
+await emit(new URL("../index.html",import.meta.url),home);
 for(const [i,[slug,symbol,name]] of signs.entries()){
   const page=`${head("../",name+"の運勢｜"+title,name+"の今の運勢と時間別の運勢。星の動き、過ごし方のヒント、おすすめの行動から一日の予定を考えましょう。")}
 <body data-sign="${slug}">
@@ -102,5 +114,8 @@ for(const [i,[slug,symbol,name]] of signs.entries()){
 </body>
 </html>\n`;
   const dir=new URL("../"+slug+"/",import.meta.url);
-  await mkdir(dir,{recursive:true});await writeFile(new URL("index.html",dir),page);
+  await emit(new URL("index.html",dir),page);
 }
+
+if(mismatches.length){console.error("Generated HTML differs:\n"+mismatches.join("\n"));process.exitCode=1;}
+else if(check)console.log("PASS: all 13 generated HTML pages match the template.");
