@@ -15,13 +15,30 @@ globalThis.Date=class extends realDate{
 const slugs=["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"];
 const root=new URL("../",import.meta.url);
 const home=await readFile(new URL("index.html",root),"utf8");
+const stylesheet=new URL("css/common.css",root);
+const css=await readFile(stylesheet,"utf8");
+for(const match of css.matchAll(/url\("([^"]+)"\)/g)){
+  assert.ok((await readFile(new URL(match[1],stylesheet))).length>0,"Missing CSS asset: "+match[1]);
+}
+async function assertPagePaths(html,path){
+  const page=new URL(path,root);
+  for(const match of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+    if(match[1].startsWith("#"))continue;
+    const target=new URL(match[1],page);
+    assert.ok((await readFile(target)).length>0,"Missing asset or link: "+target.href);
+  }
+  assert.ok(html.includes('href="./css/common.css"'));
+}
+await assertPagePaths(home,"index.html");
 for(const slug of slugs){
-  assert.ok(home.includes('href="./'+slug+'/"'));
-  const html=await readFile(new URL(slug+"/index.html",root),"utf8");
+  assert.ok(home.includes('href="./'+slug+'.html"'));
+  const html=await readFile(new URL(slug+".html",root),"utf8");
   assert.ok(html.includes('data-sign="'+slug+'"'));
-  assert.ok(html.includes('href="../assets/site.css"'));
-  assert.ok(html.includes('src="../engine/fortune-page.js"'));
-  for(const other of slugs)assert.ok(html.includes('href="../'+other+'/"'));
+  assert.ok(html.includes('href="./index.html"'));
+  assert.ok(html.includes('src="./engine/fortune-page.js"'));
+  assert.ok(html.includes('href="./'+slug+'.html" aria-current="page"'));
+  for(const other of slugs)assert.ok(html.includes('href="./'+other+'.html"'));
+  await assertPagePaths(html,slug+".html");
 }
 assert.equal(parseDate("2026-02-30"),null);
 assert.equal(parseDate("2026-12-19T00:00:00"),null);
@@ -40,9 +57,9 @@ class Element{
 }
 const ids=["currentTimeFortune","timeSchedule","viewDate","prevDay","nextDay","returnToday","openAll","closeAll","currentIntro","currentSection","currentRange","planetArt"];
 const els=Object.fromEntries(ids.map(id=>[id,new Element("div")]));
-const links=slugs.map(slug=>({href:"https://test.invalid/oz/"+slug+"/"}));
+const links=slugs.map(slug=>({href:"https://test.invalid/oz/"+slug+".html"}));
 globalThis.document={body:{dataset:{sign:"aries"}},getElementById:id=>els[id],createElement:tag=>new Element(tag),querySelectorAll:()=>links,addEventListener(){}};
-globalThis.location={href:"https://test.invalid/oz/aries/"};
+globalThis.location={href:"https://test.invalid/oz/aries.html"};
 globalThis.history={replaceState(_state,_title,url){location.href=url.href;}};
 globalThis.addEventListener=()=>{};
 let tick;globalThis.setInterval=fn=>{tick=fn;};
@@ -71,7 +88,7 @@ assert.ok(periods().every(p=>!p.open));
 els.openAll.click();assert.ok(periods().every(p=>p.open));
 els.closeAll.click();assert.ok(periods().every(p=>!p.open));
 els.prevDay.click();await waitFor("2026-12-18");assert.equal(els.currentSection.hidden,true);assert.equal(els.currentIntro.hidden,true);
-assert.ok(links.every(l=>new URL(l.href).searchParams.get("date")==="2026-12-18"));
+assert.ok(links.every((l,i)=>new URL(l.href).searchParams.get("date")==="2026-12-18"&&new URL(l.href).pathname==="/oz/"+slugs[i]+".html"));
 for(let i=0;i<6;i++)els.prevDay.click();
 await waitFor("2026-12-12");assert.equal(els.prevDay.disabled,true);
 els.returnToday.click();await waitFor("2026-12-19");assert.equal(els.currentSection.hidden,false);
@@ -85,4 +102,4 @@ assert.equal(els.currentSection.hidden,false);
 currentTime=+new realDate("2026-12-31T23:59:00+09:00");await tick();await waitFor("2026-12-31");
 currentTime=+new realDate("2027-01-01T00:01:00+09:00");await tick();await waitFor("2027-01-01");
 assert.equal(els.currentSection.hidden,false);
-console.log("PASS: 12 static routes, real data, date bounds, date preservation, past/future visibility, current/schedule identity, illustration evidence, open/close, day and year rollover.");
+console.log("PASS: 13 static routes and asset paths, real data, date bounds, date preservation, past/future visibility, current/schedule identity, illustration evidence, open/close, day and year rollover.");

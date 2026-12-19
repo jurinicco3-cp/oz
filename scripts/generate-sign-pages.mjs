@@ -20,7 +20,7 @@ const signs=[
 ];
 const title="今日の星占い"; // 仮タイトル。正式な名称決定後に差し替え。
 const art=i=>`<span class="art" aria-hidden="true" style="--x:${i%4*100/3}%;--y:${Math.floor(i/4)*20}%"></span>`;
-const grid=(base,current=-1)=>`<nav class="zodiac-list" aria-label="12星座一覧">${signs.map(([slug,,name],i)=>`<a class="zodiac-card" data-sign-link href="${base}${slug}/"${i===current?' aria-current="page"':''}>${art(i)}<span>${name}</span></a>`).join("\n")}</nav>`;
+const grid=(base,current=-1)=>`<nav class="zodiac-list" aria-label="12星座一覧">${signs.map(([slug,,name],i)=>`<a class="zodiac-card" data-sign-link href="${base}${slug}.html"${i===current?' aria-current="page"':''}>${art(i)}<span>${name}</span></a>`).join("\n")}</nav>`;
 const sparkles='<div class="scene-sparkles" aria-hidden="true">'+Array.from({length:10},()=>'<span class="scene-sparkle"></span>').join("")+'</div>';
 const ornament='<div class="ornament" aria-hidden="true">✧</div>';
 const footer=base=>`<footer class="site-footer">星の動きから、自分らしい過ごし方を考えるためのヒントを。<br>占星術上の解釈であり、結果を保証するものではありません。<img class="footer-clouds" src="${base}assets/footer-clouds.webp" alt="" aria-hidden="true" width="1200" height="240"></footer>`;
@@ -32,7 +32,7 @@ const head=(base,pageTitle,description)=>`<!DOCTYPE html>
   <meta name="theme-color" content="#faf0df">
   <title>${pageTitle}</title>
   <meta name="description" content="${description}">
-  <link rel="stylesheet" href="${base}assets/site.css">
+  <link rel="stylesheet" href="${base}css/common.css">
 </head>`;
 const home=`${head("./",title,"星の動きを知り、日々の過ごし方を考える12星座占い。今の運勢と時間別の運勢から、自分らしい一日の予定を考えてみましょう。")}
 <body>
@@ -52,18 +52,18 @@ const home=`${head("./",title,"星の動きを知り、日々の過ごし方を�
   </main>
   <script type="module">
     const sign=new URLSearchParams(location.search).get("sign");
-    const link=[...document.querySelectorAll("[data-sign-link]")].find(a=>a.getAttribute("href")==="./"+sign+"/");
+    const link=[...document.querySelectorAll("[data-sign-link]")].find(a=>a.getAttribute("href")==="./"+sign+".html");
     if(link){const url=new URL(link.href);const date=new URLSearchParams(location.search).get("date");if(date)url.searchParams.set("date",date);location.replace(url.href);}
   </script>
 </body>
 </html>\n`;
 await emit(new URL("../index.html",import.meta.url),home);
 for(const [i,[slug,symbol,name]] of signs.entries()){
-  const page=`${head("../",name+"の運勢｜"+title,name+"の今の運勢と時間別の運勢。星の動き、過ごし方のヒント、おすすめの行動から一日の予定を考えましょう。")}
+  const page=`${head("./",name+"の運勢｜"+title,name+"の今の運勢と時間別の運勢。星の動き、過ごし方のヒント、おすすめの行動から一日の予定を考えましょう。")}
 <body data-sign="${slug}">
   <a class="skip-link" href="#main">運勢へ移動</a>
   <main class="paper" id="main">
-    <nav class="site-nav" aria-label="ページナビゲーション"><a href="../">‹ ホーム</a><a href="#sign-list">12星座一覧</a></nav>
+    <nav class="site-nav" aria-label="ページナビゲーション"><a href="./index.html">‹ ホーム</a><a href="#sign-list">12星座一覧</a></nav>
     <header class="sign-heading">
       <span class="sign-symbol" aria-hidden="true">${symbol}︎</span>
       <h1>${name}</h1>
@@ -105,16 +105,15 @@ for(const [i,[slug,symbol,name]] of signs.entries()){
     </section>
     <section id="sign-list" class="sign-footer" aria-labelledby="signListTitle">
       <h2 id="signListTitle" class="section-rule">12星座一覧</h2>
-      ${grid("../",i)}
+      ${grid("./",i)}
     </section>
-    ${footer("../")}
+    ${footer("./")}
   </main>
-  <script defer src="../engine/ephemeris-store.js"></script>
-  <script type="module" src="../engine/fortune-page.js"></script>
+  <script defer src="./engine/ephemeris-store.js"></script>
+  <script type="module" src="./engine/fortune-page.js"></script>
 </body>
 </html>\n`;
-  const dir=new URL("../"+slug+"/",import.meta.url);
-  await emit(new URL("index.html",dir),page);
+  await emit(new URL("../"+slug+".html",import.meta.url),page);
 }
 
 if(mismatches.length){console.error("Generated HTML differs:\n"+mismatches.join("\n"));process.exitCode=1;}
