@@ -73,7 +73,7 @@ export function overallHintSupportsAction(hint,id){
 // independently supported actions for every source that had action evidence.
 // Do not append a long list to reach an arbitrary number of recommendations.
 export function alignOverallHint(plan){
-  const actionPool=plan.actions;
+  const actionPool=plan.actions.filter(a=>a.categories.includes("overall"));
   let hint=plan.hint;
   const matched=actionPool.filter(a=>overallHintSupportsAction(hint,a.id));
   let selected=[...matched];
@@ -82,7 +82,7 @@ export function alignOverallHint(plan){
   const additions=[];
   const applicable=actionPool.filter(a=>applications[a.id]);
   // Prefer daily-life actions if the existing hint gives no specific context.
-  const ranked=[...applicable].sort((a,b)=>Number(b.categories.includes("overall"))-Number(a.categories.includes("overall")));
+  const ranked=applicable;
   for(const id of needed){
     if(cover().has(id))continue;
     const a=ranked.find(a=>a.evidenceIds.includes(id)&&!selected.some(s=>s.id===a.id));

@@ -590,6 +590,7 @@
       "label": "書類作成",
       "definition": "手続きや記録に必要な書類を作る",
       "categories": [
+        "overall",
         "money",
         "work"
       ]
@@ -607,6 +608,7 @@
       "label": "確認作業",
       "definition": "内容や進捗を確認する",
       "categories": [
+        "overall",
         "money",
         "work"
       ]

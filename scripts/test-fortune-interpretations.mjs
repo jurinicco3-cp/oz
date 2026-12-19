@@ -26,6 +26,8 @@ assert.deepEqual(diverseActions(activityPool.slice(0,2)).map(a=>a.id),["study","
 assert.equal(diverseActions([candidateAction("study",2)]).length,1);
 const aligned=alignOverallHint({hint:"好きな本を読んでみましょう。",actions:[candidateAction("reading",2),candidateAction("study",1)]});
 assert.deepEqual(aligned.actions.map(a=>a.id),["reading"]);
+const categoryFiltered=alignOverallHint({hint:"資料を作ったり、好きな本を読んだりしてみましょう。",actions:[candidateAction("materials",3),candidateAction("reading",2)]});
+assert.deepEqual(categoryFiltered.actions.map(a=>a.id),["reading"]);
 const abstract=alignOverallHint({hint:"自分のペースを大切にしましょう。",actions:[candidateAction("break",2)]});
 assert.ok(overallHintSupportsAction(abstract.hint,"break"));
 assert.deepEqual(abstract.actions.map(a=>a.id),["break"]);

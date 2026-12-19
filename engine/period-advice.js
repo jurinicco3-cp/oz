@@ -21,11 +21,11 @@ export const requiredContext=c=>c.type==="voc"||["station","ingress","voc_end"].
 export const requiredBoundary=c=>requiredContext(c)&&
   !!(c.evidence.event||c.evidence.exactEvents?.length||c.evidence.events?.length);
 
-const allowed=(c,id,quiet)=>c.entry.action_ids.includes(id)&&!blockedActionIds.has(id)&&
+const allowed=(c,id,quiet,index)=>index.actions.get(id)?.categories.includes("overall")&&c.entry.action_ids.includes(id)&&!blockedActionIds.has(id)&&
   (!quiet||(quietActionIds.has(id)&&c.entry.quiet_action_ids.includes(id)));
 function selectActions(sources,ids,index,quiet){
   const eligible=unique(ids).flatMap((id,i)=>{
-    const evidenceIds=sources.filter(c=>allowed(c,id,quiet)).map(c=>c.id);
+    const evidenceIds=sources.filter(c=>allowed(c,id,quiet,index)).map(c=>c.id);
     const a=index.actions.get(id);
     return evidenceIds.length&&a?[{id,label:a.label,categories:a.categories,evidenceIds,score:2-i*0.20,conditions:quiet?["quiet_if_awake"]:[]}]:[];
   });
@@ -114,7 +114,7 @@ function compatibleRule(primary,secondary,others,index,quiet,capacity){
     const support=capacity>=3?others.filter(c=>c.type==="residence"&&!c.evidence.bodies.includes("moon")&&
       theme(c,"learning")&&(has(c,"review")||has(c,"explore"))&&!requiredContext(c)&&
       c.entry.hint_label!==cautionLabel&&pair.every(p=>compatibleTime(p,c))&&
-      day.fallback.some(id=>allowed(c,id,false))&&night.fallback.some(id=>allowed(c,id,true))):[];
+      day.fallback.some(id=>allowed(c,id,false,index))&&night.fallback.some(id=>allowed(c,id,true,index))):[];
     for(const sources of [...support.map(c=>[...pair,c]),pair]){
       const covers=actions=>actions.length>=2&&sources.every(c=>actions.some(a=>a.evidenceIds.includes(c.id)));
       const fit=(choices,night)=>{

@@ -96,7 +96,11 @@ for(const day of ["2026-12-11","2026-12-18","2026-12-19","2026-12-20","2026-12-3
       assert.deepEqual(selectPresentedFortune(schedule,i,now,"money").periodAdvice,p.periodAdvice);
       for(const [sourceIndex,source] of p.sourceFortunes.entries()){
         if(sourceIndex)assert.ok(!source.allInfluences.some(c=>requiredBoundary(c)&&source.periodAdvice.influenceIds.includes(c.id)),"retain selected important astronomical boundaries");
-        assert.equal(signature(source),signature(p),"merge only identical visible advice");
+        const bridge=p.editorialBridges.some(b=>b.startTime<=source.startTime&&source.endTime<=b.endTime);
+        if(bridge){
+          assert.ok(!source.allInfluences.some(requiredBoundary));
+          assert.ok(p.periodAdvice.influenceIds.every(id=>source.allInfluences.some(c=>c.id===id&&(c.type!=="aspect"||c.continuityStrength>=0.4))));
+        }else assert.equal(signature(source),signature(p),"merge only identical visible advice or a supported brief interval");
         const instant=new Date(+new Date(source.startTime)+1);
         assert.deepEqual(selectPresentedFortune(schedule,i,instant,"money").periodAdvice,p.periodAdvice);
       }

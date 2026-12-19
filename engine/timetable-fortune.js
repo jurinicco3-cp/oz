@@ -34,7 +34,7 @@ const templates={
   "focus|rest": {mode:"adjust",topics:["career","daily_life","learning","wellbeing","emotion","creativity"],hint:"一つのことに集中する時間と、気持ちや体を休める時間を分けてみましょう。"},
   "focus|review": {mode:"complement",topics:["career","daily_life","learning","responsibility","change","resources","identity","creativity"],hint:"気になっていたことを確かめたり、続けていることをじっくり深めたりしてみましょう。"}
 };
-const actionAllowed=(candidate,id,quiet)=>candidate.entry.action_ids.includes(id)&&!blockedActionIds.has(id)&&(!quiet||(candidate.entry.quiet_action_ids.includes(id)&&quietActionIds.has(id)));
+const actionAllowed=(candidate,id,quiet,index)=>index.actions.get(id)?.categories.includes("overall")&&candidate.entry.action_ids.includes(id)&&!blockedActionIds.has(id)&&(!quiet||(candidate.entry.quiet_action_ids.includes(id)&&quietActionIds.has(id)));
 
 export function findIntegration(primary,secondary,index,quiet){
   if(secondary.linkedTo||!compatibleTime(primary,secondary))return null;
@@ -52,7 +52,7 @@ export function findIntegration(primary,secondary,index,quiet){
   const commonTopics=unique([...sharedHouseTopics,...complementaryTopics]);
   for(const topicId of commonTopics){
     const topic=topics[topicId];
-    const supported=c=>c.entry.action_ids.filter(a=>topic.actions.includes(a)&&actionAllowed(c,a,quiet));
+    const supported=c=>c.entry.action_ids.filter(a=>topic.actions.includes(a)&&actionAllowed(c,a,quiet,index));
     const a=supported(primary),b=supported(secondary);
     if(!a.length||!b.length)continue;
     for(const rule of index.integration){
@@ -171,7 +171,7 @@ function actionsForGroup(group,index,quiet){
   for(const candidate of sources){
     const entry=candidate.entry;
     for(const id of entry.action_ids){
-      if(!actionAllowed(candidate,id,quiet))continue;
+      if(!actionAllowed(candidate,id,quiet,index))continue;
       // An integrated learning theme also includes interests, ideas and
       // practical challenges, when the specific source supports them.
       // Do not widen unrelated life topics or add unsupported activities.
@@ -253,22 +253,68 @@ export function selectCurrentFortune(schedule,signIndex,now=new Date()){
   return schedule?.blocks?.find(b=>ms(b.startTime)<=t&&t<ms(b.endTime))?.timetable[signIndex]??null;
 }
 
- // Presentation only: identical visible advice may span multiple raw blocks.
- // Keep every source block and its evidence; never merge distinct advice.
- // Money advice that is genuinely identical and suitable at any hour does
- // not need a display boundary solely for the day/night lifestyle switch.
- export function presentationFortunes(schedule,signIndex,category="overall"){
-   const result=[];
-   const signature=f=>JSON.stringify([category==="money"?null:f.quiet,f.periodAdvice.stars,f.periodAdvice.meaning,f.periodAdvice.guidance,f.periodAdvice.hint_label,f.periodAdvice.hint,f.periodAdvice.actions.map(a=>a.label)]);
-   for(const block of schedule?.blocks??[]){
-     const f=(category==="love"?block.loveTimetable:category==="work"?block.workTimetable:category==="money"?block.moneyTimetable:block.timetable)[signIndex],previous=result.at(-1);
-     const important=f.allInfluences.some(c=>requiredBoundary(c)&&(category==="overall"||f.periodAdvice.influenceIds.includes(c.id)));
-     if(previous&&previous.endTime===f.startTime&&!important&&signature(previous)===signature(f)){
-       previous.endTime=f.endTime;previous.sourceFortunes.push(f);
-     }else result.push({...f,sourceFortunes:[f]});
-   }
-   return result;
- }
+// The ten-minute minimum is an editorial planning guideline, not an
+// astronomical threshold. Never extend a planet's actual window or move a
+// selected important event. Raw fortunes and timestamps remain available.
+export const minimumAdviceMinutes=10;
+const signature=f=>JSON.stringify([f.periodAdvice.stars,f.periodAdvice.meaning,f.periodAdvice.guidance,
+  f.periodAdvice.hint_label,f.periodAdvice.hint,f.periodAdvice.actions.map(a=>[a.id,a.label])]);
+const periodDuration=f=>(ms(f.endTime)-ms(f.startTime))/60000;
+const visibleBoundary=(f,category)=>f.allInfluences.some(c=>requiredBoundary(c)&&(category==="overall"||f.periodAdvice.influenceIds.includes(c.id)));
+function supportsNeighbour(short,neighbour,edge){
+  // Do not suppress a succession of brief changes for ten minutes or more.
+  const bridged=neighbour.editorialBridges.reduce((sum,b)=>sum+periodDuration(b),0);
+  if(bridged+periodDuration(short)>=minimumAdviceMinutes)return false;
+  const advice=neighbour.periodAdvice;
+  return short.sourceFortunes.every(f=>{
+    // Only use the same lifestyle's already-validated application. Any
+    // actual important change, even an unselected one, is left untouched.
+    if(f.quiet!==edge.quiet||f.allInfluences.some(requiredBoundary))return false;
+    if(f.allInfluences.some(c=>requiredContext(c)&&f.periodAdvice.influenceIds.includes(c.id)&&!advice.influenceIds.includes(c.id)))return false;
+    const active=new Map(f.allInfluences.map(c=>[c.id,c]));
+    // All selected stars (and their action evidence) remain genuinely
+    // present, with sufficiently strong active aspect windows.
+    return advice.influenceIds.every(id=>{
+      const c=active.get(id);
+      return c&&(c.type!=="aspect"||c.continuityStrength>=lunarThemeMinimum);
+    })&&advice.actions.every(a=>a.evidenceIds.every(id=>active.has(id)));
+  });
+}
+export function presentationFortunes(schedule,signIndex,category="overall"){
+  const result=[];
+  for(const block of schedule?.blocks??[]){
+    const f=(category==="love"?block.loveTimetable:category==="work"?block.workTimetable:category==="money"?block.moneyTimetable:block.timetable)[signIndex],previous=result.at(-1);
+    if(previous&&previous.endTime===f.startTime&&!visibleBoundary(f,category)&&signature(previous)===signature(f)){
+      previous.endTime=f.endTime;previous.sourceFortunes.push(f);
+    }else result.push({...f,sourceFortunes:[f],editorialBridges:[]});
+  }
+  for(let i=0;i<result.length;i++){
+    const short=result[i];
+    if(periodDuration(short)>=minimumAdviceMinutes)continue;
+    const prev=result[i-1],next=result[i+1];
+    const preceding=prev&&prev.endTime===short.startTime&&periodDuration(prev)>=minimumAdviceMinutes&&
+      supportsNeighbour(short,prev,prev.sourceFortunes.at(-1));
+    const following=!preceding&&next&&short.endTime===next.startTime&&periodDuration(next)>=minimumAdviceMinutes&&
+      !next.sourceFortunes[0].allInfluences.some(requiredBoundary)&&supportsNeighbour(short,next,next.sourceFortunes[0]);
+    if(!preceding&&!following)continue;
+    const neighbour=preceding?prev:next;
+    const bridge={startTime:short.startTime,endTime:short.endTime,originalInfluenceIds:short.periodAdvice.influenceIds};
+    neighbour.editorialBridges.push(bridge,...short.editorialBridges);
+    if(preceding){neighbour.endTime=short.endTime;neighbour.sourceFortunes.push(...short.sourceFortunes);}
+    else{neighbour.startTime=short.startTime;neighbour.sourceFortunes.unshift(...short.sourceFortunes);neighbour.quiet=neighbour.sourceFortunes[0].quiet;}
+    result.splice(i,1);i--;
+  }
+  // Removing a brief middle interval can make two otherwise identical
+  // cards adjacent. They too should be joined, except at important changes.
+  for(let i=1;i<result.length;i++){
+    const previous=result[i-1],current=result[i];
+    if(previous.endTime===current.startTime&&!visibleBoundary(current.sourceFortunes[0],category)&&signature(previous)===signature(current)){
+      previous.endTime=current.endTime;previous.sourceFortunes.push(...current.sourceFortunes);
+      previous.editorialBridges.push(...current.editorialBridges);result.splice(i,1);i--;
+    }
+  }
+  return result;
+}
  export function selectPresentedFortune(schedule,signIndex,now=new Date(),category="overall"){
    const t=ms(now);
    return presentationFortunes(schedule,signIndex,category).find(f=>ms(f.startTime)<=t&&t<ms(f.endTime))??null;

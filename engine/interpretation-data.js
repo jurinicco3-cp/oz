@@ -49,7 +49,12 @@ export function createInterpretationIndex(configs) {
   const themes = list(aspect.theme_ids, "テーマ語彙"), directions = list(aspect.direction_ids, "方向性語彙");
   const aspectMap = index(aspect.entries, "アスペクト解釈"), stateMap = index(state.entries, "状態解釈");
   const actionIds = new Set(actionMap.keys());
-  for (const entry of [...aspectMap.values(), ...stateMap.values()]) validateEntry(entry, themes, directions, actionIds);
+  for (const entry of [...aspectMap.values(), ...stateMap.values()]) {
+    validateEntry(entry, themes, directions, actionIds);
+    for(const key of ["action_ids","quiet_action_ids"]){
+      if(!entry[key].some(id=>actionMap.get(id).categories.includes("overall")))fail(entry.id+" 総合運の行動候補");
+    }
+  }
   const planets = index(configs.planets.planets, "天体");
   const signs = index(configs.signs.signs, "星座");
   const aspects = index(configs.aspects.aspects, "アスペクト");

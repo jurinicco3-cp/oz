@@ -1,7 +1,7 @@
 import {overallHintSupportsAction} from "../engine/overall-advice-fit.js";
 import {actionFamily} from "../engine/action-selection.js";
 import {requiredContext,requiredBoundary,isLunar} from "../engine/period-advice.js";
-import {buildTimetableBlock,selectCurrentFortune,presentationFortunes,selectPresentedFortune} from "../engine/timetable-fortune.js";
+import {buildTimetableBlock,selectCurrentFortune,quietHours,presentationFortunes,selectPresentedFortune} from "../engine/timetable-fortune.js";
 import {eventPriority,aspectWindows} from "../engine/event-priority.js";
 import {createInterpretationIndex,quietActionIds,blockedActionIds} from "../engine/interpretation-data.js";
 import assert from "node:assert/strict";
@@ -60,7 +60,7 @@ for(const day of ["2026-12-11","2026-12-18","2026-12-31","2027-01-01","2027-07-0
    assert.ok(advice.actions.length&&advice.actions.length<=5);
    for(const action of advice.actions){
      assert.ok(overallHintSupportsAction(advice.hint,action.id),action.id+" does not fit hint: "+advice.hint);
-    assert.ok(action.evidenceIds.length&&dictionary.actions.has(action.id)&&!blockedActionIds.has(action.id));
+    assert.ok(action.evidenceIds.length&&dictionary.actions.has(action.id)&&!blockedActionIds.has(action.id)&&action.categories.includes("overall"));
     for(const id of action.evidenceIds){
      assert.ok(advice.influenceIds.includes(id));
      const source=all.get(id),entry=dictionary.aspects.get(source.interpretationId)??dictionary.states.get(source.interpretationId);
@@ -97,13 +97,22 @@ for(const day of ["2026-12-11","2026-12-18","2026-12-31","2027-01-01","2027-07-0
    const hour=new Date(f.startTime).getHours();
    assert.equal(f.quiet,hour<6||hour>=22);
    for(const [j,source] of f.sourceFortunes.entries()){
-    assert.equal(source.quiet,f.quiet);
+    assert.equal(source.quiet,quietHours(source));
     if(j)assert.ok(!source.allInfluences.some(requiredBoundary),"meaningful state transitions keep their own boundary");
     // Every displayed influence and recommendation is supported throughout
     // the merged period, not extrapolated from its first raw block.
-    assert.deepEqual(source.periodAdvice.stars,f.periodAdvice.stars);
-    assert.deepEqual([source.periodAdvice.meaning,source.periodAdvice.guidance,source.periodAdvice.hint_label,source.periodAdvice.hint,source.periodAdvice.actions.map(a=>a.label)],
-      [f.periodAdvice.meaning,f.periodAdvice.guidance,f.periodAdvice.hint_label,f.periodAdvice.hint,f.periodAdvice.actions.map(a=>a.label)]);
+    const bridge=f.editorialBridges.some(b=>b.startTime<=source.startTime&&source.endTime<=b.endTime);
+    if(bridge){
+      assert.ok(!source.allInfluences.some(requiredBoundary));
+      const active=new Map(source.allInfluences.map(c=>[c.id,c]));
+      assert.ok(f.periodAdvice.influenceIds.every(id=>active.has(id)&&
+        (active.get(id).type!=="aspect"||active.get(id).continuityStrength>=0.4)));
+      assert.ok(f.periodAdvice.actions.every(a=>a.evidenceIds.every(id=>active.has(id))));
+    }else{
+      assert.deepEqual(source.periodAdvice.stars,f.periodAdvice.stars);
+      assert.deepEqual([source.periodAdvice.meaning,source.periodAdvice.guidance,source.periodAdvice.hint_label,source.periodAdvice.hint,source.periodAdvice.actions.map(a=>a.label)],
+        [f.periodAdvice.meaning,f.periodAdvice.guidance,f.periodAdvice.hint_label,f.periodAdvice.hint,f.periodAdvice.actions.map(a=>a.label)]);
+    }
     assert.deepEqual(selectPresentedFortune(s,sign,source.startTime),f);
    }
   }
