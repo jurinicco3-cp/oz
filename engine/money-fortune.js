@@ -8,10 +8,13 @@ const positive="星の力を活かすヒント",caution="星と上手に付き�
 const ids=s=>s.split(" ");
 const assert=(ok,message)=>{if(!ok)throw Error("金運の解釈設定: "+message);};
 const nonempty=x=>typeof x==="string"&&x.trim().length>0;
-// Recommendations concern review, preparation and learning, not transactions.
-const moneySafeIds=new Set("study research decluttering reflection planning preparation documents checking saving asset_management household_finance household_ledger budget cashflow_review fixed_cost_review price_comparison insurance_review financial_planning sale_review cancellation_review payment_review repayment_review investment_learning shopping gift consultation".split(" "));
-export const moneyNightIds=new Set([...moneySafeIds].filter(id=>!["shopping","gift","consultation"].includes(id)));
+// Recommendations concern review, preparation and learning and ordinary enjoyment, not financial transactions.
+const moneySafeIds=new Set("study research decluttering reflection planning preparation documents checking saving asset_management household_finance household_ledger budget cashflow_review fixed_cost_review price_comparison insurance_review financial_planning sale_review cancellation_review payment_review repayment_review investment_learning shopping gift consultation hobby dining_out leisure".split(" "));
+export const moneyNightIds=new Set([...moneySafeIds].filter(id=>!["shopping","gift","consultation","hobby","dining_out","leisure"].includes(id)));
+const enjoymentIds=new Set(["hobby","dining_out","leisure"]);
+const enjoymentBudget=/楽しみに使える予算があれば|使える予算の範囲で|無理のない予算で/;
 const cues={
+ hobby:/趣味/,dining_out:/外食/,leisure:/レジャー/,
  study:/勉強|学ん|学ぶ|学び|知識/,research:/調べ|情報収集|情報を集/,
  decluttering:/持ち物|使っていない物|使わなくなった物/,reflection:/振り返|見直|必要性|必要な物|整理/,
  planning:/予定|計画|整理|優先/,preparation:/準備|整え/,documents:/書類|請求書/,
@@ -27,7 +30,7 @@ const cues={
  investment_learning:/資産運用.*勉強/,shopping:/買い物の予定があれ|買い物の予定があるなら/,
  gift:/贈り物を選ぶ予定があるなら|贈り物を選ぶ予定があれ/,consultation:/相談して/
 };
-export const moneyHintSupportsAction=(hint,id)=>!!cues[id]?.test(hint);
+export const moneyHintSupportsAction=(hint,id)=>!!cues[id]?.test(hint)&&(!enjoymentIds.has(id)||enjoymentBudget.test(hint));
 function profile(row,n,label){assert(Array.isArray(row)&&row.length===n&&row.every(nonempty),label);return row;}
 function makeEntry(e,focus,guidance,hint,actionIds,qh,qids,label=positive){
   return {id:e.id,meaning:e.meaning,focus,guidance,hint,action_ids:ids(actionIds),quietHint:qh,quiet_action_ids:ids(qids),hint_label:label};
@@ -47,11 +50,18 @@ export function compileMoneyEntries(configs,index){
     profile(row,6,k);assert(k.split("|").length===2&&k.split("|").every(f=>d.focus[f]),k);
     checkPlan(row[2],ids(row[3]),k);checkPlan(row[4],ids(row[5]),k,true);
   }
+  const sharedPairs=new Set(d.shared_hint_pairs??[]);
+  assert(Array.isArray(d.shared_hint_pairs)&&sharedPairs.size===d.shared_hint_pairs.length,"昼夜共通のペア設定");
+  for(const key of sharedPairs){
+    const row=profile(d.pairs[key],5,key);
+    checkPlan(row[2],ids(row[3]),key+" 昼夜共通",true);
+  }
   const entries=new Map();
   for(const e of index.aspects.values()){
     const [focus,g,h,actions,tension]=profile(d.pairs[e.bodies.join("_")],5,e.id);
     const f=profile(d.focus[focus],8,e.id),hard=["square","opposition"].includes(e.aspect);
-    const q=hard&&ids(f[5]).every(id=>moneyNightIds.has(id))?[f[4],f[5]]:[f[6],f[7]];
+    const q=hard&&ids(f[5]).every(id=>moneyNightIds.has(id))?[f[4],f[5]]:
+      !hard&&sharedPairs.has(e.bodies.join("_"))?[h,actions]:[f[6],f[7]];
     entries.set(e.id,makeEntry(e,focus,hard?tension:g,hard?f[4]:h,hard?f[5]:actions,...q,hard?caution:positive));
   }
   for(const e of index.states.values()){

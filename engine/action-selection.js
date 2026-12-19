@@ -1,7 +1,7 @@
 // Variety measures overlap between *supported activities*, not separate
 // fortune categories or quotas. Each recommendation still needs evidence.
 const families={
-  enjoyment:"hobby outing travel walk meal fashion shopping major_purchase",
+  enjoyment:"hobby outing travel walk meal fashion shopping major_purchase dining_out leisure",
   discovery:"reading research",
   learning:"study review training instruction investment_learning",
   practice:"skill challenge self_improvement",

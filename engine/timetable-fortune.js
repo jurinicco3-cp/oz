@@ -255,9 +255,11 @@ export function selectCurrentFortune(schedule,signIndex,now=new Date()){
 
  // Presentation only: identical visible advice may span multiple raw blocks.
  // Keep every source block and its evidence; never merge distinct advice.
+ // Money advice that is genuinely identical and suitable at any hour does
+ // not need a display boundary solely for the day/night lifestyle switch.
  export function presentationFortunes(schedule,signIndex,category="overall"){
    const result=[];
-   const signature=f=>JSON.stringify([f.quiet,f.periodAdvice.stars,f.periodAdvice.meaning,f.periodAdvice.guidance,f.periodAdvice.hint_label,f.periodAdvice.hint,f.periodAdvice.actions.map(a=>a.label)]);
+   const signature=f=>JSON.stringify([category==="money"?null:f.quiet,f.periodAdvice.stars,f.periodAdvice.meaning,f.periodAdvice.guidance,f.periodAdvice.hint_label,f.periodAdvice.hint,f.periodAdvice.actions.map(a=>a.label)]);
    for(const block of schedule?.blocks??[]){
      const f=(category==="love"?block.loveTimetable:category==="work"?block.workTimetable:category==="money"?block.moneyTimetable:block.timetable)[signIndex],previous=result.at(-1);
      const important=f.allInfluences.some(c=>requiredBoundary(c)&&(category==="overall"||f.periodAdvice.influenceIds.includes(c.id)));

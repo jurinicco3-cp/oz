@@ -13,7 +13,8 @@
       "label": "趣味",
       "definition": "好きな活動を楽しむ",
       "categories": [
-        "overall"
+        "overall",
+        "money"
       ]
     },
     {
@@ -896,6 +897,22 @@
       "id": "investment_learning",
       "label": "資産運用の勉強",
       "definition": "資産運用の基礎やリスク・費用などを学ぶ。投資の実行は促さない。",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "dining_out",
+      "label": "外食",
+      "definition": "楽しみに使える予算の範囲で食事を楽しむ",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "leisure",
+      "label": "レジャー",
+      "definition": "楽しみに使える予算の範囲で遊びや体験を楽しむ",
       "categories": [
         "money"
       ]
