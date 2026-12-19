@@ -23,7 +23,7 @@ const policyLinks=[
   "https://www.aboutads.info/",
   "https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement"
 ];
-const allowedExternalLinks=new Set([contactUrl,...policyLinks]);
+const allowedExternalLinks=new Set([contactUrl,"https://p-birthday.net/",...policyLinks]);
 const home=await readFile(new URL("index.html",root),"utf8");
 const stylesheet=new URL("css/common.css",root);
 const css=await readFile(stylesheet,"utf8");
@@ -41,7 +41,7 @@ async function assertPagePaths(html,path){
 }
 function assertFooter(html){
   const footer=html.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)?.[0]??"";
-  for(const [href,label] of [["./index.html","HOME"],["./privacy.html","プライバシーポリシー"],[contactUrl,"お問合せ"]]){
+  for(const [href,label] of [["./index.html","HOME"],["./privacy.html","プライバシーポリシー"],[contactUrl,"お問合せ"],["https://p-birthday.net/","Petit Birthday"]]){
     assert.ok(footer.includes(`href="${href}">${label}</a>`),"Missing footer link "+label);
   }
   assert.ok(!footer.includes("contact.html"),"Old contact page still linked");
