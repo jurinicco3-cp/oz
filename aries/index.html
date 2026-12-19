@@ -24,7 +24,7 @@
     </nav>
     <button id="returnToday" class="today-link" type="button" hidden>今日に戻る</button>
     <div id="currentIntro" class="current-intro">
-      <div id="planetArt" class="planet-art" aria-hidden="true"></div>
+      <div class="planet-scene" aria-hidden="true"><div id="planetArt" class="planet-art"></div><div class="scene-sparkles" aria-hidden="true"><span class="scene-sparkle"></span><span class="scene-sparkle"></span><span class="scene-sparkle"></span><span class="scene-sparkle"></span><span class="scene-sparkle"></span><span class="scene-sparkle"></span><span class="scene-sparkle"></span><span class="scene-sparkle"></span><span class="scene-sparkle"></span><span class="scene-sparkle"></span></div></div>
       <h2 id="currentTitle">今の運勢</h2>
       <p id="currentRange" class="current-range"></p>
     </div>
@@ -41,6 +41,7 @@
       <div id="currentTimeFortune" aria-live="polite"><p class="status">運勢を読み込んでいます…</p></div>
     </section>
     <section class="timeline" aria-labelledby="timelineTitle">
+      <div class="timeline-divider" aria-hidden="true"><span class="art" aria-hidden="true" style="--x:100%;--y:100%"></span></div>
       <div class="timeline-heading">
         <h2 id="timelineTitle">時間別の運勢</h2>
         <div class="text-controls">

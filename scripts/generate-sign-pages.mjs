@@ -9,6 +9,7 @@ const signs=[
 const title="今日の星占い"; // 仮タイトル。正式な名称決定後に差し替え。
 const art=i=>`<span class="art" aria-hidden="true" style="--x:${i%4*100/3}%;--y:${Math.floor(i/4)*20}%"></span>`;
 const grid=(base,current=-1)=>`<nav class="zodiac-list" aria-label="12星座一覧">${signs.map(([slug,,name],i)=>`<a class="zodiac-card" data-sign-link href="${base}${slug}/"${i===current?' aria-current="page"':''}>${art(i)}<span>${name}</span></a>`).join("\n")}</nav>`;
+const sparkles='<div class="scene-sparkles" aria-hidden="true">'+Array.from({length:10},()=>'<span class="scene-sparkle"></span>').join("")+'</div>';
 const ornament='<div class="ornament" aria-hidden="true">✧</div>';
 const footer=base=>`<footer class="site-footer">星の動きから、自分らしい過ごし方を考えるためのヒントを。<br>占星術上の解釈であり、結果を保証するものではありません。<img class="footer-clouds" src="${base}assets/footer-clouds.webp" alt="" aria-hidden="true" width="1200" height="240"></footer>`;
 const head=(base,pageTitle,description)=>`<!DOCTYPE html>
@@ -28,7 +29,7 @@ const home=`${head("./",title,"星の動きを知り、日々の過ごし方を�
       ${ornament}
       <h1>${title}</h1>
       <p class="hero-copy">星の動きを知り、<br>自分らしい過ごし方を考える。</p>
-      <div class="hero-illustration" aria-hidden="true"><span class="small-star">✧</span>${art(22)}<span class="small-star">✧</span></div>
+      <div class="hero-illustration" aria-hidden="true">${sparkles}${art(22)}</div>
       <p>今の運勢と時間別の運勢から、<br>一日の予定を考えるヒントをお届けします。</p>
     </header>
     <section id="sign-list" aria-labelledby="signListTitle">
@@ -63,7 +64,7 @@ for(const [i,[slug,symbol,name]] of signs.entries()){
     </nav>
     <button id="returnToday" class="today-link" type="button" hidden>今日に戻る</button>
     <div id="currentIntro" class="current-intro">
-      <div id="planetArt" class="planet-art" aria-hidden="true"></div>
+      <div class="planet-scene" aria-hidden="true"><div id="planetArt" class="planet-art"></div>${sparkles}</div>
       <h2 id="currentTitle">今の運勢</h2>
       <p id="currentRange" class="current-range"></p>
     </div>
@@ -80,6 +81,7 @@ for(const [i,[slug,symbol,name]] of signs.entries()){
       <div id="currentTimeFortune" aria-live="polite"><p class="status">運勢を読み込んでいます…</p></div>
     </section>
     <section class="timeline" aria-labelledby="timelineTitle">
+      <div class="timeline-divider" aria-hidden="true">${art(23)}</div>
       <div class="timeline-heading">
         <h2 id="timelineTitle">時間別の運勢</h2>
         <div class="text-controls">
