@@ -38,7 +38,7 @@ const rules=[
     guidance:"これまでの経験を活かしながら、身の回りのことを着実に進めるのに向いている時間帯です。",
     hint:"普段から続けていることに、小さな工夫を取り入れてみましょう。いつもの作業が楽になったり、できることが増えたりするきっかけになりそうです。",
     quietGuidance:"身の回りを整えたり、最近できるようになったことを振り返ったりするのによさそうな時間帯です。",
-    quietHint:"起きている時間なら、次に使うものを整えたり、続けている趣味や作業のことを振り返ったりしてみましょう。無理に何かを進めなくても構いません。",
+    quietHint:"次に使うものを整えたり、続けている趣味や作業のことを振り返ったりしてみましょう。無理に何かを進めなくても構いません。",
     ids:["housework","task","skill","ideation","tidying","checking","review","hobby","study","reading","administration"],
     quietIds:["tidying","hobby","checking","review","reading","skill"],
     fallbackIds:["study","ideation"]
@@ -50,7 +50,7 @@ const rules=[
     guidance:"いつもとは少し違うことを楽しみ、自分の興味を広げてみるのによさそうな時間帯です。",
     hint:"普段は選ばないものに触れたり、慣れたことでも違うやり方を考えたりしてみましょう。",
     quietGuidance:"ちょっとした新しい発見を楽しみながら、自分のペースで過ごしてみましょう。",
-    quietHint:"起きている時間なら、普段は選ばない本や趣味に触れたり、ふと思いついたアイデアを書き留めたりするのもおすすめです。",
+    quietHint:"普段は選ばない本や趣味に触れたり、ふと思いついたアイデアを書き留めたりするのもおすすめです。",
     ids:["hobby","ideation","reading","research","skill","challenge"],
     fallbackIds:["study","review"]
   },
@@ -61,7 +61,7 @@ const rules=[
     guidance:"心が動くものに触れ、好きなことを楽しむのによさそうな時間帯です。",
     hint:"好きな作品に触れたり、思いついたことを形にしたりしてみましょう。自分が心地よいと感じるものを選んで過ごすのもおすすめです。",
     quietGuidance:"好きなことに触れながら、心地よく過ごす時間にしてみましょう。",
-    quietHint:"起きている時間なら、好きな作品を楽しんだり、思いついたことを形にしたりしてみましょう。気持ちをゆるめる時間にするのもよさそうです。",
+    quietHint:"好きな作品を楽しんだり、思いついたことを形にしたりしてみましょう。気持ちをゆるめる時間にするのもよさそうです。",
     ids:["hobby","creation","relaxation","reading"],
     fallbackIds:["ideation","study","review"]
   },
@@ -72,7 +72,7 @@ const rules=[
     guidance:"今の自分に必要なものや、これからも続けたいことを見直すのによさそうな時間帯です。",
     hint:"身の回りの物や、これまでの自分の記録を見直してみましょう。今も大切にしたいものや、これから役立ちそうなことが見つかるかもしれません。",
     quietGuidance:"これまでの経験や気持ちを、自分のペースでゆっくり振り返ってみましょう。",
-    quietHint:"起きている時間なら、心に残っていることを書き留めたり、身の回りを軽く整えたりしてみましょう。",
+    quietHint:"心に残っていることを書き留めたり、身の回りを軽く整えたりしてみましょう。",
     ids:["reflection","tidying","self_analysis","decluttering","review"],
     quietIds:["reflection","tidying","self_analysis","review","reading"],
     fallbackIds:["study","reading"]

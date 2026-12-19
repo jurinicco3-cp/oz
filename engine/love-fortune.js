@@ -21,12 +21,12 @@ const cautionActions={
   review:"reflection self_analysis consultation"
 };
 const nightHint={
-  communication:"起きている時間なら、伝えたいことを自分の言葉にまとめてみましょう。連絡は相手の都合のよい時間に。",
-  emotion:"起きている時間なら、自分の気持ちを振り返ってみましょう。答えを急がず、ゆっくり過ごしてみましょう。",
-  enjoy:"起きている時間なら、次に楽しみたい予定を考えたり、自分の好みを振り返ったりしてみましょう。",
-  initiative:"起きている時間なら、気になる交流の場を調べたり、次の機会に向けて準備したりしてみましょう。",
-  trust:"起きている時間なら、無理なく続けられる予定や約束を整理してみましょう。",
-  review:"起きている時間なら、これまでの関わりを振り返り、これから大切にしたいことを考えてみましょう。"
+  communication:"伝えたいことを自分の言葉にまとめてみましょう。連絡は相手の都合のよい時間に。",
+  emotion:"自分の気持ちを振り返ってみましょう。答えを急がず、ゆっくり過ごしてみましょう。",
+  enjoy:"次に楽しみたい予定を考えたり、自分の好みを振り返ったりしてみましょう。",
+  initiative:"気になる交流の場を調べたり、次の機会に向けて準備したりしてみましょう。",
+  trust:"無理なく続けられる予定や約束を整理してみましょう。",
+  review:"これまでの関わりを振り返り、これから大切にしたいことを考えてみましょう。"
 };
 function entry(id,meaning,focus,guidance,hint,actions,quietGuidance,quietHint,quietActions,hintLabel=positive){
   return {id,meaning,focus,guidance,hint,action_ids:unique(actions),quietGuidance,quietHint,quiet_action_ids:unique(quietActions),hint_label:hintLabel};
@@ -50,7 +50,7 @@ export function compileLoveEntries(configs,index){
     const cautionId=hard?caution:positive;
     const guidance=e.aspect==="square"?copy[1]:e.aspect==="opposition"?copy[2]:copy[0];
     const hint=hard?care+"ようにしましょう。":step;
-    const quietCopy="起きている時間なら、"+quiet+(hard?"今すぐ答えを出さなくても構いません。":"");
+    const quietCopy=quiet+(hard?"今すぐ答えを出さなくても構いません。":"");
     const quietGuidanceByFocus={
       emotion:"心に残っていることや、自分が安心できる関わり方に目を向けてみましょう。",
       communication:"伝えたい気持ちや考えを、自分のペースで整理するのによさそうです。",
@@ -91,7 +91,7 @@ export function compileLoveEntries(configs,index){
         direct?review+"を考え、取り組めることを一つ選んでみましょう。":review+"を振り返り、無理なく変えられることを考えてみましょう。",
         direct?unique([...words(bodyIds), "reflection","planning"]):words("reflection self_analysis consultation planning"),
         area+"について、自分のペースで振り返ってみましょう。",
-        "起きている時間なら、"+review+"を書き留めてみましょう。",words("reflection self_analysis planning"),direct?positive:caution));
+        review+"を書き留めてみましょう。",words("reflection self_analysis planning"),direct?positive:caution));
     }
   }
   for(const [id,patch] of Object.entries(d.overrides??{})){

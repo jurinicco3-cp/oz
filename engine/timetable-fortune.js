@@ -205,7 +205,7 @@ function quietHint(group,actions,hint){
   if(!list.length)throw Error("深夜の文章候補がありません");
   const intro=group.primary.type==="voc"?"判断が必要なことは、条件をよく確認しましょう。":
     sources.some(c=>c.entry.hint_label==="星と上手に付き合うヒント")?"無理に進めようとせず、自分のペースを大切にしましょう。":"";
-  return intro+"起きている時間なら、"+list[0]+"のもよさそうです。"+(list.length===2?list[1]+"など、無理なくできることを選んでみましょう。":"自分のペースで過ごしてみましょう。");
+  return intro+list[0]+"のもよさそうです。"+(list.length===2?list[1]+"など、無理なくできることを選んでみましょう。":"自分のペースで過ごしてみましょう。");
 }
 function publicInfluence(c){
   return {id:c.id,interpretationId:c.interpretationId,type:c.type,title:c.title,meaning:c.entry.meaning,

@@ -58,6 +58,7 @@ function assertResult(block,results){
     const all=new Map(p.allInfluences.map(i=>[i.id,i]));
     const advice=p.periodAdvice;
     assert.ok(advice.meaning&&advice.guidance&&advice.hint&&advice.hint_label);
+    assert.ok(![advice.meaning,advice.guidance,advice.hint].some(t=>t.includes("起きている時間なら")));
     assert.ok(advice.stars.length&&advice.actions.length&&advice.actions.length<=5);
     assert.ok(advice.influenceIds.includes(advice.anchorId));
     assert.ok(p.allInfluences.every(i=>Number.isFinite(i.continuityStrength)&&i.continuityStrength>=0&&i.continuityStrength<=1));
@@ -80,6 +81,7 @@ function assertResult(block,results){
     }
     for(const group of p.groups){
       assert.ok(group.guidance&&group.hint&&group.hint_label&&group.actions.length&&group.actions.length<=5);
+      assert.ok(![group.guidance,group.hint].some(t=>t.includes("起きている時間なら")));
       for(const i of group.influences){assert.ok(i.title&&i.meaning&&all.has(i.id));}
       for(const a of group.actions){
         assert.ok(index.actions.has(a.id)&&!blockedActionIds.has(a.id));
@@ -155,7 +157,7 @@ assert.equal(findIntegration(main,{...retro,topics:[]},index,false),null);
 const example=fixture({quiet:true});addAspect(example,index.aspects.get("venus_mars:sextile"));
 const ex=buildTimetableBlock(example,configs,index)[0];
 assert.ok(!ex.actions.some(x=>["date","socializing"].includes(x.id)));
-assert.ok(ex.groups[0].hint.includes("起きている時間"));
+assert.ok(!ex.groups[0].hint.includes("起きている時間なら"));
 const eventBlock=fixture();eventBlock.retrograde.saturn=true;eventBlock.events.push({type:"station",body:"saturn",retrograde:true,utc:eventBlock.startTime,exactTime:eventBlock.startTime,priority:3});
 const p=buildTimetableBlock(eventBlock,configs,index)[0];
 assert.equal(p.allInfluences.find(x=>x.interpretationId==="retrograde:saturn").linkedTo,p.influences.find(x=>x.type==="station").id);

@@ -53,6 +53,7 @@ for(const day of ["2026-12-11","2026-12-18","2026-12-31","2027-01-01","2027-07-0
    for(const event of x.events)assert.ok(eventIds.has(event.id),"exact event retained: "+event.id);
    const advice=p.periodAdvice;
    assert.ok(advice.meaning&&advice.guidance&&advice.hint&&advice.hint_label);
+   assert.ok(![advice.meaning,advice.guidance,advice.hint].some(t=>t.includes("起きている時間なら")));
    assert.ok(advice.influenceIds.includes(advice.anchorId));
    assert.deepEqual(advice.stars,advice.influenceIds.map(id=>all.get(id).title));
    assert.ok(advice.actions.length&&advice.actions.length<=5);
