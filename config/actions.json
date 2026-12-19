@@ -14,7 +14,8 @@
       "definition": "好きな活動を楽しむ",
       "categories": [
         "overall",
-        "money"
+        "money",
+        "love"
       ]
     },
     {
@@ -915,6 +916,22 @@
       "definition": "楽しみに使える予算の範囲で遊びや体験を楽しむ",
       "categories": [
         "money"
+      ]
+    },
+    {
+      "id": "conversation",
+      "label": "会話",
+      "definition": "身近な人や出会った人との何気ない会話を楽しむ",
+      "categories": [
+        "love"
+      ]
+    },
+    {
+      "id": "personal_time",
+      "label": "一人の時間",
+      "definition": "人との関わりを無理に求めず、自分だけの時間を心地よく過ごす",
+      "categories": [
+        "love"
       ]
     }
   ]

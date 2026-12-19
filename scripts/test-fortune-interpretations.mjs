@@ -17,7 +17,7 @@ const configs=await loadConfigs("./config/");
 assert.equal(validateConfigs(configs),true);
 const index=createInterpretationIndex(configs);
 assert.equal(index.aspects.size,214);assert.equal(index.states.size,266);
-assert.equal(index.actions.size,106);
+assert.equal(index.actions.size,108);
 assert.ok([...index.actions.keys()].every(id=>actionFamily(id)));
 const candidateAction=(id,score)=>({...index.actions.get(id),evidenceIds:["source"],score,conditions:[]});
 const activityPool=[candidateAction("study",2),candidateAction("review",1.9),candidateAction("housework",1.8),candidateAction("hobby",1.7)];

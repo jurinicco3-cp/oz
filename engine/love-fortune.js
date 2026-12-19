@@ -9,9 +9,54 @@ const positive="星の力を活かすヒント",caution="星と上手に付き�
 const words=s=>s.split(" ");
 const unique=xs=>[...new Set(xs)];
 const close=new Set(["sun","moon","mercury","venus","mars"]);
-const safeNight=new Set(words("reflection self_analysis self_expression planning preparation research beauty"));
+const safeNight=new Set(words("reflection self_analysis self_expression planning preparation research beauty personal_time"));
 const assert=(ok,message)=>{if(!ok)throw Error("恋愛対人運の解釈設定: "+message);};
 const text=x=>typeof x==="string"&&x.trim().length>0;
+// Tags describe an application of the visible hint, never a relationship
+// goal inferred merely from the category or the fact that a planet is active.
+const cues={
+  outing:/出かけ|外出|集まりに参加/,
+  travel:/旅行を楽し|旅に出/,
+  research:/調べ|情報を集|交流の場を探|集まりを探/,
+  cooking:/料理|一緒に作/,
+  beauty:/美容|肌の手入れ|身だしなみを整/,
+  fashion:/装いを楽し|服装を楽し|服を選/,
+  self_improvement:/自分磨き|身につけ/,
+  self_analysis:/自分の気持ちを(確かめ|振り返|整理|考)|自分の好みを(振り返|考)|自分の希望を(確かめ|考|振り返)|自分.*価値観を(振り返|考)|自分が大切にしたい|自分が心地よいと感じる|どんな関わり|どんな関係|自分.*選べる|自分の負担を考|自分の心地よさ|一人の時間と人と過ごす時間のバランス/,
+  reflection:/振り返|思い返|読み返|見直|思い出/,
+  self_expression:/言葉.*伝|言葉.*まとめ|言葉を選|伝えたい.*言葉|気持ち.*伝|気持ち.*表|気持ち.*文章|書き留|気持ち.*整理|気持ち.*言葉|考え.*伝|感謝を伝|感謝.*言葉|自分の言葉|愛情を伝/,
+  planning:/予定を(立|考|整理|確認|見直|選)|予定.*考え|約束を.*整理|付き合い方を考|関わり方を考|次に.*考|行ってみたい.*考|楽しみたい.*考|一緒にしたい.*考|予定や約束.*確認/,
+  preparation:/準備|整えて/,
+  dating_search:/恋活|出会いの場に(出かけ|参加|足を運)|出会いを探|マッチングアプリ/,
+  marriage_search:/婚活|結婚相手を探/,
+  approach:/気になる人.*(声をかけ|声かけ|誘|連絡)|会いたい人.*誘/,
+  confession:/告白/,
+  date:/デートを(楽し|したり|しよう)|デートや食事を楽し|デートなら|デートに出かけ|好きな人とのデート(?:も|を)楽し|好きな人とのデートなど.*時間を楽し/,
+  affection:/愛情(表現|を伝|を表)|好きな気持ちを.*表|好意を.*伝|感謝を伝|気持ちを.*表/,
+  physical_affection:/スキンシップを楽し|スキンシップでも愛情|スキンシップも楽し/,
+  gift:/贈り物|プレゼント/,
+  phone:/電話|連絡したり|気軽な連絡|連絡をしたり|連絡してみ/,
+  line:/LINE|連絡したり|気軽な連絡|連絡をしたり|連絡してみ/,
+  meal:/食事を楽し|食事や好きなことを楽し|食事や共通の趣味を楽し|食事や趣味を楽し|食事やデート|デートや食事を楽し|一緒に食事|食事をしたり|との食事/,
+  socializing:/交流を楽し|交流を広げ|交流の場に(出かけ|参加)|集まりに(出かけ|参加)|気の合う人との時間を楽し/,
+  consultation:/相談|信頼できる人に話を聞いてもら/,
+  discussion:/話し合|お互いの考えを確かめ|互いの考えを知|お互いの希望を確かめ|問い詰めるような話し方を避け/,
+  reconciliation:/仲直り/,
+  hobby:/共通の趣味を.*楽し|食事や共通の趣味を楽し|食事や趣味を楽し|好きなことを(一緒に楽し|楽し|分かち合)|好きなことを人と分かち合|趣味を一緒に楽し/,
+  conversation:/会話を(楽し|始め)|会話やLINE|おしゃべり|話題で.*楽し|話題を出|話を聞|話に耳を傾|話をじっくり聞|話をゆっくり聞|話を楽し|感想を話|話してみ/,
+  personal_time:/一人の時間[をも].*楽し|一人で好きなことを楽し/
+};
+// Merely planning an actual meeting is not the activity itself.
+export const loveHintSupportsAction=(hint,id)=>!!cues[id]?.test(hint)&&(id!=="physical_affection"||/お互いが心地よければ|相手も心地よ|お互いが望む/.test(hint));
+const extraExplicit=["conversation","hobby","personal_time","planning","reflection","self_expression","self_analysis","consultation","discussion","research","preparation"];
+const fallbackPlans={
+  communication:["伝えたいことを言葉にまとめてみましょう。","self_expression"],
+  emotion:["自分の気持ちを振り返ってみましょう。","reflection"],
+  enjoy:["次に一緒に楽しみたいことを考え、予定を立ててみましょう。","planning"],
+  initiative:["次の予定を考えてみましょう。","planning"],
+  trust:["これからも大切にしたい約束を振り返ってみましょう。","reflection"],
+  review:["これまでの関わり方を振り返ってみましょう。","reflection"]
+};
 const cautionActions={
   communication:"discussion consultation reflection self_expression",
   emotion:"reflection self_analysis consultation",
@@ -23,7 +68,8 @@ const cautionActions={
 const nightHint={
   communication:"伝えたいことを自分の言葉にまとめてみましょう。連絡は相手の都合のよい時間に。",
   emotion:"自分の気持ちを振り返ってみましょう。答えを急がず、ゆっくり過ごしてみましょう。",
-  enjoy:"次に楽しみたい予定を考えたり、自分の好みを振り返ったりしてみましょう。",
+  enjoy:"次に一緒に楽しみたいことを考え、予定を立ててみましょう。一人の時間もゆっくり楽しんでみましょう。",
+  enjoy_interaction:"一緒に行ってみたい場所を調べたり、次に楽しみたい予定を考えたりしてみましょう。",
   initiative:"気になる交流の場を調べたり、次の機会に向けて準備したりしてみましょう。",
   trust:"無理なく続けられる予定や約束を整理してみましょう。",
   review:"これまでの関わりを振り返り、これから大切にしたいことを考えてみましょう。"
@@ -91,6 +137,17 @@ export function compileLoveEntries(configs,index){
   for(const [id,e] of results){
     assert([e.meaning,e.guidance,e.hint,e.quietHint].every(text)&&[positive,caution].includes(e.hint_label),id+" 文章");
     checkActions(e.action_ids,id);checkActions(e.quiet_action_ids,id,true);
+    for(const [hintKey,actionKey,night] of [["hint","action_ids",false],["quietHint","quiet_action_ids",true]]){
+      let hint=e[hintKey];
+      const pool=unique([...e[actionKey],...extraExplicit]).filter(a=>actionIds.has(a)&&(!night||safeNight.has(a)));
+      let fitted=pool.filter(a=>loveHintSupportsAction(hint,a));
+      if(!fitted.length){
+        const [extra,id]=fallbackPlans[e.focus];
+        hint+=extra;fitted=[id];
+      }
+      e[hintKey]=hint;e[actionKey]=fitted;
+      assert(fitted.every(a=>loveHintSupportsAction(hint,a)),id+" ヒントと行動");
+    }
   }
   assert(results.size===index.aspects.size+index.states.size,"解釈数");
   return results;
@@ -142,7 +199,7 @@ const synthesis={
     subject:"会話を通してお互いを知ること",
     guidance:"自分の気持ちや考えを言葉にしやすく、人の話にも興味が向きそうです。",
     hint:"気になっていた人に連絡したり、相手の話をじっくり聞いたりしてみましょう。",
-    dayIds:"line phone discussion self_expression consultation socializing",
+    dayIds:"line phone conversation discussion self_expression consultation socializing",
     quietIds:"self_expression reflection preparation"
   },
   emotion:{
@@ -155,15 +212,22 @@ const synthesis={
   enjoy:{
     subject:"人と心地よい時間を楽しむこと",
     guidance:"人と一緒に好きなことを楽しみたい気持ちが高まりそうです。",
-    hint:"一緒に食事や外出を楽しんだり、小さな贈り物で気持ちを伝えたりしてみましょう。",
-    dayIds:"date meal affection gift outing socializing",
-    quietIds:"reflection planning self_analysis"
+    hint:"親しい人と食事や共通の趣味を楽しんだり、好きな人とデートに出かけたりしてみましょう。",
+    dayIds:"date meal hobby outing socializing",
+    quietIds:"reflection planning self_analysis personal_time"
+  },
+  enjoy_interaction:{
+    subject:"新しい交流と一緒に過ごす楽しみ",
+    guidance:"人との交流や一緒に過ごす時間を楽しみたい気持ちが高まりそうです。",
+    hint:"興味のある集まりに出かけたり、親しい人と食事や趣味を楽しんだりしてみましょう。デートなら、お互いが楽しめることを選んでみましょう。",
+    dayIds:"socializing outing meal hobby date",
+    quietIds:"research planning preparation reflection"
   },
   initiative:{
     subject:"人との関わりに小さなきっかけを作ること",
     guidance:"人との交流を楽しみたい気持ちが高まりそうです。",
     hint:"交流の場に出かけたり、気になる人を誘ったり、親しい人と食事を楽しんだりしてみましょう。",
-    dayIds:"approach dating_search socializing outing date meal",
+    dayIds:"approach dating_search socializing outing date meal conversation hobby",
     quietIds:"research preparation planning reflection"
   },
   trust:{
@@ -185,16 +249,17 @@ function integratedFocus(a,b){
   const fs=[a.focus,b.focus];
   if(fs.includes("trust"))return "trust";
   if(fs.includes("communication"))return "communication";
+  if(fs.includes("initiative")&&fs.includes("enjoy"))return "enjoy_interaction";
   if(fs.includes("initiative"))return "initiative";
   return a.focus;
 }
-function actionsFor(sources,entries,index,quiet,focus=null){
+function actionsFor(sources,entries,index,quiet,focus=null,hint=null){
   const map=new Map();
   for(const [i,c] of sources.entries()){
     const entry=entries.get(c.interpretationId),ids=quiet?entry.quiet_action_ids:entry.action_ids;
     const pool=focus?new Set(words(synthesis[focus][quiet?"quietIds":"dayIds"])):null;
     for(const [j,id] of ids.entries()){
-      if(pool&&!pool.has(id))continue;
+      if((pool&&!pool.has(id))||(hint&&!loveHintSupportsAction(hint,id)))continue;
       const previous=map.get(id);
       if(previous)previous.evidenceIds.push(c.id);
       else map.set(id,{...index.actions.get(id),evidenceIds:[c.id],score:3-j*.18-i*.35,conditions:quiet?["quiet_if_awake"]:[]});
@@ -207,7 +272,10 @@ export function buildLoveFortune(fortune,block,index,entries){
   const primary=sources[0],a=entries.get(primary.interpretationId),quiet=fortune.quiet;
   const focus=sources.length>1?(sources[1].type==="retrograde"?"review":integratedFocus(a,entries.get(sources[1].interpretationId))):null;
   const covers=actions=>sources.every(c=>actions.some(x=>x.evidenceIds.includes(c.id)));
-  const dayActions=actionsFor(sources,entries,index,false,focus),nightActions=actionsFor(sources,entries,index,true,focus);
+  const retro=sources[1]?.type==="retrograde";
+  const dayHint=retro?a.hint+"これまでの関わり方で見直せるところを考えてみましょう。":focus?synthesis[focus].hint:a.hint,
+    quietCopy=retro?a.quietHint:focus?nightHint[focus]:a.quietHint;
+  const dayActions=actionsFor(sources,entries,index,false,focus,dayHint),nightActions=actionsFor(sources,entries,index,true,focus,quietCopy);
   let actions=quiet?nightActions:dayActions;
   if(sources.length>1&&(!covers(dayActions)||!covers(nightActions))){
     sources=[primary];actions=actionsFor(sources,entries,index,quiet);
