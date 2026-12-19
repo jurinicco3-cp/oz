@@ -23,7 +23,8 @@ const policyLinks=[
   "https://www.aboutads.info/",
   "https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement"
 ];
-const allowedExternalLinks=new Set([contactUrl,"https://p-birthday.net/",...policyLinks]);
+const gtmUrl="https://www.googletagmanager.com/gtm.js?id=GTM-WZ4XG399";
+const allowedExternalLinks=new Set([contactUrl,"https://p-birthday.net/",gtmUrl,...policyLinks]);
 const home=await readFile(new URL("index.html",root),"utf8");
 const stylesheet=new URL("css/common.css",root);
 const css=await readFile(stylesheet,"utf8");
@@ -32,6 +33,12 @@ for(const match of css.matchAll(/url\("([^"]+)"\)/g)){
 }
 async function assertPagePaths(html,path){
   const page=new URL(path,root);
+  const head=html.match(/<head>[\s\S]*?<\/head>/)?.[0]??"";
+  assert.equal(html.split(gtmUrl).length-1,1,"Exactly one GTM snippet: "+path);
+  assert.ok(head.includes('<script async src="'+gtmUrl+'"></script>'),"GTM must load from head: "+path);
+  assert.ok(head.includes("window.dataLayer = window.dataLayer || [];"));
+  assert.ok(head.includes("function gtag(){dataLayer.push(arguments);}"));
+  assert.ok(head.includes("gtag('js', new Date());"));
   for(const match of html.matchAll(/(?:href|src)="([^"]+)"/g)){
     if(match[1].startsWith("#")||allowedExternalLinks.has(match[1]))continue;
     const target=new URL(match[1],page);
@@ -70,10 +77,10 @@ for(const filename of ["privacy.html"]){
   const html=await readFile(new URL(filename,root),"utf8");
   assertFooter(html);
   assert.ok(html.includes('name="robots" content="noindex"'),"Draft info page must not be indexed");
-  for(const term of ["個人情報の取得と利用目的","Cookie（クッキー）について","個人情報の管理","個人情報の第三者への提供","個人情報の開示・訂正・削除など","アクセス解析ツールについて","Googleの広告配信について","ホスティングサービスについて","お問い合わせ","プライバシーポリシーの変更","Googleフォーム","Google Analytics","Google AdSense","現在は未導入です。","GitHub Pages"]){
+  for(const term of ["個人情報の取得と利用目的","Cookie（クッキー）について","個人情報の管理","個人情報の第三者への提供","個人情報の開示・訂正・削除など","アクセス解析ツールについて","Googleの広告配信について","ホスティングサービスについて","お問い合わせ","プライバシーポリシーの変更","Googleフォーム","Google Analytics","Googleタグマネージャー","Google AdSense","現在は未導入です。","GitHub Pages"]){
     assert.ok(html.includes(term),"Missing policy content: "+term);
   }
-  assert.equal((html.match(/現在は未導入です。/g)||[]).length,2);
+  assert.equal((html.match(/現在は未導入です。/g)||[]).length,1,"Only AdSense is explicitly not installed");
   for(const link of policyLinks)assert.ok(html.includes('href="'+link+'"'));
   assert.ok(!html.includes("Amazon"),"Unneeded Amazon policy");
   assert.ok(!html.includes("公開準備中です。"),"Placeholder policy still present");
