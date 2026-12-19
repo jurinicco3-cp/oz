@@ -134,7 +134,7 @@
     "venus_mars:trine": {"guidance": "好意を自然に行動で表しやすく、一緒に過ごす時間も楽しめそうです。", "hint": "相手の希望も聞きながら、デートや気持ちを伝えるきっかけを作ってみましょう。"},
     "mercury_venus:sextile": {"hint": "親しい人に感謝を伝えたり、気になっていた人に気軽な連絡をしたりしてみましょう。", "action_ids": ["line", "phone", "affection", "reconciliation", "socializing"]},
     "venus_mars:conjunction": {"hint": "相手の気持ちや都合を尊重しながら、自分の好意を自然な形で伝えてみましょう。", "action_ids": ["approach", "date", "affection", "physical_affection", "confession"]},
-    "moon_mercury:trine": {"guidance": "気持ちを落ち着けて言葉にしたり、人の話に耳を傾けたりしやすそうです。", "hint": "相手の話をじっくり聞いたり、伝えたい気持ちがあれば素直な言葉で伝えたりしてみましょう。", "quietGuidance": "自分の気持ちを言葉にしやすくなりそうです。", "quietHint": "普段なかなか言葉にできない気持ちがあれば、文章にしてみましょう。", "quiet_action_ids": ["self_expression", "reflection"]},
+    "moon_mercury:trine": {"guidance": "気持ちを落ち着けて言葉にしたり、人の話に耳を傾けたりしやすそうです。", "hint": "相手の話をじっくり聞いたり、伝えたい気持ちがあれば素直な言葉で伝えたりしてみましょう。", "quietHint": "普段なかなか言葉にできない気持ちがあれば、文章にしてみましょう。", "quiet_action_ids": ["self_expression", "reflection"]},
     "moon_saturn:conjunction": {"hint": "身近な人との約束を丁寧に守ったり、無理なく続けられる付き合い方を考えたりしてみましょう。"},
     "moon_venus:conjunction": {"hint": "一緒に食事を楽しんだり、相手も心地よいと感じる形で愛情を伝えたりしてみましょう。"}
   }

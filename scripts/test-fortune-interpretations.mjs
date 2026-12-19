@@ -35,6 +35,7 @@ corrupt(c=>c.stateInterpretations.entries.pop());
 corrupt(c=>c.aspectInterpretations.entries.push(c.aspectInterpretations.entries[0]));
 corrupt(c=>c.aspectInterpretations.entries[0].action_ids=["not_an_action"]);
 corrupt(c=>c.aspectInterpretations.entries[0].quiet_action_ids=["date"]);
+corrupt(c=>c.aspectInterpretations.entries[0].quiet_guidance="別の文章");
 corrupt(c=>c.stateInterpretations.entries[0].match.body="sun");
 corrupt(c=>c.influenceIntegration.rules[0].action_candidates.push("sweepstakes"));
 corrupt(c=>c.aspects.aspects.find(x=>x.id==="sextile").default_orb_degrees=20);

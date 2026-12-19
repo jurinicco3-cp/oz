@@ -131,15 +131,17 @@ function selectGroups(candidates,index,quiet,lunarThemeKey){
     for(const c of mandatory)add(c,null);
     return {groups,combination};
   }
+  // Use the same quiet-compatible domain in both lifestyles; night actions
+  // are a subset of daytime actions, so this protects both applications.
   for(const c of mandatory){
-    const relation=groups[0].secondary?null:findIntegration(primary,c,index,quiet);
+    const relation=groups[0].secondary?null:findIntegration(primary,c,index,true);
     add(c,relation);
   }
   if(count<3&&!groups[0].secondary){
     for(const c of available){
       if(used.has(c.id))continue;
       if(c.type==="aspect"&&!requiredContext(c)&&c.continuityStrength<0.35)continue;
-      const relation=findIntegration(primary,c,index,quiet);
+      const relation=findIntegration(primary,c,index,true);
       if(relation){add(c,relation);break;}
     }
   }
@@ -221,11 +223,12 @@ function renderGroup(group,all,index,quiet){
   const hint=group.integration?.hint??entry.hint;
   const linked=all.filter(c=>c.type==="voc_end"&&sources.some(s=>c.linkedTo===s.id));
   return {primaryId:group.primary.id,influenceIds:sources.map(c=>c.id),influences:[...sources,...linked].map(publicInfluence),
-    integration:group.integration,guidance:quiet?(entry.quiet_guidance??entry.guidance):entry.guidance,hint_label:label,hint:quiet?(!group.integration&&entry.quiet_hint?entry.quiet_hint:quietHint(group,actions,hint)):hint,actions};
+    integration:group.integration,guidance:entry.guidance,hint_label:label,hint:quiet?(!group.integration&&entry.quiet_hint?entry.quiet_hint:quietHint(group,actions,hint)):hint,actions};
 }
 
-export function buildTimetableBlock(block,configs,index=createInterpretationIndex(configs)){
-  const quiet=quietHours(block);
+// The optional lifestyle flag allows the same astronomical block to be
+// rendered in both modes for regression tests; normal callers use local time.
+export function buildTimetableBlock(block,configs,index=createInterpretationIndex(configs),quiet=quietHours(block)){
   const items=buildCandidates(block,configs,index);
   return Array.from({length:12},(_,signIndex)=>{
     const all=personalizeCandidates(items,block,configs,index,signIndex);

@@ -14,7 +14,7 @@ assert.equal(entries.size,480);
 const forbiddenNight=new Set("line phone date dating_search marriage_search approach confession physical_affection socializing outing meal gift affection discussion consultation reconciliation".split(" "));
 const available=new Set([...index.actions.values()].filter(a=>a.categories.includes("love")).map(a=>a.id));
 for(const e of entries.values()){
-  assert.ok(e.guidance&&e.hint&&e.quietGuidance&&e.quietHint);
+  assert.ok(e.guidance&&e.hint&&e.quietHint&&!Object.hasOwn(e,"quietGuidance"));
   assert.ok(![e.hint,e.quietHint].some(t=>t.includes("のもおすすめです。")||t.includes("起きている時間なら")));
   assert.ok(e.action_ids.length&&e.quiet_action_ids.length);
   assert.ok([...e.action_ids,...e.quiet_action_ids].every(id=>available.has(id)));
@@ -33,7 +33,7 @@ for(const day of ["2026-12-11","2026-12-18","2026-12-19","2026-12-20","2026-12-3
   // Regressions from the editorial review of the actual Aries timetable.
   if(day==="2026-12-19"){
     const dawn=selectPresentedFortune(schedule,0,new Date(day+"T05:00:00+09:00"),"love").periodAdvice;
-    assert.equal(dawn.guidance,"自分の気持ちを言葉にしやすくなりそうです。");
+    assert.equal(dawn.guidance,"気持ちを落ち着けて言葉にしたり、人の話に耳を傾けたりしやすそうです。");
     assert.equal(dawn.hint,"普段なかなか言葉にできない気持ちがあれば、文章にしてみましょう。");
     assert.deepEqual(new Set(dawn.actions.map(a=>a.id)),new Set(["self_expression","reflection"]));
     const evening=selectPresentedFortune(schedule,0,new Date(day+"T19:00:00+09:00"),"love").periodAdvice;

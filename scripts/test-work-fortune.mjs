@@ -4,19 +4,28 @@ import "../engine/ephemeris-store.js";
 import {loadConfigs} from "../engine/config-loader.js";
 import {createInterpretationIndex,blockedActionIds} from "../engine/interpretation-data.js";
 import {compileWorkEntries,buildWorkFortune,workHintSupportsAction,workNightIds} from "../engine/work-fortune.js";
+import {compileLoveEntries,buildLoveFortune} from "../engine/love-fortune.js";
 import {buildJsonSchedule} from "../engine/json-schedule-engine.js";
-import {presentationFortunes,selectPresentedFortune} from "../engine/timetable-fortune.js";
+import {buildTimetableBlock,presentationFortunes,selectPresentedFortune} from "../engine/timetable-fortune.js";
 process.env.TZ="Asia/Tokyo";
 globalThis.location={href:"https://test.invalid/oz/index.html"};
 globalThis.fetch=async p=>new Response(await fs.readFile(p));
 const configs=await loadConfigs("./config/"),index=createInterpretationIndex(configs),work=compileWorkEntries(configs,index);
 assert.equal(work.entries.size,480);
+const love=compileLoveEntries(configs,index);
+const fixedInterpretation=p=>({stars:p.periodAdvice.stars,meaning:p.periodAdvice.meaning,guidance:p.periodAdvice.guidance,
+  label:p.periodAdvice.hint_label,rule:p.periodAdvice.ruleId,anchor:p.periodAdvice.anchorId,ids:p.periodAdvice.influenceIds});
+function assertSameInterpretation(a,b){
+  assert.notEqual(a.quiet,b.quiet);
+  assert.deepEqual(fixedInterpretation(a),fixedInterpretation(b),"The same sky must have the same interpretation in day/night modes.");
+}
+let lifestyleChecks=0;
 const available=new Set([...index.actions.values()].filter(a=>a.categories.includes("work")&&!blockedActionIds.has(a.id)).map(a=>a.id));
 const forbidden=/起きている時間なら|するのもおすすめです。/;
 for(const e of work.entries.values()){
   assert.equal(e.meaning,(index.aspects.get(e.id)??index.states.get(e.id)).meaning);
-  assert.notEqual(e.guidance,e.hint);assert.notEqual(e.quietGuidance,e.quietHint);
-  assert.ok(![e.guidance,e.hint,e.quietGuidance,e.quietHint].some(t=>forbidden.test(t)));
+  assert.notEqual(e.guidance,e.hint);assert.notEqual(e.guidance,e.quietHint);assert.ok(!Object.hasOwn(e,"quietGuidance"));
+  assert.ok(![e.guidance,e.hint,e.quietHint].some(t=>forbidden.test(t)));
   for(const [hint,actions,quiet] of [[e.hint,e.action_ids,false],[e.quietHint,e.quiet_action_ids,true]]){
     assert.ok(actions.length);
     for(const id of actions){assert.ok(available.has(id));assert.ok(workHintSupportsAction(hint,id));if(quiet)assert.ok(workNightIds.has(id));}
@@ -34,6 +43,13 @@ for(const day of ["2026-12-11","2026-12-18","2026-12-19","2026-12-20","2026-12-3
   const a=new Date(day+"T00:00:00+09:00"),b=new Date(+a+86400000),schedule=await buildJsonSchedule(store,a,b,configs);
   for(const block of schedule.blocks){
     assert.equal(block.workTimetable.length,12);
+    const alternate=buildTimetableBlock(block,configs,index,!block.timetable[0].quiet);
+    for(const [i,f] of alternate.entries()){
+      assertSameInterpretation(block.timetable[i],f);
+      assertSameInterpretation(block.loveTimetable[i],buildLoveFortune(f,block,index,love));
+      assertSameInterpretation(block.workTimetable[i],buildWorkFortune(f,block,index,work));
+      lifestyleChecks+=3;
+    }
     for(const [i,p] of block.workTimetable.entries()){
       raw++;assert.deepEqual(p,buildWorkFortune(block.timetable[i],block,index,work));
       assert.equal(p.category,"work");assert.equal(p.signIndex,i);
@@ -79,4 +95,5 @@ for(const day of ["2026-12-11","2026-12-18","2026-12-19","2026-12-20","2026-12-3
   }
 }
 assert.ok(combined&&night&&voc&&shift&&distinct.size>=14);
+console.log("PASS: "+lifestyleChecks+" same-sky day/night checks across all three categories.");
 console.log("PASS: 480 work interpretations, "+raw+" real raw fortunes, "+shown+" displayed periods, "+combined+" integrated cases, "+night+" night cases, "+shift+" night-shift action selections, "+voc+" VOC cases, "+distinct.size+" distinct actions.");

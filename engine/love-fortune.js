@@ -28,8 +28,8 @@ const nightHint={
   trust:"無理なく続けられる予定や約束を整理してみましょう。",
   review:"これまでの関わりを振り返り、これから大切にしたいことを考えてみましょう。"
 };
-function entry(id,meaning,focus,guidance,hint,actions,quietGuidance,quietHint,quietActions,hintLabel=positive){
-  return {id,meaning,focus,guidance,hint,action_ids:unique(actions),quietGuidance,quietHint,quiet_action_ids:unique(quietActions),hint_label:hintLabel};
+function entry(id,meaning,focus,guidance,hint,actions,quietHint,quietActions,hintLabel=positive){
+  return {id,meaning,focus,guidance,hint,action_ids:unique(actions),quietHint,quiet_action_ids:unique(quietActions),hint_label:hintLabel};
 }
 // Each of the 214 real aspect IDs and 266 state IDs must resolve to a
 // named, editable profile. Pair & sign profiles are reused deliberately;
@@ -51,16 +51,8 @@ export function compileLoveEntries(configs,index){
     const guidance=e.aspect==="square"?copy[1]:e.aspect==="opposition"?copy[2]:copy[0];
     const hint=hard?care+"ようにしましょう。":step;
     const quietCopy=quiet+(hard?"今すぐ答えを出さなくても構いません。":"");
-    const quietGuidanceByFocus={
-      emotion:"心に残っていることや、自分が安心できる関わり方に目を向けてみましょう。",
-      communication:"自分の気持ちや考えを言葉にしやすくなりそうです。",
-      enjoyment:"人と楽しみたいことを思い浮かべながら、ゆっくり過ごしてみましょう。",
-      initiative:"気になる人や新しい交流について、無理なく考えられそうな時間帯です。",
-      trust:"人との約束や、これからも大切にしたい関係について考えてみましょう。",
-      review:"今までの関わりを振り返り、自分の気持ちを整理するのによさそうです。"
-    };
     results.set(e.id,entry(e.id,e.meaning,f,guidance,hint,hard?words(cautionActions[f]):words(ids),
-      quietGuidanceByFocus[f==="enjoy"?"enjoyment":f],quietCopy,
+      quietCopy,
       focusActions(f,true),cautionId));
   }
   for(const e of index.states.values()){
@@ -71,7 +63,7 @@ export function compileLoveEntries(configs,index){
         end?"気持ちを切り替え、人との関わり方を改めて考えてみるのもよさそうです。":"人との関係について、急いで答えを出すよりも気持ちを落ち着かせたい時間帯です。",
         end?"必要な連絡や予定を確認し、無理のないところから動いてみましょう。":"気になることがあっても、相手の気持ちを決めつけないようにしましょう。必要な連絡は普段通りに。",
         end?words("planning line reflection"):words("reflection self_analysis preparation"),
-        "自分の気持ちや、これからの関わり方をゆっくり考えてみましょう。",nightHint.emotion,words("reflection self_analysis"),end?positive:caution));
+        nightHint.emotion,words("reflection self_analysis"),end?positive:caution));
       continue;
     }
     const b=d.bodies[body];assert(Array.isArray(b)&&b.length===3&&b.every(text),e.id);
@@ -82,7 +74,6 @@ export function compileLoveEntries(configs,index){
       results.set(e.id,entry(e.id,e.meaning,f,
         area+"では、"+style+"ことを意識してみましょう。",
         example,unique([...focusActions(f),...words(bodyIds)]),
-        area+"について、自分の気持ちや希望を考えるのによさそうな時間帯です。",
         nightHint[f],focusActions(f,true)));
     }else{
       const direct=kind==="station"&&!e.match.retrograde;
@@ -90,16 +81,15 @@ export function compileLoveEntries(configs,index){
         area+"を"+(direct?"見直した経験を活かして、少しずつ動き始める節目と考えられます。":"見直すことに意識を向けてみましょう。"),
         direct?review+"を考え、取り組めることを一つ選んでみましょう。":review+"を振り返り、無理なく変えられることを考えてみましょう。",
         direct?unique([...words(bodyIds), "reflection","planning"]):words("reflection self_analysis consultation planning"),
-        area+"について、自分のペースで振り返ってみましょう。",
         review+"を書き留めてみましょう。",words("reflection self_analysis planning"),direct?positive:caution));
     }
   }
   for(const [id,patch] of Object.entries(d.overrides??{})){
-    assert(results.has(id),id+" 上書き対象");assert(Object.keys(patch).every(k=>["guidance","hint","action_ids","quietGuidance","quietHint","quiet_action_ids","hint_label"].includes(k)),id+" 上書き項目");
+    assert(results.has(id),id+" 上書き対象");assert(Object.keys(patch).every(k=>["guidance","hint","action_ids","quietHint","quiet_action_ids","hint_label"].includes(k)),id+" 上書き項目");
     results.set(id,{...results.get(id),...patch});
   }
   for(const [id,e] of results){
-    assert([e.meaning,e.guidance,e.hint,e.quietGuidance,e.quietHint].every(text)&&[positive,caution].includes(e.hint_label),id+" 文章");
+    assert([e.meaning,e.guidance,e.hint,e.quietHint].every(text)&&[positive,caution].includes(e.hint_label),id+" 文章");
     checkActions(e.action_ids,id);checkActions(e.quiet_action_ids,id,true);
   }
   assert(results.size===index.aspects.size+index.states.size,"解釈数");
@@ -153,7 +143,6 @@ const synthesis={
     guidance:"自分の気持ちや考えを言葉にしやすく、人の話にも興味が向きそうです。",
     hint:"気になっていた人に連絡したり、相手の話をじっくり聞いたりしてみましょう。",
     dayIds:"line phone discussion self_expression consultation socializing",
-    quietGuidance:"自分の気持ちや考えを言葉にしやすくなりそうです。",
     quietIds:"self_expression reflection preparation"
   },
   emotion:{
@@ -161,7 +150,6 @@ const synthesis={
     guidance:"人への思いやりや、安心できる関係を大切にしたい気持ちが高まりそうです。",
     hint:"親しい人に感謝を伝えたり、気になっていたことを相談したりしてみましょう。",
     dayIds:"consultation affection reflection self_analysis discussion",
-    quietGuidance:"自分が安心できる人との関わり方に気持ちが向きそうです。",
     quietIds:"reflection self_analysis"
   },
   enjoy:{
@@ -169,7 +157,6 @@ const synthesis={
     guidance:"人と一緒に好きなことを楽しみたい気持ちが高まりそうです。",
     hint:"一緒に食事や外出を楽しんだり、小さな贈り物で気持ちを伝えたりしてみましょう。",
     dayIds:"date meal affection gift outing socializing",
-    quietGuidance:"好きなことや心地よい人との時間に気持ちが向きそうです。",
     quietIds:"reflection planning self_analysis"
   },
   initiative:{
@@ -177,7 +164,6 @@ const synthesis={
     guidance:"人との交流を楽しみたい気持ちが高まりそうです。",
     hint:"交流の場に出かけたり、気になる人を誘ったり、親しい人と食事を楽しんだりしてみましょう。",
     dayIds:"approach dating_search socializing outing date meal",
-    quietGuidance:"これからの出会いや人との交流に気持ちが向きそうです。",
     quietIds:"research preparation planning reflection"
   },
   trust:{
@@ -185,7 +171,6 @@ const synthesis={
     guidance:"お互いの希望や、安心して続けられる関係に意識が向きそうです。",
     hint:"気になっていたことを穏やかに話し合い、無理なく続けられる関わり方を考えてみましょう。",
     dayIds:"discussion planning consultation reflection",
-    quietGuidance:"人との約束や、これからも大切にしたい関係に気持ちが向きそうです。",
     quietIds:"planning reflection preparation self_analysis"
   },
   review:{
@@ -193,7 +178,6 @@ const synthesis={
     guidance:"これまでの人との関わりの中で大切だったことに気づきやすそうです。",
     hint:"心に残っている出来事を振り返り、気になることがあれば信頼できる人に相談してみましょう。",
     dayIds:"reflection self_analysis consultation discussion",
-    quietGuidance:"これまでの関わりの中で大切だったことに気づきやすそうです。",
     quietIds:"reflection self_analysis self_expression"
   }
 };
@@ -221,21 +205,23 @@ function actionsFor(sources,entries,index,quiet,focus=null){
 export function buildLoveFortune(fortune,block,index,entries){
   let sources=selectSources(fortune,block,entries);
   const primary=sources[0],a=entries.get(primary.interpretationId),quiet=fortune.quiet;
-  let actions=actionsFor(sources,entries,index,quiet,sources.length>1?(sources[1].type==="retrograde"?"review":integratedFocus(a,entries.get(sources[1].interpretationId))):null);
-  if(sources.length>1&&!sources.every(c=>actions.some(x=>x.evidenceIds.includes(c.id)))){
+  const focus=sources.length>1?(sources[1].type==="retrograde"?"review":integratedFocus(a,entries.get(sources[1].interpretationId))):null;
+  const covers=actions=>sources.every(c=>actions.some(x=>x.evidenceIds.includes(c.id)));
+  const dayActions=actionsFor(sources,entries,index,false,focus),nightActions=actionsFor(sources,entries,index,true,focus);
+  let actions=quiet?nightActions:dayActions;
+  if(sources.length>1&&(!covers(dayActions)||!covers(nightActions))){
     sources=[primary];actions=actionsFor(sources,entries,index,quiet);
   }
-  let guidance=quiet?a.quietGuidance:a.guidance,hint=quiet?a.quietHint:a.hint,meaning=a.meaning,ruleId="love:single";
+  let guidance=a.guidance,hint=quiet?a.quietHint:a.hint,meaning=a.meaning,ruleId="love:single";
   if(sources.length>1&&sources[1].type==="retrograde"){
     const b=entries.get(sources[1].interpretationId);
     meaning=a.meaning+b.meaning;
-    guidance=quiet?"これまでの関わりの中で気になっていたことを、ゆっくり振り返ってみましょう。":a.guidance;
     hint=quiet?a.quietHint:a.hint+"これまでの関わり方で見直せるところを考えてみましょう。";
     ruleId="love:combined:review";
   }else if(sources.length>1){
     const b=entries.get(sources[1].interpretationId),f=integratedFocus(a,b),plan=synthesis[f];
     const subject=plan.subject;
-    guidance=quiet?plan.quietGuidance:plan.guidance;
+    guidance=plan.guidance;
     hint=quiet?nightHint[f]:plan.hint;
     meaning=a.meaning+b.meaning+"この時間は、"+subject+"に意識を向けてみましょう。";
     ruleId="love:combined:"+f;

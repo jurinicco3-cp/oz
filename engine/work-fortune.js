@@ -30,18 +30,18 @@ const cues={
 };
 export const workHintSupportsAction=(hint,id)=>!!cues[id]?.test(hint);
 function profile(row,n,label){assert(Array.isArray(row)&&row.length===n&&row.every(nonempty),label);return row;}
-function makeEntry(e,focus,guidance,hint,actionIds,qg,qh,qids,label=positive){
-  return {id:e.id,meaning:e.meaning,focus,guidance,hint,action_ids:ids(actionIds),quietGuidance:qg,quietHint:qh,quiet_action_ids:ids(qids),hint_label:label};
+function makeEntry(e,focus,guidance,hint,actionIds,qh,qids,label=positive){
+  return {id:e.id,meaning:e.meaning,focus,guidance,hint,action_ids:ids(actionIds),quietHint:qh,quiet_action_ids:ids(qids),hint_label:label};
 }
 const hardNight={
- execution:["急ぎたい気持ちと慎重に進めたい気持ちが交錯しそうです。","勤務中は作業の順番を決め、一つずつ確認して進めてみましょう。","task checking planning"],
- organization:["気になる仕事や予定が重なりやすそうです。","必要な書類や手順を確認し、次に取り組む予定を整理してみましょう。","documents checking planning"],
- communication:["伝えたいことがまとまりにくくなるかもしれません。","報告や引き継ぎに必要な内容を整理し、資料を準備してみましょう。","preparation materials"],
- creativity:["浮かんだ考えを一つに絞りにくくなるかもしれません。","思いついたアイデアをメモに残し、企画に使えそうなものを整理してみましょう。","ideation planning_concept"],
- learning:["情報が多く、今必要なことが見えにくくなるかもしれません。","気になる知識は復習し、必要な情報だけ調べてみましょう。","review research"],
- career:["仕事への期待と現状の違いが気になるかもしれません。","今すぐ答えを出さず、自分の得意なことや働き方への希望を振り返ってみましょう。","self_analysis career_planning"],
- improvement:["仕事のやり方への違和感が気になるかもしれません。","気になる手順を確認し、改善できそうな点をメモしてみましょう。","checking process_improvement"],
- pace:["仕事の負担や疲れを感じやすいかもしれません。","勤務中でも休憩できるときは体を休め、作業の順番を見直してみましょう。","break planning"]
+ execution:["勤務中は作業の順番を決め、一つずつ確認して進めてみましょう。","task checking planning"],
+ organization:["必要な書類や手順を確認し、次に取り組む予定を整理してみましょう。","documents checking planning"],
+ communication:["報告や引き継ぎに必要な内容を整理し、資料を準備してみましょう。","preparation materials"],
+ creativity:["思いついたアイデアをメモに残し、企画に使えそうなものを整理してみましょう。","ideation planning_concept"],
+ learning:["気になる知識は復習し、必要な情報だけ調べてみましょう。","review research"],
+ career:["今すぐ答えを出さず、自分の得意なことや働き方への希望を振り返ってみましょう。","self_analysis career_planning"],
+ improvement:["気になる手順を確認し、改善できそうな点をメモしてみましょう。","checking process_improvement"],
+ pace:["勤務中でも休憩できるときは体を休め、作業の順番を見直してみましょう。","break planning"]
 };
 export function compileWorkEntries(configs,index){
   const d=configs.workInterpretations;
@@ -52,17 +52,17 @@ export function compileWorkEntries(configs,index){
       actionIds.every(id=>allowed.has(id)&&(!quiet||workNightIds.has(id))&&workHintSupportsAction(hint,id)),label+" 行動: "+actionIds.filter(id=>!allowed.has(id)||quiet&&!workNightIds.has(id)||!workHintSupportsAction(hint,id)).join(",")+" / "+hint);
   }
   for(const [f,row] of Object.entries(d.focus)){
-    profile(row,9,f);checkPlan(row[2],ids(row[3]),f);checkPlan(row[4],ids(row[5]),f);checkPlan(row[7],ids(row[8]),f,true);
+    profile(row,8,f);checkPlan(row[2],ids(row[3]),f);checkPlan(row[4],ids(row[5]),f);checkPlan(row[6],ids(row[7]),f,true);
   }
   for(const [k,row] of Object.entries(d.combinations??{})){
-    profile(row,7,k);assert(k.split("|").length===2&&k.split("|").every(f=>d.focus[f]),k);
-    checkPlan(row[2],ids(row[3]),k);checkPlan(row[5],ids(row[6]),k,true);
+    profile(row,6,k);assert(k.split("|").length===2&&k.split("|").every(f=>d.focus[f]),k);
+    checkPlan(row[2],ids(row[3]),k);checkPlan(row[4],ids(row[5]),k,true);
   }
   const entries=new Map();
   for(const e of index.aspects.values()){
     const [focus,g,h,actions,tension]=profile(d.pairs[e.bodies.join("_")],5,e.id);
-    const f=profile(d.focus[focus],9,e.id),hard=["square","opposition"].includes(e.aspect);
-    const q=hard?hardNight[focus]:[f[6],f[7],f[8]];
+    const f=profile(d.focus[focus],8,e.id),hard=["square","opposition"].includes(e.aspect);
+    const q=hard?hardNight[focus]:[f[6],f[7]];
     entries.set(e.id,makeEntry(e,focus,hard?tension:g,hard?f[4]:h,hard?f[5]:actions,...q,hard?caution:positive));
   }
   for(const e of index.states.values()){
@@ -72,28 +72,28 @@ export function compileWorkEntries(configs,index){
       const g=end?"気持ちを切り替え、次の仕事に意識を向けやすそうです。":"新しいことを急いで始めるより、進めてきた仕事を整えやすい時間帯です。";
       const h=end?"次の作業の予定を整理し、必要な準備をしてみましょう。":"進めている作業や書類の内容を確認してみましょう。必要な業務や締め切りは普段通りに対応しましょう。";
       const a=end?"planning preparation":"task documents checking";
-      entries.set(e.id,makeEntry(e,"organization",g,h,a,g,h,a,end?positive:caution));continue;
+      entries.set(e.id,makeEntry(e,"organization",g,h,a,h,a,end?positive:caution));continue;
     }
     const [area,bodyFocus,review]=profile(d.bodies[body],3,e.id);
     if(kind==="ingress"||kind==="residence"){
       const [g,h,a,focus]=profile(d.signs[sign],4,e.id);
-      const f=profile(d.focus[focus],9,e.id);
-      entries.set(e.id,makeEntry(e,focus,area+"について、"+g,h,a,f[6],f[7],f[8]));
+      const f=profile(d.focus[focus],8,e.id);
+      entries.set(e.id,makeEntry(e,focus,area+"について、"+g,h,a,f[6],f[7]));
     }else{
       const direct=kind==="station"&&!retrograde;
-      const f=profile(d.focus[bodyFocus],9,e.id);
+      const f=profile(d.focus[bodyFocus],8,e.id);
       const g=area+"を"+(direct?"見直した経験を活かしやすい節目と考えられます。":"見直すことに意識が向きやすそうです。");
       const h=review+"を振り返り、"+(direct?"これからの予定を整理してみましょう。":"気になる点を確認してみましょう。");
       const a=direct?"reflection planning":"reflection checking";
-      entries.set(e.id,makeEntry(e,bodyFocus,g,h,a,g,h,a,direct?positive:caution));
+      entries.set(e.id,makeEntry(e,bodyFocus,g,h,a,h,a,direct?positive:caution));
     }
   }
   for(const [id,patch] of Object.entries(d.overrides??{})){
-    assert(entries.has(id)&&Object.keys(patch).every(k=>["guidance","hint","action_ids","quietGuidance","quietHint","quiet_action_ids","hint_label"].includes(k)),id+" 上書き");
+    assert(entries.has(id)&&Object.keys(patch).every(k=>["guidance","hint","action_ids","quietHint","quiet_action_ids","hint_label"].includes(k)),id+" 上書き");
     entries.set(id,{...entries.get(id),...patch});
   }
   for(const [id,e] of entries){
-    assert([e.meaning,e.guidance,e.hint,e.quietGuidance,e.quietHint].every(nonempty)&&[positive,caution].includes(e.hint_label)&&e.guidance!==e.hint&&e.quietGuidance!==e.quietHint,id+" 文章");
+    assert([e.meaning,e.guidance,e.hint,e.quietHint].every(nonempty)&&[positive,caution].includes(e.hint_label)&&e.guidance!==e.hint&&e.guidance!==e.quietHint,id+" 文章");
     checkPlan(e.hint,e.action_ids,id);checkPlan(e.quietHint,e.quiet_action_ids,id,true);
   }
   assert(entries.size===index.aspects.size+index.states.size,"解釈数");
@@ -130,7 +130,7 @@ function selectActions(sources,work,index,quiet,pool){
 }
 export function buildWorkFortune(fortune,block,index,work){
   const {primary,sorted,all}=sourcesFor(fortune,block),quiet=fortune.quiet,a=work.entries.get(primary.interpretationId);
-  let sources=[primary],guidance=quiet?a.quietGuidance:a.guidance,hint=quiet?a.quietHint:a.hint,
+  let sources=[primary],guidance=a.guidance,hint=quiet?a.quietHint:a.hint,
     actions=selectActions(sources,work,index,quiet,actionIds(a,quiet)),meaning=a.meaning,ruleId="work:single";
   if(!requiredContext(primary)&&primary.type==="aspect"){
     for(const c of sorted){
@@ -141,11 +141,12 @@ export function buildWorkFortune(fortune,block,index,work){
       const same=a.focus===b.focus, key=[a.focus,b.focus].sort().join("|");
       const f=same?work.focus[a.focus]:work.combinations[key];
       if(!f)continue;
-      const [subject,g,h,dayIds]=f, q=same?[f[6],f[7],f[8]]:[f[4],f[5],f[6]];
-      const chosen=[primary,c],planIds=ids(quiet?q[2]:dayIds);
-      const fit=selectActions(chosen,work,index,quiet,planIds);
-      if(!chosen.every(x=>fit.some(t=>t.evidenceIds.includes(x.id))))continue;
-      sources=chosen;guidance=quiet?q[0]:g;hint=quiet?q[1]:h;actions=fit;
+      const [subject,g,h,dayIds]=f, q=same?[f[6],f[7]]:[f[4],f[5]];
+      const chosen=[primary,c],dayFit=selectActions(chosen,work,index,false,ids(dayIds)),
+        nightFit=selectActions(chosen,work,index,true,ids(q[1]));
+      const covers=fit=>chosen.every(x=>fit.some(t=>t.evidenceIds.includes(x.id)));
+      if(!covers(dayFit)||!covers(nightFit))continue;
+      sources=chosen;guidance=g;hint=quiet?q[0]:h;actions=quiet?nightFit:dayFit;
       meaning=a.meaning+b.meaning+"二つの影響を、"+subject+"に活かせそうです。";
       ruleId="work:combined:"+key;break;
     }
@@ -155,9 +156,11 @@ export function buildWorkFortune(fortune,block,index,work){
       const retro=all.find(c=>c.type==="retrograde"&&["mercury","mars","saturn"].includes(c.evidence.bodies[0])&&
         primary.evidence.bodies.includes(c.evidence.bodies[0])&&compatibleTime(primary,c));
       if(retro){
-        const chosen=[primary,retro],fit=selectActions(chosen,work,index,quiet,actionIds(a,quiet));
-        if(chosen.every(x=>fit.some(t=>t.evidenceIds.includes(x.id)))){
-          sources=chosen;actions=fit;meaning+=work.entries.get(retro.interpretationId).meaning;ruleId="work:combined:review";
+        const chosen=[primary,retro],dayFit=selectActions(chosen,work,index,false,actionIds(a,false)),
+          nightFit=selectActions(chosen,work,index,true,actionIds(a,true));
+        const covers=fit=>chosen.every(x=>fit.some(t=>t.evidenceIds.includes(x.id)));
+        if(covers(dayFit)&&covers(nightFit)){
+          sources=chosen;actions=quiet?nightFit:dayFit;meaning+=work.entries.get(retro.interpretationId).meaning;ruleId="work:combined:review";
         }
       }
     }

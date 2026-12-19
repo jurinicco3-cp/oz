@@ -38,7 +38,6 @@ const rules=[
     meaning:"成長や学びを後押しする星の影響と、物事に着実に取り組む力が重なっています。",
     guidance:"これまでの経験を活かしながら、身の回りのことに集中して取り組みやすそうです。",
     hint:"いつもの家事や作業に、最近覚えた方法や工夫のアイデアを取り入れてみましょう。できることを一つずつ増やしていけそうです。",
-    quietGuidance:"普段の取り組みを大切にしながら、落ち着いて過ごせそうです。",
     quietHint:"身の回りを軽く片付けたり、趣味の本を読み返したり、以前覚えたことを振り返ったりしてみましょう。無理に何かを進めなくても構いません。",
     ids:["housework","task","skill","ideation","tidying","checking","review","hobby","study","reading","administration"],
     quietIds:["tidying","hobby","checking","review","reading","skill"],
@@ -50,7 +49,6 @@ const rules=[
     meaning:"学びや可能性を広げる星の影響に、変化を楽しむ力が重なっています。",
     guidance:"いつもとは違うものに興味が向き、新しい発見がありそうです。",
     hint:"普段は選ばないものに触れたり、慣れたことでも違うやり方を考えたりしてみましょう。",
-    quietGuidance:"普段とは違うことに興味が向きやすそうです。",
     quietHint:"普段は選ばない本や趣味に触れたり、思いついたアイデアを書き留めたり、気になったことを調べたりしてみましょう。",
     ids:["hobby","ideation","reading","research","skill","challenge"],
     fallbackIds:["study","review"]
@@ -61,7 +59,6 @@ const rules=[
     meaning:"可能性を広げる星の影響と、感性や想像力を大切にする星の影響が重なっています。",
     guidance:"感性や想像力が広がり、好きなものを楽しみたい気持ちが高まりそうです。",
     hint:"好きな本や作品に触れたり、思いついたことを形にしたりしてみましょう。自分が心地よいと感じるものを選んで過ごしましょう。",
-    quietGuidance:"好きなものに心が動き、気持ちがゆるみやすそうです。",
     quietHint:"好きな本や作品を楽しんだり、思いついたことを形にしたりしてみましょう。気持ちをゆるめる時間にするのもよさそうです。",
     ids:["hobby","creation","relaxation","reading"],
     fallbackIds:["ideation","study","review"]
@@ -72,7 +69,6 @@ const rules=[
     meaning:"学びを広げる星の影響と、これまでの気持ちや取り組みを見直す力が重なっています。",
     guidance:"今の自分に必要なものや、これからも続けたいことに気づきやすそうです。",
     hint:"使っていない物を整理したり、以前覚えたことや自分の記録を振り返ったりしてみましょう。今も大切にしたいものが見つかるかもしれません。",
-    quietGuidance:"これまでの経験や気持ちに目が向きやすそうです。",
     quietHint:"心に残っていることを書き留めたり、以前読んだ本を読み返したり、身の回りを軽く整えたりしてみましょう。",
     ids:["reflection","tidying","self_analysis","decluttering","review"],
     quietIds:["reflection","tidying","self_analysis","review","reading"],
@@ -106,23 +102,30 @@ function compatibleRule(primary,secondary,others,index,quiet,capacity){
     if(!(r.match(primary,secondary)||r.match(secondary,primary)))continue;
     const pair=[primary,secondary];
     if(pair.some(c=>c.entry.hint_label===cautionLabel))continue;
-    const ids=quiet&&r.quietIds?r.quietIds:r.ids;
-    const text=quiet?r.quietHint:r.hint;
-    const fallbackIds=unique([...ids,...(r.fallbackIds??[])]).filter(id=>overallHintSupportsAction(text,id));
-    const directIds=ids.filter(id=>overallHintSupportsAction(text,id));
-    const support=capacity>=3?others.find(c=>c.type==="residence"&&!c.evidence.bodies.includes("moon")&&
+    // Choose the same astronomical interpretation in both lifestyles.
+    // A combined source set must support a coherent hint and actions both
+    // by day and at night. Only then select the current lifestyle's plan.
+    const choices=(night)=>{
+      const ids=night&&r.quietIds?r.quietIds:r.ids,text=night?r.quietHint:r.hint;
+      return {text,direct:ids.filter(id=>overallHintSupportsAction(text,id)),
+        fallback:unique([...ids,...(r.fallbackIds??[])]).filter(id=>overallHintSupportsAction(text,id))};
+    };
+    const day=choices(false),night=choices(true);
+    const support=capacity>=3?others.filter(c=>c.type==="residence"&&!c.evidence.bodies.includes("moon")&&
       theme(c,"learning")&&(has(c,"review")||has(c,"explore"))&&!requiredContext(c)&&
       c.entry.hint_label!==cautionLabel&&pair.every(p=>compatibleTime(p,c))&&
-      fallbackIds.some(id=>allowed(c,id,quiet))):null;
-    for(const sources of support?[[...pair,support],pair]:[pair]){
+      day.fallback.some(id=>allowed(c,id,false))&&night.fallback.some(id=>allowed(c,id,true))):[];
+    for(const sources of [...support.map(c=>[...pair,c]),pair]){
       const covers=actions=>actions.length>=2&&sources.every(c=>actions.some(a=>a.evidenceIds.includes(c.id)));
-      let actions=selectActions(sources,directIds,index,quiet);
-      // Only consider alternative activities when the same hint actually
-      // supports them. If a background source cannot take part, try the
-      // original pair instead of forcing an unrelated activity.
-      if(!covers(actions))actions=selectActions(sources,fallbackIds,index,quiet);
-      if(!covers(actions))continue;
-      return {sources,ruleId:r.id,meaning:r.meaning,guidance:quiet?r.quietGuidance:r.guidance,hint:quiet?r.quietHint:r.hint,hint_label:positiveLabel,actions};
+      const fit=(choices,night)=>{
+        let actions=selectActions(sources,choices.direct,index,night);
+        if(!covers(actions))actions=selectActions(sources,choices.fallback,index,night);
+        return covers(actions)?actions:null;
+      };
+      const dayActions=fit(day,false),nightActions=fit(night,true);
+      if(!dayActions||!nightActions)continue;
+      return {sources,ruleId:r.id,meaning:r.meaning,guidance:r.guidance,hint:quiet?night.text:day.text,
+        hint_label:positiveLabel,actions:quiet?nightActions:dayActions};
     }
   }
   return null;
@@ -147,9 +150,9 @@ function groupPlan(group,all,index,quiet){
   const {ruleDirections}=group.integration;
   const key=[...ruleDirections].sort().join("|");
   const copy=directionCopy[key];
-  // Nighttime advice must not imply contacts or daytime scheduling.
+  // The interpretation stays the same; only the application adapts to time.
   if(copy)return {sources,ruleId:"direction:"+key,meaning:copy[0],
-    guidance:quiet?(key==="connect|express"?"自分の気持ちや考えを言葉にしやすくなりそうです。":copy[1]):copy[1],hint,hint_label,actions};
+    guidance:copy[1],hint,hint_label,actions};
   const same=sameDirection[key];
   if(same){
     return {sources,ruleId:"reinforce:"+key,meaning:same[0]+"ことを後押しする星の影響が重なっています。",
