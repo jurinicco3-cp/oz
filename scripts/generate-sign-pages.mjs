@@ -18,7 +18,10 @@ const signs=[
   ["libra","♎","てんびん座"],["scorpio","♏","さそり座"],["sagittarius","♐","いて座"],
   ["capricorn","♑","やぎ座"],["aquarius","♒","みずがめ座"],["pisces","♓","うお座"]
 ];
-const title="今日の星占い"; // 仮タイトル。正式な名称決定後に差し替え。
+const title="今日の星占い"; // 個別ページの名称はトップページ確認後に統一する。
+const homeName="今日の星暦";
+const homeTitle=homeName+"｜星の動きから今日の運勢を時間別に読み解く無料12星座占い";
+const homeDescription="今日の星暦は、星の動きから今日の運勢を時間別に読み解く無料の12星座占いです。総合運・恋愛対人運・金運・仕事運から、星の流れを味方につける過ごし方や、一日の予定を立てるヒントをお届けします。";
 const art=i=>`<span class="art" aria-hidden="true" style="--x:${i%4*100/3}%;--y:${Math.floor(i/4)*20}%"></span>`;
 const grid=(base,current=-1)=>`<nav class="zodiac-list" aria-label="12星座一覧">${signs.map(([slug,,name],i)=>`<a class="zodiac-card" data-sign-link href="${base}${slug}.html"${i===current?' aria-current="page"':''}>${art(i)}<span>${name}</span></a>`).join("\n")}</nav>`;
 const sparkles='<div class="scene-sparkles" aria-hidden="true">'+Array.from({length:10},()=>'<span class="scene-sparkle"></span>').join("")+'</div>';
@@ -34,15 +37,16 @@ const head=(base,pageTitle,description)=>`<!DOCTYPE html>
   <meta name="description" content="${description}">
   <link rel="stylesheet" href="${base}css/common.css">
 </head>`;
-const home=`${head("./",title,"星の動きを知り、日々の過ごし方を考える12星座占い。今の運勢と時間別の運勢から、自分らしい一日の予定を考えてみましょう。")}
+const home=`${head("./",homeTitle,homeDescription)}
 <body>
   <main class="paper">
     <header class="home-hero">
       ${ornament}
-      <h1>${title}</h1>
-      <p class="hero-copy">星の動きを知り、<br>自分らしい過ごし方を考える。</p>
+      <h1>${homeName}</h1>
+      <p class="hero-copy">星の流れを味方に、<br>より豊かな一日を。</p>
       <div class="hero-illustration" aria-hidden="true">${sparkles}${art(22)}</div>
-      <p>今の運勢と時間別の運勢から、<br>一日の予定を考えるヒントをお届けします。</p>
+      <p>今日の星暦は、運の良し悪しを伝えるのではなく、星の動きから時間帯ごとの特徴や過ごし方を読み解く占いサイトです。</p>
+      <p style="margin-top: 0.9em;">星の流れをヒントに、あなた自身で一日の予定を考え、日々の暮らしに活かしてみましょう。</p>
     </header>
     <section id="sign-list" aria-labelledby="signListTitle">
       <h2 id="signListTitle" class="section-rule">12星座から選ぶ</h2>
