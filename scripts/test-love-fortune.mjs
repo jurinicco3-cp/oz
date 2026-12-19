@@ -30,6 +30,17 @@ const store=EphemerisStore.create("./data/ephemeris/",async u=>new Response(awai
 let rawCount=0,shown=0,combined=0,voidCount=0,night=0,distinct=new Set();
 for(const day of ["2026-12-11","2026-12-18","2026-12-19","2026-12-20","2026-12-31","2027-01-01","2027-07-09","2027-07-10","2027-12-15"]){
   const a=new Date(day+"T00:00:00+09:00"),b=new Date(+a+86400000),schedule=await buildJsonSchedule(store,a,b,configs);
+  // Regressions from the editorial review of the actual Aries timetable.
+  if(day==="2026-12-19"){
+    const dawn=selectPresentedFortune(schedule,0,new Date(day+"T05:00:00+09:00"),"love").periodAdvice;
+    assert.equal(dawn.guidance,"自分の気持ちを言葉にしやすくなりそうです。");
+    assert.equal(dawn.hint,"普段なかなか言葉にできない気持ちがあれば、文章にしてみましょう。");
+    assert.deepEqual(new Set(dawn.actions.map(a=>a.id)),new Set(["self_expression","reflection"]));
+    const evening=selectPresentedFortune(schedule,0,new Date(day+"T19:00:00+09:00"),"love").periodAdvice;
+    assert.equal(evening.guidance,"人との交流を楽しみたい気持ちが高まりそうです。");
+    assert.ok(evening.hint.includes("出かけたり")&&evening.hint.includes("食事を楽しんだり"));
+    assert.deepEqual(new Set(evening.actions.map(a=>a.id)),new Set(["socializing","meal","date","outing"]));
+  }
   for(const block of schedule.blocks){
     assert.equal(block.loveTimetable.length,12);
     for(const [i,p] of block.loveTimetable.entries()){
@@ -41,6 +52,7 @@ for(const day of ["2026-12-11","2026-12-18","2026-12-19","2026-12-20","2026-12-3
       assert.ok(![p.periodAdvice.meaning,p.periodAdvice.guidance,p.periodAdvice.hint].some(t=>t.includes("起きている時間なら")));
       const advice=p.periodAdvice,all=new Map(p.allInfluences.map(c=>[c.id,c]));
       assert.notEqual(advice.guidance,block.timetable[i].periodAdvice.guidance);
+      assert.notEqual(advice.guidance,advice.hint);
       assert.ok(advice.influenceIds.includes(advice.anchorId));
       assert.deepEqual(advice.stars,advice.influenceIds.map(id=>all.get(id).title));
       assert.ok(advice.actions.length&&advice.actions.length<=4);

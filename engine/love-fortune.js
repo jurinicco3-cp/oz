@@ -53,7 +53,7 @@ export function compileLoveEntries(configs,index){
     const quietCopy=quiet+(hard?"今すぐ答えを出さなくても構いません。":"");
     const quietGuidanceByFocus={
       emotion:"心に残っていることや、自分が安心できる関わり方に目を向けてみましょう。",
-      communication:"伝えたい気持ちや考えを、自分のペースで整理するのによさそうです。",
+      communication:"自分の気持ちや考えを言葉にしやすくなりそうです。",
       enjoyment:"人と楽しみたいことを思い浮かべながら、ゆっくり過ごしてみましょう。",
       initiative:"気になる人や新しい交流について、無理なく考えられそうな時間帯です。",
       trust:"人との約束や、これからも大切にしたい関係について考えてみましょう。",
@@ -144,13 +144,58 @@ function selectSources(fortune,block,entries){
 // Combination copy is a single plan with shared actions, not two parallel
 // paragraphs of advice. Conflicting/unrelated ordinary influences remain
 // internal evidence rather than being forced into a combined claim.
+// The actions belong to the same editorial plan as its hint. The source
+// interpretations must also support each action; do not add tags merely
+// because they belong to the selected category.
 const synthesis={
-  communication:["会話を通してお互いを知ること","相手の話を聞き、自分の気持ちも無理のない言葉で伝えてみましょう。"],
-  emotion:["安心して気持ちを分かち合うこと","身近な人と話すときは、相手の話にゆっくり耳を傾け、自分が感じていることも大切にしましょう。"],
-  enjoy:["人と心地よい時間を楽しむこと","一緒に楽しめる食事や過ごし方を選び、無理なく気持ちを表してみましょう。"],
-  initiative:["人との関わりに小さなきっかけを作ること","興味のある交流や、一緒に楽しめそうな予定を考えてみましょう。相手の都合にも気を配って。"],
-  trust:["お互いの希望や約束を確かめること","気になっていたことを穏やかに話し合い、無理なく続けられる関わり方を考えてみましょう。"],
-  review:["これまでの関係を振り返ること","心に残っている出来事を振り返り、これから大切にしたいことを考えてみましょう。"]
+  communication:{
+    subject:"会話を通してお互いを知ること",
+    guidance:"自分の気持ちや考えを言葉にしやすく、人の話にも興味が向きそうです。",
+    hint:"気になっていた人に連絡したり、相手の話をじっくり聞いたりしてみましょう。",
+    dayIds:"line phone discussion self_expression consultation socializing",
+    quietGuidance:"自分の気持ちや考えを言葉にしやすくなりそうです。",
+    quietIds:"self_expression reflection preparation"
+  },
+  emotion:{
+    subject:"安心して気持ちを分かち合うこと",
+    guidance:"人への思いやりや、安心できる関係を大切にしたい気持ちが高まりそうです。",
+    hint:"親しい人に感謝を伝えたり、気になっていたことを相談したりしてみましょう。",
+    dayIds:"consultation affection reflection self_analysis discussion",
+    quietGuidance:"自分が安心できる人との関わり方に気持ちが向きそうです。",
+    quietIds:"reflection self_analysis"
+  },
+  enjoy:{
+    subject:"人と心地よい時間を楽しむこと",
+    guidance:"人と一緒に好きなことを楽しみたい気持ちが高まりそうです。",
+    hint:"一緒に食事や外出を楽しんだり、小さな贈り物で気持ちを伝えたりしてみましょう。",
+    dayIds:"date meal affection gift outing socializing",
+    quietGuidance:"好きなことや心地よい人との時間に気持ちが向きそうです。",
+    quietIds:"reflection planning self_analysis"
+  },
+  initiative:{
+    subject:"人との関わりに小さなきっかけを作ること",
+    guidance:"人との交流を楽しみたい気持ちが高まりそうです。",
+    hint:"交流の場に出かけたり、気になる人を誘ったり、親しい人と食事を楽しんだりしてみましょう。",
+    dayIds:"approach dating_search socializing outing date meal",
+    quietGuidance:"これからの出会いや人との交流に気持ちが向きそうです。",
+    quietIds:"research preparation planning reflection"
+  },
+  trust:{
+    subject:"お互いの希望や約束を確かめること",
+    guidance:"お互いの希望や、安心して続けられる関係に意識が向きそうです。",
+    hint:"気になっていたことを穏やかに話し合い、無理なく続けられる関わり方を考えてみましょう。",
+    dayIds:"discussion planning consultation reflection",
+    quietGuidance:"人との約束や、これからも大切にしたい関係に気持ちが向きそうです。",
+    quietIds:"planning reflection preparation self_analysis"
+  },
+  review:{
+    subject:"これまでの関係を振り返ること",
+    guidance:"これまでの人との関わりの中で大切だったことに気づきやすそうです。",
+    hint:"心に残っている出来事を振り返り、気になることがあれば信頼できる人に相談してみましょう。",
+    dayIds:"reflection self_analysis consultation discussion",
+    quietGuidance:"これまでの関わりの中で大切だったことに気づきやすそうです。",
+    quietIds:"reflection self_analysis self_expression"
+  }
 };
 function integratedFocus(a,b){
   const fs=[a.focus,b.focus];
@@ -163,7 +208,7 @@ function actionsFor(sources,entries,index,quiet,focus=null){
   const map=new Map();
   for(const [i,c] of sources.entries()){
     const entry=entries.get(c.interpretationId),ids=quiet?entry.quiet_action_ids:entry.action_ids;
-    const pool=focus?new Set(words((quiet?{communication:"self_expression reflection preparation",emotion:"reflection self_analysis",enjoy:"reflection planning self_analysis",initiative:"research preparation planning reflection",trust:"planning reflection preparation self_analysis",review:"reflection self_analysis self_expression"}:{communication:"line phone discussion self_expression consultation socializing",emotion:"consultation affection reflection self_analysis discussion",enjoy:"date meal affection gift beauty fashion outing socializing",initiative:"approach dating_search socializing outing date meal",trust:"discussion planning consultation reflection marriage_search",review:"reflection self_analysis consultation discussion"})[focus])):null;
+    const pool=focus?new Set(words(synthesis[focus][quiet?"quietIds":"dayIds"])):null;
     for(const [j,id] of ids.entries()){
       if(pool&&!pool.has(id))continue;
       const previous=map.get(id);
@@ -188,10 +233,10 @@ export function buildLoveFortune(fortune,block,index,entries){
     hint=quiet?a.quietHint:a.hint+"これまでの関わり方で見直せるところを考えてみましょう。";
     ruleId="love:combined:review";
   }else if(sources.length>1){
-    const b=entries.get(sources[1].interpretationId),f=integratedFocus(a,b),[subject,step]=synthesis[f];
-    guidance=subject+"に向いている時間帯です。";
-    hint=quiet?nightHint[f]:step;
-    if(quiet)guidance="これからの人との関わり方や予定を、自分のペースで考えるのによさそうです。";
+    const b=entries.get(sources[1].interpretationId),f=integratedFocus(a,b),plan=synthesis[f];
+    const subject=plan.subject;
+    guidance=quiet?plan.quietGuidance:plan.guidance;
+    hint=quiet?nightHint[f]:plan.hint;
     meaning=a.meaning+b.meaning+"この時間は、"+subject+"に意識を向けてみましょう。";
     ruleId="love:combined:"+f;
   }
