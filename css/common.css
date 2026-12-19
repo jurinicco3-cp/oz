@@ -183,6 +183,7 @@ h1, h2, h3, h4 { color: var(--ink-strong); line-height: 1.55; }
 .footer-links { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:0 3px; }
 .footer-links a { white-space:nowrap; }
 .footer-related { margin-top:5px; }
+.footer-related a, .footer-related a:hover, .footer-related a:focus-visible, .footer-related a:visited { text-decoration:none; }
 .footer-copyright { margin-top:8px; }
 .sign-heading.privacy-heading h1 { font-size:clamp(20px,5.5vw,30px); }
 .privacy-content { text-align:left; margin:30px auto 50px; overflow-wrap:anywhere; font-size:15px; line-height:1.95; }

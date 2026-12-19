@@ -28,7 +28,7 @@ const grid=(base,current=-1)=>`<nav class="zodiac-list" aria-label="12星座一�
 const sparkles='<div class="scene-sparkles" aria-hidden="true">'+Array.from({length:10},()=>'<span class="scene-sparkle"></span>').join("")+'</div>';
 const ornament='<div class="ornament" aria-hidden="true">✧</div>';
 const footer=base=>`<footer class="site-footer">
-      <nav class="footer-links" aria-label="フッターナビゲーション"><a href="${base}index.html">HOME</a><span aria-hidden="true">｜</span><a href="${base}privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="${contactUrl}">お問合せ</a></nav>
+      <nav class="footer-links" aria-label="フッターナビゲーション"><a href="${base}index.html">HOME</a><span aria-hidden="true">｜</span><a href="${base}privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="${contactUrl}">お問合せ</a><span aria-hidden="true">｜</span></nav>
       <p class="footer-related"><a href="https://p-birthday.net/">無料12星座占いまとめ Petit Birthday</a></p>
       <p class="footer-copyright">© ${homeName}</p>
       <img class="footer-clouds" src="${base}assets/footer-clouds.webp" alt="" aria-hidden="true" width="1200" height="240"></footer>`;
