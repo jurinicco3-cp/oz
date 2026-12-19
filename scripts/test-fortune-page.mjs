@@ -41,9 +41,10 @@ async function assertPagePaths(html,path){
 }
 function assertFooter(html){
   const footer=html.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)?.[0]??"";
-  for(const [href,label] of [["./index.html","HOME"],["./privacy.html","プライバシーポリシー"],[contactUrl,"お問合せ"],["https://p-birthday.net/","Petit Birthday"]]){
+  for(const [href,label] of [["./index.html","HOME"],["./privacy.html","プライバシーポリシー"],[contactUrl,"お問合せ"],["https://p-birthday.net/","無料12星座占いまとめ Petit Birthday"]]){
     assert.ok(footer.includes(`href="${href}">${label}</a>`),"Missing footer link "+label);
   }
+  assert.ok(footer.includes('</nav>\n      <p class="footer-related"><a href="https://p-birthday.net/">無料12星座占いまとめ Petit Birthday</a></p>'),"Related site link must be on a separate line");
   assert.ok(!footer.includes("contact.html"),"Old contact page still linked");
   assert.ok(footer.includes('class="footer-copyright">© 今日の星暦</p>'));
   assert.ok(footer.includes('src="./assets/footer-clouds.webp"'));
