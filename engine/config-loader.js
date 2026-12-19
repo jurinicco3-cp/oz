@@ -12,7 +12,6 @@ const CONFIG_PATHS = {
   scoringRules: "scoring-rules.json",
   interpretationRules: "interpretation-rules.json",
   planetCombinations: "planet-combinations.json",
-  dailySummaryRules: "daily-summary-rules.json",
   actions: "actions.json",
   aspectInterpretations: "aspect-interpretations.json",
   stateInterpretations: "state-interpretations.json",
@@ -23,7 +22,7 @@ const CONFIG_PATHS = {
 };
 
 /**
- * 設定ファイルを読み込む（旧検証用データも維持）
+ * 設定ファイルを読み込む
  *
  * basePath:
  * 設定ファイルが置かれているフォルダのURL
@@ -72,7 +71,7 @@ export function validateConfigs(configs) {
     "scoringRules",
     "interpretationRules",
     "planetCombinations",
-    "dailySummaryRules", "actions", "aspectInterpretations", "stateInterpretations", "influenceIntegration", "loveInterpretations", "workInterpretations", "moneyInterpretations"
+    "actions", "aspectInterpretations", "stateInterpretations", "influenceIntegration", "loveInterpretations", "workInterpretations", "moneyInterpretations"
   ];
 
   for (const key of requiredKeys) {
