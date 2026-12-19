@@ -14,6 +14,7 @@ globalThis.Date=class extends realDate{
 };
 const slugs=["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"];
 const root=new URL("../",import.meta.url);
+const contactUrl="https://docs.google.com/forms/d/e/1FAIpQLSf4oqso0CBTu6oHB3b-g7Dwg9-cSUGjDglanIxSbTuHGSmj1A/viewform?usp=publish-editor";
 const home=await readFile(new URL("index.html",root),"utf8");
 const stylesheet=new URL("css/common.css",root);
 const css=await readFile(stylesheet,"utf8");
@@ -23,7 +24,7 @@ for(const match of css.matchAll(/url\("([^"]+)"\)/g)){
 async function assertPagePaths(html,path){
   const page=new URL(path,root);
   for(const match of html.matchAll(/(?:href|src)="([^"]+)"/g)){
-    if(match[1].startsWith("#"))continue;
+    if(match[1].startsWith("#")||match[1]===contactUrl)continue;
     const target=new URL(match[1],page);
     assert.ok((await readFile(target)).length>0,"Missing asset or link: "+target.href);
   }
@@ -31,9 +32,10 @@ async function assertPagePaths(html,path){
 }
 function assertFooter(html){
   const footer=html.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)?.[0]??"";
-  for(const [href,label] of [["index.html","HOME"],["privacy.html","プライバシーポリシー"],["contact.html","お問合せ"]]){
-    assert.ok(footer.includes(`href="./${href}">${label}</a>`),"Missing footer link "+label);
+  for(const [href,label] of [["./index.html","HOME"],["./privacy.html","プライバシーポリシー"],[contactUrl,"お問合せ"]]){
+    assert.ok(footer.includes(`href="${href}">${label}</a>`),"Missing footer link "+label);
   }
+  assert.ok(!footer.includes("contact.html"),"Old contact page still linked");
   assert.ok(footer.includes('class="footer-copyright">© 今日の星暦</p>'));
   assert.ok(footer.includes('src="./assets/footer-clouds.webp"'));
 }
@@ -54,7 +56,7 @@ for(const slug of slugs){
   assert.ok(html.includes('id="sign-list"'),"Missing bottom zodiac list");
   await assertPagePaths(html,slug+".html");
 }
-for(const filename of ["privacy.html","contact.html"]){
+for(const filename of ["privacy.html"]){
   const html=await readFile(new URL(filename,root),"utf8");
   assertFooter(html);
   assert.ok(html.includes('name="robots" content="noindex"'),"Draft info page must not be indexed");
@@ -162,4 +164,4 @@ assert.equal(els.currentSection.hidden,false);
 currentTime=+new realDate("2026-12-31T23:59:00+09:00");await tick();await waitFor("2026-12-31");
 currentTime=+new realDate("2027-01-01T00:01:00+09:00");await tick();await waitFor("2027-01-01");
 assert.equal(els.currentSection.hidden,false);
-console.log("PASS: category switching, category/date persistence, 15 static routes, shared footer links and asset paths, real data, date bounds, date preservation, past/future visibility, current/schedule identity, illustration evidence, open/close, day and year rollover.");
+console.log("PASS: category switching, category/date persistence, 14 static routes, shared footer links and asset paths, real data, date bounds, date preservation, past/future visibility, current/schedule identity, illustration evidence, open/close, day and year rollover.");

@@ -20,6 +20,7 @@ const signs=[
 ];
 const title="今日の星占い"; // 個別ページの名称はトップページ確認後に統一する。
 const homeName="今日の星暦";
+const contactUrl="https://docs.google.com/forms/d/e/1FAIpQLSf4oqso0CBTu6oHB3b-g7Dwg9-cSUGjDglanIxSbTuHGSmj1A/viewform?usp=publish-editor";
 const homeTitle=homeName+"｜星の動きから今日の運勢を時間別に読み解く無料12星座占い";
 const homeDescription="今日の星暦は、星の動きから今日の運勢を時間別に読み解く無料の12星座占いです。総合運・恋愛対人運・金運・仕事運から、星の流れを味方につける過ごし方や、一日の予定を立てるヒントをお届けします。";
 const art=i=>`<span class="art" aria-hidden="true" style="--x:${i%4*100/3}%;--y:${Math.floor(i/4)*20}%"></span>`;
@@ -27,7 +28,7 @@ const grid=(base,current=-1)=>`<nav class="zodiac-list" aria-label="12星座一�
 const sparkles='<div class="scene-sparkles" aria-hidden="true">'+Array.from({length:10},()=>'<span class="scene-sparkle"></span>').join("")+'</div>';
 const ornament='<div class="ornament" aria-hidden="true">✧</div>';
 const footer=base=>`<footer class="site-footer">
-      <nav class="footer-links" aria-label="フッターナビゲーション"><a href="${base}index.html">HOME</a><span aria-hidden="true">｜</span><a href="${base}privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="${base}contact.html">お問合せ</a></nav>
+      <nav class="footer-links" aria-label="フッターナビゲーション"><a href="${base}index.html">HOME</a><span aria-hidden="true">｜</span><a href="${base}privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="${contactUrl}">お問合せ</a></nav>
       <p class="footer-copyright">© ${homeName}</p>
       <img class="footer-clouds" src="${base}assets/footer-clouds.webp" alt="" aria-hidden="true" width="1200" height="240"></footer>`;
 const head=(base,pageTitle,description)=>`<!DOCTYPE html>
@@ -123,8 +124,8 @@ for(const [i,[slug,symbol,name]] of signs.entries()){
   await emit(new URL("../"+slug+".html",import.meta.url),page);
 }
 
-// Footer destinations are provisional until the owner confirms policy and contact details.
-for(const [slug,name] of [["privacy","プライバシーポリシー"],["contact","お問合せ"]]){
+// Privacy policy content is provisional until the owner confirms it.
+for(const [slug,name] of [["privacy","プライバシーポリシー"]]){
   const infoHead=head("./",name+"｜"+homeName,name+"のご案内。").replace("</head>",'  <meta name="robots" content="noindex">\n</head>');
   const infoPage=`${infoHead}
 <body>
@@ -144,4 +145,4 @@ for(const [slug,name] of [["privacy","プライバシーポリシー"],["contact
 }
 
 if(mismatches.length){console.error("Generated HTML differs:\n"+mismatches.join("\n"));process.exitCode=1;}
-else if(check)console.log("PASS: all 15 generated HTML pages match the template.");
+else if(check)console.log("PASS: all 14 generated HTML pages match the template.");
