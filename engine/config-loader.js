@@ -1,3 +1,4 @@
+import {compileMoneyEntries} from "./money-fortune.js";
 import {compileWorkEntries} from "./work-fortune.js";
 import {compileLoveEntries} from "./love-fortune.js";
 import {createInterpretationIndex} from "./interpretation-data.js";
@@ -17,7 +18,8 @@ const CONFIG_PATHS = {
   stateInterpretations: "state-interpretations.json",
   influenceIntegration: "influence-integration.json",
   loveInterpretations: "love-interpretations.json",
-  workInterpretations: "work-interpretations.json"
+  workInterpretations: "work-interpretations.json",
+  moneyInterpretations: "money-interpretations.json"
 };
 
 /**
@@ -70,7 +72,7 @@ export function validateConfigs(configs) {
     "scoringRules",
     "interpretationRules",
     "planetCombinations",
-    "dailySummaryRules", "actions", "aspectInterpretations", "stateInterpretations", "influenceIntegration", "loveInterpretations", "workInterpretations"
+    "dailySummaryRules", "actions", "aspectInterpretations", "stateInterpretations", "influenceIntegration", "loveInterpretations", "workInterpretations", "moneyInterpretations"
   ];
 
   for (const key of requiredKeys) {
@@ -138,5 +140,6 @@ export function validateConfigs(configs) {
   const index=createInterpretationIndex(configs);
   compileLoveEntries(configs,index);
   compileWorkEntries(configs,index);
+  compileMoneyEntries(configs,index);
   return true;
 }

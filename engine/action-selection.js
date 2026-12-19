@@ -3,7 +3,7 @@
 const families={
   enjoyment:"hobby outing travel walk meal fashion shopping major_purchase",
   discovery:"reading research",
-  learning:"study review training instruction",
+  learning:"study review training instruction investment_learning",
   practice:"skill challenge self_improvement",
   creative:"creation self_expression ideation planning_concept",
   home:"housework cleaning tidying cooking redecorating decluttering",
@@ -22,7 +22,7 @@ const families={
   verification:"checking",
   career:"job_change job_search interview",
   savings:"saving regular_saving asset_operation asset_management",
-  money_review:"household_finance household_ledger budget cashflow_review fixed_cost_review price_comparison insurance_review financial_planning",
+  money_review:"household_finance household_ledger budget cashflow_review fixed_cost_review price_comparison insurance_review financial_planning sale_review cancellation_review payment_review repayment_review",
   transaction:"contract payment repayment cancellation selling listing appraisal sweepstakes"
 };
 const familyById=new Map(Object.entries(families).flatMap(([family,ids])=>ids.split(" ").map(id=>[id,family])));

@@ -2,7 +2,7 @@ name: Ephemeris integration
 on:
   push:
     branches: [validation/precomputed-skyfield]
-    paths: ['.github/workflows/ephemeris-integration.yml','engine/**','scripts/test-ephemeris-store.cjs','*.html','css/**','assets/**','scripts/generate-sign-pages.mjs','scripts/test-fortune-page.mjs','scripts/test-json-schedule.mjs','scripts/test-fortune-interpretations.mjs','scripts/test-love-fortune.mjs','scripts/test-work-fortune.mjs','config/**']
+    paths: ['.github/workflows/ephemeris-integration.yml','engine/**','scripts/test-ephemeris-store.cjs','*.html','css/**','assets/**','scripts/generate-sign-pages.mjs','scripts/test-fortune-page.mjs','scripts/test-json-schedule.mjs','scripts/test-fortune-interpretations.mjs','scripts/test-love-fortune.mjs','scripts/test-work-fortune.mjs','scripts/test-money-fortune.mjs','config/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,6 +30,7 @@ jobs:
       - run: node --experimental-default-type=module scripts/test-fortune-page.mjs
       - run: node --experimental-default-type=module scripts/test-love-fortune.mjs
       - run: node --experimental-default-type=module scripts/test-work-fortune.mjs
+      - run: node --experimental-default-type=module scripts/test-money-fortune.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: integration-preview

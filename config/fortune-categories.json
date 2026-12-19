@@ -32,32 +32,32 @@
           "name": "愛情表現"
         }
       ]
-    },  
+    },
     {
       "id": "money",
       "name": "金運",
-      "description": "収入、臨時収入、財産、資産運用、株式投資、金銭的な機会、宝くじやギャンブルに関する運勢。",
+      "description": "時間帯に合わせて、お金の使い道や家計、必要な備えを考えるヒントを提供する。利益や当選、売買の時期は予測しない。",
       "is_default": false,
       "subcategories": [
         {
-          "id": "income",
-          "name": "収入・臨時収入"
+          "id": "spending",
+          "name": "支出・使い道"
         },
         {
-          "id": "investment",
-          "name": "株式投資・資産運用"
+          "id": "planning",
+          "name": "家計・資金計画"
         },
         {
-          "id": "fortune",
-          "name": "宝くじ・懸賞・偶然の幸運"
-        },
-        {
-          "id": "gambling",
-          "name": "勝負運・ギャンブル"
+          "id": "review",
+          "name": "確認・見直し"
         },
         {
           "id": "assets",
-          "name": "財産・資産"
+          "name": "資産・備え"
+        },
+        {
+          "id": "learning",
+          "name": "お金の知識"
         }
       ]
     },

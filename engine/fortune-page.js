@@ -83,10 +83,10 @@ export function startFortunePage(){
   const current=byId("currentTimeFortune"),timetable=byId("timeSchedule"),date=byId("viewDate");
   const previous=byId("prevDay"),next=byId("nextDay"),returnToday=byId("returnToday");
   const openAll=byId("openAll"),closeAll=byId("closeAll");
-  const overallCategory=byId("overallCategory"),loveCategory=byId("loveCategory"),workCategory=byId("workCategory");
+  const overallCategory=byId("overallCategory"),loveCategory=byId("loveCategory"),workCategory=byId("workCategory"),moneyCategory=byId("moneyCategory"),moneyNote=byId("moneyNote");
   const currentIntro=byId("currentIntro"),currentSection=byId("currentSection"),range=byId("currentRange"),planetArt=byId("planetArt");
   const initialCategory=new URLSearchParams(location.search).get("category");
-  let category=["love","work"].includes(initialCategory)?initialCategory:"overall";
+  let category=["love","work","money"].includes(initialCategory)?initialCategory:"overall";
   let selectedDate=parseDate(new URLSearchParams(location.search).get("date"));
   let schedule=null,fortunes=[],dayKey=null,loadToken=0,configPromise=null,pending=false,error=false,currentKey=null,navKey=null;
   function status(container,message,retry=false){
@@ -117,6 +117,8 @@ export function startFortunePage(){
       overallCategory.setAttribute("aria-pressed",String(category==="overall"));
       loveCategory.setAttribute("aria-pressed",String(category==="love"));
       workCategory.setAttribute("aria-pressed",String(category==="work"));
+      moneyCategory.setAttribute("aria-pressed",String(category==="money"));
+      moneyNote.hidden=category!=="money";
       if(url.href!==location.href)history.replaceState(null,"",url);
       for(const link of document.querySelectorAll("[data-sign-link]")){
         const u=new URL(link.href);
@@ -192,6 +194,7 @@ export function startFortunePage(){
   overallCategory.addEventListener("click",()=>changeCategory("overall"));
   loveCategory.addEventListener("click",()=>changeCategory("love"));
   workCategory.addEventListener("click",()=>changeCategory("work"));
+  moneyCategory.addEventListener("click",()=>changeCategory("money"));
   previous.addEventListener("click",()=>navigate(-1));next.addEventListener("click",()=>navigate(1));
   returnToday.addEventListener("click",()=>{selectedDate=null;refresh();});
   openAll.addEventListener("click",()=>{for(const d of timetable.querySelectorAll("details"))d.open=true;});

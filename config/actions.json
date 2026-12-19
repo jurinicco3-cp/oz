@@ -859,6 +859,46 @@
       "categories": [
         "money"
       ]
+    },
+    {
+      "id": "sale_review",
+      "label": "売却の検討",
+      "definition": "不要な物の必要性、相場や費用を調べ、売却するか考える。売却の実行は促さない。",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "cancellation_review",
+      "label": "解約の検討",
+      "definition": "契約の必要性・条件・費用を確認する。解約の実行は促さない。",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "payment_review",
+      "label": "支払い予定の確認",
+      "definition": "必要な支払いの金額と期限を確認する。支払いは期限通りに行う。",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "repayment_review",
+      "label": "返済予定の確認",
+      "definition": "返済の金額と期限を確認する。返済は契約通りに行う。",
+      "categories": [
+        "money"
+      ]
+    },
+    {
+      "id": "investment_learning",
+      "label": "資産運用の勉強",
+      "definition": "資産運用の基礎やリスク・費用などを学ぶ。投資の実行は促さない。",
+      "categories": [
+        "money"
+      ]
     }
   ]
 }

@@ -259,7 +259,7 @@ export function selectCurrentFortune(schedule,signIndex,now=new Date()){
    const result=[];
    const signature=f=>JSON.stringify([f.quiet,f.periodAdvice.stars,f.periodAdvice.meaning,f.periodAdvice.guidance,f.periodAdvice.hint_label,f.periodAdvice.hint,f.periodAdvice.actions.map(a=>a.label)]);
    for(const block of schedule?.blocks??[]){
-     const f=(category==="love"?block.loveTimetable:category==="work"?block.workTimetable:block.timetable)[signIndex],previous=result.at(-1);
+     const f=(category==="love"?block.loveTimetable:category==="work"?block.workTimetable:category==="money"?block.moneyTimetable:block.timetable)[signIndex],previous=result.at(-1);
      const important=f.allInfluences.some(c=>requiredBoundary(c)&&(category==="overall"||f.periodAdvice.influenceIds.includes(c.id)));
      if(previous&&previous.endTime===f.startTime&&!important&&signature(previous)===signature(f)){
        previous.endTime=f.endTime;previous.sourceFortunes.push(f);

@@ -36,6 +36,7 @@ for(const slug of slugs){
   assert.ok(html.includes('data-sign="'+slug+'"'));
   assert.ok(html.includes('href="./index.html"'));
   assert.ok(html.includes('src="./engine/fortune-page.js"'));
+  assert.ok(html.includes('id="moneyCategory" aria-pressed="false">金運'));
   assert.ok(html.includes('id="workCategory" aria-pressed="false">仕事運'));
   assert.ok(html.includes('href="./'+slug+'.html" aria-current="page"'));
   for(const other of slugs)assert.ok(html.includes('href="./'+other+'.html"'));
@@ -57,7 +58,7 @@ class Element{
   click(){if(!this.disabled)this.events.click?.();}
   querySelectorAll(tag){return this.children.flatMap(x=>[...(x.tag===tag?[x]:[]),...x.querySelectorAll(tag)]);}
 }
-const ids=["currentTimeFortune","timeSchedule","viewDate","prevDay","nextDay","returnToday","openAll","closeAll","currentIntro","currentSection","currentRange","planetArt","overallCategory","loveCategory","workCategory"];
+const ids=["currentTimeFortune","timeSchedule","viewDate","prevDay","nextDay","returnToday","openAll","closeAll","currentIntro","currentSection","currentRange","planetArt","overallCategory","loveCategory","workCategory","moneyCategory","moneyNote"];
 const els=Object.fromEntries(ids.map(id=>[id,new Element("div")]));
 const links=slugs.map(slug=>({href:"https://test.invalid/oz/"+slug+".html"}));
 globalThis.document={body:{dataset:{sign:"aries"}},getElementById:id=>els[id],createElement:tag=>new Element(tag),querySelectorAll:()=>links,addEventListener(){}};
@@ -105,7 +106,18 @@ const workCard=els.currentTimeFortune.children[0];
 assert.notEqual(workCard.textContent,loveCard.textContent);
 assert.notEqual(workCard.textContent,overallText);
 assert.equal(periods().map(p=>p.children[1]).find(c=>c.dataset.startTime===workCard.dataset.startTime).textContent,workCard.textContent);
-els.overallCategory.click();assert.equal(els.currentTimeFortune.children[0].textContent,overallText);
+els.moneyCategory.click();
+assert.equal(els.moneyCategory.attrs["aria-pressed"],"true");
+assert.equal(els.workCategory.attrs["aria-pressed"],"false");
+assert.equal(els.moneyNote.hidden,false);
+assert.equal(new URL(location.href).searchParams.get("category"),"money");
+assert.ok(links.every(l=>new URL(l.href).searchParams.get("category")==="money"));
+const moneyCard=els.currentTimeFortune.children[0];
+assert.notEqual(moneyCard.textContent,overallText);
+assert.notEqual(moneyCard.textContent,workCard.textContent);
+assert.notEqual(moneyCard.textContent,loveCard.textContent);
+assert.equal(periods().map(p=>p.children[1]).find(c=>c.dataset.startTime===moneyCard.dataset.startTime).textContent,moneyCard.textContent);
+els.overallCategory.click();assert.equal(els.moneyNote.hidden,true);assert.equal(els.currentTimeFortune.children[0].textContent,overallText);
 els.loveCategory.click();
 assert.ok(periods().every(p=>!p.open));
 els.openAll.click();assert.ok(periods().every(p=>p.open));
@@ -115,13 +127,16 @@ assert.ok(links.every((l,i)=>new URL(l.href).searchParams.get("category")==="lov
 els.overallCategory.click();assert.equal(els.currentSection.hidden,true);
 els.workCategory.click();assert.equal(els.currentSection.hidden,true);
 assert.ok(links.every(l=>new URL(l.href).searchParams.get("category")==="work"&&new URL(l.href).searchParams.get("date")==="2026-12-18"));
+els.moneyCategory.click();
+assert.equal(els.currentSection.hidden,true);
+assert.ok(links.every(l=>new URL(l.href).searchParams.get("category")==="money"&&new URL(l.href).searchParams.get("date")==="2026-12-18"));
 for(let i=0;i<6;i++)els.prevDay.click();
 await waitFor("2026-12-12");assert.equal(els.prevDay.disabled,true);
 els.returnToday.click();await waitFor("2026-12-19");assert.equal(els.currentSection.hidden,false);
 for(let i=0;i<7;i++)els.nextDay.click();
 await waitFor("2026-12-26");assert.equal(els.nextDay.disabled,true);
 els.returnToday.click();await waitFor("2026-12-19");
-assert.equal(els.workCategory.attrs["aria-pressed"],"true");
+assert.equal(els.moneyCategory.attrs["aria-pressed"],"true");
 currentTime=+new realDate("2026-12-19T23:59:00+09:00");await tick();
 assert.notEqual(els.currentTimeFortune.children[0].dataset.startTime,card.dataset.startTime);
 currentTime=+new realDate("2026-12-20T00:01:00+09:00");await tick();await waitFor("2026-12-20");

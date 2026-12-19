@@ -84,10 +84,10 @@ for(const [i,[slug,symbol,name]] of signs.entries()){
       <div class="category-switch" role="group" aria-label="今の運勢と時間別の運勢のカテゴリー">
         <button type="button" id="overallCategory" aria-pressed="true">総合運</button>
         <button type="button" id="loveCategory" aria-pressed="false">恋愛対人運</button>
-        <button type="button" aria-pressed="false" disabled>金運</button>
+        <button type="button" id="moneyCategory" aria-pressed="false">金運</button>
         <button type="button" id="workCategory" aria-pressed="false">仕事運</button>
       </div>
-      <p class="category-note">金運は準備中です。</p>
+      <p id="moneyNote" class="category-note" hidden>お金との向き合い方のヒントです。売買・契約・投資は実際の金額や条件をもとに判断し、必要な支払いや返済は期限通りに。</p>
     </div>
     <section id="currentSection" class="current-content" aria-labelledby="currentTitle">
       <div id="currentTimeFortune" aria-live="polite"><p class="status">運勢を読み込んでいます…</p></div>

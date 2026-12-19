@@ -1,0 +1,620 @@
+{
+  "schema_version": 1,
+  "status": "initial editable money interpretations; shared guidance and lifestyle-specific applications",
+  "focus": {
+    "spending": [
+      "自分が大切にしたい使い道",
+      "お金を使う目的や、満足できる使い道に気持ちが向きそうです。",
+      "買い物の予定があれば、必要な物と予算を確認し、価格や条件を比べてみましょう。",
+      "shopping budget price_comparison",
+      "欲しい物が増えたら、必要な物と予算を整理してから考えてみましょう。",
+      "budget planning",
+      "気になる物があれば、必要な理由や予算を整理してみましょう。購入を急ぐ必要はありません。",
+      "budget planning"
+    ],
+    "planning": [
+      "収支と先の予定を整えること",
+      "お金の出入りや、これから必要になる費用に意識が向きそうです。",
+      "必要な支出と収入の予定を整理し、無理のない予算や資金計画を考えてみましょう。",
+      "cashflow_review budget financial_planning",
+      "予定していた金額と実際の出費を比べ、無理のない予算に見直してみましょう。",
+      "cashflow_review budget",
+      "今後必要な費用や支払いの予定を確認し、予算を整理してみましょう。",
+      "payment_review budget"
+    ],
+    "records": [
+      "お金の動きを確かめること",
+      "お金の細かな動きや、確認しておきたいことに気づきやすそうです。",
+      "家計簿や明細を見ながら、収入と支出の記録を確かめてみましょう。",
+      "household_ledger checking cashflow_review",
+      "金額や条件が気になったら、明細や書類を一つずつ確認しましょう。",
+      "checking documents",
+      "家計簿や支払いの明細を整理し、記録に抜けがないか確認してみましょう。",
+      "household_ledger checking"
+    ],
+    "review": [
+      "日々の支出を見直すこと",
+      "いつもの支出の中で、今の暮らしに合うものとそうでないものに気づきやすそうです。",
+      "固定費や使っているサービスを見直し、解約を検討する場合は条件や費用も確認してみましょう。",
+      "fixed_cost_review cancellation_review checking",
+      "すぐに減らすことより、今必要な支出とそうでない支出を確認してみましょう。",
+      "cashflow_review checking",
+      "継続して支払っている費用を確認し、見直したい項目を整理してみましょう。",
+      "fixed_cost_review reflection"
+    ],
+    "learning": [
+      "お金について理解を深めること",
+      "お金の仕組みや今まで知らなかった情報に興味が向きそうです。",
+      "気になるお金の仕組みを調べたり、資産運用の基本を勉強したりしてみましょう。",
+      "research investment_learning",
+      "情報の多さに迷ったら、調べる範囲を絞り、金額や条件、情報元を確認してみましょう。",
+      "research checking",
+      "気になっていたお金の仕組みを調べたり、学んだ内容を振り返ったりしてみましょう。",
+      "research reflection"
+    ],
+    "assets": [
+      "持っているお金の状況を整理すること",
+      "今あるお金や、長い目で見た使い方に意識が向きそうです。",
+      "預貯金や保有資産の状況を整理し、今後必要な費用や資金計画を考えてみましょう。",
+      "asset_management financial_planning",
+      "保有資産の状況について気になることがあれば、金額や条件を確認してみましょう。",
+      "asset_management checking",
+      "預貯金や保有資産の状況を確認し、必要になる費用の計画を考えてみましょう。",
+      "asset_management financial_planning"
+    ],
+    "possessions": [
+      "持ち物とその価値を見直すこと",
+      "持っている物の価値や、暮らしに必要な物に目が向きそうです。",
+      "使っていない物を整理し、売却を検討するなら価格や手数料を調べてみましょう。",
+      "decluttering sale_review price_comparison",
+      "すぐに手放す必要はありません。今も必要な物か、価値や条件を確認してから考えてみましょう。",
+      "reflection checking",
+      "持ち物や使っていない物を整理し、手放すかどうかは必要性や価値を確認して考えてみましょう。",
+      "decluttering reflection"
+    ],
+    "shared": [
+      "人と関わるお金の話を整理すること",
+      "人とお金を使う場面や、お互いの希望に気づきやすそうです。",
+      "共有している費用や予算を確認し、必要なことは相手と相談してみましょう。",
+      "budget checking consultation",
+      "一人で決めず、金額や条件を確認して、必要なら相手に相談してみましょう。",
+      "checking consultation",
+      "共有している費用を確認し、次に相談することを整理してみましょう。",
+      "checking planning"
+    ],
+    "saving": [
+      "自分に合うお金の備えを考えること",
+      "安心できるお金の備えや将来の目的に意識が向きそうです。",
+      "これから使う予定のお金を整理し、自分の暮らしに合う貯金の計画を考えてみましょう。",
+      "saving financial_planning",
+      "目標にこだわりすぎず、生活に必要な金額と今の収支を確かめてみましょう。",
+      "budget cashflow_review",
+      "今の収支を確認し、これからの貯金や資金計画を無理のない範囲で考えてみましょう。",
+      "cashflow_review saving financial_planning"
+    ]
+  },
+  "pairs": {
+    "sun_moon": [
+      "spending",
+      "今の気持ちとお金を使いたい目的が自然に重なりそうです。",
+      "必要な物や楽しみに使いたいお金を整理し、自分に合う予算を考えてみましょう。",
+      "budget planning",
+      "使いたい気持ちと、お金を残しておきたい気持ちの間で迷いそうです。"
+    ],
+    "sun_mercury": [
+      "records",
+      "お金について考えていることを整理しやすそうです。",
+      "支出の明細や今後の支払い予定を確認してみましょう。",
+      "checking payment_review",
+      "考えが先に進み、金額や条件を見落としやすくなるかもしれません。"
+    ],
+    "sun_venus": [
+      "spending",
+      "自分が心から満足できるお金の使い道に気持ちが向きそうです。",
+      "買い物の予定があれば、必要な物や予算を確かめ、自分が納得できる物を選ぶために価格を比較してみましょう。",
+      "shopping budget price_comparison",
+      "好きなものに気持ちが向きすぎて、予定していた予算が気になりそうです。"
+    ],
+    "sun_mars": [
+      "planning",
+      "お金に関して気になっていたことを進める意欲が高まりそうです。",
+      "支出の予算や返済予定を確認し、必要な手続きの予定を整理してみましょう。",
+      "budget repayment_review planning",
+      "お金に関する判断を急ぎたくなるかもしれません。"
+    ],
+    "sun_jupiter": [
+      "saving",
+      "これから楽しみたいことや、将来のお金の目標に意識が向きそうです。",
+      "今後必要な費用を整理し、貯金や資金計画を考えてみましょう。",
+      "financial_planning saving",
+      "やりたいことが増えて、必要な費用が膨らみやすいかもしれません。"
+    ],
+    "sun_saturn": [
+      "planning",
+      "お金の使い道や将来の予定に落ち着いて向き合えそうです。",
+      "必要な支出や返済の予定を確認し、無理のない予算を考えてみましょう。",
+      "budget repayment_review checking",
+      "お金の責任を重く感じ、必要以上に気持ちが引き締まるかもしれません。"
+    ],
+    "sun_uranus": [
+      "review",
+      "いつものお金の使い方を変える工夫が思い浮かびそうです。",
+      "固定費やサービスの内容を見直し、解約を検討するなら費用や条件を比較してみましょう。",
+      "fixed_cost_review cancellation_review price_comparison",
+      "今までのお金の使い方を急に変えたくなるかもしれません。"
+    ],
+    "sun_neptune": [
+      "spending",
+      "自分が思い描く暮らしや、心地よいものにお金を使いたい気持ちが向きそうです。",
+      "憧れているものと日常に必要なものを整理し、予算を考えてみましょう。",
+      "budget planning",
+      "理想の暮らしを思い描くうちに、実際に必要な費用が見えにくくなるかもしれません。"
+    ],
+    "sun_pluto": [
+      "assets",
+      "お金に対して大切にしたい価値や、長く続けたい備えに意識が向きそうです。",
+      "預貯金などの状況を整理し、今後必要な資金を考えてみましょう。",
+      "asset_management financial_planning",
+      "お金の一つの目標にこだわりすぎることがあるかもしれません。"
+    ],
+    "moon_mercury": [
+      "records",
+      "日々のお金の使い方を落ち着いて整理しやすそうです。",
+      "買い物や日常の出費を家計簿にまとめ、明細と金額を確かめてみましょう。",
+      "household_ledger checking",
+      "気分によって使った金額を曖昧に覚えていることがあるかもしれません。"
+    ],
+    "moon_venus": [
+      "spending",
+      "好きなものや暮らしの心地よさにお金を使いたい気持ちが高まりそうです。",
+      "買い物の予定があれば、必要なものと予算を確認して、自分が大切にしたい使い道を考えてみましょう。",
+      "shopping budget",
+      "気分を変えたくて、予定にはなかったものが欲しくなるかもしれません。"
+    ],
+    "moon_mars": [
+      "planning",
+      "お金の気がかりなことを片付けたい気持ちが高まりそうです。",
+      "支払い予定や必要な費用を整理し、予定していた用件を確認してみましょう。",
+      "payment_review planning checking",
+      "勢いでお金に関する判断を進めたくなるかもしれません。"
+    ],
+    "moon_jupiter": [
+      "learning",
+      "お金の使い方や、知らなかった仕組みに興味が広がりそうです。",
+      "気になっていたお金の仕組みを調べたり、生活に役立つお金の知識を学んだりしてみましょう。",
+      "research study",
+      "興味が広がる一方で、欲しい物や情報が多くなりすぎるかもしれません。"
+    ],
+    "moon_saturn": [
+      "records",
+      "日々の支出や、お金について果たすべき用件に気持ちが向きそうです。",
+      "家計簿を整理し、支払いと返済の予定に抜けがないか確認してみましょう。",
+      "household_ledger payment_review repayment_review",
+      "やらなければいけないお金の用件が気になり、心に余裕がなくなるかもしれません。"
+    ],
+    "moon_uranus": [
+      "review",
+      "普段の暮らしのお金に、新しい工夫を取り入れたくなりそうです。",
+      "固定費や利用しているサービスの費用を比べ、今の暮らしに合うか確認してみましょう。",
+      "fixed_cost_review price_comparison checking",
+      "気分が変わり、いつものお金の使い方を急に変えたくなるかもしれません。"
+    ],
+    "moon_neptune": [
+      "spending",
+      "気持ちが動くものや、心を満たしてくれる使い道に意識が向きそうです。",
+      "欲しいものや楽しみたいことがあれば、必要な予算と今の予定を整理してみましょう。",
+      "budget planning",
+      "気分に合わせてお金を使いたくなり、実際の金額が気になりにくいかもしれません。"
+    ],
+    "moon_pluto": [
+      "possessions",
+      "身近な物やお金に対して、大切にしている価値に気づきやすそうです。",
+      "使っていない持ち物を整理し、売却を検討する場合は必要性や価格を確認してみましょう。",
+      "decluttering sale_review checking",
+      "持っている物やお金へのこだわりが強くなることがあるかもしれません。"
+    ],
+    "mercury_venus": [
+      "spending",
+      "価格だけでなく、物の好みや使い心地にも意識が向きそうです。",
+      "贈り物を選ぶ予定があるなら、相手の好みと予算に合うものの価格を比べてみましょう。",
+      "gift budget price_comparison",
+      "見た目や魅力に意識が向き、条件の確認が後回しになるかもしれません。"
+    ],
+    "mercury_mars": [
+      "records",
+      "お金の情報を素早く整理する意欲が湧きそうです。",
+      "気になっていた費用の明細を確認し、必要な情報を調べてみましょう。",
+      "checking research",
+      "金額や条件を十分に確認する前に、話を進めたくなるかもしれません。"
+    ],
+    "mercury_jupiter": [
+      "learning",
+      "お金の仕組みや、新しい知識に興味が広がりそうです。",
+      "気になる制度やお金の仕組みを調べ、資産運用の基本を勉強してみましょう。",
+      "research investment_learning",
+      "情報が多くなり、何を確かめるべきか迷うかもしれません。"
+    ],
+    "mercury_saturn": [
+      "records",
+      "数字や細かな条件を整理し、確認することに集中しやすそうです。",
+      "家計簿や請求書、必要な書類を見ながら、金額や支払い予定を確認してみましょう。",
+      "household_ledger documents payment_review checking",
+      "細かな数字が気になり、考えがまとまりにくくなるかもしれません。"
+    ],
+    "mercury_uranus": [
+      "review",
+      "いつもとは違うお金の管理方法に興味が向きそうです。",
+      "家計管理の方法を調べたり、固定費やサービスの条件を比較したりしてみましょう。",
+      "research fixed_cost_review price_comparison",
+      "新しい情報に惹かれて、必要な条件の確認を忘れやすいかもしれません。"
+    ],
+    "mercury_neptune": [
+      "learning",
+      "お金に関する考えが広がり、気になる情報が増えそうです。",
+      "興味のあるお金の仕組みを調べ、情報元や条件を確認してみましょう。",
+      "research checking",
+      "印象や期待だけで情報を受け取ってしまうかもしれません。"
+    ],
+    "mercury_pluto": [
+      "records",
+      "お金の細かな動きや、見過ごしていた費用に深く目を向けやすそうです。",
+      "支出の明細を確認し、収入と支出のバランスを振り返ってみましょう。",
+      "checking cashflow_review",
+      "一つの金額にこだわって、全体の収支が見えにくくなるかもしれません。"
+    ],
+    "venus_mars": [
+      "spending",
+      "好きなものや楽しみのために、お金を使いたい気持ちが高まりそうです。",
+      "買い物の予定があるなら、必要なものと予算を確かめ、価格を比べてみましょう。",
+      "shopping budget price_comparison",
+      "欲しいと思った勢いで、お金を使いたくなるかもしれません。"
+    ],
+    "venus_jupiter": [
+      "spending",
+      "楽しみや人に喜んでもらうことへの関心が広がりそうです。",
+      "楽しみに使うお金の予算を考え、贈り物を選ぶ予定があれば価格を比較してみましょう。",
+      "budget gift price_comparison",
+      "楽しみの予定が増えるにつれ、出費の総額が分かりにくくなるかもしれません。"
+    ],
+    "venus_saturn": [
+      "saving",
+      "今必要なものと長く大切にできるものを見分けやすそうです。",
+      "生活に必要な費用を整理し、無理のない貯金の計画を考えてみましょう。",
+      "budget saving financial_planning",
+      "楽しみに使うお金に厳しくなりすぎるかもしれません。"
+    ],
+    "venus_uranus": [
+      "possessions",
+      "今までとは違う物の使い方や価値に興味が向きそうです。",
+      "使わなくなった物を整理し、売却を検討するなら相場や費用を調べてみましょう。",
+      "decluttering sale_review price_comparison",
+      "新しいものに惹かれ、今ある物の価値を見落とすことがあるかもしれません。"
+    ],
+    "venus_neptune": [
+      "spending",
+      "心地よい暮らしや好きなものへの憧れが広がりそうです。",
+      "気になるものがあれば必要な理由と金額を整理し、予算を確認してみましょう。",
+      "budget checking",
+      "見た目や雰囲気に惹かれて、実際の費用が気になりにくくなるかもしれません。"
+    ],
+    "venus_pluto": [
+      "possessions",
+      "お金や物に求める価値がよりはっきりしそうです。",
+      "持ち物を整理し、どんな物を長く使いたいか振り返ってみましょう。",
+      "decluttering reflection",
+      "特定の物へのこだわりで、お金の使い道が偏るかもしれません。"
+    ],
+    "mars_jupiter": [
+      "planning",
+      "これからやりたいことのために、お金の準備を考える意欲が高まりそうです。",
+      "予定していることに必要な費用を書き出し、予算と資金計画を整理してみましょう。",
+      "budget financial_planning",
+      "勢いで大きな予定を立て、必要な費用を見落としやすいかもしれません。"
+    ],
+    "mars_saturn": [
+      "planning",
+      "必要な支払いやお金の用件に、着実に向き合いやすそうです。",
+      "支払いと返済の予定を確かめ、必要な手続きの準備を整えてみましょう。",
+      "payment_review repayment_review preparation",
+      "すぐに進めたい気持ちと、じっくり確認したい気持ちがぶつかりそうです。"
+    ],
+    "mars_uranus": [
+      "review",
+      "お金の管理を効率よくする工夫に意識が向きそうです。",
+      "固定費や家計管理の方法を見直し、費用を比較してみましょう。",
+      "fixed_cost_review price_comparison household_finance",
+      "新しいやり方を試したくなり、今の条件を確かめることが後回しになりそうです。"
+    ],
+    "mars_neptune": [
+      "planning",
+      "思い描いていることに必要なお金を考える意欲が湧きそうです。",
+      "やりたいことに必要な費用を調べ、予算を考えてみましょう。",
+      "research budget",
+      "やりたいことはあっても、必要な金額や優先順位に迷いが生じそうです。"
+    ],
+    "mars_pluto": [
+      "review",
+      "気になっていた支出を集中的に見直したい気持ちが強まりそうです。",
+      "収支の記録を見ながら、継続して支払っている費用を確認してみましょう。",
+      "cashflow_review fixed_cost_review",
+      "支出を減らすことに気持ちが集中し、必要なものまで気になるかもしれません。"
+    ],
+    "jupiter_saturn": [
+      "saving",
+      "将来の希望と、今のお金の状況を結びつけて考えやすそうです。",
+      "今後必要な金額と収支を確認し、無理のない貯金や資金計画を考えてみましょう。",
+      "cashflow_review saving financial_planning",
+      "大きな目標と現実の金額との違いが気になるかもしれません。"
+    ],
+    "jupiter_uranus": [
+      "learning",
+      "新しいお金の仕組みや管理方法に関心が広がりそうです。",
+      "気になる仕組みを調べ、資産運用について基本から勉強してみましょう。",
+      "research investment_learning",
+      "新しい情報に惹かれ、実際の条件が見えにくくなるかもしれません。"
+    ],
+    "jupiter_neptune": [
+      "saving",
+      "将来楽しみたいことや、理想の暮らしに意識が向きそうです。",
+      "将来に必要な費用と今の収支を整理し、実現に向けた資金計画を考えてみましょう。",
+      "cashflow_review financial_planning",
+      "理想が膨らみ、現実に必要なお金が分かりにくくなるかもしれません。"
+    ],
+    "jupiter_pluto": [
+      "assets",
+      "将来のお金の使い方や、今ある資産の価値に深く関心が向きそうです。",
+      "預貯金などの資産状況を整理し、今後の資金計画を考えてみましょう。",
+      "asset_management financial_planning",
+      "大きな成果を期待するあまり、今のお金の状況を見落としそうです。"
+    ],
+    "saturn_uranus": [
+      "review",
+      "長く続けてきたお金の管理に、新しい工夫を取り入れやすそうです。",
+      "固定費や保険の内容を確認し、今の暮らしに合っているか見直してみましょう。",
+      "fixed_cost_review insurance_review",
+      "今までの方法と、新しい方法の間で迷うかもしれません。"
+    ],
+    "saturn_neptune": [
+      "planning",
+      "思い描く暮らしに必要な現実的な費用に意識が向きそうです。",
+      "必要な支払いの予定と予算を整理し、無理のない資金計画を考えてみましょう。",
+      "payment_review budget financial_planning",
+      "理想と実際のお金の状況の違いを負担に感じるかもしれません。"
+    ],
+    "saturn_pluto": [
+      "assets",
+      "長い目で見たお金の備えや、続いている負担に意識が向きそうです。",
+      "預貯金の状況や返済予定、継続している費用を確認してみましょう。",
+      "asset_management repayment_review fixed_cost_review",
+      "お金について変えにくい課題に気持ちを取られるかもしれません。"
+    ],
+    "uranus_neptune": [
+      "learning",
+      "新しいお金の管理方法や仕組みに興味が向きそうです。",
+      "気になる仕組みを調べ、費用や条件、情報元を確認してみましょう。",
+      "research checking",
+      "新しい方法への期待が大きくなり、細かな条件を見落とすかもしれません。"
+    ],
+    "uranus_pluto": [
+      "review",
+      "今のお金の管理を根本から見直すことに意識が向きそうです。",
+      "固定費や利用しているサービスを確認し、解約を検討するなら条件を調べてみましょう。",
+      "fixed_cost_review cancellation_review checking",
+      "今の方法を大きく変えたい気持ちが急に高まるかもしれません。"
+    ],
+    "neptune_pluto": [
+      "assets",
+      "お金を何のために使い、どんな暮らしを大切にしたいかに意識が向きそうです。",
+      "今ある預貯金や収支を整理し、これから必要な資金を考えてみましょう。",
+      "asset_management cashflow_review financial_planning",
+      "理想やお金への思いが強まり、今の状況を見失いそうになるかもしれません。"
+    ]
+  },
+  "bodies": {
+    "sun": [
+      "お金の使い道や自分の目標",
+      "spending",
+      "大切にしたいお金の使い道"
+    ],
+    "moon": [
+      "日々の支出や気持ち",
+      "records",
+      "最近のお金の使い方"
+    ],
+    "mercury": [
+      "お金の情報や記録",
+      "records",
+      "金額や取引の条件"
+    ],
+    "venus": [
+      "物の価値や楽しみに使うお金",
+      "spending",
+      "満足できたお金の使い道"
+    ],
+    "mars": [
+      "支払いやお金の用件",
+      "planning",
+      "支払いの予定や準備"
+    ],
+    "jupiter": [
+      "将来の備えやお金の知識",
+      "learning",
+      "お金について学んだこと"
+    ],
+    "saturn": [
+      "長期的な支出やお金の責任",
+      "assets",
+      "固定費や返済の予定"
+    ],
+    "uranus": [
+      "お金の管理方法や工夫",
+      "review",
+      "お金の管理で変えたい点"
+    ],
+    "neptune": [
+      "思い描く暮らしや使い道",
+      "spending",
+      "実際の費用や理想の暮らし"
+    ],
+    "pluto": [
+      "資産や大切にしたい価値",
+      "assets",
+      "今ある資産や長期的な費用"
+    ]
+  },
+  "signs": {
+    "aries": [
+      "気になっていたお金の用件を進めたくなりそうです。",
+      "支払いの予定や必要な費用を確認し、準備を整えてみましょう。",
+      "payment_review preparation",
+      "planning"
+    ],
+    "taurus": [
+      "物の価値や、安心できるお金の備えに気持ちが向きそうです。",
+      "預貯金の状況を確認し、必要な物や貯金の計画を考えてみましょう。",
+      "asset_management saving",
+      "saving"
+    ],
+    "gemini": [
+      "お金の情報や仕組みに興味が向きそうです。",
+      "気になる情報を調べ、価格や条件を比べてみましょう。",
+      "research price_comparison",
+      "learning"
+    ],
+    "cancer": [
+      "日常の暮らしに必要なお金に意識が向きそうです。",
+      "家計簿や生活費の予算を整理してみましょう。",
+      "household_ledger budget",
+      "records"
+    ],
+    "leo": [
+      "楽しみや自分が満足できるお金の使い道に気持ちが向きそうです。",
+      "楽しみに使う費用を考え、今の予算と比べてみましょう。",
+      "budget checking",
+      "spending"
+    ],
+    "virgo": [
+      "お金の記録や細かな金額に注意が向きそうです。",
+      "家計簿や請求書の金額を確認し、収支を振り返ってみましょう。",
+      "household_ledger checking cashflow_review",
+      "records"
+    ],
+    "libra": [
+      "人と使うお金や、価格と品質のバランスに関心が向きそうです。",
+      "共有している費用を確認し、必要なら相手と相談してみましょう。",
+      "checking consultation",
+      "shared"
+    ],
+    "scorpio": [
+      "持っている資産やお金の負担に深く目を向けやすそうです。",
+      "預貯金の状況や返済予定を確認してみましょう。",
+      "asset_management repayment_review",
+      "assets"
+    ],
+    "sagittarius": [
+      "将来の楽しみやお金の知識に興味が広がりそうです。",
+      "気になるお金の仕組みを調べ、今後の資金計画を考えてみましょう。",
+      "research financial_planning",
+      "learning"
+    ],
+    "capricorn": [
+      "長く続けられるお金の備えや責任に意識が向きそうです。",
+      "今後の支払い予定と収支を確認し、貯金の計画を考えてみましょう。",
+      "payment_review cashflow_review saving",
+      "saving"
+    ],
+    "aquarius": [
+      "普段とは違うお金の管理方法に興味が向きそうです。",
+      "固定費や家計管理の方法を見直し、費用や条件を比べてみましょう。",
+      "fixed_cost_review household_finance price_comparison",
+      "review"
+    ],
+    "pisces": [
+      "心を満たしてくれる使い道や理想の暮らしに目が向きそうです。",
+      "楽しみに使いたいものや必要な費用を整理し、予算を考えてみましょう。",
+      "budget planning",
+      "spending"
+    ]
+  },
+  "combinations": {
+    "planning|records": [
+      "金額と予定を整理すること",
+      "お金の細かな記録と、先の予定を合わせて考えやすそうです。",
+      "家計簿や支出の明細、支払い予定を確認し、予算を整理してみましょう。",
+      "checking payment_review budget household_ledger",
+      "家計簿や支払い予定を確認して、今後必要な予算を整理してみましょう。",
+      "household_ledger checking payment_review budget"
+    ],
+    "planning|saving": [
+      "無理のない備えを考えること",
+      "今後必要な費用と、お金を備える目的を結びつけやすそうです。",
+      "今の収支と必要な費用を整理し、予算や貯金の計画を考えてみましょう。",
+      "cashflow_review budget saving financial_planning",
+      "収支や予算を確認し、今後の資金計画を考えてみましょう。",
+      "cashflow_review budget financial_planning"
+    ],
+    "records|review": [
+      "出費の実態を確かめること",
+      "細かな記録から、いつもの支出で確認したい点に気づきやすそうです。",
+      "家計簿や明細を確認し、固定費や収支を見直してみましょう。",
+      "household_ledger checking cashflow_review fixed_cost_review",
+      "家計簿を整理し、継続して支払っている費用を確認してみましょう。",
+      "household_ledger checking fixed_cost_review"
+    ],
+    "learning|spending": [
+      "納得できる使い道を考えること",
+      "興味のあるものと、実際のお金の使い道を結びつけて考えやすそうです。",
+      "気になる物の価格や条件を調べ、必要な予算を考えてみましょう。",
+      "research price_comparison budget",
+      "気になるものの価格や条件を調べ、予算を整理してみましょう。",
+      "research price_comparison budget"
+    ],
+    "assets|records": [
+      "今あるお金を把握すること",
+      "お金の記録と資産の状況を結びつけて考えやすそうです。",
+      "預貯金の状況や収支の明細を確認し、家計簿を整理してみましょう。",
+      "asset_management cashflow_review checking household_ledger",
+      "預貯金や家計簿を確認し、今あるお金の状況を整理してみましょう。",
+      "asset_management checking household_ledger"
+    ],
+    "assets|saving": [
+      "将来のお金の備えを考えること",
+      "今あるお金の状況と将来の目的を結びつけやすそうです。",
+      "預貯金の状況と今後必要な金額を整理し、貯金や資金計画を考えてみましょう。",
+      "asset_management saving financial_planning",
+      "預貯金の状況を確認し、無理のない資金計画を考えてみましょう。",
+      "asset_management financial_planning"
+    ]
+  },
+  "overrides": {
+    "moon_mercury:trine": {
+      "quietHint": "レシートや利用明細の金額を確かめ、家計簿に記録してみましょう。",
+      "quiet_action_ids": [
+        "household_ledger",
+        "checking"
+      ]
+    },
+    "moon_jupiter:trine": {
+      "quietHint": "興味のあるお金の仕組みを少し調べたり、今まで学んだことを振り返ったりしてみましょう。",
+      "quiet_action_ids": [
+        "research",
+        "reflection"
+      ]
+    },
+    "sun_moon:opposition": {
+      "hint": "今使いたいお金と、これから必要になる費用を分けて考え、予算を整理してみましょう。",
+      "action_ids": [
+        "budget",
+        "planning"
+      ]
+    },
+    "mercury_venus:sextile": {
+      "quietHint": "贈り物や欲しい物の候補があれば、価格や条件を比較し、予算に合うか確認してみましょう。",
+      "quiet_action_ids": [
+        "price_comparison",
+        "budget",
+        "checking"
+      ]
+    }
+  }
+}
