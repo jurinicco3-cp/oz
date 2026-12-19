@@ -26,7 +26,10 @@ const art=i=>`<span class="art" aria-hidden="true" style="--x:${i%4*100/3}%;--y:
 const grid=(base,current=-1)=>`<nav class="zodiac-list" aria-label="12星座一覧">${signs.map(([slug,,name],i)=>`<a class="zodiac-card" data-sign-link href="${base}${slug}.html"${i===current?' aria-current="page"':''}>${art(i)}<span>${name}</span></a>`).join("\n")}</nav>`;
 const sparkles='<div class="scene-sparkles" aria-hidden="true">'+Array.from({length:10},()=>'<span class="scene-sparkle"></span>').join("")+'</div>';
 const ornament='<div class="ornament" aria-hidden="true">✧</div>';
-const footer=base=>`<footer class="site-footer">星の動きから、自分らしい過ごし方を考えるためのヒントを。<br>占星術上の解釈であり、結果を保証するものではありません。<img class="footer-clouds" src="${base}assets/footer-clouds.webp" alt="" aria-hidden="true" width="1200" height="240"></footer>`;
+const footer=base=>`<footer class="site-footer">
+      <nav class="footer-links" aria-label="フッターナビゲーション"><a href="${base}index.html">HOME</a><span aria-hidden="true">｜</span><a href="${base}privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="${base}contact.html">お問合せ</a></nav>
+      <p class="footer-copyright">© ${homeName}</p>
+      <img class="footer-clouds" src="${base}assets/footer-clouds.webp" alt="" aria-hidden="true" width="1200" height="240"></footer>`;
 const head=(base,pageTitle,description)=>`<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -67,7 +70,7 @@ for(const [i,[slug,symbol,name]] of signs.entries()){
 <body data-sign="${slug}">
   <a class="skip-link" href="#main">運勢へ移動</a>
   <main class="paper" id="main">
-    <nav class="site-nav" aria-label="ページナビゲーション"><a href="./index.html">‹ ホーム</a><a href="#sign-list">12星座一覧</a></nav>
+    <nav class="site-nav" aria-label="ページナビゲーション"><a href="./index.html">‹ ホーム</a></nav>
     <header class="sign-heading">
       <span class="sign-symbol" aria-hidden="true">${symbol}︎</span>
       <h1>${name}</h1>
@@ -120,5 +123,25 @@ for(const [i,[slug,symbol,name]] of signs.entries()){
   await emit(new URL("../"+slug+".html",import.meta.url),page);
 }
 
+// Footer destinations are provisional until the owner confirms policy and contact details.
+for(const [slug,name] of [["privacy","プライバシーポリシー"],["contact","お問合せ"]]){
+  const infoHead=head("./",name+"｜"+homeName,name+"のご案内。").replace("</head>",'  <meta name="robots" content="noindex">\n</head>');
+  const infoPage=`${infoHead}
+<body>
+  <main class="paper">
+    <nav class="site-nav" aria-label="ページナビゲーション"><a href="./index.html">‹ ホーム</a></nav>
+    <header class="sign-heading">
+      <h1>${name}</h1>
+    </header>
+    <section class="info-content" aria-label="${name}">
+      <p>公開準備中です。</p>
+    </section>
+    ${footer("./")}
+  </main>
+</body>
+</html>\n`;
+  await emit(new URL("../"+slug+".html",import.meta.url),infoPage);
+}
+
 if(mismatches.length){console.error("Generated HTML differs:\n"+mismatches.join("\n"));process.exitCode=1;}
-else if(check)console.log("PASS: all 13 generated HTML pages match the template.");
+else if(check)console.log("PASS: all 15 generated HTML pages match the template.");

@@ -180,6 +180,10 @@ h1, h2, h3, h4 { color: var(--ink-strong); line-height: 1.55; }
 .sign-footer .zodiac-card { min-height:81px; padding:2px 3px 9px; font-size:15px; }
 .sign-footer .art { width:min(100%,112px); }
 .site-footer { margin-top:25px; text-align:center; font-family:var(--sans); font-size:12px; line-height:1.8; }
+.footer-links { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:0 3px; }
+.footer-links a { white-space:nowrap; }
+.footer-copyright { margin-top:8px; }
+.info-content { text-align:center; margin:30px auto 50px; }
 .footer-clouds { display:block; width:100%; max-width:none; margin:6px auto 2px; height:auto; aspect-ratio:5 / 1; object-fit:cover; object-position:center 75%; pointer-events:none; }
 .status { font-size:15px; padding:10px 0; }
 .retry-button { background:var(--paper-light); border:1px solid var(--gold-line); border-radius:4px; padding:7px 16px; margin-top:10px; }
