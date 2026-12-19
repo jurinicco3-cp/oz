@@ -252,20 +252,20 @@ export function selectCurrentFortune(schedule,signIndex,now=new Date()){
 
  // Presentation only: identical visible advice may span multiple raw blocks.
  // Keep every source block and its evidence; never merge distinct advice.
- export function presentationFortunes(schedule,signIndex){
+ export function presentationFortunes(schedule,signIndex,category="overall"){
    const result=[];
    const signature=f=>JSON.stringify([f.quiet,f.periodAdvice.stars,f.periodAdvice.meaning,f.periodAdvice.guidance,f.periodAdvice.hint_label,f.periodAdvice.hint,f.periodAdvice.actions.map(a=>a.label)]);
    for(const block of schedule?.blocks??[]){
-     const f=block.timetable[signIndex],previous=result.at(-1);
-     const important=f.allInfluences.some(requiredBoundary);
+     const f=(category==="love"?block.loveTimetable:block.timetable)[signIndex],previous=result.at(-1);
+     const important=f.allInfluences.some(c=>requiredBoundary(c)&&(category!=="love"||f.periodAdvice.influenceIds.includes(c.id)));
      if(previous&&previous.endTime===f.startTime&&!important&&signature(previous)===signature(f)){
        previous.endTime=f.endTime;previous.sourceFortunes.push(f);
      }else result.push({...f,sourceFortunes:[f]});
    }
    return result;
  }
- export function selectPresentedFortune(schedule,signIndex,now=new Date()){
+ export function selectPresentedFortune(schedule,signIndex,now=new Date(),category="overall"){
    const t=ms(now);
-   return presentationFortunes(schedule,signIndex).find(f=>ms(f.startTime)<=t&&t<ms(f.endTime))??null;
+   return presentationFortunes(schedule,signIndex,category).find(f=>ms(f.startTime)<=t&&t<ms(f.endTime))??null;
  }
 

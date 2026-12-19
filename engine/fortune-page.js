@@ -83,7 +83,9 @@ export function startFortunePage(){
   const current=byId("currentTimeFortune"),timetable=byId("timeSchedule"),date=byId("viewDate");
   const previous=byId("prevDay"),next=byId("nextDay"),returnToday=byId("returnToday");
   const openAll=byId("openAll"),closeAll=byId("closeAll");
+  const overallCategory=byId("overallCategory"),loveCategory=byId("loveCategory");
   const currentIntro=byId("currentIntro"),currentSection=byId("currentSection"),range=byId("currentRange"),planetArt=byId("planetArt");
+  let category=new URLSearchParams(location.search).get("category")==="love"?"love":"overall";
   let selectedDate=parseDate(new URLSearchParams(location.search).get("date"));
   let schedule=null,fortunes=[],dayKey=null,loadToken=0,configPromise=null,pending=false,error=false,currentKey=null,navKey=null;
   function status(container,message,retry=false){
@@ -97,7 +99,7 @@ export function startFortunePage(){
     if(selectedDate&&!dateInRange(selectedDate,today))selectedDate=null;
     if(selectedDate&&+selectedDate===+today)selectedDate=null;
     const day=localDay(selectedDate??today),isToday=!selectedDate;
-    const key=dateString(today)+"|"+dateString(day.start);
+    const key=dateString(today)+"|"+dateString(day.start)+"|"+category;
     if(navKey!==key){
       navKey=key;
       date.dateTime=dateString(day.start);
@@ -110,10 +112,14 @@ export function startFortunePage(){
       returnToday.hidden=isToday;currentIntro.hidden=!isToday;currentSection.hidden=!isToday;
       const url=new URL(location.href);
       if(isToday)url.searchParams.delete("date");else url.searchParams.set("date",dateString(day.start));
+      if(category==="love")url.searchParams.set("category","love");else url.searchParams.delete("category");
+      overallCategory.setAttribute("aria-pressed",String(category==="overall"));
+      loveCategory.setAttribute("aria-pressed",String(category==="love"));
       if(url.href!==location.href)history.replaceState(null,"",url);
       for(const link of document.querySelectorAll("[data-sign-link]")){
         const u=new URL(link.href);
         if(isToday)u.searchParams.delete("date");else u.searchParams.set("date",dateString(day.start));
+        if(category==="love")u.searchParams.set("category","love");else u.searchParams.delete("category");
         link.href=u.href;
       }
     }
@@ -135,7 +141,7 @@ export function startFortunePage(){
   function controls(enabled){openAll.disabled=!enabled;closeAll.disabled=!enabled;}
   function render(now,isToday){
     if(!schedule)return;
-    fortunes=presentationFortunes(schedule,chosen);
+    fortunes=presentationFortunes(schedule,chosen,category);
     timetable.replaceChildren(...fortunes.map(f=>renderPeriod(f,schedule.endTime)));
     controls(fortunes.length>0);currentKey=null;updateCurrent(now,isToday);
   }
@@ -174,6 +180,15 @@ export function startFortunePage(){
     if(!dateInRange(target,today)||!supported(target))return;
     selectedDate=+target===+today?null:target;refresh();
   }
+  function changeCategory(nextCategory){
+    if(nextCategory===category)return;
+    category=nextCategory;
+    const now=new Date(),day=syncDate(now);
+    if(schedule&&day.key===dayKey)render(now,day.isToday);
+    else refresh();
+  }
+  overallCategory.addEventListener("click",()=>changeCategory("overall"));
+  loveCategory.addEventListener("click",()=>changeCategory("love"));
   previous.addEventListener("click",()=>navigate(-1));next.addEventListener("click",()=>navigate(1));
   returnToday.addEventListener("click",()=>{selectedDate=null;refresh();});
   openAll.addEventListener("click",()=>{for(const d of timetable.querySelectorAll("details"))d.open=true;});

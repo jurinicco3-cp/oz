@@ -1,3 +1,4 @@
+import {compileLoveEntries,buildLoveFortune} from "./love-fortune.js";
 import {buildTimetableBlock} from "./timetable-fortune.js";
 import {annotateEvents,aspectWindows,signRelevance} from "./event-priority.js";
 import {createInterpretationIndex} from "./interpretation-data.js";
@@ -53,6 +54,7 @@ function lunarAdviceTimeline(store,start,end,windows,configs){
 export function lunarAdviceBoundaries(store,start,end,windows,configs){return lunarAdviceTimeline(store,start,end,windows,configs).slice(1);}
 export async function buildJsonSchedule(store,start,end,configs){
  const dictionary=createInterpretationIndex(configs);
+ const loveEntries=compileLoveEntries(configs,dictionary);
  const a=ms(start),b=ms(end);
  if(!Number.isFinite(a)||!Number.isFinite(b)||b<=a)throw Error("Invalid day");
  await store.prepare(a,b);
@@ -85,6 +87,9 @@ export async function buildJsonSchedule(store,start,end,configs){
   const lunarThemeKey=lunarTimeline.findLast(marker=>ms(marker.exactTime)<=ms(block.startTime))?.themeKey??null;
   return {...block,lunarThemeKey,positions:p,aspects,events:local,activeInfluences:windows.filter(w=>ms(w.startTime)<=t&&t<ms(w.endTime)).map(w=>({...w,signRelevance:signRelevance(w.bodies,p,configs.scoringRules)})),retrograde:Object.fromEntries(Object.keys(p.planets).slice(2).map(n=>[n,store.retrograde(n,t)])),vocActive:activeVoc!==null,activeVoc};
  })};
- return {...schedule,blocks:schedule.blocks.map(block=>({...block,timetable:buildTimetableBlock(block,configs,dictionary)}))};
+ return {...schedule,blocks:schedule.blocks.map(block=>{
+  const timetable=buildTimetableBlock(block,configs,dictionary);
+  return {...block,timetable,loveTimetable:timetable.map(f=>buildLoveFortune(f,block,dictionary,loveEntries))};
+ })};
 }
 

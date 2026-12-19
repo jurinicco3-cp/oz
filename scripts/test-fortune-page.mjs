@@ -46,7 +46,8 @@ assert.equal(dateString(shiftDay(parseDate("2026-12-31"),1)),"2027-01-01");
 assert.ok(dateInRange(parseDate("2026-12-26"),parseDate("2026-12-19")));
 assert.ok(!dateInRange(parseDate("2026-12-27"),parseDate("2026-12-19")));
 class Element{
-  constructor(tag){this.tag=tag;this.className="";this.children=[];this.dataset={};this.style={setProperty(){}};this.events={};this.text="";this.open=false;this.disabled=false;this.hidden=false;}
+  constructor(tag){this.tag=tag;this.className="";this.children=[];this.dataset={};this.style={setProperty(){}};this.events={};this.attrs={};this.text="";this.open=false;this.disabled=false;this.hidden=false;}
+  setAttribute(k,v){this.attrs[k]=v;}
   append(...children){this.children.push(...children);}
   replaceChildren(...children){this.children=children;this.text="";}
   set textContent(t){this.text=t;this.children=[];}
@@ -55,7 +56,7 @@ class Element{
   click(){if(!this.disabled)this.events.click?.();}
   querySelectorAll(tag){return this.children.flatMap(x=>[...(x.tag===tag?[x]:[]),...x.querySelectorAll(tag)]);}
 }
-const ids=["currentTimeFortune","timeSchedule","viewDate","prevDay","nextDay","returnToday","openAll","closeAll","currentIntro","currentSection","currentRange","planetArt"];
+const ids=["currentTimeFortune","timeSchedule","viewDate","prevDay","nextDay","returnToday","openAll","closeAll","currentIntro","currentSection","currentRange","planetArt","overallCategory","loveCategory"];
 const els=Object.fromEntries(ids.map(id=>[id,new Element("div")]));
 const links=slugs.map(slug=>({href:"https://test.invalid/oz/"+slug+".html"}));
 globalThis.document={body:{dataset:{sign:"aries"}},getElementById:id=>els[id],createElement:tag=>new Element(tag),querySelectorAll:()=>links,addEventListener(){}};
@@ -84,17 +85,32 @@ const card=els.currentTimeFortune.children[0];
 const matching=periods().map(p=>p.children[1]).find(c=>c.dataset.startTime===card.dataset.startTime);
 assert.ok(matching);assert.equal(matching.textContent,card.textContent);
 assert.ok(els.planetArt.children.length>0);
+assert.equal(els.overallCategory.attrs["aria-pressed"],"true");
+const overallText=card.textContent;
+els.loveCategory.click();
+assert.equal(els.loveCategory.attrs["aria-pressed"],"true");
+assert.equal(els.overallCategory.attrs["aria-pressed"],"false");
+assert.equal(new URL(location.href).searchParams.get("category"),"love");
+assert.ok(links.every(l=>new URL(l.href).searchParams.get("category")==="love"));
+const loveCard=els.currentTimeFortune.children[0];
+assert.notEqual(loveCard.textContent,overallText);
+assert.equal(periods().map(p=>p.children[1]).find(c=>c.dataset.startTime===loveCard.dataset.startTime).textContent,loveCard.textContent);
+els.overallCategory.click();assert.equal(els.currentTimeFortune.children[0].textContent,overallText);
+els.loveCategory.click();
 assert.ok(periods().every(p=>!p.open));
 els.openAll.click();assert.ok(periods().every(p=>p.open));
 els.closeAll.click();assert.ok(periods().every(p=>!p.open));
 els.prevDay.click();await waitFor("2026-12-18");assert.equal(els.currentSection.hidden,true);assert.equal(els.currentIntro.hidden,true);
-assert.ok(links.every((l,i)=>new URL(l.href).searchParams.get("date")==="2026-12-18"&&new URL(l.href).pathname==="/oz/"+slugs[i]+".html"));
+assert.ok(links.every((l,i)=>new URL(l.href).searchParams.get("category")==="love"&&new URL(l.href).searchParams.get("date")==="2026-12-18"&&new URL(l.href).pathname==="/oz/"+slugs[i]+".html"));
+els.overallCategory.click();assert.equal(els.currentSection.hidden,true);
+els.loveCategory.click();assert.equal(els.currentSection.hidden,true);
 for(let i=0;i<6;i++)els.prevDay.click();
 await waitFor("2026-12-12");assert.equal(els.prevDay.disabled,true);
 els.returnToday.click();await waitFor("2026-12-19");assert.equal(els.currentSection.hidden,false);
 for(let i=0;i<7;i++)els.nextDay.click();
 await waitFor("2026-12-26");assert.equal(els.nextDay.disabled,true);
 els.returnToday.click();await waitFor("2026-12-19");
+assert.equal(els.loveCategory.attrs["aria-pressed"],"true");
 currentTime=+new realDate("2026-12-19T23:59:00+09:00");await tick();
 assert.notEqual(els.currentTimeFortune.children[0].dataset.startTime,card.dataset.startTime);
 currentTime=+new realDate("2026-12-20T00:01:00+09:00");await tick();await waitFor("2026-12-20");
@@ -102,4 +118,4 @@ assert.equal(els.currentSection.hidden,false);
 currentTime=+new realDate("2026-12-31T23:59:00+09:00");await tick();await waitFor("2026-12-31");
 currentTime=+new realDate("2027-01-01T00:01:00+09:00");await tick();await waitFor("2027-01-01");
 assert.equal(els.currentSection.hidden,false);
-console.log("PASS: 13 static routes and asset paths, real data, date bounds, date preservation, past/future visibility, current/schedule identity, illustration evidence, open/close, day and year rollover.");
+console.log("PASS: category switching, category/date persistence, 13 static routes and asset paths, real data, date bounds, date preservation, past/future visibility, current/schedule identity, illustration evidence, open/close, day and year rollover.");
