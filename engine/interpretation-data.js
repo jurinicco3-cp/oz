@@ -25,6 +25,7 @@ const assertCoverage = (map, expected, label) => {
 };
 function validateEntry(entry, themes, directions, actions) {
   for (const field of ["meaning", "guidance", "hint"]) if (!nonempty(entry[field])) fail(entry.id + " " + field);
+  for (const field of ["quiet_guidance", "quiet_hint"]) if (entry[field]!==undefined&&!nonempty(entry[field])) fail(entry.id + " " + field);
   if (!["星の力を活かすヒント", "星と上手に付き合うヒント"].includes(entry.hint_label)) fail(entry.id + " 見出し");
   list(entry.theme_ids, entry.id + " テーマ", themes);
   list(entry.direction_ids, entry.id + " 方向性", directions);

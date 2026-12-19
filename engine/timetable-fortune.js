@@ -221,7 +221,7 @@ function renderGroup(group,all,index,quiet){
   const hint=group.integration?.hint??entry.hint;
   const linked=all.filter(c=>c.type==="voc_end"&&sources.some(s=>c.linkedTo===s.id));
   return {primaryId:group.primary.id,influenceIds:sources.map(c=>c.id),influences:[...sources,...linked].map(publicInfluence),
-    integration:group.integration,guidance:entry.guidance,hint_label:label,hint:quiet?quietHint(group,actions,hint):hint,actions};
+    integration:group.integration,guidance:quiet?(entry.quiet_guidance??entry.guidance):entry.guidance,hint_label:label,hint:quiet?(!group.integration&&entry.quiet_hint?entry.quiet_hint:quietHint(group,actions,hint)):hint,actions};
 }
 
 export function buildTimetableBlock(block,configs,index=createInterpretationIndex(configs)){

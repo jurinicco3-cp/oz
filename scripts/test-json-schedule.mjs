@@ -1,3 +1,4 @@
+import {overallHintSupportsAction} from "../engine/overall-advice-fit.js";
 import {actionFamily} from "../engine/action-selection.js";
 import {requiredContext,requiredBoundary,isLunar} from "../engine/period-advice.js";
 import {buildTimetableBlock,selectCurrentFortune,presentationFortunes,selectPresentedFortune} from "../engine/timetable-fortune.js";
@@ -58,6 +59,7 @@ for(const day of ["2026-12-11","2026-12-18","2026-12-31","2027-01-01","2027-07-0
    assert.deepEqual(advice.stars,advice.influenceIds.map(id=>all.get(id).title));
    assert.ok(advice.actions.length&&advice.actions.length<=5);
    for(const action of advice.actions){
+     assert.ok(overallHintSupportsAction(advice.hint,action.id),action.id+" does not fit hint: "+advice.hint);
     assert.ok(action.evidenceIds.length&&dictionary.actions.has(action.id)&&!blockedActionIds.has(action.id));
     for(const id of action.evidenceIds){
      assert.ok(advice.influenceIds.includes(id));

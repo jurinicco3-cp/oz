@@ -1,3 +1,4 @@
+import {overallHintSupportsAction,alignOverallHint} from "../engine/overall-advice-fit.js";
 import {actionFamily,diverseActions} from "../engine/action-selection.js";
 import {requiredContext,requiredBoundary,isLunar} from "../engine/period-advice.js";
 import assert from "node:assert/strict";
@@ -23,6 +24,12 @@ const activityPool=[candidateAction("study",2),candidateAction("review",1.9),can
 assert.deepEqual(diverseActions(activityPool,3).map(a=>a.id),["study","housework","hobby"]);
 assert.deepEqual(diverseActions(activityPool.slice(0,2)).map(a=>a.id),["study","review"],"do not manufacture unrelated activities to meet a quota");
 assert.equal(diverseActions([candidateAction("study",2)]).length,1);
+const aligned=alignOverallHint({hint:"好きな本を読んでみましょう。",actions:[candidateAction("reading",2),candidateAction("study",1)]});
+assert.deepEqual(aligned.actions.map(a=>a.id),["reading"]);
+const abstract=alignOverallHint({hint:"自分のペースを大切にしましょう。",actions:[candidateAction("break",2)]});
+assert.ok(overallHintSupportsAction(abstract.hint,"break"));
+assert.deepEqual(abstract.actions.map(a=>a.id),["break"]);
+
 const corrupt=(edit)=>{const copy=structuredClone(configs);edit(copy);assert.throws(()=>validateConfigs(copy),/解釈設定/);};
 corrupt(c=>c.stateInterpretations.entries.pop());
 corrupt(c=>c.aspectInterpretations.entries.push(c.aspectInterpretations.entries[0]));
@@ -70,6 +77,7 @@ function assertResult(block,results){
         assert.ok(advice.influenceIds.includes(influence.id),"important visible influence retained");
     }
     for(const action of advice.actions){
+     assert.ok(overallHintSupportsAction(advice.hint,action.id),action.id+" does not fit hint: "+advice.hint);
       assert.ok(index.actions.has(action.id)&&!blockedActionIds.has(action.id));
       assert.ok(action.evidenceIds.length);
       for(const id of action.evidenceIds){
