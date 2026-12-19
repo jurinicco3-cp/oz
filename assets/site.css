@@ -27,7 +27,7 @@ body {
 }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { font: inherit; color: inherit; }
-a { color: var(--ink-strong); text-underline-offset: .25em; }
+a { color: var(--ink-strong); text-decoration:none; }
 a:hover { color: #386793; }
 button:focus-visible, a:focus-visible, summary:focus-visible {
   outline: 2px solid var(--ink); outline-offset: 4px;
@@ -117,10 +117,10 @@ h1, h2, h3, h4 { color: var(--ink-strong); line-height: 1.55; }
 .sign-heading .latin-name { font-size:16px; letter-spacing:.12em; font-family: Georgia,serif; }
 .date-nav { display:grid; grid-template-columns: minmax(56px, 1fr) minmax(0,auto) minmax(56px,1fr); gap:8px; align-items:center; border-bottom:1px solid #d8c096; padding:6px 0; }
 .date-nav button { border:0; background:transparent; padding:8px 2px; font-size:15px; white-space:nowrap; min-height:44px; }
-.date-nav button:not(:disabled):hover { text-decoration:underline; text-underline-offset:.25em; }
+.date-nav button:not(:disabled):hover, .today-link:hover, .text-button:not(:disabled):hover { color:#386793; }
 .date-prev { text-align:left; }.date-next { text-align:right; }
 #viewDate { text-align:center; font-size:clamp(14px,3.55vw,19px); font-weight:600; font-variant-numeric:tabular-nums; }
-.today-link { display:block; text-align:center; border:0; background:none; font-size:14px; margin: 9px auto 0; padding:4px 12px; text-decoration:underline; text-underline-offset:.25em; }
+.today-link { display:block; text-align:center; border:0; background:none; font-size:14px; margin: 9px auto 0; padding:4px 12px; text-decoration:none; }
 .current-intro { text-align:center; margin: 12px 0 10px; }
 .planet-scene { position:relative; max-width:540px; margin:0 auto; }
 .planet-art { display:flex; position:relative; align-items:center; justify-content:center; gap:clamp(3px,1.7vw,13px); margin:0 auto 6px; padding-inline:clamp(22px,5vw,42px); }
@@ -146,7 +146,7 @@ h1, h2, h3, h4 { color: var(--ink-strong); line-height: 1.55; }
 .category-switch button:disabled { opacity:.62; }
 .category-note { font-family: var(--sans); font-size:12px; line-height:1.7; margin:9px 0 0; text-align:center; }
 .fortune-card { padding:0; }
-.current-content { border-top:1px solid var(--gold-line); padding-top:20px; }
+.current-content { padding-top:21px; }
 .current-content .fortune-time { display:none; }
 .fortune-time { font-family:Georgia,var(--serif); font-size:17px; letter-spacing:.01em; font-variant-numeric:tabular-nums; }
 .star-title { font-size:clamp(21px,5vw,26px); text-align:center; overflow-wrap:anywhere; margin-bottom:9px; }
@@ -154,15 +154,15 @@ h1, h2, h3, h4 { color: var(--ink-strong); line-height: 1.55; }
 .fortune-label { font-size:16px; line-height:1.65; font-weight:700; margin:27px 0 9px; }
 .fortune-group p { line-height:1.9; overflow-wrap:anywhere; }
 .action-list { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:0; }
-.action-tag { border:1px solid var(--gold-line); border-radius:4px; padding:4px 13px; font-size:14px; line-height:1.65; background:transparent; }
+.action-tag { padding:5px 14px; font-size:14px; line-height:1.65; background:#eee2ca; cursor:default; }
 .timeline { margin-top:30px; }
 .timeline-divider { display:flex; align-items:center; justify-content:center; gap:9px; margin:0 0 13px; }
 .timeline-divider::before, .timeline-divider::after { content:""; flex:1; height:1px; background:var(--gold-line); }
 .timeline-divider .art { width:33px; }
-.timeline-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:5px 18px; margin-bottom:14px; }
+.timeline-heading { display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; margin-bottom:14px; }
 .timeline-heading h2 { font-size:clamp(22px,5.1vw,27px); letter-spacing:.02em; }
-.text-controls { display:flex; align-items:center; gap:8px; }
-.text-button { background:none; border:0; padding:5px 0; font-size:13px; text-decoration:underline; text-underline-offset:.25em; }
+.text-controls { display:flex; align-items:center; justify-content:center; gap:12px; }
+.text-button { background:none; border:0; padding:5px 0; min-height:36px; font-size:13px; text-decoration:none; }
 .text-controls .control-sep { color:var(--gold); font-size:12px; }
 .period { border:1px solid var(--gold-line); border-radius:5px; background:transparent; margin-bottom:9px; }
 .period summary { display:grid; grid-template-columns:auto minmax(0,1fr) 13px; align-items:center; column-gap:12px; padding:10px 12px; cursor:pointer; list-style:none; min-height:48px; color:var(--ink-strong); }
