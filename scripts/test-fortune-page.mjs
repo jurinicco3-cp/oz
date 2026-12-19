@@ -15,6 +15,15 @@ globalThis.Date=class extends realDate{
 const slugs=["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"];
 const root=new URL("../",import.meta.url);
 const contactUrl="https://docs.google.com/forms/d/e/1FAIpQLSf4oqso0CBTu6oHB3b-g7Dwg9-cSUGjDglanIxSbTuHGSmj1A/viewform?usp=publish-editor";
+const policyLinks=[
+  "https://policies.google.com/privacy?hl=ja",
+  "https://policies.google.com/technologies/partner-sites?hl=ja",
+  "https://support.google.com/analytics/answer/181881?hl=ja",
+  "https://myadcenter.google.com/",
+  "https://www.aboutads.info/",
+  "https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement"
+];
+const allowedExternalLinks=new Set([contactUrl,...policyLinks]);
 const home=await readFile(new URL("index.html",root),"utf8");
 const stylesheet=new URL("css/common.css",root);
 const css=await readFile(stylesheet,"utf8");
@@ -24,7 +33,7 @@ for(const match of css.matchAll(/url\("([^"]+)"\)/g)){
 async function assertPagePaths(html,path){
   const page=new URL(path,root);
   for(const match of html.matchAll(/(?:href|src)="([^"]+)"/g)){
-    if(match[1].startsWith("#")||match[1]===contactUrl)continue;
+    if(match[1].startsWith("#")||allowedExternalLinks.has(match[1]))continue;
     const target=new URL(match[1],page);
     assert.ok((await readFile(target)).length>0,"Missing asset or link: "+target.href);
   }
@@ -60,6 +69,13 @@ for(const filename of ["privacy.html"]){
   const html=await readFile(new URL(filename,root),"utf8");
   assertFooter(html);
   assert.ok(html.includes('name="robots" content="noindex"'),"Draft info page must not be indexed");
+  for(const term of ["個人情報の取得と利用目的","Cookie（クッキー）について","個人情報の管理","個人情報の第三者への提供","個人情報の開示・訂正・削除など","アクセス解析ツールについて","Googleの広告配信について","ホスティングサービスについて","お問い合わせ","プライバシーポリシーの変更","Googleフォーム","Google Analytics","Google AdSense","現在は未導入です。","GitHub Pages"]){
+    assert.ok(html.includes(term),"Missing policy content: "+term);
+  }
+  assert.equal((html.match(/現在は未導入です。/g)||[]).length,2);
+  for(const link of policyLinks)assert.ok(html.includes('href="'+link+'"'));
+  assert.ok(!html.includes("Amazon"),"Unneeded Amazon policy");
+  assert.ok(!html.includes("公開準備中です。"),"Placeholder policy still present");
   await assertPagePaths(html,filename);
 }
 assert.equal(parseDate("2026-02-30"),null);

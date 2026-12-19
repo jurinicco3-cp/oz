@@ -131,11 +131,69 @@ for(const [slug,name] of [["privacy","プライバシーポリシー"]]){
 <body>
   <main class="paper">
     <nav class="site-nav" aria-label="ページナビゲーション"><a href="./index.html">‹ ホーム</a></nav>
-    <header class="sign-heading">
+    <header class="sign-heading privacy-heading">
       <h1>${name}</h1>
     </header>
-    <section class="info-content" aria-label="${name}">
-      <p>公開準備中です。</p>
+    <section class="privacy-content" aria-label="${name}">
+      <p>今日の星暦（以下「当サイト」といいます。）では、利用者の個人情報を適切に取り扱うため、以下のプライバシーポリシーを定めます。</p>
+
+      <section>
+        <h2>個人情報の取得と利用目的</h2>
+        <p>当サイトでは、お問い合わせの際に、Googleフォームを通じてお名前、お問い合わせ内容、メールアドレス（任意）などの情報を取得します。</p>
+        <p>取得した情報は、お問い合わせへの回答や必要なご連絡、サービスの改善のために利用し、これらの目的以外には、法令に基づく場合を除き、ご本人の同意なく利用することはありません。</p>
+        <p>お問い合わせフォームはGoogleが提供するサービスです。Googleによる情報の取り扱いについては、<a href="https://policies.google.com/privacy?hl=ja">Googleのプライバシーポリシー</a>をご確認ください。</p>
+      </section>
+
+      <section>
+        <h2>Cookie（クッキー）について</h2>
+        <p>Cookieとは、ウェブサイトにアクセスした際に、利用者のブラウザに保存される小さな情報のことです。</p>
+        <p>当サイトでは、今後導入するアクセス解析や広告配信サービスにおいて、Cookieなどの技術が利用される場合があります。Cookieの受け取りを拒否したり、保存されたCookieを削除したりすることは、ブラウザの設定から行えます。</p>
+      </section>
+
+      <section>
+        <h2>個人情報の管理</h2>
+        <p>当サイトは、取得した個人情報の漏えい、紛失、不正アクセスなどを防ぐため、適切な管理に努めます。個人情報は利用目的に必要な期間に限って保管し、不要になった情報は適切に削除します。</p>
+      </section>
+
+      <section>
+        <h2>個人情報の第三者への提供</h2>
+        <p>当サイトは、ご本人の同意がある場合や法令に基づく場合など、法令で認められる場合を除き、個人情報を第三者に提供しません。ただし、利用目的の達成に必要な範囲で情報の取り扱いを外部のサービス提供者に委託する場合があります。</p>
+      </section>
+
+      <section>
+        <h2>個人情報の開示・訂正・削除など</h2>
+        <p>ご本人から、当サイトが保有する個人情報の開示、訂正、利用停止、削除などのお申し出があった場合には、ご本人であることを確認のうえ、法令に従い対応します。</p>
+      </section>
+
+      <section>
+        <h2>アクセス解析ツールについて</h2>
+        <p>当サイトでは、利用状況の把握とサービスの改善を目的として、Googleが提供するアクセス解析ツール「Google Analytics（Googleアナリティクス）」の導入を予定しています。現在は未導入です。</p>
+        <p>導入後は、Cookieなどを利用して、閲覧したページ、アクセス日時、端末やブラウザに関する情報などがGoogleに送信される場合があります。Googleによる情報の利用については、<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleのサービスを使用するサイトやアプリから収集した情報の利用について</a>をご覧ください。</p>
+        <p>アクセス解析への情報送信は、<a href="https://support.google.com/analytics/answer/181881?hl=ja">Googleアナリティクス オプトアウト アドオン</a>を利用することで無効にできます。</p>
+      </section>
+
+      <section>
+        <h2>Googleの広告配信について</h2>
+        <p>当サイトでは、第三者配信の広告サービス「Google AdSense（グーグル アドセンス）」の導入を予定しています。現在は未導入です。</p>
+        <p>導入後は、Googleや第三者配信事業者が、当サイトや他のウェブサイトへの過去のアクセス情報などをもとに広告を配信するためにCookieを使用する場合があります。Googleの広告用Cookieにより、Googleとその広告配信パートナーは利用者の関心に合わせた広告を表示することがあります。</p>
+        <p>利用者は、<a href="https://myadcenter.google.com/">Google マイ アド センター</a>からパーソナライズド広告を無効にできます。また、第三者配信事業者によるパーソナライズド広告については、<a href="https://www.aboutads.info/">aboutads.info</a>で一部の事業者の広告用Cookieの使用を無効にできます。</p>
+      </section>
+
+      <section>
+        <h2>ホスティングサービスについて</h2>
+        <p>当サイトはGitHub Pagesを利用して公開します。サイトへのアクセス時には、セキュリティ確保などの目的で、GitHubによってIPアドレスが記録されることがあります。詳細は、<a href="https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement">GitHubのプライバシーステートメント</a>をご覧ください。</p>
+      </section>
+
+      <section>
+        <h2>お問い合わせ</h2>
+        <p>個人情報の取り扱いや本プライバシーポリシーに関するお問い合わせは、<a href="${contactUrl}">お問合せフォーム</a>よりご連絡ください。</p>
+      </section>
+
+      <section>
+        <h2>プライバシーポリシーの変更</h2>
+        <p>当サイトは、法令の改正やサービスの変更などに応じて、本プライバシーポリシーを見直し、必要に応じて変更します。変更後の内容はこのページに掲載します。</p>
+      </section>
+      <p class="policy-updated">最終更新日：2026年12月19日（案）</p>
     </section>
     ${footer("./")}
   </main>
