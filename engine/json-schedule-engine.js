@@ -1,3 +1,4 @@
+import {compileWorkEntries,buildWorkFortune} from "./work-fortune.js";
 import {compileLoveEntries,buildLoveFortune} from "./love-fortune.js";
 import {buildTimetableBlock} from "./timetable-fortune.js";
 import {annotateEvents,aspectWindows,signRelevance} from "./event-priority.js";
@@ -55,6 +56,7 @@ export function lunarAdviceBoundaries(store,start,end,windows,configs){return lu
 export async function buildJsonSchedule(store,start,end,configs){
  const dictionary=createInterpretationIndex(configs);
  const loveEntries=compileLoveEntries(configs,dictionary);
+ const work=compileWorkEntries(configs,dictionary);
  const a=ms(start),b=ms(end);
  if(!Number.isFinite(a)||!Number.isFinite(b)||b<=a)throw Error("Invalid day");
  await store.prepare(a,b);
@@ -89,7 +91,7 @@ export async function buildJsonSchedule(store,start,end,configs){
  })};
  return {...schedule,blocks:schedule.blocks.map(block=>{
   const timetable=buildTimetableBlock(block,configs,dictionary);
-  return {...block,timetable,loveTimetable:timetable.map(f=>buildLoveFortune(f,block,dictionary,loveEntries))};
+  return {...block,timetable,loveTimetable:timetable.map(f=>buildLoveFortune(f,block,dictionary,loveEntries)),workTimetable:timetable.map(f=>buildWorkFortune(f,block,dictionary,work))};
  })};
 }
 

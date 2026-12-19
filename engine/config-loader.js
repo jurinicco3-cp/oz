@@ -1,3 +1,4 @@
+import {compileWorkEntries} from "./work-fortune.js";
 import {compileLoveEntries} from "./love-fortune.js";
 import {createInterpretationIndex} from "./interpretation-data.js";
 
@@ -15,7 +16,8 @@ const CONFIG_PATHS = {
   aspectInterpretations: "aspect-interpretations.json",
   stateInterpretations: "state-interpretations.json",
   influenceIntegration: "influence-integration.json",
-  loveInterpretations: "love-interpretations.json"
+  loveInterpretations: "love-interpretations.json",
+  workInterpretations: "work-interpretations.json"
 };
 
 /**
@@ -68,7 +70,7 @@ export function validateConfigs(configs) {
     "scoringRules",
     "interpretationRules",
     "planetCombinations",
-    "dailySummaryRules", "actions", "aspectInterpretations", "stateInterpretations", "influenceIntegration", "loveInterpretations"
+    "dailySummaryRules", "actions", "aspectInterpretations", "stateInterpretations", "influenceIntegration", "loveInterpretations", "workInterpretations"
   ];
 
   for (const key of requiredKeys) {
@@ -133,6 +135,8 @@ export function validateConfigs(configs) {
     throw new Error("天体組み合わせ設定の構造が不正です");
   }
 
-  compileLoveEntries(configs,createInterpretationIndex(configs));
+  const index=createInterpretationIndex(configs);
+  compileLoveEntries(configs,index);
+  compileWorkEntries(configs,index);
   return true;
 }

@@ -85,9 +85,9 @@ for(const [i,[slug,symbol,name]] of signs.entries()){
         <button type="button" id="overallCategory" aria-pressed="true">総合運</button>
         <button type="button" id="loveCategory" aria-pressed="false">恋愛対人運</button>
         <button type="button" aria-pressed="false" disabled>金運</button>
-        <button type="button" aria-pressed="false" disabled>仕事運</button>
+        <button type="button" id="workCategory" aria-pressed="false">仕事運</button>
       </div>
-      <p class="category-note">金運・仕事運は準備中です。</p>
+      <p class="category-note">金運は準備中です。</p>
     </div>
     <section id="currentSection" class="current-content" aria-labelledby="currentTitle">
       <div id="currentTimeFortune" aria-live="polite"><p class="status">運勢を読み込んでいます…</p></div>

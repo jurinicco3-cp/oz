@@ -36,6 +36,7 @@ for(const slug of slugs){
   assert.ok(html.includes('data-sign="'+slug+'"'));
   assert.ok(html.includes('href="./index.html"'));
   assert.ok(html.includes('src="./engine/fortune-page.js"'));
+  assert.ok(html.includes('id="workCategory" aria-pressed="false">仕事運'));
   assert.ok(html.includes('href="./'+slug+'.html" aria-current="page"'));
   for(const other of slugs)assert.ok(html.includes('href="./'+other+'.html"'));
   await assertPagePaths(html,slug+".html");
@@ -56,7 +57,7 @@ class Element{
   click(){if(!this.disabled)this.events.click?.();}
   querySelectorAll(tag){return this.children.flatMap(x=>[...(x.tag===tag?[x]:[]),...x.querySelectorAll(tag)]);}
 }
-const ids=["currentTimeFortune","timeSchedule","viewDate","prevDay","nextDay","returnToday","openAll","closeAll","currentIntro","currentSection","currentRange","planetArt","overallCategory","loveCategory"];
+const ids=["currentTimeFortune","timeSchedule","viewDate","prevDay","nextDay","returnToday","openAll","closeAll","currentIntro","currentSection","currentRange","planetArt","overallCategory","loveCategory","workCategory"];
 const els=Object.fromEntries(ids.map(id=>[id,new Element("div")]));
 const links=slugs.map(slug=>({href:"https://test.invalid/oz/"+slug+".html"}));
 globalThis.document={body:{dataset:{sign:"aries"}},getElementById:id=>els[id],createElement:tag=>new Element(tag),querySelectorAll:()=>links,addEventListener(){}};
@@ -95,6 +96,15 @@ assert.ok(links.every(l=>new URL(l.href).searchParams.get("category")==="love"))
 const loveCard=els.currentTimeFortune.children[0];
 assert.notEqual(loveCard.textContent,overallText);
 assert.equal(periods().map(p=>p.children[1]).find(c=>c.dataset.startTime===loveCard.dataset.startTime).textContent,loveCard.textContent);
+els.workCategory.click();
+assert.equal(els.workCategory.attrs["aria-pressed"],"true");
+assert.equal(els.loveCategory.attrs["aria-pressed"],"false");
+assert.equal(new URL(location.href).searchParams.get("category"),"work");
+assert.ok(links.every(l=>new URL(l.href).searchParams.get("category")==="work"));
+const workCard=els.currentTimeFortune.children[0];
+assert.notEqual(workCard.textContent,loveCard.textContent);
+assert.notEqual(workCard.textContent,overallText);
+assert.equal(periods().map(p=>p.children[1]).find(c=>c.dataset.startTime===workCard.dataset.startTime).textContent,workCard.textContent);
 els.overallCategory.click();assert.equal(els.currentTimeFortune.children[0].textContent,overallText);
 els.loveCategory.click();
 assert.ok(periods().every(p=>!p.open));
@@ -103,14 +113,15 @@ els.closeAll.click();assert.ok(periods().every(p=>!p.open));
 els.prevDay.click();await waitFor("2026-12-18");assert.equal(els.currentSection.hidden,true);assert.equal(els.currentIntro.hidden,true);
 assert.ok(links.every((l,i)=>new URL(l.href).searchParams.get("category")==="love"&&new URL(l.href).searchParams.get("date")==="2026-12-18"&&new URL(l.href).pathname==="/oz/"+slugs[i]+".html"));
 els.overallCategory.click();assert.equal(els.currentSection.hidden,true);
-els.loveCategory.click();assert.equal(els.currentSection.hidden,true);
+els.workCategory.click();assert.equal(els.currentSection.hidden,true);
+assert.ok(links.every(l=>new URL(l.href).searchParams.get("category")==="work"&&new URL(l.href).searchParams.get("date")==="2026-12-18"));
 for(let i=0;i<6;i++)els.prevDay.click();
 await waitFor("2026-12-12");assert.equal(els.prevDay.disabled,true);
 els.returnToday.click();await waitFor("2026-12-19");assert.equal(els.currentSection.hidden,false);
 for(let i=0;i<7;i++)els.nextDay.click();
 await waitFor("2026-12-26");assert.equal(els.nextDay.disabled,true);
 els.returnToday.click();await waitFor("2026-12-19");
-assert.equal(els.loveCategory.attrs["aria-pressed"],"true");
+assert.equal(els.workCategory.attrs["aria-pressed"],"true");
 currentTime=+new realDate("2026-12-19T23:59:00+09:00");await tick();
 assert.notEqual(els.currentTimeFortune.children[0].dataset.startTime,card.dataset.startTime);
 currentTime=+new realDate("2026-12-20T00:01:00+09:00");await tick();await waitFor("2026-12-20");
